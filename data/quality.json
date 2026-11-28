@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T14:35:22.683Z",
+ "updated": "2026-11-28T15:31:34.816Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -270,20 +270,20 @@
   "split_cases": 3,
   "judged_same_kept_apart": 12,
   "date_spread": 31,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12148,
-  "pairs_judged_same": 8195,
+  "waiting_for_judge": 1,
+  "pairs_judged": 12167,
+  "pairs_judged_same": 8209,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
   "area_disagreement": 45,
   "silent_days": 2,
-  "source_gap_days": 58,
-  "unverified": 3,
-  "ruled_out_by_ai": 588,
+  "source_gap_days": 57,
+  "unverified": 2,
+  "ruled_out_by_ai": 595,
   "future_times": 0,
-  "reports": 4168,
-  "cases": 1794
+  "reports": 4189,
+  "cases": 1803
  },
  "examples": {
   "split_cases": [
@@ -330,7 +330,7 @@
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
    [
-    "आष्टापुरात कृषी पंप चोरांचा धुमाकूळ",
+    "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
     "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
    ]
   ],
@@ -474,6 +474,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 3,
     "examples": [
@@ -484,13 +492,13 @@
    },
    {
     "source": "ptm",
-    "days": 14,
+    "days": 13,
     "examples": [
+     "2026-07-12",
      "2026-07-18",
      "2026-07-25",
      "2026-08-15",
      "2026-08-16",
-     "2026-09-07",
      "2026-10-10"
     ]
    },
@@ -510,14 +518,6 @@
     "source": "pud",
     "days": 1,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
