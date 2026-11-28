@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:31:21.798Z",
+ "updated": "2026-11-28T18:34:06.022Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -267,10 +267,10 @@
   }
  ],
  "detectors": {
-  "split_cases": 3,
+  "split_cases": 2,
   "judged_same_kept_apart": 12,
   "date_spread": 31,
-  "waiting_for_judge": 0,
+  "waiting_for_judge": 12,
   "pairs_judged": 12205,
   "pairs_judged_same": 8238,
   "judge_checked_by_expert": 3397,
@@ -278,22 +278,18 @@
   "non_incident_wording": 6,
   "area_disagreement": 45,
   "silent_days": 2,
-  "source_gap_days": 96,
-  "unverified": 3,
-  "ruled_out_by_ai": 607,
+  "source_gap_days": 94,
+  "unverified": 6,
+  "ruled_out_by_ai": 614,
   "future_times": 0,
-  "reports": 4227,
-  "cases": 1815
+  "reports": 4245,
+  "cases": 1816
  },
  "examples": {
   "split_cases": [
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
-   ],
-   [
-    "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
-    "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
    ],
    [
     "Delivery partner held after fatal accident in Pune turns out to be murder",
@@ -535,7 +531,7 @@
    },
    {
     "source": "ht",
-    "days": 39,
+    "days": 38,
     "examples": [
      "2026-10-08",
      "2026-10-10",
@@ -552,13 +548,6 @@
      "2026-11-19",
      "2026-11-21",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xlks",
-    "days": 1,
-    "examples": [
-     "2026-11-26"
     ]
    }
   ],
