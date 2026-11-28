@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T20:25:49.269Z",
+ "updated": "2026-11-28T21:24:12.135Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -275,21 +275,21 @@
  "detectors": {
   "split_cases": 3,
   "judged_same_kept_apart": 13,
-  "date_spread": 33,
+  "date_spread": 34,
   "waiting_for_judge": 0,
-  "pairs_judged": 12255,
-  "pairs_judged_same": 8267,
+  "pairs_judged": 12299,
+  "pairs_judged_same": 8296,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
-  "area_disagreement": 45,
+  "area_disagreement": 47,
   "silent_days": 2,
-  "source_gap_days": 94,
-  "unverified": 7,
-  "ruled_out_by_ai": 622,
+  "source_gap_days": 93,
+  "unverified": 8,
+  "ruled_out_by_ai": 627,
   "future_times": 0,
-  "reports": 4276,
-  "cases": 1831
+  "reports": 4299,
+  "cases": 1834
  },
  "examples": {
   "split_cases": [
@@ -336,8 +336,8 @@
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
    [
-    "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
-    "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
+    "Woman Dies by Suicide in Wakad, Husband and In-Laws Booked for Alleged Dowry Harassment",
+    "Pune News : विवाहितेस आत्महत्येस प्रवृत्त केल्याचे प्रकरण; वेळेत दोषारोपपत्र दाखल न केल्याने तपास अधिकाऱ्याला कारणे दाखवा नोटीस"
    ]
   ],
   "date_spread": [
@@ -541,7 +541,7 @@
    },
    {
     "source": "ht",
-    "days": 38,
+    "days": 37,
     "examples": [
      "2026-10-08",
      "2026-10-10",
