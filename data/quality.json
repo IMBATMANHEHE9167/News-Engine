@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:34:06.022Z",
+ "updated": "2026-11-28T19:28:07.845Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -39,9 +39,15 @@
   },
   {
    "name": "Ketan Agarwal murder (Lohagad Fort) is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
+   "ok": false,
+   "detail": "2 cases",
+   "bad": [
+    [
+     "Pune Police Arrest Two MNS Workers After Case Filed Against Amit Thackeray, 20-25 Others",
+     "FIR against Amit Thackeray over removal of PM Modi’s photo in Pune college",
+     "'I will be happy': Amit Thackeray on FIR filed over removing PM Modi's photo at Pune college"
+    ]
+   ]
   },
   {
    "name": "Kusgaon Budruk wife murder is not part of the Ketan Agarwal case",
@@ -267,12 +273,12 @@
   }
  ],
  "detectors": {
-  "split_cases": 2,
+  "split_cases": 3,
   "judged_same_kept_apart": 12,
-  "date_spread": 31,
-  "waiting_for_judge": 12,
-  "pairs_judged": 12205,
-  "pairs_judged_same": 8238,
+  "date_spread": 33,
+  "waiting_for_judge": 0,
+  "pairs_judged": 12239,
+  "pairs_judged_same": 8263,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
@@ -280,16 +286,20 @@
   "silent_days": 2,
   "source_gap_days": 94,
   "unverified": 6,
-  "ruled_out_by_ai": 614,
+  "ruled_out_by_ai": 617,
   "future_times": 0,
-  "reports": 4245,
-  "cases": 1816
+  "reports": 4260,
+  "cases": 1824
  },
  "examples": {
   "split_cases": [
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+   ],
+   [
+    "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
+    "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
    ],
    [
     "Delivery partner held after fatal accident in Pune turns out to be murder",
@@ -553,5 +563,5 @@
   ],
   "future_times": []
  },
- "passed": 44
+ "passed": 43
 }
