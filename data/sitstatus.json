@@ -1,14 +1,14 @@
 {
- "scanned": "2026-11-28T18:30:25.101Z",
+ "scanned": "2026-11-28T18:45:19.240Z",
  "every": 15,
  "sources_ok": 30,
  "sources_failed": [
   "ie",
   "lks",
   "xcp",
-  "xpcc",
-  "xppl",
-  "xptm"
+  "xie",
+  "xpmp",
+  "xppl"
  ],
  "reports": 399,
  "situations": 196,
