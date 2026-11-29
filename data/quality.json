@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:25:41.473Z",
+ "updated": "2026-11-29T11:27:27.118Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 24,
-  "date_spread": 33,
-  "waiting_for_judge": 2,
-  "pairs_judged": 12642,
-  "pairs_judged_same": 8541,
-  "judge_checked_by_expert": 3472,
-  "judge_overturned_by_expert": 1259,
+  "judged_same_kept_apart": 19,
+  "date_spread": 34,
+  "waiting_for_judge": 0,
+  "pairs_judged": 12743,
+  "pairs_judged_same": 8636,
+  "judge_checked_by_expert": 3547,
+  "judge_overturned_by_expert": 1262,
   "non_incident_wording": 6,
   "area_disagreement": 52,
   "silent_days": 2,
   "source_gap_days": 89,
-  "unverified": 5,
-  "ruled_out_by_ai": 702,
+  "unverified": 4,
+  "ruled_out_by_ai": 720,
   "future_times": 0,
-  "reports": 4480,
-  "cases": 1884
+  "reports": 4505,
+  "cases": 1887
  },
  "examples": {
   "split_cases": [
@@ -308,10 +308,6 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
-    "Rahul Gandhi: राहूल गांधींच्या कार्यक्रमापूर्वी काँग्रेस अडचणीत, ५० ते ६० कार्यकर्त्यांवर गुन्हा दाखल... ABVP तक्रारीची गंभीर दखल"
-   ],
-   [
     "Pimpri Chinchwad Police forms SIT to Probe Alleged Sexual Assault of 10-Year-Old Girl",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
@@ -320,20 +316,24 @@
     "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ],
    [
-    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
-    "Rahul Gandhi: राहूल गांधींच्या कार्यक्रमापूर्वी काँग्रेस अडचणीत, ५० ते ६० कार्यकर्त्यांवर गुन्हा दाखल... ABVP तक्रारीची गंभीर दखल"
-   ],
-   [
     "Six Held in Otur as Police Foil Major Dacoity Plot, Seize Stolen Vehicle and Weapons Worth Rs. 14.87 Lakh",
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
     "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
-    "Pune: Kondhwa Police Cracks Down on Illegal Drugs; 61 Detained in One Day, 109 Actioned in Two Months"
+    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
    ],
    [
-    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
-    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
+    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
+   ],
+   [
+    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
+    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
+   ],
+   [
+    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
+    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
    ],
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
@@ -469,6 +469,15 @@
   ],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
     "source": "toi",
     "days": 10,
     "examples": [
@@ -493,15 +502,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
     ]
    },
    {
