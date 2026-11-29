@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T18:31:28.458Z",
+ "updated": "2026-11-29T19:29:26.831Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -276,20 +276,20 @@
   "split_cases": 3,
   "judged_same_kept_apart": 15,
   "date_spread": 37,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12870,
-  "pairs_judged_same": 8723,
-  "judge_checked_by_expert": 3797,
-  "judge_overturned_by_expert": 1437,
-  "non_incident_wording": 7,
-  "area_disagreement": 52,
-  "silent_days": 1,
-  "source_gap_days": 91,
+  "waiting_for_judge": 2,
+  "pairs_judged": 12900,
+  "pairs_judged_same": 8749,
+  "judge_checked_by_expert": 3822,
+  "judge_overturned_by_expert": 1462,
+  "non_incident_wording": 6,
+  "area_disagreement": 50,
+  "silent_days": 0,
+  "source_gap_days": 90,
   "unverified": 4,
-  "ruled_out_by_ai": 798,
+  "ruled_out_by_ai": 813,
   "future_times": 0,
-  "reports": 4664,
-  "cases": 1923
+  "reports": 4689,
+  "cases": 1929
  },
  "examples": {
   "split_cases": [
@@ -374,14 +374,6 @@
     ]
    },
    {
-    "t": "Moshi Woman and 9-Month-Old Baby Missing; Husband Files Kidnapping Complaint",
-    "days": [
-     "2026-08-09",
-     "2026-08-11",
-     "2026-11-15"
-    ]
-   },
-   {
     "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "days": [
      "2026-10-06",
@@ -403,13 +395,20 @@
      "2026-09-24",
      "2026-11-02"
     ]
+   },
+   {
+    "t": "Pune: Four Suffer Burns After Man Throws Acid-Like Liquid at Friend’s Family in Yerawada",
+    "days": [
+     "2026-07-05",
+     "2026-07-06",
+     "2026-11-06"
+    ]
    }
   ],
   "non_incident_wording": [
    "A 71-year-old man was allegedly assaulted over a land ownership dispute in Pimple Gurav on the afternoon of November 22. According to the complaint, the accused laid claim to around five acres of land in Survey No.…",
    "A 42-year-old worker, Sanjay Dhotre, died after allegedly losing his balance and falling from a fourth-floor balcony while retrieving a wooden plank at an under-construction building in Gulab Hari Vasti, Wadgaon Shinde,…",
    "Anita Raju Kota (45) alleged that she, her son Vignesh, and her daughter-in-law Priya were called to the parking area of a new SRA building at Inamke Mala in Lohiyanagar on the pretext of settling a dispute, where an…",
-   "Pune: G+0 Plan, G+2 NOC? PCMC Suspends Fire Officer Over Moshi Building Collapse",
    "A 2.2 kg gold heist, a 12-hour manhunt, and Khadak Police on the case. From reviewing area CCTV footage to tracking suspects hiding within the very same building, the trail led to a swift resolution, with over 100% of…",
    "Three engineers assault building contractor in road rage, booked",
    "Elderly man assaulted in upscale building in Gahunje"
@@ -456,13 +455,7 @@
     "reading": "Wanowrie"
    }
   ],
-  "silent_days": [
-   {
-    "day": "2026-07-22",
-    "incidents": 1,
-    "usual": 8
-   }
-  ],
+  "silent_days": [],
   "source_gaps": [
    {
     "source": "skl",
@@ -534,11 +527,11 @@
    },
    {
     "source": "ptm",
-    "days": 13,
+    "days": 12,
     "examples": [
+     "2026-07-11",
      "2026-07-12",
      "2026-07-18",
-     "2026-07-25",
      "2026-08-15",
      "2026-08-16",
      "2026-10-10"
