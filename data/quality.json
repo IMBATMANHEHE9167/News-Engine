@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T05:23:28.092Z",
+ "updated": "2026-11-29T06:26:07.628Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 20,
+  "judged_same_kept_apart": 23,
   "date_spread": 35,
-  "waiting_for_judge": 1,
-  "pairs_judged": 12583,
-  "pairs_judged_same": 8503,
+  "waiting_for_judge": 0,
+  "pairs_judged": 12612,
+  "pairs_judged_same": 8528,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
   "area_disagreement": 51,
   "silent_days": 2,
-  "source_gap_days": 91,
+  "source_gap_days": 90,
   "unverified": 14,
-  "ruled_out_by_ai": 671,
+  "ruled_out_by_ai": 679,
   "future_times": 0,
-  "reports": 4422,
-  "cases": 1867
+  "reports": 4439,
+  "cases": 1874
  },
  "examples": {
   "split_cases": [
@@ -336,8 +336,8 @@
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
-    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
-    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+    "Pune: 17-Year-Old Allegedly Killed By Minor Friends over Social Media Status",
+    "Kishor Marne murder case: Last of seven convicted men gets bail, 16 years after Pune gangster killing"
    ]
   ],
   "date_spread": [
@@ -469,6 +469,14 @@
   ],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 10,
     "examples": [
@@ -491,7 +499,7 @@
    },
    {
     "source": "ht",
-    "days": 36,
+    "days": 35,
     "examples": [
      "2026-10-08",
      "2026-10-10",
@@ -510,14 +518,6 @@
      "2026-07-11",
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
