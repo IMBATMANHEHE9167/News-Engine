@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T09:25:58.446Z",
+ "updated": "2026-11-29T10:25:41.473Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,21 +274,21 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 23,
-  "date_spread": 34,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12629,
-  "pairs_judged_same": 8533,
-  "judge_checked_by_expert": 3397,
-  "judge_overturned_by_expert": 1232,
+  "judged_same_kept_apart": 24,
+  "date_spread": 33,
+  "waiting_for_judge": 2,
+  "pairs_judged": 12642,
+  "pairs_judged_same": 8541,
+  "judge_checked_by_expert": 3472,
+  "judge_overturned_by_expert": 1259,
   "non_incident_wording": 6,
-  "area_disagreement": 51,
+  "area_disagreement": 52,
   "silent_days": 2,
   "source_gap_days": 89,
   "unverified": 5,
-  "ruled_out_by_ai": 694,
+  "ruled_out_by_ai": 702,
   "future_times": 0,
-  "reports": 4465,
+  "reports": 4480,
   "cases": 1884
  },
  "examples": {
@@ -308,36 +308,36 @@
   ],
   "judged_same_kept_apart": [
    [
+    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
+    "Rahul Gandhi: राहूल गांधींच्या कार्यक्रमापूर्वी काँग्रेस अडचणीत, ५० ते ६० कार्यकर्त्यांवर गुन्हा दाखल... ABVP तक्रारीची गंभीर दखल"
+   ],
+   [
     "Pimpri Chinchwad Police forms SIT to Probe Alleged Sexual Assault of 10-Year-Old Girl",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
-   ],
-   [
-    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
-    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
-   ],
-   [
-    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
-    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
-   ],
-   [
-    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
-    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
-   ],
-   [
-    "Pune Rural police arrest 3 after one of them open fire at man in Ambegaon",
-    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
    [
     "Pune Accident: सदाशिव पेठेत पोलिसांच्या व्हॅनचा थरार! चार-पाच वाहनांना उडवले; सुदैवाने जीवितहानी टळली, चालक पोलिसांच्या ताब्यात",
     "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ],
    [
+    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
+    "Rahul Gandhi: राहूल गांधींच्या कार्यक्रमापूर्वी काँग्रेस अडचणीत, ५० ते ६० कार्यकर्त्यांवर गुन्हा दाखल... ABVP तक्रारीची गंभीर दखल"
+   ],
+   [
     "Six Held in Otur as Police Foil Major Dacoity Plot, Seize Stolen Vehicle and Weapons Worth Rs. 14.87 Lakh",
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
-    "Pune: 17-Year-Old Allegedly Killed By Minor Friends over Social Media Status",
-    "Kishor Marne murder case: Last of seven convicted men gets bail, 16 years after Pune gangster killing"
+    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
+    "Pune: Kondhwa Police Cracks Down on Illegal Drugs; 61 Detained in One Day, 109 Actioned in Two Months"
+   ],
+   [
+    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
+    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+   ],
+   [
+    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
+    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ]
   ],
   "date_spread": [
