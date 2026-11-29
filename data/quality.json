@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T11:27:27.118Z",
+ "updated": "2026-11-29T12:28:11.245Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 19,
+  "judged_same_kept_apart": 11,
   "date_spread": 34,
   "waiting_for_judge": 0,
-  "pairs_judged": 12743,
-  "pairs_judged_same": 8636,
-  "judge_checked_by_expert": 3547,
-  "judge_overturned_by_expert": 1262,
+  "pairs_judged": 12755,
+  "pairs_judged_same": 8644,
+  "judge_checked_by_expert": 3647,
+  "judge_overturned_by_expert": 1306,
   "non_incident_wording": 6,
   "area_disagreement": 52,
-  "silent_days": 2,
+  "silent_days": 1,
   "source_gap_days": 89,
   "unverified": 4,
-  "ruled_out_by_ai": 720,
+  "ruled_out_by_ai": 724,
   "future_times": 0,
-  "reports": 4505,
-  "cases": 1887
+  "reports": 4519,
+  "cases": 1892
  },
  "examples": {
   "split_cases": [
@@ -320,24 +320,24 @@
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
-    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
-    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
-   ],
-   [
-    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
-    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
-   ],
-   [
-    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
-    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
-   ],
-   [
-    "61 Aged 20-50 Detained in Kondhwa Ganja Crackdown; Police Flag Growing Drug Use Among College Youth",
-    "2 held with 3kg ganja in Kondhwa; police take action against 43 buyers"
+    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
+    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+   ],
+   [
+    "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
+    "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
+   ],
+   [
+    "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
+    "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
+   ],
+   [
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Pimpri Chinchwad Police forms SIT to Probe Alleged Sexual Assault of 10-Year-Old Girl"
    ]
   ],
   "date_spread": [
@@ -457,17 +457,23 @@
   ],
   "silent_days": [
    {
-    "day": "2026-07-06",
-    "incidents": 1,
-    "usual": 7
-   },
-   {
     "day": "2026-07-22",
     "incidents": 1,
     "usual": 8
    }
   ],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 5,
+    "examples": [
+     "2026-05-30",
+     "2026-07-06",
+     "2026-07-11",
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
    {
     "source": "prb",
     "days": 3,
@@ -514,17 +520,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 5,
-    "examples": [
-     "2026-05-30",
-     "2026-07-06",
-     "2026-07-11",
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
