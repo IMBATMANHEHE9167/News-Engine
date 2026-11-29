@@ -1,26 +1,28 @@
 {
  "day": "2026-11-29",
  "used": {
-  "gemini-3.5-flash-lite": 115,
-  "gemini-3.1-flash-lite": 17,
-  "gemini-3-flash-preview": 14,
+  "gemini-3.5-flash-lite": 134,
+  "gemini-3.1-flash-lite": 19,
+  "gemini-3-flash-preview": 16,
   "gemini-3.6-flash": 20,
-  "gemini-flash-lite-latest": 6
+  "gemini-flash-lite-latest": 8
  },
- "rested": {},
+ "rested": {
+  "gemini-3-flash-preview": true
+ },
  "errors": [
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
   "gemini-3.6-flash: The read operation timed out",
   "gemini-3.6-flash: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out"
+  "gemini-3-flash-preview: The read operation timed out",
+  "gemini-3-flash-preview: daily limit after 16 requests"
  ],
  "models": {
   "readers": [
@@ -47,28 +49,28 @@
   "gemini-3.7-flash": 2,
   "gemini-3.8-flash": 1,
   "gemini-3.6-flash": 20,
-  "gemini-3-flash-preview": 19,
+  "gemini-3-flash-preview": 16,
   "gemini-flash-latest": 6
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 6965,
+ "triaged": 7220,
  "lx_reset": 1,
  "xx_day": "2026-11-29",
  "last_run": {
   "busy": 1,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 4601,
+ "read": 4639,
  "older": 0,
  "unread": 0,
  "second": 0,
  "expert": 4,
- "not_incident": 765,
- "updated": "2026-11-29T16:23:46.495Z",
- "judged": 68,
- "waiting": 0,
- "audited": 3722,
- "overturned": 1374,
+ "not_incident": 780,
+ "updated": "2026-11-29T17:22:57.553Z",
+ "judged": 70,
+ "waiting": 2,
+ "audited": 3772,
+ "overturned": 1412,
  "caps_seed": 1
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T16:31:54.589Z",
+ "updated": "2026-11-29T17:27:06.736Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 13,
-  "date_spread": 36,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12815,
-  "pairs_judged_same": 8681,
-  "judge_checked_by_expert": 3722,
-  "judge_overturned_by_expert": 1374,
-  "non_incident_wording": 6,
+  "judged_same_kept_apart": 15,
+  "date_spread": 37,
+  "waiting_for_judge": 2,
+  "pairs_judged": 12861,
+  "pairs_judged_same": 8720,
+  "judge_checked_by_expert": 3772,
+  "judge_overturned_by_expert": 1412,
+  "non_incident_wording": 7,
   "area_disagreement": 52,
   "silent_days": 1,
-  "source_gap_days": 87,
+  "source_gap_days": 86,
   "unverified": 4,
-  "ruled_out_by_ai": 765,
+  "ruled_out_by_ai": 780,
   "future_times": 0,
-  "reports": 4601,
-  "cases": 1910
+  "reports": 4639,
+  "cases": 1917
  },
  "examples": {
   "split_cases": [
@@ -308,11 +308,11 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Pimpri Chinchwad Police forms SIT to Probe Alleged Sexual Assault of 10-Year-Old Girl",
+    "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Pune Accident: सदाशिव पेठेत पोलिसांच्या व्हॅनचा थरार! चार-पाच वाहनांना उडवले; सुदैवाने जीवितहानी टळली, चालक पोलिसांच्या ताब्यात",
+    "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
     "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ],
    [
@@ -325,19 +325,19 @@
    ],
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
-    "Pune news : फुरसुंगी, हांडेवाडीत एफडीएची धडक; ६६ लाखांचा प्रतिबंधित पानमसाला जप्त"
+    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
     "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
    [
-    "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
-    "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
+    "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
+    "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ],
    [
-    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids",
-    "Pune news : फुरसुंगी, हांडेवाडीत एफडीएची धडक; ६६ लाखांचा प्रतिबंधित पानमसाला जप्त"
+    "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
+    "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ]
   ],
   "date_spread": [
@@ -346,6 +346,14 @@
     "days": [
      "2026-11-21",
      "2026-11-25"
+    ]
+   },
+   {
+    "t": "Farmer, wife killed as MSRTC electric bus hits motorcycle near Jejuri",
+    "days": [
+     "2026-07-30",
+     "2026-11-22",
+     "2026-11-23"
     ]
    },
    {
@@ -395,20 +403,13 @@
      "2026-09-24",
      "2026-11-02"
     ]
-   },
-   {
-    "t": "Pune: Four Suffer Burns After Man Throws Acid-Like Liquid at Friend’s Family in Yerawada",
-    "days": [
-     "2026-07-05",
-     "2026-07-06",
-     "2026-11-06"
-    ]
    }
   ],
   "non_incident_wording": [
    "A 71-year-old man was allegedly assaulted over a land ownership dispute in Pimple Gurav on the afternoon of November 22. According to the complaint, the accused laid claim to around five acres of land in Survey No.…",
    "A 42-year-old worker, Sanjay Dhotre, died after allegedly losing his balance and falling from a fourth-floor balcony while retrieving a wooden plank at an under-construction building in Gulab Hari Vasti, Wadgaon Shinde,…",
    "Anita Raju Kota (45) alleged that she, her son Vignesh, and her daughter-in-law Priya were called to the parking area of a new SRA building at Inamke Mala in Lohiyanagar on the pretext of settling a dispute, where an…",
+   "Pune: G+0 Plan, G+2 NOC? PCMC Suspends Fire Officer Over Moshi Building Collapse",
    "A 2.2 kg gold heist, a 12-hour manhunt, and Khadak Police on the case. From reviewing area CCTV footage to tracking suspects hiding within the very same building, the trail led to a swift resolution, with over 100% of…",
    "Three engineers assault building contractor in road rage, booked",
    "Elderly man assaulted in upscale building in Gahunje"
@@ -512,7 +513,7 @@
    },
    {
     "source": "ht",
-    "days": 34,
+    "days": 33,
     "examples": [
      "2026-10-08",
      "2026-10-10",
