@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:25:20.438Z",
+ "updated": "2026-11-29T05:23:28.092Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of a young man in Santoshnagar Ambegaon area; revenge murder of shubham chavan a year earlier; same_accused murder case in which the victim was p",
+   "detail": "connected: revenge murder of a young man in Katraj over a land dispute; revenge murder of shubham chavan a year earlier; same_accused murder case in which the victim was p",
    "bad": []
   },
   {
@@ -276,20 +276,20 @@
   "split_cases": 3,
   "judged_same_kept_apart": 20,
   "date_spread": 35,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12540,
-  "pairs_judged_same": 8468,
+  "waiting_for_judge": 1,
+  "pairs_judged": 12583,
+  "pairs_judged_same": 8503,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
-  "area_disagreement": 49,
+  "area_disagreement": 51,
   "silent_days": 2,
   "source_gap_days": 91,
   "unverified": 14,
-  "ruled_out_by_ai": 665,
+  "ruled_out_by_ai": 671,
   "future_times": 0,
-  "reports": 4410,
-  "cases": 1864
+  "reports": 4422,
+  "cases": 1867
  },
  "examples": {
   "split_cases": [
