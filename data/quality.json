@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:23:05.295Z",
+ "updated": "2026-11-29T00:24:43.909Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 13,
+  "judged_same_kept_apart": 18,
   "date_spread": 34,
-  "waiting_for_judge": 0,
-  "pairs_judged": 12343,
-  "pairs_judged_same": 8330,
+  "waiting_for_judge": 1,
+  "pairs_judged": 12402,
+  "pairs_judged_same": 8361,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
   "area_disagreement": 49,
   "silent_days": 2,
-  "source_gap_days": 92,
-  "unverified": 9,
-  "ruled_out_by_ai": 642,
+  "source_gap_days": 91,
+  "unverified": 11,
+  "ruled_out_by_ai": 646,
   "future_times": 0,
-  "reports": 4336,
-  "cases": 1841
+  "reports": 4354,
+  "cases": 1847
  },
  "examples": {
   "split_cases": [
@@ -312,6 +312,18 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
+    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
+    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
+   ],
+   [
+    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
+    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
+   ],
+   [
+    "Pune COEP Hostel Row: 150 Congress-NSUI Workers Booked; News Channel Representatives Also Named",
+    "Fresh FIR against 150 Congress, NSUI workers over alleged COEP hostel trespass"
+   ],
+   [
     "Pune Rural police arrest 3 after one of them open fire at man in Ambegaon",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
@@ -326,18 +338,6 @@
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
-   ],
-   [
-    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
-    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
-   ],
-   [
-    "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
-    "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
-   ],
-   [
-    "Woman Dies by Suicide in Wakad, Husband and In-Laws Booked for Alleged Dowry Harassment",
-    "Pune News : विवाहितेस आत्महत्येस प्रवृत्त केल्याचे प्रकरण; वेळेत दोषारोपपत्र दाखल न केल्याने तपास अधिकाऱ्याला कारणे दाखवा नोटीस"
    ]
   ],
   "date_spread": [
@@ -541,7 +541,7 @@
    },
    {
     "source": "ht",
-    "days": 37,
+    "days": 36,
     "examples": [
      "2026-10-08",
      "2026-10-10",
