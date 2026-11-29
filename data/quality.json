@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T02:24:54.020Z",
+ "updated": "2026-11-29T04:25:20.438Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 18,
+  "judged_same_kept_apart": 20,
   "date_spread": 35,
-  "waiting_for_judge": 3,
-  "pairs_judged": 12525,
-  "pairs_judged_same": 8458,
+  "waiting_for_judge": 0,
+  "pairs_judged": 12540,
+  "pairs_judged_same": 8468,
   "judge_checked_by_expert": 3397,
   "judge_overturned_by_expert": 1232,
   "non_incident_wording": 6,
-  "area_disagreement": 50,
+  "area_disagreement": 49,
   "silent_days": 2,
   "source_gap_days": 91,
-  "unverified": 15,
-  "ruled_out_by_ai": 662,
+  "unverified": 14,
+  "ruled_out_by_ai": 665,
   "future_times": 0,
-  "reports": 4398,
-  "cases": 1855
+  "reports": 4410,
+  "cases": 1864
  },
  "examples": {
   "split_cases": [
@@ -469,18 +469,6 @@
   ],
   "source_gaps": [
    {
-    "source": "ht",
-    "days": 36,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 10,
     "examples": [
@@ -499,6 +487,18 @@
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 36,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
