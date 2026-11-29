@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T17:27:06.736Z",
+ "updated": "2026-11-29T18:31:28.458Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -276,20 +276,20 @@
   "split_cases": 3,
   "judged_same_kept_apart": 15,
   "date_spread": 37,
-  "waiting_for_judge": 2,
-  "pairs_judged": 12861,
-  "pairs_judged_same": 8720,
-  "judge_checked_by_expert": 3772,
-  "judge_overturned_by_expert": 1412,
+  "waiting_for_judge": 0,
+  "pairs_judged": 12870,
+  "pairs_judged_same": 8723,
+  "judge_checked_by_expert": 3797,
+  "judge_overturned_by_expert": 1437,
   "non_incident_wording": 7,
   "area_disagreement": 52,
   "silent_days": 1,
-  "source_gap_days": 86,
+  "source_gap_days": 91,
   "unverified": 4,
-  "ruled_out_by_ai": 780,
+  "ruled_out_by_ai": 798,
   "future_times": 0,
-  "reports": 4639,
-  "cases": 1917
+  "reports": 4664,
+  "cases": 1923
  },
  "examples": {
   "split_cases": [
@@ -332,8 +332,8 @@
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
    [
-    "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
-    "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
+    "SPPU files police complaint in cash-for-degree scam, suspends employee",
+    "Pune: Another Arrest in SPPU Fake Degree Certificate Racket, Police Probe Wider Network"
    ],
    [
     "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
@@ -524,6 +524,15 @@
     ]
    },
    {
+    "source": "abp",
+    "days": 3,
+    "examples": [
+     "2026-11-14",
+     "2026-11-16",
+     "2026-11-18"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -537,10 +546,10 @@
    },
    {
     "source": "pkn",
-    "days": 16,
+    "days": 15,
     "examples": [
+     "2026-07-22",
      "2026-07-23",
-     "2026-07-27",
      "2026-08-15",
      "2026-11-01",
      "2026-11-20",
@@ -549,11 +558,26 @@
    },
    {
     "source": "xppl",
-    "days": 3,
+    "days": 4,
     "examples": [
      "2026-11-19",
      "2026-11-21",
-     "2026-11-22"
+     "2026-11-22",
+     "2026-11-28"
+    ]
+   },
+   {
+    "source": "xabp",
+    "days": 1,
+    "examples": [
+     "2026-11-28"
+    ]
+   },
+   {
+    "source": "xtv9",
+    "days": 1,
+    "examples": [
+     "2026-11-28"
     ]
    }
   ],
