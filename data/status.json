@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-29T19:23:08.589Z",
- "total": 4689,
- "added": 26,
- "removed": 1,
+ "updated": "2026-11-29T20:23:33.958Z",
+ "total": 4706,
+ "added": 17,
+ "removed": 0,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -47,10 +47,10 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": true,
-   "found": 20,
-   "added": 1,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 403"
   },
   {
    "id": "ht",
@@ -135,10 +135,10 @@
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 403"
   },
   {
    "id": "pud",
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 3,
+   "found": 6,
    "added": 0,
    "note": ""
   },
@@ -184,7 +184,7 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 2,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -208,7 +208,7 @@
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 27,
+   "found": 33,
    "added": 0,
    "note": ""
   },
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 2,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -232,7 +232,7 @@
    "id": "xprp",
    "name": "Pune Rural Police on X",
    "ok": true,
-   "found": 1,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -240,7 +240,7 @@
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
    "ok": true,
-   "found": 1,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -287,10 +287,10 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
