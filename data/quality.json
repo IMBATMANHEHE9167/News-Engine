@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T17:33:34.782Z",
+ "updated": "2026-11-30T18:31:59.210Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 4,
-  "judged_same_kept_apart": 4,
+  "judged_same_kept_apart": 5,
   "date_spread": 40,
-  "waiting_for_judge": 134,
-  "pairs_judged": 15552,
-  "pairs_judged_same": 11091,
+  "waiting_for_judge": 0,
+  "pairs_judged": 15723,
+  "pairs_judged_same": 11228,
   "judge_checked_by_expert": 3952,
   "judge_overturned_by_expert": 1509,
   "non_incident_wording": 7,
-  "area_disagreement": 71,
+  "area_disagreement": 73,
   "silent_days": 0,
-  "source_gap_days": 65,
-  "placed_spot": 311,
-  "placed_neighbourhood": 348,
-  "placed_area_only": 1275,
-  "named_place_not_spotted": 1070,
-  "unverified": 49,
-  "ruled_out_by_ai": 1075,
+  "source_gap_days": 69,
+  "placed_spot": 316,
+  "placed_neighbourhood": 352,
+  "placed_area_only": 1280,
+  "named_place_not_spotted": 1076,
+  "unverified": 40,
+  "ruled_out_by_ai": 1087,
   "future_times": 0,
-  "reports": 5363,
-  "cases": 2044
+  "reports": 5391,
+  "cases": 2060
  },
  "examples": {
   "split_cases": [
@@ -486,6 +486,10 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Pune Porsche Case : पुणे पोर्शे प्रकरणातील आरोपीची जामिनावर सुटका होताच जंगी पार्टी, गळ्यात नोटांचा हार घालून पत्नीसोबत डान्स; Video Viral",
+    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8"
    ]
   ],
   "date_spread": [
@@ -607,24 +611,31 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "prb",
     "days": 3,
     "examples": [
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 7,
-    "examples": [
-     "2026-07-22",
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -636,15 +647,22 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 12,
+    "source": "fpj",
+    "days": 1,
     "examples": [
-     "2026-07-11",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
      "2026-07-12",
      "2026-07-18",
      "2026-08-15",
      "2026-08-16",
-     "2026-10-10"
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -660,15 +678,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 3,
-    "examples": [
-     "2026-11-14",
-     "2026-11-16",
-     "2026-11-18"
     ]
    },
    {
@@ -697,26 +706,29 @@
    },
    {
     "source": "xppl",
-    "days": 4,
+    "days": 5,
     "examples": [
      "2026-11-19",
      "2026-11-21",
      "2026-11-22",
-     "2026-11-28"
+     "2026-11-28",
+     "2026-11-29"
     ]
    },
    {
     "source": "xabp",
-    "days": 1,
+    "days": 2,
     "examples": [
-     "2026-11-28"
+     "2026-11-28",
+     "2026-11-29"
     ]
    },
    {
     "source": "xtv9",
-    "days": 1,
+    "days": 2,
     "examples": [
-     "2026-11-28"
+     "2026-11-28",
+     "2026-11-29"
     ]
    }
   ],
