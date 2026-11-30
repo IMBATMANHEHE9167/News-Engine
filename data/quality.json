@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T12:27:51.437Z",
+ "updated": "2026-11-30T13:35:46.218Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -276,20 +276,20 @@
   "split_cases": 3,
   "judged_same_kept_apart": 11,
   "date_spread": 39,
-  "waiting_for_judge": 4,
-  "pairs_judged": 15024,
-  "pairs_judged_same": 10646,
+  "waiting_for_judge": 0,
+  "pairs_judged": 15072,
+  "pairs_judged_same": 10682,
   "judge_checked_by_expert": 3947,
   "judge_overturned_by_expert": 1506,
   "non_incident_wording": 7,
   "area_disagreement": 65,
   "silent_days": 0,
-  "source_gap_days": 76,
-  "unverified": 11,
-  "ruled_out_by_ai": 1013,
+  "source_gap_days": 74,
+  "unverified": 13,
+  "ruled_out_by_ai": 1025,
   "future_times": 0,
-  "reports": 5171,
-  "cases": 2016
+  "reports": 5198,
+  "cases": 2022
  },
  "examples": {
   "split_cases": [
@@ -392,6 +392,7 @@
    {
     "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "days": [
+     "2026-05-09",
      "2026-10-06",
      "2026-11-06"
     ]
@@ -460,18 +461,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pkn",
-    "days": 10,
-    "examples": [
-     "2026-07-22",
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 12,
     "examples": [
@@ -484,21 +473,33 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
-    ]
-   },
-   {
     "source": "skl",
     "days": 3,
     "examples": [
      "2026-05-30",
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-07-22",
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
     ]
    },
    {
@@ -539,7 +540,7 @@
    },
    {
     "source": "ht",
-    "days": 26,
+    "days": 25,
     "examples": [
      "2026-10-08",
      "2026-10-10",
