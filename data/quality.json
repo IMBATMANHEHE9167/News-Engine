@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T15:03:16.240Z",
+ "updated": "2026-11-30T15:37:45.870Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 4,
+  "judged_same_kept_apart": 3,
   "date_spread": 40,
-  "waiting_for_judge": 3,
-  "pairs_judged": 15180,
-  "pairs_judged_same": 10767,
+  "waiting_for_judge": 4,
+  "pairs_judged": 15228,
+  "pairs_judged_same": 10800,
   "judge_checked_by_expert": 3949,
   "judge_overturned_by_expert": 1509,
   "non_incident_wording": 7,
-  "area_disagreement": 69,
+  "area_disagreement": 70,
   "silent_days": 0,
-  "source_gap_days": 70,
+  "source_gap_days": 67,
   "placed_spot": 308,
-  "placed_neighbourhood": 344,
-  "placed_area_only": 1272,
-  "named_place_not_spotted": 1065,
-  "unverified": 21,
-  "ruled_out_by_ai": 1043,
+  "placed_neighbourhood": 346,
+  "placed_area_only": 1274,
+  "named_place_not_spotted": 1066,
+  "unverified": 27,
+  "ruled_out_by_ai": 1052,
   "future_times": 0,
-  "reports": 5250,
-  "cases": 2033
+  "reports": 5281,
+  "cases": 2036
  },
  "examples": {
   "split_cases": [
@@ -472,19 +472,22 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Six Held in Otur as Police Foil Major Dacoity Plot, Seize Stolen Vehicle and Weapons Worth Rs. 14.87 Lakh",
-    "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
-   ],
-   [
-    "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
-    "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
-   ],
-   [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Pune Shocker! Fake Wi-Fi Worker Ties Up Pregnant Woman, Steals Gold In Pimple Saudagar",
+    "Pune: Armed robbery in Pimple Saudagar's Dwarkadhish Residency! Posing as a delivery boy asking for an OTP, an accused brandished a knife at a two women who opened the door & looted ~3 tolas of gold. He tied them up…"
    ]
   ],
   "date_spread": [
+   {
+    "t": "Pune Crime News : पायल झांबरे प्रकरण! जमिनीची मागणी पूर्ण न केल्याने पायलला काढले होते घराबाहेर; नणंदेचा अटकपूर्व जामीन फेटाळला",
+    "days": [
+     "2026-09-24",
+     "2026-11-02"
+    ]
+   },
    {
     "t": "Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे जखमी",
     "days": [
@@ -539,15 +542,6 @@
      "2026-05-09",
      "2026-10-06",
      "2026-11-06"
-    ]
-   },
-   {
-    "t": "Two daily wage workers killed as bike hits parked container truck near Chandni Chowk in Pune",
-    "days": [
-     "2026-10-20",
-     "2026-10-31",
-     "2026-11-01",
-     "2026-11-09"
     ]
    }
   ],
@@ -672,7 +666,7 @@
    },
    {
     "source": "toi",
-    "days": 9,
+    "days": 8,
     "examples": [
      "2026-08-16",
      "2026-08-17",
@@ -684,7 +678,7 @@
    },
    {
     "source": "ht",
-    "days": 24,
+    "days": 22,
     "examples": [
      "2026-10-08",
      "2026-10-10",
