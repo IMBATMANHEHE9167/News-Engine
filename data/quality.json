@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:25:28.578Z",
+ "updated": "2026-11-30T08:25:44.756Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of a young man in Katraj over a land dispute; revenge murder of shubham chavan a year earlier; same_accused murder of Shubham Chavan in Katraj",
+   "detail": "connected: revenge murder of Shubham Chavan; revenge murder of a young man in Katraj over a land dispute; same_accused murder of Shubham Chavan in Katraj",
    "bad": []
   },
   {
@@ -274,21 +274,21 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 23,
+  "judged_same_kept_apart": 22,
   "date_spread": 40,
-  "waiting_for_judge": 1,
-  "pairs_judged": 14619,
-  "pairs_judged_same": 10308,
+  "waiting_for_judge": 0,
+  "pairs_judged": 14604,
+  "pairs_judged_same": 10289,
   "judge_checked_by_expert": 3822,
   "judge_overturned_by_expert": 1462,
   "non_incident_wording": 7,
   "area_disagreement": 51,
   "silent_days": 0,
   "source_gap_days": 79,
-  "unverified": 36,
-  "ruled_out_by_ai": 986,
+  "unverified": 23,
+  "ruled_out_by_ai": 995,
   "future_times": 0,
-  "reports": 5095,
+  "reports": 5102,
   "cases": 2002
  },
  "examples": {
@@ -342,6 +342,13 @@
   ],
   "date_spread": [
    {
+    "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमानुष छळ; नग्न करुन दिला करंट, आठ दिवस केले अतोनात हाल",
+    "days": [
+     "2026-08-22",
+     "2026-10-13"
+    ]
+   },
+   {
     "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
     "days": [
      "2026-11-21",
@@ -394,14 +401,6 @@
     "days": [
      "2026-09-24",
      "2026-11-02"
-    ]
-   },
-   {
-    "t": "Pune: Four Suffer Burns After Man Throws Acid-Like Liquid at Friend’s Family in Yerawada",
-    "days": [
-     "2026-07-05",
-     "2026-07-06",
-     "2026-11-06"
     ]
    }
   ],
@@ -459,6 +458,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 3,
+    "examples": [
+     "2026-05-30",
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 12,
     "examples": [
@@ -495,15 +503,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 3,
-    "examples": [
-     "2026-05-30",
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
