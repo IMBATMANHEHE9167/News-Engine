@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T16:32:24.615Z",
+ "updated": "2026-11-30T17:33:34.782Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 4,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 4,
   "date_spread": 40,
-  "waiting_for_judge": 378,
-  "pairs_judged": 15228,
-  "pairs_judged_same": 10801,
+  "waiting_for_judge": 134,
+  "pairs_judged": 15552,
+  "pairs_judged_same": 11091,
   "judge_checked_by_expert": 3952,
   "judge_overturned_by_expert": 1509,
   "non_incident_wording": 7,
-  "area_disagreement": 70,
+  "area_disagreement": 71,
   "silent_days": 0,
   "source_gap_days": 65,
-  "placed_spot": 307,
-  "placed_neighbourhood": 347,
+  "placed_spot": 311,
+  "placed_neighbourhood": 348,
   "placed_area_only": 1275,
   "named_place_not_spotted": 1070,
-  "unverified": 43,
-  "ruled_out_by_ai": 1062,
+  "unverified": 49,
+  "ruled_out_by_ai": 1075,
   "future_times": 0,
-  "reports": 5334,
-  "cases": 2038
+  "reports": 5363,
+  "cases": 2044
  },
  "examples": {
   "split_cases": [
@@ -458,12 +458,12 @@
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
    [
-    "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
-    "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण"
    ],
    [
-    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण",
-    "Pune hooch tragedy probe widens; CID to take over FDA’s methanol seizure case"
+    "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
+    "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
    ],
    [
     "Delivery partner held after fatal accident in Pune turns out to be murder",
@@ -478,23 +478,31 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ]
   ],
   "date_spread": [
    {
-    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
-    "days": [
-     "2026-09-24",
-     "2026-11-02"
-    ]
-   },
-   {
-    "t": "Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे जखमी",
+    "t": "Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू",
     "days": [
      "2026-07-10",
      "2026-07-13",
      "2026-08-04",
      "2026-11-30"
+    ]
+   },
+   {
+    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
+    "days": [
+     "2026-09-24",
+     "2026-11-02"
     ]
    },
    {
@@ -599,6 +607,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 7,
     "examples": [
@@ -608,15 +625,6 @@
      "2026-11-01",
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
     ]
    },
    {
@@ -720,6 +728,12 @@
     "d": "2026-11-30"
    },
    {
+    "place": "Boripardhi",
+    "area": "Daund",
+    "t": "Man Booked For Allegedly Attacking Wife With Axe Over Refusal To Convert To Islam",
+    "d": "2026-11-30"
+   },
+   {
     "place": "Triveni Nagar Chowk, Nigdi",
     "area": "Nigdi / Akurdi",
     "t": "Drunk Men Attack Cops In Pune; 5 Booked For Obstructing Police Duty By Pimpri-Chinchwad Po",
@@ -795,12 +809,6 @@
     "place": "Jakmatha",
     "area": "Junnar / Ambegaon taluka",
     "t": "Otur Police : जुन्नर तालुक्यातील जाकमाथा येथे पहाटे सोयाबीन चोरीचा प्रयत्न; ओतूर पोलिसांनी",
-    "d": "2026-11-28"
-   },
-   {
-    "place": "Randive Vasti, Nimgaon Mhalungi",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Nimgaon Mhalungi burglary: निमगाव म्हाळुंगीतील रणदिवे वस्तीमध्ये दिवसा घरफोडी; १० लाखांचा ",
     "d": "2026-11-28"
    }
   ],
