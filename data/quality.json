@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T05:26:09.333Z",
+ "updated": "2026-11-30T06:26:07.909Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 21,
+  "judged_same_kept_apart": 22,
   "date_spread": 40,
-  "waiting_for_judge": 21,
-  "pairs_judged": 14334,
-  "pairs_judged_same": 10067,
+  "waiting_for_judge": 7,
+  "pairs_judged": 14532,
+  "pairs_judged_same": 10232,
   "judge_checked_by_expert": 3822,
   "judge_overturned_by_expert": 1462,
   "non_incident_wording": 7,
   "area_disagreement": 51,
   "silent_days": 0,
   "source_gap_days": 79,
-  "unverified": 24,
-  "ruled_out_by_ai": 978,
+  "unverified": 30,
+  "ruled_out_by_ai": 979,
   "future_times": 0,
-  "reports": 5032,
-  "cases": 1989
+  "reports": 5063,
+  "cases": 1996
  },
  "examples": {
   "split_cases": [
@@ -312,6 +312,10 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
+    "Woman entrepreneur and husband receive ₹5 cr extortion demand call from Bishnoi gang",
+    "Govt to Form Special Team as Bishnoi-Linked Extortion Cases Surface in Pune, Mumbai"
+   ],
+   [
     "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
     "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
    ],
@@ -324,20 +328,16 @@
     "Pune: Compound Wall Collapses Onto Parking Shed in Jambhulwadi Society After Heavy Rain, Seven Cars and Seven Two Wheelers Damaged"
    ],
    [
-    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
-    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+    "Govt to Form Special Team as Bishnoi-Linked Extortion Cases Surface in Pune, Mumbai",
+    "Woman entrepreneur and husband receive ₹5 cr extortion demand call from Bishnoi gang"
    ],
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
-    "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
-    "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
-   ],
-   [
-    "SPPU files police complaint in cash-for-degree scam, suspends employee",
-    "Pune: Another Arrest in SPPU Fake Degree Certificate Racket, Police Probe Wider Network"
+    "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
+    "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ]
   ],
   "date_spread": [
@@ -459,12 +459,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 3,
+    "source": "ptm",
+    "days": 12,
     "examples": [
-     "2026-05-30",
-     "2026-09-25",
-     "2026-10-11"
+     "2026-07-11",
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10"
     ]
    },
    {
@@ -472,6 +475,15 @@
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 3,
+    "examples": [
+     "2026-05-30",
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -522,18 +534,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 12,
-    "examples": [
-     "2026-07-11",
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10"
     ]
    },
    {
