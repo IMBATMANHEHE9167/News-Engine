@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T10:26:02.369Z",
+ "updated": "2026-11-30T11:29:15.675Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 17,
+  "judged_same_kept_apart": 11,
   "date_spread": 39,
-  "waiting_for_judge": 1,
-  "pairs_judged": 14869,
-  "pairs_judged_same": 10513,
-  "judge_checked_by_expert": 3847,
-  "judge_overturned_by_expert": 1469,
-  "non_incident_wording": 8,
-  "area_disagreement": 56,
+  "waiting_for_judge": 4,
+  "pairs_judged": 14951,
+  "pairs_judged_same": 10591,
+  "judge_checked_by_expert": 3897,
+  "judge_overturned_by_expert": 1506,
+  "non_incident_wording": 7,
+  "area_disagreement": 61,
   "silent_days": 0,
   "source_gap_days": 77,
-  "unverified": 12,
-  "ruled_out_by_ai": 1005,
+  "unverified": 11,
+  "ruled_out_by_ai": 1010,
   "future_times": 0,
-  "reports": 5133,
-  "cases": 2011
+  "reports": 5157,
+  "cases": 2013
  },
  "examples": {
   "split_cases": [
@@ -324,10 +324,6 @@
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
-    "पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागीच मृत्यू punemunicipalcorporation bike metrostation death student",
-    "Two 19-Year-Old College Students Killed in Tilak Bridge Accident"
-   ],
-   [
     "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
@@ -338,14 +334,27 @@
    [
     "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
     "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
+   ],
+   [
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
    {
-    "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमानुष छळ; नग्न करुन दिला करंट, आठ दिवस केले अतोनात हाल",
+    "t": "A disturbing case of alleged kidnapping and brutal torture has emerged from Pune. Four men allegedly held two youths captive for eight days, assaulted them with iron rods, administered electric shocks and recorded…",
     "days": [
      "2026-08-22",
      "2026-10-13"
+    ]
+   },
+   {
+    "t": "Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injured . . A tragic late-night accident near Pune Municipal Corporation claimed the lives of two 19-year-old students, Rajaram Teke and Saksham…",
+    "days": [
+     "2026-07-10",
+     "2026-07-13",
+     "2026-08-04",
+     "2026-11-30"
     ]
    },
    {
@@ -395,17 +404,9 @@
      "2026-11-01",
      "2026-11-09"
     ]
-   },
-   {
-    "t": "Payal Zambare Dowry Death Case: Husband, In-Laws Remanded to Judicial Custody",
-    "days": [
-     "2026-09-24",
-     "2026-11-02"
-    ]
    }
   ],
   "non_incident_wording": [
-   "Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Building Read in detail here: Pune Shivajinagar PuneAccident RoadSafety PunekarNews Media",
    "A 71-year-old man was allegedly assaulted over a land ownership dispute in Pimple Gurav on the afternoon of November 22. According to the complaint, the accused laid claim to around five acres of land in Survey No.…",
    "A 42-year-old worker, Sanjay Dhotre, died after allegedly losing his balance and falling from a fourth-floor balcony while retrieving a wooden plank at an under-construction building in Gulab Hari Vasti, Wadgaon Shinde,…",
    "Anita Raju Kota (45) alleged that she, her son Vignesh, and her daughter-in-law Priya were called to the parking area of a new SRA building at Inamke Mala in Lohiyanagar on the pretext of settling a dispute, where an…",
@@ -416,44 +417,44 @@
   ],
   "area_disagreement": [
    {
-    "t": "A 70-year-old woman, Lata Ramchandra Undre, allegedly lost a cash pouch containing ₹48,000 while travelling on a PMPML bus from Alandi to Shivajinagar. The incident raises concerns about passenger safety and thefts on…",
-    "case_area": "Dighi / Alandi",
+    "t": "Two 19-Year-Old College Students Killed in Tilak Bridge Accident",
+    "case_area": "Saswad / Jejuri",
     "reading": "Shivajinagar"
    },
    {
-    "t": "6-year-old girl dies after motorcycle hits tractor trolley in Pimpri",
-    "case_area": "Wagholi",
-    "reading": "Pimpri"
+    "t": "Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Building Read in detail here: Pune Shivajinagar PuneAccident RoadSafety PunekarNews Media",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "Bhor Police Patil’s Nephew Held In Land Dispute Killing, Two Friends Also Arrested",
-    "case_area": "Pimple Saudagar / Sangvi",
-    "reading": "Bhor"
+    "t": "Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, तिघे जखमी",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "Pune Crime: पुण्यातील पोलीस पाटलाच्या हत्याप्रकरणाला धक्कादायक वळण, भाच्यानेच जमिनीसाठी मामाचा काटा काढला, भोरच्या मौजे सांगवी बुद्रुक गावात नेमकं काय घडलं?",
-    "case_area": "Pimple Saudagar / Sangvi",
-    "reading": "Bhor"
+    "t": "Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 2 College Students Dead",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Pune: 2 19-year-old college students killed after their Royal Enfield Bullet collided with a scooter on Tilak Bridge near Congress Bhawan, Shivajinagar, around 2:30 am today. One died on the spot, the other in hospital.…",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Research firm employee killed in Nigdi road accident",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Nigdi / Akurdi"
    },
    {
-    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
-    "case_area": "Lonavala / Maval",
-    "reading": "Market Yard"
+    "t": "26-Year-Old Research Professional Killed in Tempo Collision in Nigdi",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Nigdi / Akurdi"
    },
    {
-    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Nigdi / Akurdi"
    }
   ],
   "silent_days": [],
