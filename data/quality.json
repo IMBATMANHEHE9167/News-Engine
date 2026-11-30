@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T19:35:30.957Z",
+ "updated": "2026-11-30T20:24:04.617Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 10,
-  "date_spread": 40,
-  "waiting_for_judge": 2,
-  "pairs_judged": 15802,
+  "judged_same_kept_apart": 4,
+  "date_spread": 41,
+  "waiting_for_judge": 0,
+  "pairs_judged": 15843,
   "pairs_judged_same": 11266,
-  "judge_checked_by_expert": 3979,
-  "judge_overturned_by_expert": 1526,
+  "judge_checked_by_expert": 4045,
+  "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 317,
-  "placed_neighbourhood": 356,
-  "placed_area_only": 1284,
-  "named_place_not_spotted": 1081,
+  "placed_neighbourhood": 355,
+  "placed_area_only": 1286,
+  "named_place_not_spotted": 1082,
   "unverified": 43,
-  "ruled_out_by_ai": 1094,
+  "ruled_out_by_ai": 1096,
   "future_times": 0,
-  "reports": 5416,
-  "cases": 2068
+  "reports": 5422,
+  "cases": 2070
  },
  "examples": {
   "split_cases": [
@@ -489,14 +489,6 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "NEET Paper Leak Case: CBI Questions 10-15 Students Daily, Probe Intensifies in Pune and Latur",
-    "Pune school principal shared NEET-related content for money, CBI tells court"
-   ],
-   [
-    "NEET Paper Leak Case: CBI Questions 10-15 Students Daily, Probe Intensifies in Pune and Latur",
-    "Pune school principal shared NEET-related content for money, CBI tells court"
-   ],
-   [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
    ],
@@ -507,14 +499,6 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
-   ],
-   [
-    "CBI Detains Paediatrician Over Alleged Purchase of NEET Paper for Son",
-    "NEET Paper Leak Case: CBI Questions 10-15 Students Daily, Probe Intensifies in Pune and Latur"
-   ],
-   [
-    "CBI Detains Paediatrician Over Alleged Purchase of NEET Paper for Son",
-    "NEET Paper Leak Case: CBI Questions 10-15 Students Daily, Probe Intensifies in Pune and Latur"
    ]
   ],
   "date_spread": [
