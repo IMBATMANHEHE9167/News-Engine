@@ -1,0 +1,46 @@
+[0;93m2026-11-30 11:54:02.203448648 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+ie   ERR found=0 new=0 HTTP 403
+ht   ok  found=3 new=0 
+toi  ok  found=5 new=0 
+ptm  ok  found=3 new=1 
+pkn  ok  found=5 new=1 
+ppl  ok  found=0 new=0 
+pcl  ok  found=1 new=0 
+fpj  ok  found=4 new=0 
+tv9  ok  found=14 new=0 
+abp  ok  found=2 new=0 
+prb  ok  found=0 new=0 
+lks  ERR found=0 new=0 HTTP 403
+pud  ok  found=2 new=0 
+lkm  ok  found=1 new=0 
+skl  ok  found=11 new=0 
+xptm ok  found=5 new=0 
+xppl ERR found=0 new=0 HTTP 404
+xpkn ok  found=2 new=0 
+xie  ok  found=2 new=0 
+xvb  ok  found=8 new=0 
+xpcp ERR found=0 new=0 HTTP 404
+xcp  ok  found=2 new=0 
+xpcc ok  found=2 new=0 
+xprp ok  found=2 new=0 
+xtrf ok  found=3 new=0 
+xmet ok  found=0 new=0 
+xmt3 ok  found=0 new=0 
+xpmp ok  found=0 new=0 
+xpmc ok  found=1 new=0 
+xlkm ok  found=0 new=0 
+xskl ok  found=0 new=0 
+xlks ok  found=0 new=0 
+xabp ok  found=0 new=0 
+xtv9 ok  found=0 new=0 
+ai gate: 7 turned away by the words today, 0 asked; history 2145 waiting, 0 asked; 0 let in as incidents
+llm: {"used": {"gemini-3.5-flash-lite": 52, "gemini-3.1-flash-lite": 13, "gemini-3.6-flash": 13, "gemini-3-flash-preview": 1, "gemini-flash-lite-latest": 2}, "read": 5157, "older": 0, "unread": 2, "second": 0, "expert": 11, "not_incident": 1010, "note": "no GEMINI_API_KEY secret: the LLM layer is off"}
+meaning fingerprints: on
+cases: 2017 from 4149 reports; 14951 pairs judged, 64 waiting for the judge
+total=5159 new=2 removed=0 incidents=2017
+organised search failed (Andekar gang Pune): HTTP 429
+organised crime: 817 tagged reports, andekar 230, bishnoi 92, ghaywal 73, mohol 58, marne 51, other 30, pathan 24, thombre 11, koyta 275
+analytics: city 7 problems, 1 surges, 1 series, 1 timing, 5 places
+quality: 69/70 tests pass; {"split_cases": 3, "judged_same_kept_apart": 11, "date_spread": 39, "waiting_for_judge": 64, "pairs_judged": 14951, "pairs_judged_same": 10591, "judge_checked_by_expert": 3897, "judge_overturned_by_expert": 1506, "non_incident_wording": 7, "area_disagreement": 61, "silent_days": 0, "source_gap_days": 77, "placed_spot": 303, "placed_neighbourhood": 340, "placed_area_only": 1258, "named_place_not_spotted": 1053, "unverified": 13, "ruled_out_by_ai": 1010, "future_times": 0, "reports": 5159, "cases": 2009}
+  FAIL Ketan Agarwal murder (Lohagad Fort) is one case: 2 cases [["Pune Police Arrest Two MNS Workers After Case Filed Against Amit Thackeray, 20-25 Others", "FIR against Amit Thackeray over removal of PM Modi’s photo in Pune college", "'I will be happy': Amit Thackeray on FIR filed over removing PM Modi's photo at Pune college"]]
+exit 0

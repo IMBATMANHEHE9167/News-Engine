@@ -1,0 +1,527 @@
+compile ok
+[0;93m2026-11-30 11:42:58.439282320 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+reports 5157, judged 4147, ruled out by AI 1010, unverified 11 (second 0, expert 11, unread 0)
+cases 2015 (counted 1836, unverified 6, developments only 175); pairs for the judge 49; build 2.5s
+before: 2016 incidents (1841 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1673, 'x': 153, 'n': 73}  after {'a': 1257, 'x': 303, 'n': 341}
+CASES joined from several stored cases: 1; stored cases now split: 0; conflict sets for the cluster judge: 8 (27 reports)
+  JOINED 2026-08-18 robbery station:
+     [szu1v0] Knife Attack on Senior Booking Clerk at Pune Railway Station: Three Arrested | Pune Junction
+     [1xqdaop] Pune Railway Station: Ticket Centre Employee Knifed, ₹4.91 Lakh Looted | Pune Junction
+     [1xqdaop] Railway Employee Robbed After Being Tied Up and Attacked With Knife at Pune Railway Statio | Pune Junction
+     [1xqdaop] Duo assault railway clerk, flee with Rs4.9L valuables | Pune Junction
+  CONFLICT SET: Pune: FDA Seizes Banned Pan Masala Worth Rs 40.95 Lakh in Fu || FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In P || Pune news : फुरसुंगी, हांडेवाडीत एफडीएची धडक; ६६ लाखांचा प्र || Pune: Banned Gutkha Worth Rs 25.90 Lakh Seized in Pune’s Han
+  CONFLICT SET: Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery W || गणेशोत्सव विसर्जन मिरवणुकीदरम्यान गर्दीत भाविकांचे सोन्याचे  || Pune Crime : विसर्जन मिरवणुकीत भाविकांना लुटणाऱ्या टोळीकडून  || 61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan
+  CONFLICT SET: 5 held for thefts during Ganesh festival, 22 cases detected || गणपती विसर्जन मिरवणुकीतील गर्दीचा फायदा घेत चोरी करणाऱ्या टो || Pune Ganeshotsav Theft: 15 Suspects Detained, Jewellery and 
+  CONFLICT SET: Chakan Driver Held After Car Allegedly Rams Policeman, Polic || Pune: Driver Attempts To Run Over Cops After Injuring Youth  || Criminal rams 5 vehicles during 20km Pune cop, held after 2-
+  CONFLICT SET: Raksha Bandhan Tragedy: Father, 14-Year-Old Daughter Killed  || Truck Bike Accident : रक्षाबंधनासाठी निघालेल्या कुटुंबावर का || Four killed in separate road accidents in Pimpri Chinchwad |
+  CONFLICT SET: 18 men damage two vehicles in Pune’s Padmavati || Pune Housing Society Vandalism: सहकारनगरातील सोसायटीत मध्यरा || Armed gang vandalises cars in Sahakarnagar, 18 booked
+  CONFLICT SET: Inter-State Robbery Gang: ओतूर पोलिसांची धडाकेबाज कारवाई; दर || Six Held in Otur as Police Foil Major Dacoity Plot, Seize St || Villagers help police nab 4 of gang after SUV theft | Pune N
+  CONFLICT SET: Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, न || Pune Cyber Fraud : पुण्यात सायबर चोरट्यांचा कहर; पोलिस अधिका || Cybercrooks pose as Mum cops to threaten techie with arrest,
+quality: 69/70 tests pass; {"split_cases": 3, "judged_same_kept_apart": 11, "date_spread": 39, "waiting_for_judge": 49, "pairs_judged": 14951, "pairs_judged_same": 10591, "judge_checked_by_expert": 3897, "judge_overturned_by_expert": 1506, "non_incident_wording": 7, "area_disagreement": 61, "silent_days": 0, "source_gap_days": 77, "placed_spot": 303, "placed_neighbourhood": 341, "placed_area_only": 1257, "named_place_not_spotted": 1053, "unverified": 11, "ruled_out_by_ai": 1010, "future_times": 0, "reports": 5157, "cases": 2009}
+  FAIL Ketan Agarwal murder (Lohagad Fort) is one case: 2 cases [["Pune Police Arrest Two MNS Workers After Case Filed Against Amit Thackeray, 20-25 Others", "FIR against Amit Thackeray over removal of PM Modi’s photo in Pune college", "'I will be happy': Amit Thackeray on FIR filed over removing PM Modi's photo at Pune college"]]
+{
+ "updated": "2026-11-30T11:44:07.334Z",
+ "tests": [
+  {
+   "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Jambhulwadi multi-vehicle crash (near Katraj) is placed in the city, not Ambegaon taluka",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Talegaon Dhamdhere (Shirur taluka) is Pune Rural, not Talegaon Dabhade",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Drunk policeman molesting a woman (Chaturshringi, Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Talegaon woman booked under POCSO (Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "DIAT student who chose DRDO over a Rs 32 lakh job is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ketan Agarwal murder (Lohagad Fort) is one case",
+   "ok": false,
+   "detail": "2 cases",
+   "bad": [
+    [
+     "Pune Police Arrest Two MNS Workers After Case Filed Against Amit Thackeray, 20-25 Others",
+     "FIR against Amit Thackeray over removal of PM Modi’s photo in Pune college",
+     "'I will be happy': Amit Thackeray on FIR filed over removing PM Modi's photo at Pune college"
+    ]
+   ]
+  },
+  {
+   "name": "Kusgaon Budruk wife murder is not part of the Ketan Agarwal case",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "NDA: each shooting is one case (the expert judged the 11 Sep injury and the death reported on 17 Sep to be two incidents: \"second incident involving personnel in 10 days\")",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Trainee PSI dowry harassment is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Mandar Kiwale attacked outside Shivajinagar court (25 Nov 2026), heavily covered for days, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Bopdev Ghat tempo crash into students at a bus stop (25 Nov 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Woman gang-raped at a Kondhwa lodge, two arrested (22 Nov 2026), reported under Kondhwa, NIBM and Yerawada, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Indian Express 'Three engineering students killed' (page blocked, read from the headline) is counted, not ruled out",
+   "ok": true,
+   "detail": "counted",
+   "bad": []
+  },
+  {
+   "name": "Trainee PSI dowry harassment is a crime against women",
+   "ok": true,
+   "detail": "right type",
+   "bad": []
+  },
+  {
+   "name": "Kasba Ganpati temple donation-box theft is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Karegaon water-filter plant worker shot in place of his employer (29 Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ranjangaon koyta attack over a stare (18 Sep 2026) is not the Karegaon shooting",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "Ranjangaon koyta attack whose victim died later is a murder",
+   "ok": true,
+   "detail": "right type",
+   "bad": []
+  },
+  {
+   "name": "PMRDA notice on the POCSO court building is not an incident",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "Kho-kho player's suicide is not a crime against women",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "ITI student stabbed at Gonwadi (Ambegaon taluka, Ghodegaon police; corrected 19 Nov 2026) is in Pune Rural",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Special NDPS court set up is not an incident",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "Digital-arrest victim made to show his bedridden wife is one case (Indian Express, TOI)",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Digital-arrest victim threatened with murder: no one died",
+   "ok": true,
+   "detail": "no death marked",
+   "bad": []
+  },
+  {
+   "name": "Shiv Sena (UBT) leader Rekha Konde assault is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Rekha Konde assault is kept apart from the Bharati Vidyapeeth pistol arrest and a murder accused (TOI's \"two women assault each other on Tilak Road\" is the same scuffle, judged twice by the expert)",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "Rekha Konde assault: no one died",
+   "ok": true,
+   "detail": "no death marked",
+   "bad": []
+  },
+  {
+   "name": "Shots fired at a businessman's SUV in Baramati is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "21-year-old posing as an IAS officer (Rs 35 lakh society fraud) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "MLC Prajakt Tanpure's Vimannagar flat burglary is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Rs 10 lakh extortion bid on a coaching institute official is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Wanowrie Rs 1.38 crore investment fraud by three people is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "MCOCA on the gang that fired at a dahi handi is under Organised crime",
+   "ok": true,
+   "detail": "listed",
+   "bad": []
+  },
+  {
+   "name": "Pune auto-rickshaw strike from 23 Nov (sit-in outside Pune RTO) is placed on the map",
+   "ok": true,
+   "detail": "placed",
+   "bad": []
+  },
+  {
+   "name": "GRP constable attacked at Pune railway station (knife or sickle, per paper) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Narayangaon tamasha centre firing and the arrest of its main suspect are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ketan Agarwal murder (Lohagad Fort) is counted as an incident, though every report is a later development",
+   "ok": true,
+   "detail": "counted",
+   "bad": []
+  },
+  {
+   "name": "Pune court attack on Mandar Kivale (Nov 2026): every report, on X or in print, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Court attack: the Shubham Chavan revenge story, the lawyers' account (ABP) and the Shivajinagar court firing report are one case (founder, 25 Nov 2026)",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
+   "ok": true,
+   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of a young man in Katraj over a land dispute; same_accused murder of Shubham Chavan in Katraj",
+   "bad": []
+  },
+  {
+   "name": "Jejuri couple killed by an MSRTC bus (Nov 2026): the X post and the paper are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Katraj LPG cylinder fire (Nov 2026): the X post and the paper are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Worker assaulted with a wooden tool over fruit-cart waste: an outlet's X post and its article are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), not at the centre of the old-city peths 1.4 km away",
+   "ok": true,
+   "detail": "Navi Peth (n, osm:n245646635), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Somwar Peth' is drawn at Somwar Peth, not at the peths' centre",
+   "ok": true,
+   "detail": "Somwar Peth (n, osm:n1232209872), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Kalyani Nagar' (in the Yerawada area) is drawn at Kalyani Nagar",
+   "ok": true,
+   "detail": "Kalyani Nagar (n, osm:n2263008472), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'SPPU Campus' is the university (a campus: neighbourhood-sized, not a dot)",
+   "ok": true,
+   "detail": "Savitribai Phule Pune University (n, osm:w995138926), 78 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'a lodge in Kondhwa' names no spot: the Kondhwa area only, never a dot at its centre",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Vaikunth Smashanbhumi, Navi Peth' is Vaikunth crematorium (OSM way 218422373), not the peths' centre",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Vaikunth Crematorium' filed under Shivajinagar is still Vaikunth crematorium",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: the Marathi name 'वैकुंठ स्मशानभूमी' is Vaikunth crematorium",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Shivajinagar Court premises' is the district court, not a building that shares the word Shivajinagar",
+   "ok": true,
+   "detail": "Pune District Court (x, osm:w280784412), 47 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Gate No. 4, Shivajinagar District and Sessions Court' is the district court",
+   "ok": true,
+   "detail": "Pune District Court (x, osm:w280784412), 47 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Collector Office' in the Pune Station area is the Collector's office",
+   "ok": true,
+   "detail": "Collector Office (x, osm:w1410867468), 14 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
+   "ok": true,
+   "detail": "Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
+   "ok": true,
+   "detail": "Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Pune railway station' is the station itself, though it is also an area's name",
+   "ok": true,
+   "detail": "Pune Junction (x, osm:n343304315), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Sai Chowk' near Baner names several chowks: no guess, the area only",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'near Mundhwa railway flyover, Kharadi' is that flyover (not Mundhwa bridge 1 km away)",
+   "ok": true,
+   "detail": "Mundhwa Road Railway Flyover (x, osm:w1309286687), 336 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Junnar Tehsil Office' is not Junnar Post Office (a shortened name may not change the kind of place)",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'SPPU Chowk' is the University chowk, drawn as a spot",
+   "ok": true,
+   "detail": "Pune University Chowk (x, osm:n6046074154), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'PMC headquarters' is the PMC building in Shivajinagar",
+   "ok": true,
+   "detail": "PMC Bhavan (x, osm:n7944584980), 6 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Kadethan' (a village of Daund taluka) is drawn at Kadethan, not Daund",
+   "ok": true,
+   "detail": "Kadethan (n, osm:n8204936807), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Vaikunth crematorium protest (30 Nov 2026) is drawn on the crematorium in Navi Peth, not the peths' centre near Shivaji Road",
+   "ok": true,
+   "detail": "1 placed right",
+   "bad": []
+  },
+  {
+   "name": "Mandar Kiwale attack outside Shivajinagar court (25 Nov 2026) is drawn at the court",
+   "ok": true,
+   "detail": "1 placed right",
+   "bad": []
+  },
+  {
+   "name": "Kondhwa lodge gang-rape (Yerawada police, 22 Nov 2026): no report names the lodge, so it is never drawn as an exact dot",
+   "o
+sample judge pairs:
+  Fake Degree Racket Allegations Rock SPPU; Probe Ordered After Complaint Against University Staff
+    डीएसकें’कडून ११ हजार ठेवीदारांची फसवणूक
+  Kishor Marne murder case: Last of seven convicted men gets bail, 16 years after Pune gangster killing
+    Pune Minor Vetal Tekdi Crime : पुण्यात वेताळ टेकडीवर अल्पवयीन तरुणाचा खून; डोक्यावर धारदार शस्त्राने वार
+  Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Building Read in detail here: Pune
+    Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वारकऱ्यांच्या अपघाताचे धक्कादायक 
+  Pune: 2 19-year-old college students killed after their Royal Enfield Bullet collided with a scooter on Tilak 
+    Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वारकऱ्यांच्या अपघाताचे धक्कादायक 
+  पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागीच मृत्यू punemunicipalcorporat
+    Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वारकऱ्यांच्या अपघाताचे धक्कादायक 
+  पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागीच मृत्यू
+    Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वारकऱ्यांच्या अपघाताचे धक्कादायक 
+  Pune Shivajinagar Court Mangesh Kiwale Case: भावाच्या मृतदेहासमोर शपथ, शुभमचा बदला, मंदार टार्गेटवर; ळ ठरली, द
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+  पुण्यातील मंदार किवळेप्रकरणी सगळ्यात मोठा ट्विस्ट! सख्ख्या भावानेच…; धक्कादायक माहिती समोर
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+  शिवाजीनगर कोर्टाच्या गेटबाहेर थरार! गोळीबार आणि कोयत्याच्या हल्ल्यात एकजण जखमी; पुण्यात खळबळ
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+  पुण्यातील मंदार किवळेप्रकरणी सगळ्यात मोठा ट्विस्ट! सख्ख्या भावानेच…; धक्कादायक माहिती समोर pune mandarkiwale l
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+  Man Loses Hand In Brutal Koyta Attack Outside Pune Court Media
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+  Pune Shivajinagar Court Incident: पुण्यातील शिवाजीनगर कोर्टाच्या गेटबाहेर थरार! एकजण जखमी|PK3
+    Pune Court Attack: हल्ल्यात गंभीर जखमी मंदार किवळेची प्रकृती स्थिर...डॉक्टरांनी काय माहिती दिली? PuneCourtAtta
+total 75.2s
+
+DIAG Accident Outside PMC Building: 1 reports
+  dbvy94 case=4 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Two College Students D*ad, Three Injured in Late-Night Accident Outsid
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 4w6jg5 2026-08-06 accident | Research firm employee killed in Nigdi road accident
+      with 1bx0kgx 2026-08-06 accident | 26-Year-Old Research Professional Killed in Tempo Collision in Nigdi
+      with miu5av 2026-08-06 accident | Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा ज
+      with 6zy2kk 2026-07-15 accident | 70-year-old driver, expired licence, unfit truck: RTO report reveals deadly negl
+      with 128qshg 2026-07-14 accident | Jejuri Accident Video : जेजुरीतील वारी अपघाताचा थरारक व्हिडिओ समोर; पुण्याच्या ज
+      with l4ir3m 2026-07-14 accident | 3 women warkaris killed, 7 injured in palkhi truck hit
+      with 5likii 2026-07-13 accident | Jejuri Wari Accident: 'पंढरीच्या वाटेवर होतो, अन् मागून ट्रक आला अन्..' जखमी वार
+      with 11yct3v 2026-07-13 accident | Wari Accident: जेजुरी अपघातानंतर आरोग्य विभागाची युद्धपातळीवर धाव; मृत वारकऱ्यां
+      with r9767w 2026-07-13 accident | Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वार
+      with 1jea91l 2026-07-13 accident | Jejuri Wari Accident : जेजुरी अपघातातील जखमी वारकऱ्यांची सुनेत्रा पवार यांच्याकड
+      with 1jfujfj 2026-07-13 accident | Three Warkari Women Killed, Five Critical After Truck Rams Pilgrim Group Near Je
+      with 1y1m8yp 2026-07-13 accident | Pune: Three Women Varkaris Killed, Four Injured in Truck Accident on Saswad–Jeju
+      with 13p3wrj 2026-07-13 accident | Pune Accident : आषाढी वारीत दुर्दैवी घटना! जेजुरीजवळ ट्रकची वारकऱ्यांना धडक, ३ म
+      with d43glc 2026-07-12 accident | Elderly man killed in Akurdi hit-and-run accident
+
+DIAG Royal Enfield Bullet Coll: 2 reports
+  5jirfj case=4 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=2 an=0 Lo=fatal | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Int
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 4w6jg5 2026-08-06 accident | Research firm employee killed in Nigdi road accident
+      with 1bx0kgx 2026-08-06 accident | 26-Year-Old Research Professional Killed in Tempo Collision in Nigdi
+      with miu5av 2026-08-06 accident | Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा ज
+      with 6zy2kk 2026-07-15 accident | 70-year-old driver, expired licence, unfit truck: RTO report reveals deadly negl
+      with 128qshg 2026-07-14 accident | Jejuri Accident Video : जेजुरीतील वारी अपघाताचा थरारक व्हिडिओ समोर; पुण्याच्या ज
+      with l4ir3m 2026-07-14 accident | 3 women warkaris killed, 7 injured in palkhi truck hit
+      with 5likii 2026-07-13 accident | Jejuri Wari Accident: 'पंढरीच्या वाटेवर होतो, अन् मागून ट्रक आला अन्..' जखमी वार
+      with 11yct3v 2026-07-13 accident | Wari Accident: जेजुरी अपघातानंतर आरोग्य विभागाची युद्धपातळीवर धाव; मृत वारकऱ्यां
+      with r9767w 2026-07-13 accident | Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वार
+      with 1jea91l 2026-07-13 accident | Jejuri Wari Accident : जेजुरी अपघातातील जखमी वारकऱ्यांची सुनेत्रा पवार यांच्याकड
+      with 1jfujfj 2026-07-13 accident | Three Warkari Women Killed, Five Critical After Truck Rams Pilgrim Group Near Je
+      with 1y1m8yp 2026-07-13 accident | Pune: Three Women Varkaris Killed, Four Injured in Truck Accident on Saswad–Jeju
+      with 13p3wrj 2026-07-13 accident | Pune Accident : आषाढी वारीत दुर्दैवी घटना! जेजुरीजवळ ट्रकची वारकऱ्यांना धडक, ३ म
+      with d43glc 2026-07-12 accident | Elderly man killed in Akurdi hit-and-run accident
+  esahnu case=4 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: 2 19-year-old college students killed after their Royal Enfield 
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 4w6jg5 2026-08-06 accident | Research firm employee killed in Nigdi road accident
+      with 1bx0kgx 2026-08-06 accident | 26-Year-Old Research Professional Killed in Tempo Collision in Nigdi
+      with miu5av 2026-08-06 accident | Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा ज
+      with 6zy2kk 2026-07-15 accident | 70-year-old driver, expired licence, unfit truck: RTO report reveals deadly negl
+      with 128qshg 2026-07-14 accident | Jejuri Accident Video : जेजुरीतील वारी अपघाताचा थरारक व्हिडिओ समोर; पुण्याच्या ज
+      with l4ir3m 2026-07-14 accident | 3 women warkaris killed, 7 injured in palkhi truck hit
+      with 5likii 2026-07-13 accident | Jejuri Wari Accident: 'पंढरीच्या वाटेवर होतो, अन् मागून ट्रक आला अन्..' जखमी वार
+      with 11yct3v 2026-07-13 accident | Wari Accident: जेजुरी अपघातानंतर आरोग्य विभागाची युद्धपातळीवर धाव; मृत वारकऱ्यां
+      with r9767w 2026-07-13 accident | Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वार
+      with 1jea91l 2026-07-13 accident | Jejuri Wari Accident : जेजुरी अपघातातील जखमी वारकऱ्यांची सुनेत्रा पवार यांच्याकड
+      with 1jfujfj 2026-07-13 accident | Three Warkari Women Killed, Five Critical After Truck Rams Pilgrim Group Near Je
+      with 1y1m8yp 2026-07-13 accident | Pune: Three Women Varkaris Killed, Four Injured in Truck Accident on Saswad–Jeju
+      with 13p3wrj 2026-07-13 accident | Pune Accident : आषाढी वारीत दुर्दैवी घटना! जेजुरीजवळ ट्रकची वारकऱ्यांना धडक, ३ म
+      with d43glc 2026-07-12 accident | Elderly man killed in Akurdi hit-and-run accident
+   5jirfj~esahnu sim=0.86 verdict=same victims_meet=False

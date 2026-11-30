@@ -1,0 +1,49 @@
+[0;93m2026-11-30 11:44:14.732714800 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+cases 2015; contradiction sets 8; same-verdicts kept apart 11
+requests made: 2; errors: ["gemini-3.6-flash: The read operation timed out", "gemini-3.6-flash: The read operation timed out", "gemini-3.6-flash: The read operation timed out"]
+
+SET (5 reports) not sorted
+  Pune: FDA Seizes Banned Pan Masala Worth Rs 40.95 Lakh in Fursungi; Vehicle Also Confiscated
+  FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids
+  Pune news : फुरसुंगी, हांडेवाडीत एफडीएची धडक; ६६ लाखांचा प्रतिबंधित पानमसाला जप्त
+  Pune: Banned Gutkha Worth Rs 25.90 Lakh Seized in Pune’s Handewadi, FIR Registered
+  Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi
+
+SET (4 reports) not sorted
+  Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered
+  गणेशोत्सव विसर्जन मिरवणुकीदरम्यान गर्दीत भाविकांचे सोन्याचे दागिने व मोबाईल चोरणाऱ्या आंतरराज्यीय टोळीवर फरासख
+  Pune Crime : विसर्जन मिरवणुकीत भाविकांना लुटणाऱ्या टोळीकडून २१ लाखांचे दागिने जप्त; उत्तर प्रदेशातील टोळीवर फर
+  61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk
+
+SET (3 reports) not sorted
+  5 held for thefts during Ganesh festival, 22 cases detected
+  गणपती विसर्जन मिरवणुकीतील गर्दीचा फायदा घेत चोरी करणाऱ्या टोळीचा विश्रामबाग पोलिसांनी पर्दाफाश केला. १५ आरोपीं
+  Pune Ganeshotsav Theft: 15 Suspects Detained, Jewellery and Mobiles Worth Rs 35 Lakh Seized
+
+SET (3 reports) not sorted
+  Chakan Driver Held After Car Allegedly Rams Policeman, Police Vehicle During Escape
+  Pune: Driver Attempts To Run Over Cops After Injuring Youth Near Chakan, Case Registered
+  Criminal rams 5 vehicles during 20km Pune cop, held after 2-hour chase
+
+SET (3 reports) not sorted
+  Raksha Bandhan Tragedy: Father, 14-Year-Old Daughter Killed as Truck Runs Over Bike Near Chakan
+  Truck Bike Accident : रक्षाबंधनासाठी निघालेल्या कुटुंबावर काळाचा घाला! ट्रक-दुचाकीच्या अपघातात वडील-मुलीचा मृत
+  Four killed in separate road accidents in Pimpri Chinchwad | Pune News - The Times of India
+
+SET (3 reports) not sorted
+  18 men damage two vehicles in Pune’s Padmavati
+  Pune Housing Society Vandalism: सहकारनगरातील सोसायटीत मध्यरात्री गुंडांकडून वाहनांची तोडफोड; परिसरात दहशतीचे व
+  Armed gang vandalises cars in Sahakarnagar, 18 booked
+
+SET (3 reports) not sorted
+  Inter-State Robbery Gang: ओतूर पोलिसांची धडाकेबाज कारवाई; दरोड्याच्या तयारीतील आंतरराज्यीय टोळी जेरबंद
+  Six Held in Otur as Police Foil Major Dacoity Plot, Seize Stolen Vehicle and Weapons Worth Rs. 14.87 Lakh
+  Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India
+
+SET (3 reports) not sorted
+  Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गं
+  Pune Cyber Fraud : पुण्यात सायबर चोरट्यांचा कहर; पोलिस अधिकारी, शेअर बाजार व नोकरीच्या आमिषाने तिघांकडून ६१ ला
+  Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L
+
+after: cases 2015; contradiction sets 8; same-verdicts kept apart 11
+exit 0

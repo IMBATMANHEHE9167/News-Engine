@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:29:15.675Z",
+ "updated": "2026-11-30T11:55:41.687Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -270,13 +270,169 @@
    "ok": true,
    "detail": "one case",
    "bad": []
+  },
+  {
+   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), not at the centre of the old-city peths 1.4 km away",
+   "ok": true,
+   "detail": "Navi Peth (n, osm:n245646635), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Somwar Peth' is drawn at Somwar Peth, not at the peths' centre",
+   "ok": true,
+   "detail": "Somwar Peth (n, osm:n1232209872), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Kalyani Nagar' (in the Yerawada area) is drawn at Kalyani Nagar",
+   "ok": true,
+   "detail": "Kalyani Nagar (n, osm:n2263008472), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'SPPU Campus' is the university (a campus: neighbourhood-sized, not a dot)",
+   "ok": true,
+   "detail": "Savitribai Phule Pune University (n, osm:w995138926), 78 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'a lodge in Kondhwa' names no spot: the Kondhwa area only, never a dot at its centre",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Vaikunth Smashanbhumi, Navi Peth' is Vaikunth crematorium (OSM way 218422373), not the peths' centre",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Vaikunth Crematorium' filed under Shivajinagar is still Vaikunth crematorium",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: the Marathi name 'वैकुंठ स्मशानभूमी' is Vaikunth crematorium",
+   "ok": true,
+   "detail": "Vaikuntha Smashanbhoomi (x, osm:w218422373), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Shivajinagar Court premises' is the district court, not a building that shares the word Shivajinagar",
+   "ok": true,
+   "detail": "Pune District Court (x, osm:w280784412), 47 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Gate No. 4, Shivajinagar District and Sessions Court' is the district court",
+   "ok": true,
+   "detail": "Pune District Court (x, osm:w280784412), 47 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Collector Office' in the Pune Station area is the Collector's office",
+   "ok": true,
+   "detail": "Collector Office (x, osm:w1410867468), 14 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
+   "ok": true,
+   "detail": "Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
+   "ok": true,
+   "detail": "Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Pune railway station' is the station itself, though it is also an area's name",
+   "ok": true,
+   "detail": "Pune Junction (x, osm:n343304315), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Sai Chowk' near Baner names several chowks: no guess, the area only",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'near Mundhwa railway flyover, Kharadi' is that flyover (not Mundhwa bridge 1 km away)",
+   "ok": true,
+   "detail": "Mundhwa Road Railway Flyover (x, osm:w1309286687), 336 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Junnar Tehsil Office' is not Junnar Post Office (a shortened name may not change the kind of place)",
+   "ok": true,
+   "detail": "area only",
+   "bad": []
+  },
+  {
+   "name": "Place: 'SPPU Chowk' is the University chowk, drawn as a spot",
+   "ok": true,
+   "detail": "Pune University Chowk (x, osm:n6046074154), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'PMC headquarters' is the PMC building in Shivajinagar",
+   "ok": true,
+   "detail": "PMC Bhavan (x, osm:n7944584980), 6 m off",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Kadethan' (a village of Daund taluka) is drawn at Kadethan, not Daund",
+   "ok": true,
+   "detail": "Kadethan (n, osm:n8204936807), 0 m off",
+   "bad": []
+  },
+  {
+   "name": "Vaikunth crematorium protest (30 Nov 2026) is drawn on the crematorium in Navi Peth, not the peths' centre near Shivaji Road",
+   "ok": true,
+   "detail": "1 placed right",
+   "bad": []
+  },
+  {
+   "name": "Mandar Kiwale attack outside Shivajinagar court (25 Nov 2026) is drawn at the court",
+   "ok": true,
+   "detail": "1 placed right",
+   "bad": []
+  },
+  {
+   "name": "Kondhwa lodge gang-rape (Yerawada police, 22 Nov 2026): no report names the lodge, so it is never drawn as an exact dot",
+   "ok": true,
+   "detail": "1 placed right",
+   "bad": []
+  },
+  {
+   "name": "Shivajinagar crash, two college students killed (30 Nov 2026): 'outside PMC Building', 'Manpa metro station bridge' and 'Tilak Bridge near Congress Bhawan' are one spot, so one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "A single chain snatching near Belbaug Chowk in the Visarjan crowd is not the bust of the gang that solved 13 snatchings (a roll-up arrest is its own case unless it names that theft)",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "Shivajinagar crash (30 Nov 2026) is not the Bopdev Ghat crash (25 Nov 2026), though both are 'two students dead, three injured'",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
   }
  ],
  "detectors": {
   "split_cases": 3,
   "judged_same_kept_apart": 11,
   "date_spread": 39,
-  "waiting_for_judge": 4,
+  "waiting_for_judge": 64,
   "pairs_judged": 14951,
   "pairs_judged_same": 10591,
   "judge_checked_by_expert": 3897,
@@ -285,11 +441,15 @@
   "area_disagreement": 61,
   "silent_days": 0,
   "source_gap_days": 77,
-  "unverified": 11,
+  "placed_spot": 303,
+  "placed_neighbourhood": 340,
+  "placed_area_only": 1258,
+  "named_place_not_spotted": 1053,
+  "unverified": 13,
   "ruled_out_by_ai": 1010,
   "future_times": 0,
-  "reports": 5157,
-  "cases": 2013
+  "reports": 5159,
+  "cases": 2009
  },
  "examples": {
   "split_cases": [
@@ -460,6 +620,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 11,
+    "examples": [
+     "2026-07-22",
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 12,
     "examples": [
@@ -487,18 +659,6 @@
      "2026-05-30",
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 11,
-    "examples": [
-     "2026-07-22",
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -574,7 +734,99 @@
     ]
    }
   ],
+  "named_place_not_spotted": [
+   {
+    "place": "Kharadi and Chandan Nagar areas",
+    "area": "Chandan Nagar",
+    "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "Boripardhi",
+    "area": "Daund",
+    "t": "Man Booked For Allegedly Attacking Wife With Axe Over Refusal To Convert To Islam",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "Triveni Nagar Chowk, Nigdi",
+    "area": "Nigdi / Akurdi",
+    "t": "Drunk Men Attack Cops In Pune; 5 Booked For Obstructing Police Duty By Pimpri-Chinchwad Po",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "near Baba Ghorpade College, Sangvi",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Midnight Thrill in Sangvi! Driver Loses Control as Speeding Scorpio Rams Directly into Mil",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "near a bakery behind Bhimjyot Mandal, Maharaj Vasti, Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Koregaon Park Dog Row: Two Cases Registered After Stone-Pelting Clash Over Pet Dog In Pune",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "near Vadacha Mal to Dehu Alandi road",
+    "area": "Chikhali / Moshi",
+    "t": "Chikhali Scrap Yard Fire: चिखलीत भंगाराच्या कचऱ्याला भीषण आग; विद्युत केबल आणि फिडर जळाल्य",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "Triveni Chowk, Walhekarwadi, Chinchwad",
+    "area": "Chinchwad",
+    "t": "Three assault bus driver in Chinchwad after overtaking row",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "near Deulgaon Raje village, Daund-Siddhatek road",
+    "area": "Daund",
+    "t": "Car driver booked after two men killed in head-on collision in Daund",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "Wadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Elderly man loses ₹13 lakh in bid to get senior citizen card",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "educational complex, Rambaug Colony, Kothrud",
+    "area": "Kothrud",
+    "t": "Koyta Gang : किशोरवयीन मुलांमध्ये कोयता गँगचे आकर्षण वाढतेय; रामबाग कॉलनीतील घटनेने अल्पवय",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "Borhade Mala",
+    "area": "Shirur",
+    "t": "Shirur Police : पुणे-अहिल्यानगर रस्त्यावर गांजा घेऊन जाणारे दोघे शिरूर पोलिसांच्या जाळ्यात",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "Bhusari Colony, Kothrud",
+    "area": "Kothrud",
+    "t": "84-year-old retired teacher falls into digital arrest trap, loses ₹45L",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "Dorlewadi",
+    "area": "Baramati",
+    "t": "Baramati Fake IPS Officer: बारामतीत तोतया आयपीएसला पोलिसांकडून बेड्या",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "Jakmatha",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Otur Police : जुन्नर तालुक्यातील जाकमाथा येथे पहाटे सोयाबीन चोरीचा प्रयत्न; ओतूर पोलिसांनी",
+    "d": "2026-11-28"
+   },
+   {
+    "place": "Randive Vasti, Nimgaon Mhalungi",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Nimgaon Mhalungi burglary: निमगाव म्हाळुंगीतील रणदिवे वस्तीमध्ये दिवसा घरफोडी; १० लाखांचा ",
+    "d": "2026-11-28"
+   }
+  ],
   "future_times": []
  },
- "passed": 43
+ "passed": 69
 }
