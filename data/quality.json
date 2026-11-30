@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T02:27:46.980Z",
+ "updated": "2026-11-30T03:22:55.592Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -277,19 +277,19 @@
   "judged_same_kept_apart": 19,
   "date_spread": 39,
   "waiting_for_judge": 0,
-  "pairs_judged": 14170,
-  "pairs_judged_same": 9918,
+  "pairs_judged": 14181,
+  "pairs_judged_same": 9922,
   "judge_checked_by_expert": 3822,
   "judge_overturned_by_expert": 1462,
   "non_incident_wording": 7,
   "area_disagreement": 51,
   "silent_days": 0,
   "source_gap_days": 81,
-  "unverified": 13,
-  "ruled_out_by_ai": 943,
+  "unverified": 14,
+  "ruled_out_by_ai": 964,
   "future_times": 0,
-  "reports": 4944,
-  "cases": 1978
+  "reports": 4975,
+  "cases": 1983
  },
  "examples": {
   "split_cases": [
@@ -320,6 +320,10 @@
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
+    "Compound wall collapse damages eight cars, nine two-wheelers in Jambhulwadi society",
+    "Pune: Compound Wall Collapses Onto Parking Shed in Jambhulwadi Society After Heavy Rain, Seven Cars and Seven Two Wheelers Damaged"
+   ],
+   [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
@@ -334,10 +338,6 @@
    [
     "SPPU files police complaint in cash-for-degree scam, suspends employee",
     "Pune: Another Arrest in SPPU Fake Degree Certificate Racket, Police Probe Wider Network"
-   ],
-   [
-    "18 men damage two vehicles in Pune’s Padmavati",
-    "Armed gang vandalises cars in Sahakarnagar, 18 booked"
    ]
   ],
   "date_spread": [
