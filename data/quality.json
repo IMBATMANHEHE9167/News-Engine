@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T08:25:44.756Z",
+ "updated": "2026-11-30T09:28:18.089Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of Shubham Chavan; revenge murder of a young man in Katraj over a land dispute; same_accused murder of Shubham Chavan in Katraj",
+   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of a young man in Katraj over a land dispute; same_accused murder of Shubham Chavan in Katraj",
    "bad": []
   },
   {
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 22,
-  "date_spread": 40,
-  "waiting_for_judge": 0,
-  "pairs_judged": 14604,
-  "pairs_judged_same": 10289,
-  "judge_checked_by_expert": 3822,
-  "judge_overturned_by_expert": 1462,
-  "non_incident_wording": 7,
-  "area_disagreement": 51,
+  "judged_same_kept_apart": 15,
+  "date_spread": 38,
+  "waiting_for_judge": 5,
+  "pairs_judged": 14759,
+  "pairs_judged_same": 10418,
+  "judge_checked_by_expert": 3847,
+  "judge_overturned_by_expert": 1469,
+  "non_incident_wording": 8,
+  "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 79,
-  "unverified": 23,
-  "ruled_out_by_ai": 995,
+  "unverified": 11,
+  "ruled_out_by_ai": 999,
   "future_times": 0,
-  "reports": 5102,
-  "cases": 2002
+  "reports": 5116,
+  "cases": 2007
  },
  "examples": {
   "split_cases": [
@@ -312,32 +312,32 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Woman entrepreneur and husband receive ₹5 cr extortion demand call from Bishnoi gang",
-    "Govt to Form Special Team as Bishnoi-Linked Extortion Cases Surface in Pune, Mumbai"
-   ],
-   [
-    "Pune Police Van Accident : पुण्यात धक्कादायक अपघात! पोलीस व्हॅनने उडवल्या ७ गाड्या; CCTV व्हिडिओ व्हायरल",
-    "Pune: CCTV Captures Police Van Ploughing Into Parked Vehicles in Sadashiv Peth"
-   ],
-   [
     "Six Held in Otur as Police Foil Major Dacoity Plot, Seize Stolen Vehicle and Weapons Worth Rs. 14.87 Lakh",
     "Villagers help police nab 4 of gang after SUV theft | Pune News - The Times of India"
    ],
    [
-    "Compound wall collapse damages eight cars, nine two-wheelers in Jambhulwadi society",
-    "Pune: Compound Wall Collapses Onto Parking Shed in Jambhulwadi Society After Heavy Rain, Seven Cars and Seven Two Wheelers Damaged"
-   ],
-   [
-    "Govt to Form Special Team as Bishnoi-Linked Extortion Cases Surface in Pune, Mumbai",
-    "Woman entrepreneur and husband receive ₹5 cr extortion demand call from Bishnoi gang"
-   ],
-   [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
     "Pune: FDA Seizes Banned Pan Masala and Tobacco Worth ₹40.95 Lakh in Fursungi",
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
+   ],
+   [
+    "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
+    "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
+   ],
+   [
+    "18 men damage two vehicles in Pune’s Padmavati",
+    "Armed gang vandalises cars in Sahakarnagar, 18 booked"
+   ],
+   [
+    "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
+    "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
+   ],
+   [
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
@@ -405,6 +405,7 @@
    }
   ],
   "non_incident_wording": [
+   "Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Building Read in detail here: Pune Shivajinagar PuneAccident RoadSafety PunekarNews Media",
    "A 71-year-old man was allegedly assaulted over a land ownership dispute in Pimple Gurav on the afternoon of November 22. According to the complaint, the accused laid claim to around five acres of land in Survey No.…",
    "A 42-year-old worker, Sanjay Dhotre, died after allegedly losing his balance and falling from a fourth-floor balcony while retrieving a wooden plank at an under-construction building in Gulab Hari Vasti, Wadgaon Shinde,…",
    "Anita Raju Kota (45) alleged that she, her son Vignesh, and her daughter-in-law Priya were called to the parking area of a new SRA building at Inamke Mala in Lohiyanagar on the pretext of settling a dispute, where an…",
@@ -458,6 +459,27 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 12,
+    "examples": [
+     "2026-07-11",
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10"
+    ]
+   },
+   {
     "source": "skl",
     "days": 3,
     "examples": [
@@ -484,18 +506,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 12,
-    "examples": [
-     "2026-07-11",
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10"
     ]
    },
    {
@@ -536,15 +546,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
     ]
    },
    {
