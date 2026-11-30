@@ -18,6 +18,7 @@ never allowed to decide which reports get compared; they only describe the case 
    the judge has seen that pair it is asked first; a "different" splits the report off on the next run.
 5. The case's details are decided by its reports together: type and area by majority, death or injury only when enough
    of its reports say so, the day of the crime by the days its reports are sure of (impossible days ignored)."""
+import re
 from collections import Counter
 from datetime import date
 
@@ -40,6 +41,29 @@ PROVISIONAL = 0.92      # until judged, pairs this alike (same family, published
 RARE_TOKEN = 25         # a lone name word in at most this many reports can identify a person
 COVER_FROM = (date(2026, 5, 19) - date(1970, 1, 1)).days   # first day our history covers (collect.HISTORY_FROM)
 CONFLICTS = []           # set by build(): judge verdicts that conflict across two cases, for the expert to settle first
+CLUSTERS = []            # set by build(): small groups of reports whose verdicts contradict each other (A=B, B=C, A!=C),
+                         # for one judge to sort in a single look (llm.judge_clusters): consistent by construction
+CLUSTER_MAX = 12         # reports in one such group at most (a long-running story is settled pair by pair instead)
+SPOT_KM = 0.5            # two named spots this close are one place ("PMC Building", "Manpa metro station", "Tilak Bridge")
+BUSY = {'civic', 'station', 'stop', 'health', 'market', 'edu', 'police', 'building'}   # spots where much else happens too
+_NUM = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+_DEAD = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\W+\w+){0,4}?\W+(?:died|dead|killed|deaths)\b', re.I)
+_HURT = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\W+\w+){0,4}?\W+(?:were\s+)?(?:injured|hurt)\b', re.I)
+_ROLE_STOP = set('with from that this their they were year years aged other others people person persons'.split())
+
+
+def counts(s):
+    """(dead, injured) as a report's English summary states them ("Two students died and three were injured")."""
+    out = []
+    for rx in (_DEAD, _HURT):
+        m = rx.search(s or '')
+        out.append(None if not m else int(m.group(1)) if m.group(1).isdigit() else _NUM[m.group(1).lower()])
+    return tuple(out)
+
+
+def role_words(vr):
+    """The words of a victim's description ("college students" -> {college, student})."""
+    return {w[:-1] if w.endswith('s') else w for w in re.findall(r'[a-z]{4,}', (vr or '').lower()) if w not in _ROLE_STOP}
 
 
 def pair_key(a, b):
@@ -65,7 +89,9 @@ def build(items, vec=None, verdicts=None):
         fp = list(dict.fromkeys(r.get('f') if r.get('f') is not None else E.fingerprint(r['t'])))
         recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
                          dev=r.get('k') == 'f', vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
-                         fig={t for t in fp if distinctive(t)}))
+                         fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
+                         role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
+                         cnt=counts(L.get('s'))))
     n = len(recs)
     ids = [x['id'] for x in recs]
     tok = Counter(t for x in recs for nm in x['vn'] + x['an'] for t in set(nm))
@@ -99,6 +125,55 @@ def build(items, vec=None, verdicts=None):
 
     def figure_link(x, y):
         return x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 7 and bool(x['fig'] & y['fig'])
+
+    def event_link(x, y):
+        """The same named spot (within SPOT_KM, by the place resolver), the same sure day of the crime, the same kind of
+        crime and the same outcome, another detail agreeing (the hour within one, the victims' description, the numbers
+        killed or hurt, the victim's age, a figure) and nothing contradicting (hours, numbers, ages, sums or victims'
+        names that differ). Papers name one spot differently ("outside PMC Building", "Manpa metro station bridge",
+        "Tilak Bridge near Congress Bhawan": the Shivajinagar crash of 30 Nov 2026, kept in four cases by a fast judge
+        that called those different places). A spot where much else happens (a court, a station, a hospital) needs two
+        agreeing details. Never a later development: it may be weeks after, at the same court."""
+        p, q = x['p'], y['p']
+        if not (p and q and p[3] == 'x' and q[3] == 'x') or x['dev'] or y['dev'] or x['f'] != y['f'] or x['o'] != y['o']:
+            return False
+        # The same day: both say it and agree; or one says it and the other (a post with no date) came out that day or
+        # the next; or neither says it, both came out within a day, and one more detail must agree.
+        need = 1
+        if x['stated'] and y['stated']:
+            if x['day'] != y['day']:
+                return False
+        elif x['stated'] or y['stated']:
+            s_, u_ = (x, y) if x['stated'] else (y, x)
+            if not 0 <= u_['pub'] - s_['day'] <= 1:
+                return False
+        elif abs(x['pub'] - y['pub']) <= 1:
+            need = 2
+        else:
+            return False
+        if not ((len(p) > 4 and len(q) > 4 and p[4] == q[4]) or E.PL.km(p[1], p[2], q[1], q[2]) <= SPOT_KM):
+            return False
+        support = against = 0
+        if x['h'] is not None and y['h'] is not None:
+            dh = abs(x['h'] - y['h'])
+            dh = min(dh, 24 - dh)
+            support += dh <= 1
+            against += dh > 3
+        support += bool(x['role'] & y['role'])
+        for a, b in zip(x['cnt'], y['cnt']):
+            if a is not None and b is not None:
+                support += a == b
+                against += a != b
+        if x['age'] is not None and y['age'] is not None:
+            support += abs(x['age'] - y['age']) <= 1
+            against += abs(x['age'] - y['age']) > 3
+        support += bool(x['fig'] & y['fig'])
+        if E.ages_differ(x['fp'], y['fp']) or E.sums_differ(x['fp'], y['fp']):
+            against += 1
+        if x['vn'] and y['vn'] and not E.names_meet(x['vn'], y['vn'], rare):
+            against += 1
+        busy = (p[7] if len(p) > 7 else '') in BUSY or (q[7] if len(q) > 7 else '') in BUSY
+        return not against and support >= need + busy
 
     # 1. Candidates.
     order = sorted(range(n), key=lambda i: recs[i]['pub'])
@@ -143,6 +218,19 @@ def build(items, vec=None, verdicts=None):
         for k, (s, j, fig) in enumerate(close):
             if k < TOP or fig:
                 add(i, j)
+    # The same named spot within a day: always a candidate (event_link decides whether it joins).
+    spots = {}
+    for i, x in enumerate(recs):
+        if x['p'] and x['p'][3] == 'x' and not x['dev']:
+            spots.setdefault(x['f'], []).append(i)
+    for fam_ in spots.values():
+        fam_.sort(key=lambda i: recs[i]['day'])
+        for a_ in range(len(fam_)):
+            for b_ in range(a_ + 1, len(fam_)):
+                if recs[fam_[b_]]['day'] - recs[fam_[a_]]['day'] > 2:
+                    break
+                if event_link(recs[fam_[a_]], recs[fam_[b_]]):
+                    add(fam_[a_], fam_[b_])
     # Every pair the judge has already decided stays a candidate, whatever today's shortlist says: its verdict must count.
     # (A verdict outside the shortlist was silently ignored; an expert's "same" on the court attack's X post was one.)
     pos = {x: i for i, x in enumerate(ids)}
@@ -210,10 +298,13 @@ def build(items, vec=None, verdicts=None):
     for k, (i, j, s) in cand.items():
         x, y = recs[i], recs[j]
         v = verdicts.get(k)
-        if v is False and not victim_link(x, y):
+        ev = v != 'diff' and event_link(x, y)
+        if v is False and not victim_link(x, y) and not ev:
             continue                              # the fast judge said "different" for this very pair
-        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y):
-            strong.append((2 if (v == 'same' or victim_link(x, y)) else 1, s, i, j))
+        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev:
+            # Firm (beats the fast judge's "different"s, never the expert's): the expert's "same", a victim named in
+            # both, or the same event at the same named spot.
+            strong.append((2 if (v == 'same' or victim_link(x, y) or ev) else 1, s, i, j))
         elif k not in verdicts and s >= PROVISIONAL and x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 3 \
                 and not E.ages_differ(x['fp'], y['fp']) and not E.sums_differ(x['fp'], y['fp']):
             weak.append((0, s, i, j))
@@ -228,7 +319,8 @@ def build(items, vec=None, verdicts=None):
 
     def is_firm(i, j):
         k = pair_key(ids[i], ids[j])
-        return E.same(verdicts.get(k)) or victim_link(recs[i], recs[j]) or figure_link(recs[i], recs[j])
+        return E.same(verdicts.get(k)) or victim_link(recs[i], recs[j]) or figure_link(recs[i], recs[j]) \
+            or (verdicts.get(k) != 'diff' and event_link(recs[i], recs[j]))
 
     checks = []
     for g in groups.values():
@@ -278,6 +370,30 @@ def build(items, vec=None, verdicts=None):
             CONFLICTS.append(k)
             CONFLICTS.extend(pair_key(ids[m], o) for m in A for o in soft.get(ids[m], set()) & B)
     CONFLICTS = list(dict.fromkeys(CONFLICTS))
+    # Contradicting verdicts (A=B, B=C, A!=C) leave one incident in several cases. Until it is settled, the newer, smaller
+    # side is held as "being checked" (as for an open pair), so the same crash is not counted and listed twice; and the
+    # reports of the cases involved go together to one judge, who sorts them all in a single look (llm.judge_clusters).
+    global CLUSTERS
+    joined = {}
+    for k, v in verdicts.items():
+        a, b = k.split('|')
+        if E.same(v) and a in pos and b in pos and find(pos[a]) != find(pos[b]):
+            ra, rb = find(pos[a]), find(pos[b])
+            if max(recs[pos[a]]['pub'], recs[pos[b]]['pub']) >= newest - 7:
+                side = ra if (size[ra], -start[ra]) < (size[rb], -start[rb]) else rb
+                if size[side] < 5:
+                    held.add(side)
+            ga, gb = joined.get(ra, {ra}), joined.get(rb, {rb})
+            if ga is not gb:
+                ga |= gb
+                for r_ in ga:
+                    joined[r_] = ga
+    CLUSTERS = []
+    for g in {id(v): v for v in joined.values()}.values():
+        members_ = [ids[m] for r_ in g for m in groups[r_]]
+        if len(members_) <= CLUSTER_MAX:
+            CLUSTERS.append(sorted(members_))
+    CLUSTERS.sort(key=lambda c: max(recs[pos[x]]['pub'] for x in c), reverse=True)
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
@@ -352,14 +468,16 @@ def _case(xs):
     else:
         day, sure = min(x['pub'] for x in base), False
     lead = next((x for x in sorted(new, key=lambda x: x['r']['d']) if x['r'].get('b')), None)
-    spots = [r['p'] for r in reports if r.get('p') and r.get('a') == a]
+    # Place: the finest any report gives, then the one most reports name. A report filed under a neighbouring area
+    # counts when its place lies inside this case's area ("a lodge in Kondhwa" and "a lodge in Mohammadwadi").
+    spots = [r['p'] for r in reports if r.get('p') and (r.get('a') == a or E.PL.in_area(r['p'], a))]
     # Counted unless every report is a later development AND the crime day is unknown or before our coverage starts
     # (a court ruling or compensation award on an old crime). A crime inside our window whose first report we never
     # received (only follow-ups, e.g. "trek death takes a turn") is still an incident.
     orphan = not new and not (sure and day >= COVER_FROM)
     e = dict(c=c, a=a, d=E.day_str(day) + 'T06:30:00.000Z', last=reports[0]['d'], stated=sure,
              orphan=orphan, h=lead['r'].get('h') if lead else None, b=lead['r'].get('b') if lead else None,
-             o=o, p=min(spots, key=lambda p: (p[3] != 'x',)) if spots else None, reports=reports)
+             o=o, p=E.PL.choose_p(spots), reports=reports)
     if all(r.get('uv') for r in reports):
         e['uv'] = 1
     # A stable name for the case (its first report), so other cases and the knowledge graph can point at it.

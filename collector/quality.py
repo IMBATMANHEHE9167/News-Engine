@@ -90,6 +90,41 @@ def build(items, events, verdicts, ask):
             rx = re.compile(t['organised'], re.I)
             got = [r for g in (OCG.get('groups') or []) for r in (g.get('reports') or []) if rx.search(r.get('t', ''))]
             ok, detail, bad = bool(got), 'listed' if got else 'not listed', []
+        elif 'placed' in t or 'situation_at' in t:
+            # Drawn on the right spot: every counted case (or situation) holding a matching report has a place of this
+            # precision ('x' a named spot, 'n' a neighbourhood) within max_m metres of the true point.
+            sit = 'situation_at' in t
+            pat, lat, lon, max_m = (t['situation_at'] if sit else t['placed'])[:4]
+            want = ((t['situation_at'] if sit else t['placed'])[4:] or ['x'])[0]
+            if sit:
+                rx = re.compile(pat, re.I)
+                try:
+                    sits = json.loads((DATA / 'situations.json').read_text('utf-8'))
+                except (OSError, ValueError):
+                    sits = []
+                hs = [g for g in sits if any(rx.search(r.get('t', '')) for r in g.get('reports', []))]
+            else:
+                hs = holders(pat)
+            if want == 'a':             # no report names the spot: never drawn as an exact dot
+                far = [g for g in hs if g.get('p') and g['p'][3] == 'x']
+            else:
+                far = [g for g in hs if not g.get('p') or g['p'][3] != want or E.PL.km(g['p'][1], g['p'][2], lat, lon) * 1000 > max_m]
+            ok = bool(hs) and not far
+            where = lambda g: ('%s (%s), %d m off' % (g['p'][0], g['p'][3], E.PL.km(g['p'][1], g['p'][2], lat, lon) * 1000)
+                               if g.get('p') else 'area centre of %s' % (E.AREA[g['a']]['name'] if g.get('a') else 'no area'))
+            detail = ('%d placed right' % len(hs) if ok else '; '.join(where(g) for g in far[:3])) if hs else 'no matching reports yet'
+            bad = [g['reports'][0]['t'][:120] for g in far[:3]]
+        elif 'place' in t:
+            # The resolver on its own: a place phrase in an area -> the right point at the right precision ('a': none).
+            phrase, area, lat, lon, max_m, want = t['place']
+            got = E.PL.resolve(phrase, area)
+            if want == 'a':
+                ok = got is None
+            else:
+                ok = bool(got) and got['tier'] == want and E.PL.km(got['lat'], got['lon'], lat, lon) * 1000 <= max_m
+            detail = ('%s (%s, %s), %d m off' % (got['name'], got['tier'], got['id'], E.PL.km(got['lat'], got['lon'], lat, lon) * 1000)
+                      if got else 'area only')
+            bad = [] if ok else [phrase]
         elif 'type' in t:
             pat, want = t['type']
             hs = [e for e in holders(pat) if e['c'] != want]
@@ -176,6 +211,23 @@ def build(items, events, verdicts, ask):
             gaps.append(dict(source=s, days=len(empty), examples=empty[-6:]))
     D['source_gap_days'] = sum(g['days'] for g in gaps)
     X['source_gaps'] = gaps
+
+    # Place precision: how many counted cases sit on a named spot, a neighbourhood, or only their area; and how many
+    # still sit at an area centre although a reading names a place (examples: the place list or its aliases lack them).
+    tiers = Counter((e['p'][3] if e.get('p') else 'a') for e in counted if e.get('a'))
+    D['placed_spot'], D['placed_neighbourhood'], D['placed_area_only'] = tiers.get('x', 0), tiers.get('n', 0), tiers.get('a', 0)
+    unplaced = []
+    for e in counted:
+        if not e.get('a') or (e.get('p') and e['p'][3] == 'x'):
+            continue
+        for r in e['reports']:
+            L = E.best_reading(r) or {}
+            if L.get('pl') and E.PL.named(L['pl'], e['a']):
+                unplaced.append(dict(place=L['pl'][:90], area=E.AREA[e['a']]['name'], t=r['t'][:90], d=e['last'][:10]))
+                break
+    unplaced.sort(key=lambda x: x['d'], reverse=True)
+    D['named_place_not_spotted'] = len(unplaced)
+    X['named_place_not_spotted'] = unplaced[:15]
 
     D['unverified'] = sum(1 for r in items if r.get('uv') and not r.get('nx'))
     D['ruled_out_by_ai'] = sum(1 for r in items if r.get('nx'))

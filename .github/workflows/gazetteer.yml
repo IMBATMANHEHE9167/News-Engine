@@ -18,7 +18,7 @@ concurrency:
 jobs:
   places:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,13 +33,17 @@ jobs:
           curl -sSL -o /tmp/west.osm.pbf https://download.geofabrik.de/asia/india/western-zone-latest.osm.pbf
           osmium extract -b 73.30,17.85,75.25,19.40 /tmp/west.osm.pbf -o /tmp/pune.osm.pbf
           osmium tags-filter /tmp/pune.osm.pbf nwr/name -o /tmp/named.osm.pbf
-          osmium export /tmp/named.osm.pbf -f geojsonseq -o /tmp/named.geojsonseq
-      - run: python collector/gazetteer.py /tmp/named.geojsonseq
+          osmium export /tmp/named.osm.pbf -f geojsonseq --add-unique-id=type_id -o /tmp/named.geojsonseq
+      - name: Overture places for the same box (lodges, petrol pumps, hospitals OpenStreetMap lacks); optional
+        run: |
+          pip install -q overturemaps pyarrow
+          (timeout 1200 overturemaps download --bbox=73.30,17.85,75.25,19.40 -f geoparquet --type=place -o /tmp/ovt.parquet 2>&1 | tail -3) || echo "overture download failed; building from OpenStreetMap alone"
+      - run: python collector/gazetteer.py /tmp/named.geojsonseq /tmp/ovt.parquet
       - name: Save place list
         run: |
           git config user.name "vidraksh-collector"
           git config user.email "actions@users.noreply.github.com"
-          FILES="data/places.json"
+          FILES="data/places.json.gz"
           FILES=$(ls $FILES 2>/dev/null | xargs)   # only the files this run actually wrote
           BASE=$(git rev-parse HEAD)   # the main this run started from
           git add $FILES

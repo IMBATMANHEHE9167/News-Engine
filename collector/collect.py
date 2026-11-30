@@ -513,6 +513,14 @@ if verdicts is None:
     verdicts = {k: v for k, v in read_json('pairs3.json', {}).items() if v in ('same', 'diff')}
 events, ask = C.build(judged, vec, verdicts)
 old_verdicts = dict(verdicts)
+expert_free = not any(E.verdict(r) == 'expert' and r.get('Xx', 0) < 2 for r in items)
+if C.CLUSTERS:
+    # Contradicting verdicts (one crash in several cases because A=B, B=C but A!=C): sorted in one look per set, before
+    # anything else, so the same incident is not counted twice (30 Nov 2026, Shivajinagar crash in four cases).
+    try:
+        llm.judge_clusters(C.CLUSTERS, verdicts, {r['id']: r for r in judged}, expert=expert_free)
+    except Exception as ex:
+        print('cluster judge failed: %s' % str(ex)[:200])
 if ask or any(v is True for v in verdicts.values()):
     try:
         llm.run_judges(ask, verdicts)
@@ -521,12 +529,12 @@ if ask or any(v is True for v in verdicts.values()):
     try:
         # The expert re-checks the riskiest merges, but only when no report is waiting for its reading: its free allowance
         # is small (about 20 a day per model), and a report waiting for it is held as "being checked" meanwhile.
-        if not any(E.verdict(r) == 'expert' and r.get('Xx', 0) < 2 for r in items):
+        if expert_free:
             llm.audit_judges(verdicts, {r['id']: r for r in judged}, C.CONFLICTS)
     except Exception as ex:
         print('judge audit failed: %s' % str(ex)[:200])
-    if verdicts != old_verdicts:
-        events, ask = C.build(judged, vec, verdicts)
+if verdicts != old_verdicts:
+    events, ask = C.build(judged, vec, verdicts)
 llm.note_waiting(len(ask))          # the next run keeps back the judge's share of its reading for these pairs
 alive = {r['id'] for r in judged}
 verdicts = {k: v for k, v in verdicts.items() if all(x in alive for x in k.split('|'))}

@@ -41,6 +41,22 @@ print('cases %d (counted %d, unverified %d, developments only %d); pairs for the
     sum(1 for e in ev if e.get('orphan')), len(ask), time.time() - t1))
 old = json.loads((DATA / 'events.json').read_text('utf-8'))
 print('before: %d incidents (%d counted)' % (len(old), sum(1 for e in old if not e.get('orphan'))))
+from collections import Counter
+_tiers = lambda es: dict(Counter((e['p'][3] if e.get('p') else 'a') for e in es if e.get('a') and not e.get('uv')))
+print('PLACES cases with an area (x named spot, n neighbourhood, a area only): before %s  after %s' % (_tiers(old), _tiers(ev)))
+# Every case this engine joins or splits compared with the stored cases, for checking by hand.
+_was = {r['id']: e.get('id') or e['reports'][-1]['id'] for e in old for r in e['reports']}
+_now = {r['id']: n_ for n_, e in enumerate(ev) for r in e['reports']}
+_merged = [e for e in ev if len({_was.get(r['id']) for r in e['reports'] if r['id'] in _was}) > 1]
+_split = Counter(len({_now[r['id']] for r in e['reports'] if r['id'] in _now}) for e in old)
+print('CASES joined from several stored cases: %d; stored cases now split: %d; conflict sets for the cluster judge: %d (%d reports)' % (
+    len(_merged), sum(v for k, v in _split.items() if k > 1), len(C.CLUSTERS), sum(map(len, C.CLUSTERS))))
+for e in sorted(_merged, key=lambda e: e['last'], reverse=True)[:25]:
+    print('  JOINED %s %s %s:' % (e['d'][:10], e['c'], e.get('a')))
+    for r in e['reports'][:6]:
+        print('     [%s] %s | %s' % (_was.get(r['id']), r['t'][:90], (r.get('p') or ['-'])[0]))
+for c in C.CLUSTERS[:10]:
+    print('  CONFLICT SET: ' + ' || '.join(next(r['t'][:60] for r in judged if r['id'] == x) for x in c[:4]))
 q = Q.build(items, ev, verdicts, ask)
 print(json.dumps(q, ensure_ascii=False, indent=1)[:12000])
 print('sample judge pairs:')

@@ -134,7 +134,13 @@ Decide on the specific facts: who the victims and accused are (their roles, ages
 and the sums or numbers involved. The "happened" dates were read automatically and are sometimes wrong, and a report can
 appear days after the crime: do not decide on dates alone. Two similar crimes of the same kind in the same area are NOT
 the same incident: different victims, different sums or a different sequence of events mean different incidents.
-If the facts do not clearly show it is the same incident, answer false."""
+If the facts do not clearly show it is the same incident, answer false.
+An arrest or bust that solves several cases (a gang held for 13 chain snatchings, valuables recovered from many thefts)
+is its own incident: it is the same as a single crime only when it names that very crime (its victim, place and day).
+Papers often name one spot differently: a nearby landmark, building, bridge or metro station ("outside PMC Building",
+"Manpa metro station bridge" and "Tilak Bridge near Congress Bhawan" are one spot). When a pair says how far apart its two
+places are on the map, places a few hundred metres apart are the same place: never answer false for the place's wording
+alone. Times stated may differ by up to an hour between papers."""
 PAIR = {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {'pair': {'type': 'STRING'}, 'same': {'type': 'BOOLEAN'}},
                                    'required': ['pair', 'same']}}
 
@@ -238,15 +244,108 @@ def compact(f, model):
     return {k: v for k, v in out.items() if v not in ('', None, [], 'unknown', 'none_or_unknown', 'none') or k in ('ok', 'c', 'v', 'm', 'k')}
 
 
+def _side(r):
+    """One report as the judges see it."""
+    L = E.best_reading(r) or {}
+    return 'published %s | headline: %s | summary: %s | case: %s | happened: %s%s | where: %s | outcome: %s' % (
+        E.day_str(E.day_of(r['d'])), r['t'], L.get('s', ''), L.get('cl', ''), r.get('i', ''),
+        ' about %s' % L['tm'] if L.get('tm') else '',
+        ', '.join(x for x in (L.get('pl', ''), L.get('lo', ''), E.AREA[r['a']]['name'] if r.get('a') in E.AREA else '') if x),
+        r.get('o') or L.get('o') or 'not stated')
+
+
+def _apart(a, b):
+    """How far apart the two reports' places are on the map, when both name a spot (places.py)."""
+    p, q = a.get('p'), b.get('p')
+    if not (p and q and p[3] == 'x' and q[3] == 'x'):
+        return ''
+    return '\nplaces on the map: %s and %s, about %d m apart' % (p[0], q[0], round(E.PL.km(p[1], p[2], q[1], q[2]) * 1000, -1))
+
+
+CLUSTER = """You sort news reports from Pune district into incidents. The reports below were each compared in pairs and the
+answers contradict each other (A and B the same, B and C the same, A and C different), so look at all of them together.
+Put reports about the SAME single incident (the same crime event or accident with the same victims) into one group: other
+papers' versions, posts on X, reports in Marathi and English, later developments. Different victims, different numbers
+of dead or injured, a different sequence of events, or a different day mean a different incident. Papers often name one
+spot differently (a nearby landmark, building, bridge or metro station): a few hundred metres apart is the same place.
+Times may differ by up to an hour. An arrest or bust that solves several cases (a gang held for 13 chain snatchings,
+valuables recovered from many thefts) is its own incident: a single crime goes in its group only when the bust report
+names that very crime (its victim, place and day); otherwise the single crime is a group of its own, however alike.
+Every report goes in exactly one group; a report unlike all others is a group alone."""
+CLUSTER_SCHEMA = {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
+    'set': {'type': 'STRING'},
+    'groups': {'type': 'ARRAY', 'items': {'type': 'ARRAY', 'items': {'type': 'STRING'}}}},
+    'required': ['set', 'groups']}}
+
+
+def sort_clusters(key, model, clusters, by_id):
+    """One request: up to 3 sets of reports -> {set number: [[report ids of one incident], ...]}, each set checked to
+    hold every report exactly once (an answer that loses or repeats a report is dropped)."""
+    text, names = [], {}
+    for n, ids in enumerate(clusters, 1):
+        lines = []
+        for m, rid in enumerate(ids, 1):
+            names[(str(n), 'R%d' % m)] = rid
+            lines.append('R%d: %s' % (m, _side(by_id[rid])))
+        text.append('SET %d\n%s' % (n, '\n'.join(lines)))
+    payload = {
+        'systemInstruction': {'parts': [{'text': CLUSTER}]},
+        'contents': [{'role': 'user', 'parts': [{'text': '\n\n'.join(text)}]}],
+        'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': CLUSTER_SCHEMA, 'temperature': 0},
+    }
+    out = {}
+    for x in answer(call(key, model, payload)):
+        if not isinstance(x, dict):
+            continue
+        n = str(x.get('set', '')).replace('SET', '').strip()
+        groups = [[names.get((n, str(r).strip().upper())) for r in g] for g in x.get('groups') or [] if isinstance(g, list)]
+        flat = [r for g in groups for r in g]
+        want = clusters[int(n) - 1] if n.isdigit() and 0 < int(n) <= len(clusters) else None
+        if want and None not in flat and sorted(flat) == sorted(want):
+            out[int(n) - 1] = groups
+    return out
+
+
+def judge_clusters(clusters, cache, by_id, expert=True):
+    """Settle contradicting verdicts: each set of reports (cases.CLUSTERS) is sorted into incidents in one look, and every
+    pair in the set gets that answer as final ('same' within a group, 'diff' across groups). Consistent by construction,
+    unlike pair-by-pair answers. The expert sorts when it may (expert: no report is waiting for its reading) and has
+    allowance left; otherwise a reader."""
+    S = Session()
+    if not S.key or not clusters:
+        return 0
+    # A set is sorted once: its answer covers every pair in it, so it can only come back changed (a new report).
+    done = S.state.setdefault('clusters_done', [])
+    todo = [c for c in clusters if all(x in by_id for x in c) and ','.join(c) not in done]
+    asked, k = 0, 0
+    while k < len(todo) and asked < CFG['per_run'].get('clusters', 2) and S.time_left():
+        role, model = 'experts', S.pick('experts') if expert else None
+        if not model:
+            role, model = 'readers', S.pick('readers')
+        if not model:
+            break
+        chunk = todo[k:k + 3]
+        res = S.ask(role, model, lambda: sort_clusters(S.key, model, chunk, by_id))
+        asked += 1
+        if res is None and S.retry:
+            continue
+        k += 3
+        for n, groups in (res or {}).items():
+            where = {rid: g for g, members in enumerate(groups) for rid in members}
+            ids = chunk[n]
+            for i, a in enumerate(ids):
+                for b in ids[i + 1:]:
+                    cache['|'.join(sorted((a, b)))] = 'same' if where[a] == where[b] else 'diff'
+            done.append(','.join(ids))
+        del done[:-300]
+    S.state['clustered'] = S.state.get('clustered', 0) + asked
+    _save(S.state)
+    return asked
+
+
 def judge(key, model, pairs):
     """One request: up to pair_batch pairs of reports -> {pair key: same incident?}."""
-    def side(r):
-        L = E.best_reading(r) or {}
-        return 'published %s | headline: %s | summary: %s | case: %s | happened: %s | where: %s | outcome: %s' % (
-            E.day_str(E.day_of(r['d'])), r['t'], L.get('s', ''), L.get('cl', ''), r.get('i', ''),
-            ', '.join(x for x in (L.get('pl', ''), L.get('lo', ''), E.AREA[r['a']]['name'] if r.get('a') in E.AREA else '') if x),
-            r.get('o') or L.get('o') or 'not stated')
-    text = '\n\n'.join('PAIR %s\nA: %s\nB: %s' % (k, side(a), side(b)) for k, a, b in pairs)
+    text = '\n\n'.join('PAIR %s\nA: %s\nB: %s%s' % (k, _side(a), _side(b), _apart(a, b)) for k, a, b in pairs)
     payload = {
         'systemInstruction': {'parts': [{'text': JUDGE}]},
         'contents': [{'role': 'user', 'parts': [{'text': text}]}],
