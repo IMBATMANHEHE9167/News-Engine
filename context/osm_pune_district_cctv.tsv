@@ -1,0 +1,207 @@
+@type	@id	@lat	@lon	man_made	surveillance	surveillance:type	surveillance:zone	operator
+node	2631172071	18.5593454	73.8827943	surveillance		camera		
+node	2631172088	18.5642452	73.8834153	surveillance		camera	building	
+node	5213712427	18.5651776	73.9141628	surveillance				
+node	7564661285	18.7638038	73.3846486	surveillance				
+node	7896718600	18.5641198	73.8833994	surveillance		camera		
+node	7896718601	18.5639489	73.8833777	surveillance		camera		
+node	7896718611	18.5619791	73.8831945	surveillance		camera		
+node	10278559777	18.5517732	73.7926632	surveillance	outdoor	camera	entrance	
+node	10279747103	18.5954463	73.7693715	surveillance	traffic	camera	traffic	
+node	10279747104	18.5952249	73.7684306	surveillance	traffic	camera	traffic	
+node	10279747106	18.5954102	73.7693722	surveillance	traffic	camera	traffic	
+node	10279747107	18.5951369	73.7682503	surveillance	traffic	camera	entrance	
+node	10279747108	18.5952013	73.7684314	surveillance	traffic	camera	traffic	
+node	10279775809	18.5956024	73.7692370	surveillance	traffic	camera	traffic	
+node	10279775810	18.5956025	73.7691909	surveillance	traffic	camera	traffic	
+node	10279775811	18.5952280	73.7684334	surveillance	traffic	camera	traffic	
+node	10280576495	18.5950876	73.7682557	surveillance	traffic	camera	entrance	
+node	10280576496	18.5903287	73.7683535	surveillance	traffic	camera	traffic	
+node	10280576497	18.5901915	73.7685897	surveillance	traffic	camera	traffic	
+node	10280576498	18.5902034	73.7685943	surveillance	traffic	camera	traffic	
+node	10280576499	18.5951020	73.7682548	surveillance	traffic	camera	entrance	
+node	10280576500	18.5903067	73.7683569	surveillance	traffic	camera	traffic	
+node	10280576502	18.5885825	73.7796244	surveillance	traffic	camera	traffic	
+node	10280576504	18.5885866	73.7796245	surveillance	traffic	camera	traffic	
+node	10280576505	18.5902106	73.7686026	surveillance	traffic	camera	traffic	
+node	10281553253	18.6183506	73.7762030	surveillance	traffic	camera	traffic	
+node	10281553254	18.6183512	73.7761846	surveillance	traffic	camera	traffic	
+node	10281553255	18.6240531	73.7762723	surveillance	traffic	camera	traffic	
+node	10281553256	18.6183546	73.7761652	surveillance	traffic	camera	traffic	
+node	10281553257	18.6240542	73.7762951	surveillance	traffic	camera	traffic	
+node	10281553258	18.6240517	73.7762501	surveillance	traffic	camera	traffic	
+node	10281617677	18.6440028	73.7692794	surveillance	traffic	camera	traffic	
+node	10281617678	18.6440205	73.7692512	surveillance	traffic	camera	traffic	
+node	10281727125	18.5968454	73.7691994	surveillance	outdoor	camera	entrance	
+node	10281727126	18.5986398	73.7695737	surveillance	outdoor	camera	traffic	
+node	10281727127	18.5986225	73.7695800	surveillance	outdoor	camera	traffic	
+node	10281727128	18.5986969	73.7695534	surveillance	outdoor	camera	entrance	
+node	10281727129	18.5985653	73.7695737	surveillance	outdoor	camera	traffic	
+node	10281734518	18.5966393	73.7727862	surveillance	outdoor	camera	entrance	
+node	10281826565	18.5968400	73.7691908	surveillance	outdoor	camera	entrance	
+node	10281826566	18.5966875	73.7692020	surveillance	outdoor	camera	entrance	
+node	10281826567	18.5968051	73.7692015	surveillance	outdoor	camera	entrance	
+node	10282192048	18.5961394	73.7719030	surveillance	outdoor	camera	entrance	
+node	10282192049	18.5961429	73.7719157	surveillance	outdoor	camera	entrance	
+node	10284549315	18.5955178	73.7704493	surveillance	outdoor	camera	entrance	
+node	10284634766	18.5954213	73.7680300	surveillance	outdoor	camera	shop	
+node	10284634767	18.5954261	73.7680884	surveillance	outdoor	camera	shop	
+node	10284681473	18.5951874	73.7683951	surveillance	outdoor	camera	traffic	
+node	10284681474	18.5954298	73.7681199	surveillance	outdoor	camera	shop	
+node	10284681475	18.5954264	73.7681080	surveillance	outdoor	camera	shop	
+node	10284681476	18.5953928	73.7678982	surveillance	outdoor	camera	shop	
+node	10284681477	18.5953983	73.7679274	surveillance	outdoor	camera	shop	
+node	10284681478	18.5954466	73.7682141	surveillance	outdoor	camera	shop	
+node	10284681479	18.5954384	73.7681805	surveillance	outdoor	camera	shop	
+node	10285028619	18.5962848	73.7721451	surveillance	outdoor	camera	entrance	
+node	10285028620	18.5962920	73.7721770	surveillance	outdoor	camera	entrance	
+node	10285028621	18.5942874	73.7681944	surveillance	outdoor	camera	entrance	
+node	10285028622	18.5943139	73.7681914	surveillance	outdoor	camera	entrance	
+node	10285352877	18.5946151	73.7735915	surveillance	outdoor	camera	traffic	
+node	10285352878	18.5946145	73.7736162	surveillance	outdoor	camera	traffic	
+node	10285376404	18.5946165	73.7731181	surveillance	outdoor	camera	area	
+node	10285427762	18.5953950	73.7703923	surveillance	outdoor	camera	building	
+node	10285427763	18.5952260	73.7692739	surveillance	outdoor	camera	building	
+node	10285695223	18.5947877	73.7634102	surveillance	outdoor	camera	traffic	
+node	10285695224	18.5947898	73.7633999	surveillance	outdoor	camera	traffic	
+node	10286863364	18.6025894	73.7699894	surveillance	outdoor	camera	entrance	
+node	10286871761	18.5984833	73.7647176	surveillance	outdoor	camera	shop	
+node	10291107568	18.6113565	73.7836057	surveillance	outdoor	camera	traffic	
+node	10294565732	18.6113701	73.7835928	surveillance	outdoor	camera	traffic	
+node	10294565733	18.6113915	73.7835204	surveillance	outdoor	camera	traffic	
+node	10294565734	18.6114061	73.7834351	surveillance	outdoor	camera	traffic	
+node	10297725230	18.5952292	73.7690897	surveillance	outdoor	camera	shop	
+node	10297725231	18.5946057	73.7686280	surveillance	outdoor	camera	building	
+node	10297725232	18.5945687	73.7686319	surveillance	outdoor	camera	building	
+node	10297725233	18.5952293	73.7690985	surveillance	outdoor	camera	shop	
+node	10297725234	18.5955580	73.7711940	surveillance	outdoor	camera	entrance	
+node	10300115406	18.5966818	73.7691449	surveillance	outdoor	camera	entrance	
+node	10300115407	18.5962796	73.7694698	surveillance	outdoor	camera	entrance	
+node	10303698483	18.5316459	73.8299705	surveillance	traffic	camera	traffic	
+node	10310521657	18.6437628	73.7549920	surveillance	outdoor	camera	traffic	
+node	10310521658	18.6436756	73.7550118	surveillance	outdoor	camera	traffic	
+node	10310521659	18.6436967	73.7550062	surveillance	outdoor	camera	traffic	
+node	10313018546	18.6063376	73.7799207	surveillance	outdoor	camera	traffic	
+node	10313018547	18.6063352	73.7799585	surveillance	outdoor	camera	traffic	
+node	10313018548	18.6063472	73.7798816	surveillance	outdoor	camera	traffic	
+node	10313024517	18.5963645	73.7739406	surveillance	outdoor	camera	traffic	
+node	10313024518	18.5963718	73.7739232	surveillance	outdoor	camera	traffic	
+node	10315949970	18.5874225	73.7883093	surveillance	outdoor	camera	traffic	
+node	10315949971	18.5874862	73.7883335	surveillance	outdoor	camera	traffic	
+node	10315959870	18.5612235	73.8141197	surveillance	outdoor	camera	traffic	
+node	10315959871	18.5612140	73.8141264	surveillance	outdoor	camera	traffic	
+node	10316136787	18.5943895	73.7683130	surveillance	outdoor	camera	entrance	
+node	10316136788	18.5943711	73.7683133	surveillance	outdoor	camera	entrance	
+node	10536434110	18.5316399	73.8300966	surveillance	traffic	camera	traffic	
+node	10538696790	18.5606305	73.8092260	surveillance	traffic	camera	traffic	
+node	10582060144	18.6136710	73.7819113	surveillance	outdoor	camera	traffic	
+node	10582060145	18.6136850	73.7819228	surveillance	outdoor	camera	traffic	
+node	10582060146	18.6136564	73.7819057	surveillance	outdoor	camera	traffic	
+node	10582060147	18.6141029	73.7806961	surveillance	outdoor	camera	traffic	
+node	10582060148	18.6141194	73.7806941	surveillance	outdoor	camera	traffic	
+node	10582060149	18.6141410	73.7806921	surveillance	outdoor	camera	traffic	
+node	10582060150	18.6141870	73.7788098	surveillance	outdoor	camera	traffic	
+node	10582060151	18.6142418	73.7787646	surveillance	outdoor	camera	traffic	
+node	10582060152	18.6142596	73.7787679	surveillance	outdoor	camera	traffic	
+node	10582060153	18.6142274	73.7750894	surveillance	outdoor	camera	traffic	
+node	10582060154	18.6142274	73.7751015	surveillance	outdoor	camera	traffic	
+node	10582060155	18.6142274	73.7750787	surveillance	outdoor	camera	traffic	
+node	10582060156	18.6071687	73.7728622	surveillance	outdoor	camera	traffic	
+node	10582060157	18.6071746	73.7728497	surveillance	outdoor	camera	traffic	
+node	10588564956	18.6035091	73.7770763	surveillance	outdoor	camera	traffic	
+node	10588564957	18.6034870	73.7770997	surveillance	outdoor	camera	traffic	
+node	10588794412	18.5943807	73.7683136	surveillance	outdoor	camera	entrance	
+node	10588794414	18.5950174	73.7682616	surveillance	traffic	camera	entrance	
+node	10588794419	18.5950088	73.7682622	surveillance	traffic	camera	entrance	
+node	10591106944	18.6143458	73.7744918	surveillance	outdoor	camera	traffic	
+node	10591106945	18.6143343	73.7744936	surveillance	outdoor	camera	traffic	
+node	10593172879	18.6032018	73.7773494	surveillance	outdoor	camera	traffic	
+node	10593172880	18.6036429	73.7773978	surveillance	outdoor	camera	traffic	
+node	10593172881	18.6036085	73.7773800	surveillance	outdoor	camera	traffic	
+node	10593172882	18.6155692	73.7704836	surveillance	outdoor	camera	traffic	
+node	10593172883	18.6155728	73.7704952	surveillance	outdoor	camera	traffic	
+node	10593172884	18.6155655	73.7704990	surveillance	outdoor	camera	traffic	
+node	10602966320	18.5910684	73.7402353	surveillance	outdoor	camera	traffic	
+node	10602966321	18.5910893	73.7402266	surveillance	outdoor	camera	traffic	
+node	10605368760	18.5961788	73.7738390	surveillance	outdoor	camera	traffic	
+node	10605368761	18.5961974	73.7738408	surveillance	outdoor	camera	traffic	
+node	10605368762	18.5899554	73.7731405	surveillance	outdoor	camera	traffic	
+node	10605665231	18.5888331	73.7772551	surveillance	outdoor	camera	traffic	
+node	10605665232	18.5888447	73.7772505	surveillance	outdoor	camera	traffic	
+node	10605665233	18.5888637	73.7772566	surveillance	outdoor	camera	traffic	
+node	10605665234	18.5887967	73.7772413	surveillance	outdoor	camera	traffic	
+node	10605741081	18.6142129	73.7763546	surveillance	outdoor	camera	traffic	
+node	10605741082	18.6142174	73.7763488	surveillance	outdoor	camera	traffic	
+node	10607465601	18.5819454	73.7838100	surveillance	outdoor	camera	traffic	
+node	10607465602	18.5819338	73.7837902	surveillance	outdoor	camera	traffic	
+node	10609340206	18.5883451	73.7836738	surveillance	outdoor	camera	traffic	
+node	10609340207	18.5882885	73.7836784	surveillance	outdoor	camera	traffic	
+node	10609340209	18.5881713	73.7845263	surveillance	outdoor	camera	traffic	
+node	10609340210	18.5881821	73.7845297	surveillance	outdoor	camera	traffic	
+node	10617799803	18.5963932	73.7691827	surveillance	outdoor	camera	entrance	
+node	10617799804	18.5964708	73.7691808	surveillance	outdoor	camera	entrance	
+node	10647847893	18.5994519	73.7747492	surveillance	outdoor	camera	entrance	
+node	10647860506	18.5993747	73.7749920	surveillance	outdoor	camera	entrance	
+node	10647860507	18.5991629	73.7746084	surveillance	outdoor	camera	entrance	
+node	10652163785	18.6037570	73.7702357	surveillance	outdoor	camera	traffic	
+node	10652163786	18.6037539	73.7702301	surveillance	outdoor	camera	traffic	
+node	10652163787	18.6041603	73.7701461	surveillance	outdoor	camera	traffic	
+node	10652163788	18.6041565	73.7701613	surveillance	outdoor	camera	traffic	
+node	10652163789	18.6037539	73.7702325	surveillance	outdoor	camera	traffic	
+node	10656865970	18.6034528	73.7770167	surveillance	outdoor	camera	traffic	
+node	10656865971	18.6034390	73.7770286	surveillance	outdoor	camera	traffic	
+node	10671202580	18.5864927	73.7809291	surveillance	outdoor	camera	traffic	
+node	10671202581	18.5864675	73.7809172	surveillance	outdoor	camera	traffic	
+node	10671202582	18.5865016	73.7809681	surveillance	outdoor	camera	traffic	
+node	10671202583	18.5718186	73.7905148	surveillance	outdoor	camera	traffic	
+node	10671202584	18.5718476	73.7905764	surveillance	outdoor	camera	traffic	
+node	10700895442	18.5950085	73.7592444	surveillance	outdoor	camera	traffic	
+node	10700895443	18.5949933	73.7592540	surveillance	outdoor	camera	traffic	
+node	10737834684	18.6097373	73.7756299	surveillance	outdoor	camera	street	
+node	10737834685	18.6097428	73.7756277	surveillance	outdoor	camera	street	
+node	10770004503	18.5883161	73.7836829	surveillance	outdoor	camera	traffic	
+node	10895534115	18.6163517	73.7694011	surveillance	outdoor	camera	area	
+node	10948654413	18.6138062	73.7663122	surveillance	outdoor	camera	traffic	
+node	10948654414	18.6138094	73.7662901	surveillance	outdoor	camera	traffic	
+node	10948654415	18.6138167	73.7663255	surveillance	outdoor	camera	traffic	
+node	10956615376	18.5864649	73.7368053	surveillance	outdoor	camera	building	
+node	10956615377	18.5864639	73.7367913	surveillance	outdoor	camera	building	
+node	10967340900	18.5856963	73.7816473	surveillance	outdoor	camera	area	
+node	10967340901	18.5856968	73.7816379	surveillance	outdoor	camera	area	
+node	10967340902	18.5856811	73.7816157	surveillance	outdoor	camera	area	
+node	10984168174	18.5912865	73.7395740	surveillance	outdoor	camera	shop	
+node	10984168175	18.5912867	73.7395783	surveillance	outdoor	camera	shop	
+node	10988319874	18.6124335	73.7841381	surveillance	outdoor	camera	traffic	
+node	11019058719	18.6149626	73.7807104	surveillance	outdoor	camera	area	
+node	11019058720	18.6149671	73.7807296	surveillance	outdoor	camera	area	
+node	11019058721	18.6148606	73.7808449	surveillance	outdoor	camera	area	
+node	11029911523	18.6124097	73.7841239	surveillance	outdoor	camera	traffic	
+node	11047594227	18.6124128	73.7783744	surveillance	outdoor	camera		
+node	11279456450	18.5842533	73.7823131	surveillance	outdoor	camera	traffic	
+node	11279456451	18.5842525	73.7823201	surveillance	outdoor	camera	traffic	
+node	11279456452	18.5842424	73.7823225	surveillance	outdoor	camera	traffic	
+node	11295809528	18.6142306	73.7778125	surveillance	outdoor	camera	traffic	
+node	11295809529	18.6142191	73.7778118	surveillance	outdoor	camera	traffic	
+node	11295809530	18.6142056	73.7778133	surveillance	outdoor	camera	traffic	
+node	11377057046	18.5196559	73.7797992	surveillance	outdoor	camera	public	
+node	11377057053	18.5180275	73.7811521	surveillance		camera	public	
+node	11468855139	18.6070276	73.7691794	surveillance	outdoor	camera		
+node	11468855140	18.6070388	73.7691959	surveillance	outdoor	camera		
+node	11468855141	18.6070263	73.7691897	surveillance	outdoor	camera		
+node	12097367882	18.5919637	73.7573483	surveillance		camera		
+node	12097423359	18.5919612	73.7548424	surveillance		camera		
+node	12099111090	18.5912216	73.7386521	surveillance	traffic	camera	traffic	
+node	12299285909	18.5297666	73.8727876	surveillance		camera		
+node	12299285916	18.5297794	73.8726654	surveillance		camera		
+node	12299285921	18.5298004	73.8727834	surveillance		camera		
+node	12299285925	18.5297781	73.8725986	surveillance		camera		
+node	13583137998	18.5531082	73.8025024	surveillance	public	camera	building	
+node	13602977710	18.5293635	73.8714390	surveillance		camera		
+node	13955560846	18.5146649	73.8795786	surveillance		camera		
+node	14297509165	18.5830873	73.6928637	surveillance	outdoor	camera	traffic	
+node	14351960026	18.5300665	73.8785465	surveillance	outdoor	camera		
+node	14351960039	18.5271757	73.9259255	surveillance	outdoor	camera		
+node	14351960054	18.5303878	73.8794926	surveillance	outdoor	camera		
+node	14351960095	18.5269982	73.9273960	surveillance	outdoor	camera		
+node	14411694974	18.4998400	73.8665134	surveillance	private	camera	parking	
+way	627262106	18.7330068	73.6674901	surveillance				

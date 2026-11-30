@@ -1,0 +1,95 @@
+@type	@id	@lat	@lon	amenity	name	name:en	name:mr	operator	police:type
+node	280430828	18.5075612	73.9173998	police					
+node	674930856	18.5244252	73.8788557	police	Council Hall Police Station				
+node	678444711	18.5131785	73.8438921	police	Sambhaji Police Chowki		संभाजी पोलीस चौकी		
+node	1534465625	18.5141406	73.8403808	police	Deccan Gymkhana Police Chowki		डेक्कन जिमखाना पोलीस चौकी		
+node	1703723978	18.6015562	73.7993609	police	Pimple Saudagar Police Statiom				
+node	1909536882	18.5161748	73.8621906	police	Ganesh Peth Police station				
+node	2027713730	18.4896021	73.8497008	police	Laxminagar Police chowky				
+node	2146313490	18.5917477	73.7387073	police	Hinjawadi Police Chowki		हिंजवडी पोलीस चौकी		
+node	2183543117	18.5527989	73.8957965	police	Yerawada Police Station				
+node	2289023583	18.5222358	73.8478417	police	Balagandharva Police Station		बालगंधर्व पोलीस स्थानक		
+node	2289023585	18.5148758	73.8688574	police	Sant Kabir Police Station				
+node	2410718625	18.5113926	73.8487755	police	Perugate Police Chowki		पेरूगेट पोलीस चौकी		
+node	2509520919	18.4984329	73.8262153	police	Alankar Police Chowki		अलंकार पोलिस चौकी		
+node	2517303173	18.5052065	73.8446033	police	Senadatta Police Chowki		सेनादत्त पोलीस चौकी		
+node	2550695929	18.5162004	73.8478649	police	Narayan Peth Police Chowki		नारायण पेठ पोलीस चौकी		
+node	2684638055	18.7433889	73.4833228	police	Police Madat Kendra		पोलीस मदत केंद्र		
+node	2694489803	18.5571921	73.8454253	police	Khadki Police Station		खडकी पोलीस ठाणे		
+node	2868930213	18.5204757	73.8560378	police	Kasba Peth Police Chowki		कसबा पेठ पोलीस चौकी		
+node	2868930215	18.5064508	73.8245986	police	Paud Phata Police Chowki		पौड फाटा पोलीस चौकी		
+node	2935676185	18.5007921	73.8591594	police	Swargate Police Station		स्वारगेट पोलीस ठाणे		
+node	3337848240	18.5203179	73.8696893	police	Samarth Police Station		समर्थ पोलीस ठाणे		
+node	3337848241	18.5200094	73.8500242	police	Shaniwar Peth Police Chowki		शनिवार पेठ पोलीस चौकी		
+node	3386030401	18.5145218	73.8333062	police	Prabhat Police Chowki		प्रभात पोलीस चौकी		
+node	3498347007	18.6621064	73.7741770	police	Pradhikaran Police Chowki		प्राधिकरण पोलीस चौकी		
+node	4405664297	18.4637816	73.8154722	police		Singhgarh Police Chauki			
+node	4547351989	18.5449382	73.8448569	police		Crime branch			
+node	5149385033	18.7594575	73.8633136	police	Chakan Police Station				
+node	5151038075	18.2775545	74.1630866	police	Jejuri Police Station				
+node	5151038902	18.2783020	74.1635497	police	Jejuri Police Line				
+node	5151320244	18.4630835	74.5809817	police	Daund Railway Police Station				
+node	5253713305	18.5010017	73.8402670	police	Dattawadi Police Chowki				
+node	5302827826	18.4659808	73.8904599	police	Kondhwa Police Station	Kondhwa Police Station			
+node	6116290226	18.5339866	73.8789046	police	Mangaldas Police Chowki		मंगलदास पोलीस चौकी		
+node	6975549707	18.7624644	73.5590423	police	Kamshet Police Station				
+node	7011007177	18.6478898	73.8425166	police					
+node	7083553571	18.6398730	73.7950186	police	PCMC Police Station				
+node	7632134931	18.8499104	73.8867176	police	Khed Police Station			Police	
+node	9816866773	18.3331184	74.3706366	police	"Rural Police Station, Supe"			Vadgaon Nimbalkar	
+node	9952192183	18.3463353	74.0298813	police	Saswad police station	Saswad police station	सासवड पोलिस स्थानक		
+node	10054125792	18.5393504	73.8997958	police	Koregaon Police Chowki				
+node	10172966014	18.5406550	73.8224604	police	"Centre for Police Research - CPR,"				
+node	10219138027	18.5225916	73.7796133	police	Bavdhan Police Chowki				
+node	10219198246	18.5818249	73.9868542	police	police station Wagoli;Wagoli police station				
+node	10219198247	18.6205290	74.0237993	police	lonikand Police station				
+node	10219198248	18.5726730	73.9782357	police	Unit 6 Police Station				
+node	10219230643	18.5812170	73.9865263	police	wagoli police station				
+node	10219230644	18.5713171	73.9790844	police	Police Station				
+node	10219230645	18.5570956	73.9280864	police	Chandan nagar police				
+node	10290761614	19.2702595	73.9816636	police	Otur Police Station			Pune Gramin	
+node	10302381890	18.6073370	73.7653112	police	Wakad Police Station	Wakad Police Station	वाकड पोलिस स्टेशन		
+node	10304957656	18.6293245	73.7799961	police	Chinchwad Police Station	Chinchwad Police Station	चिंचवड पोलिस ठाणे		
+node	10610500277	18.5646718	73.8775269	police	Vishrantwadi Police Station				
+node	10657354394	18.6418999	73.7554515	police	Police Station Ravet				
+node	10725513809	18.5920496	73.7575600	police	Wakad Police Chowky		वाकड पोलीस चौकी		
+node	10807210956	18.5785932	73.8156391	police	Sangvi Police Station				
+node	11268303847	18.6967146	73.6584954	police					
+node	11330878781	18.4689831	73.8327946	police	Vadgaon Budruk Police Chowki				
+node	11513329556	18.2273888	74.8162787	police	Highway Police				
+node	11545961639	18.7539017	73.4045560	police					
+node	11786140865	18.5066290	73.8024748	police	Kothrud Police Station				
+node	13616220311	18.5299820	73.8500128	police	ShivajiNagar Police Station				
+node	13629443264	18.5545552	73.9056355	police	Ramwadi Police Station				
+node	13634357622	18.7871321	73.7758382	police	Mahalunge Police Station				
+node	13638581251	18.6018193	73.7990918	police	Police Station Pimple Saudagar				
+node	13639040197	18.7459999	73.7883330	police	Marungi Police Station				
+node	13640129386	18.7141622	73.6771428	police	Police Station Talegaon Dabhade				
+node	13640134582	18.6863063	73.7211878	police	Police Station				
+node	13716623601	18.7475560	73.4071836	police	Lonavala police station				
+node	13851770436	18.4574226	73.8436593	police					
+node	13955649584	18.5357577	73.8953015	police	Koregaon Park Police Station				
+node	14017739061	18.5201400	73.9311700	police	Magarpatta City Police Station				
+node	14160120803	18.5718086	73.8373723	police					
+node	14251187503	18.2969429	73.6412288	police	Velhe Police station				
+way	192206270	18.4894643	73.8496520	police	Sahakarnagar Police Station				
+way	218691368	18.5436346	73.8228324	police	Chavan Nagar - Pune Rural Police Headquarters		पुणे ग्रामीण पोलीस मुख्यालय		
+way	264444880	18.5164428	73.8558419	police	Faraskhana Police Station		फरासखाना पोलीस ठाणे		
+way	265902954	18.6507414	73.7670685	police	Akurdi Police Chowky				
+way	360474279	18.4929157	73.8481732	police	Dattawadi Police Station				
+way	365655187	18.4730707	73.8138595	police	Sinhagad Road Police Station				
+way	641670813	18.5461302	73.8257533	police	Chaturshringi Police Station		चतुशृंगी पोलीस ठाणे		
+way	652054928	18.5686585	73.7748966	police	Baner Police Station	Baner Police Station	बाणेर पोलीस स्टेशन		
+way	706927370	18.5194625	73.8625641	police	Somwar Peth Police Station सोमवार पेठ पोलिस स्टेशन				
+way	907030435	18.6953473	74.1376597	police	Shikrapur-Talegoan Dhamdhere Police Staion				
+way	1028611648	18.5113127	73.7774880	police	Bavdhan Police Station		बावधन पोलीस ठाणे		
+way	1032594150	18.5382156	73.7981062	police	Pashan Police station				
+way	1041721250	18.4647480	73.8895195	police	Kondhwa traffic police chowky			Pune Traffic Police	
+way	1098988707	18.5861167	73.7356936	police	Hinjawadi police station		हिंजवडी पोलीस स्थानक	Maharashtra Police	
+way	1161996883	18.8541242	73.8813378	police	Khed Police Station				
+way	1222440025	18.5865997	73.7369373	police					
+way	1242493623	18.7538781	73.4045597	police					
+way	1356854735	18.5230529	73.6157401	police		Paud Police Station	पौड पोलिस ठाणे		
+way	1430470190	18.5490279	73.9474895	police	Kharadi Police Station			Police	
+way	1466751926	18.4933317	73.8711087	police	Maharshi Nagar Police Chowki				
+way	1550975455	18.4956471	73.8421940	police	Parvati0 police station				

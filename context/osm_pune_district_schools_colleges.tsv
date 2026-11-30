@@ -1,0 +1,725 @@
+@type	@id	@lat	@lon	amenity	name	name:en	name:mr	operator	operator:type	addr:city
+node	761948537	18.5330810	73.8377434	school	Symbiosis Nursery School					
+node	772572006	18.5268345	73.8719155	college	BJ Medical College					
+node	1011184893	18.5463629	73.7838017	school	Lokseva CBSE School					
+node	1065031999	18.6730544	73.7459281	school	Kendriya Vidyalaya No. 2 Dehu Road					
+node	1065032000	18.6770184	73.7341050	school	Mahatma Gandhi Marathi Vidyalaya					
+node	1065032009	18.6571621	73.7663392	school	Kirti Vidyalaya High School					
+node	1109210916	18.5114263	73.7949421	school	New India School	New India School	न्यू इंडिया स्कूल			Pune
+node	1214698509	18.5006560	73.8818980	school	Hutchings High School					Pune
+node	1223063934	18.4869487	73.8816048	school	Kendriya Vidyalaya					Pune
+node	1229054871	18.5982042	73.7804493	school	Wisdom World School					
+node	1232185660	18.5092631	73.8839949	school	Saint Mary's High School					
+node	1280212980	18.6750066	73.8919095	college	MIT School Of Design					
+node	1309316769	18.4729716	73.8149253	kindergarten	Sanskar					
+node	1342959362	18.6278783	73.8369404	kindergarten	Manas Microsystems Pvt. Ltd.					
+node	1716496732	18.6247358	73.7865421	school	Podar International School					
+node	1840883779	18.4701962	73.8559466	kindergarten	Samaj Mandir					
+node	1840883781	18.4705862	73.8558528	kindergarten	Samaj Mandir					
+node	1884439681	18.5319801	73.8446658	school	College of Agriculture					
+node	1998624604	18.4581575	73.9150286	school	The Bishop's Co-Education School			The Bishop's Education Society		
+node	2006307223	18.4772712	73.9021993	school	RIMS International School and Junior College					Pune
+node	2024238523	18.8327833	74.0587834	school	Vigyan Ashram					
+node	2027727165	18.4897700	73.8433439	school	Forever Music Pvt. Ltd / Forever Arts Academy					
+node	2131145540	18.1529557	74.5784450	school						
+node	2308947788	18.4566136	73.8563024	college	Bharati Vidhyapeeth College Of Engineering	bharati  vidhyapeeth ground				
+node	2560750946	18.5412214	73.7274563	college	Symbiosis Institute Of Technology					
+node	2973043892	18.2485503	73.8708306	school	Jilha Parishad Prathamik Shala		जिल्हा परिषद प्राथमिक शाळा			
+node	3376012873	18.5158542	73.8308867	school	Symbiosis Open School					
+node	3523422825	18.5732600	73.7752351	school	Bharti Vidyapeeth English Medium School					
+node	3600490397	18.4468305	73.8264445	school	Red Rose Nursery					
+node	3681735096	18.5194727	73.8605502	school	Ratanben Chunilal Mehta (RCM) Gujarati High School					
+node	3730738218	18.4464800	73.8207326	college	Asian College					
+node	3991591624	18.5045070	73.8763368	college	V.M. Gany Sports Complex & Pavilion			M.C.E Society		
+node	3991591625	18.5050361	73.8749850	school	Anglo Urdu Boys High School					
+node	4165722691	18.5708723	73.8356695	school						
+node	4452524320	18.5036978	73.8255276	school	Abhinava Vidyalaya					
+node	4452529697	18.5035861	73.8241285	school	Government Aided School					
+node	4520210890	18.5102200	73.8349550	school		Class CCNA				
+node	4524259589	18.5525375	73.8258551	school	Lalit Kala Kendra	Centre for Performing arts Pune Univ				
+node	4546778694	18.5519658	73.8431558	school		Range hills secondary school		government		
+node	4611287873	18.4825852	73.8151877	school	Tree House					
+node	4614226665	18.4242379	73.7587028	university	Defence Institute of Advanced Technology DIAT					
+node	4621664291	18.4220124	73.7598356	college	MLIT					
+node	4634643989	18.4278199	73.7679471	school	KV DIAT					
+node	4674947989	18.4243102	73.7652369	school		Tiny Tots play school				
+node	4735665048	18.4572866	73.8552849	college	Bharati Vidyapeeth Dental College					
+node	5005629800	18.5702104	73.8264975	school	National School					Pune
+node	5149177726	18.7534510	73.4050271	school	Vps Highschool					
+node	5149238422	18.7479300	73.3954050	school	St.Mary's Convent Shanti Sadan					
+node	5149280242	18.7514593	73.3956349	school	Ryewood International School					
+node	5149333480	18.8262327	74.3694785	school	New English School					Shirur
+node	5150938397	18.8245268	74.3524327	school	Podar International School Shirur					
+node	5151087171	18.1200229	75.0298679	college	ITI COLLEGE INDAPUR					Indapur
+node	5257379221	18.5337068	73.8386677	school		RIMYI Iyengar Yoga Institute				
+node	5302829321	18.4224810	73.9068579	college		Trinity (group) College of Engineering				
+node	5556051146	18.4852377	73.8961109	school		Shriyog				
+node	5556051729	18.7604260	73.4162274	school						
+node	5730289522	18.4887544	73.7925018	school		RMD Sinhgad College				
+node	5823516365	18.6520344	73.7722278	school	City Pride School		सिटी प्राईड स्कूल			
+node	5837324092	18.5837559	73.7363713	college	"Hope Foundation's International Institute of Information Technolohy, Pune"	I2IT Hope Foundation's Engineering College				Pune
+node	5867172146	18.8549159	73.8819858	school	Mahatma Gandhi Vidhyalay PlayGround			Goverment		Rajgurunagar
+node	5977917868	18.2797450	74.1578632	school	vidya pratsihthan					
+node	6113753544	18.5726957	73.7744004	school	Shri Mhatoba Tukaram Balwadkar Vidyalay		श्री म्हातोबा तुकाराम बालवडकर विद्यालय			
+node	6457239788	18.4953054	73.8040865	school		Grammangal				
+node	6457253485	18.5187166	73.8063060	school		Jidnyasa				
+node	6464924685	18.5957995	73.8018922	school		GK Gurukul				
+node	6466034886	18.5413577	73.7931307	school		Swadhaa Waldrof Learning Centre				
+node	6513198031	18.6056715	73.7691846	kindergarten	Sesame Street Preschool					
+node	6904343509	18.5709366	73.7947319	school		Pearl Drops English Medium School				
+node	6987221295	18.7472907	73.8776490	kindergarten						
+node	7004081223	18.7463025	73.8610173	kindergarten						
+node	7004081228	18.7436737	73.8598331	school						
+node	7930289885	18.4582883	73.8295105	school		"Orchids The International School, Ambegaon"		Orchids International School		
+node	7930366385	18.4524549	73.9117788	school		"Orchids The International School, Undri"		Orchids International School		
+node	7930607885	18.6506951	73.7698338	school		Orchids The International School Nigdi		Orchids International School		
+node	7930693985	18.6244101	73.7583735	school		Orchids The International School Tathawade		Orchids International School		
+node	8463693360	18.6670022	73.7882405	school	St Ann's School					
+node	8585616660	18.6216094	73.7134284	school	Crimson Anisha Global School					
+node	8792379702	18.6879806	73.8343544	school	"Narayana e-Techno School Moshi, Pune"					
+node	8904195379	18.5841133	73.7818519	school	Laxmibai Nandagude School					Pune
+node	9480088186	18.5202898	73.7731303	university	Suryadatta college of Management					Pune
+node	9480158150	18.5196451	73.7732350	university	The Suryadatta Education Foundation					Pune
+node	9801305163	18.5399986	73.7837610	school	Venutai Yashwant Rao Chavan Primary School					
+node	9801977497	18.5525484	73.7710341	college	Asian School of Cyber Laws					
+node	9837794853	18.5413596	73.6873987	school	Zilla Parishad Primary School Mulkhed					
+node	9937216414	18.5926119	73.7655859	kindergarten	The Learning Nest					
+node	9952170381	18.2790148	74.1577953	school	Vidya mandir	Vidya mandir	विद्यामंदिर		public	
+node	9965869775	18.5359982	73.8192931	school	St. Edmund Campion Preschool			Jesuits	religious	
+node	10116588177	18.5386351	73.7287845	college	Symbiosis Medical College for Women					
+node	10116588178	18.5399526	73.7290649	college	Symbiosis School of Culinary Arts					
+node	10146679042	18.6020137	73.7475098	school	Challenger Public School					
+node	10150949587	18.4883339	73.7916070	school	Singhgad Spring Dale School			Singhgad Institute	private	Pune
+node	10168330275	18.5075067	73.7708180	university	Centre for Developemtn Studies and Activities					
+node	10172584882	18.5557821	73.8815832	school	Agrasen High School					
+node	10172966009	18.5419931	73.8304653	school						
+node	10172966010	18.5377942	73.8335456	university						
+node	10172983018	18.3539808	74.0335323	college	Shivaji English Medium School					
+node	10172993843	18.5517146	73.8258085	university	Department of Politics and Public Administration					
+node	10172993857	18.5469747	73.8289406	university	Department of Law					
+node	10172993858	18.5477342	73.8283583	university	University Press					
+node	10173007826	18.5659580	73.9075523	college	SYMBOSIS INTERNATIONAL SCHOOL					Pune
+node	10173007828	18.5327671	73.8797950	college	NOWROSJEE WADIA COLLEGE					Pune
+node	10173007831	18.5129851	73.8204854	college	Poona College of Pharmacy					Pune
+node	10173007832	18.5755009	73.9079991	college	Symbiosis Law School					
+node	10216458075	18.5233898	73.7808641	kindergarten	Sanskriti Kids			Sanskriti Group of Schools	private	Pune
+node	10219140972	18.5755889	73.9938661	school	Public School					
+node	10220810751	18.6028041	73.7711547	kindergarten	Mindseed	Mindseed	माईंडसीड			
+node	10220810752	18.6028597	73.7708270	kindergarten	Colours	Colours	कलर्स			
+node	10235306345	18.6146536	73.7791565	school	Thergaav High School		थेरगाव मध्यामिक विद्यालय		government	
+node	10251013550	18.5023768	73.7700102	university						
+node	10266930674	18.6491019	73.8284261	school	Pratapgad			Society of Saint Pius X	community	
+node	10285018349	18.5801801	73.7852996	kindergarten	Tic Tac Toe					
+node	10294681910	19.2443684	74.0140142	college	Sharadchandra Pawar College of Pharmacy					Dumbarwadi
+node	10303754867	18.5983079	73.7638819	kindergarten	Aptech Montana	Aptech Montana			private	
+node	10303754868	18.5983092	73.7639204	school	Robotics paathshala	Robotics paathshala	रोबॉटिक्स पाठशाळा		private	
+node	10542730621	18.4670403	73.8908691	school	Tree House School					
+node	10560813631	18.4621623	73.8931703	school	Mansukhbhai Kothari National School					
+node	10564072337	18.4687112	73.8898538	school	Olive National School					
+node	10564938412	18.5535641	73.9449579	school	Nirmala Convent School					
+node	10567804468	18.4645726	73.8901950	school	Oakridge School					
+node	10573116536	18.5942907	73.7413166	school	"EuraKids Preschool in hinjewadi ,pune"					
+node	10573197323	18.6043176	73.7489715	school	Shanti juniors Preschool					
+node	10573200434	18.6098115	73.7500571	school	indira school pre primary					
+node	10573202801	18.6080076	73.7595829	school	Hems International school					
+node	10574610467	18.6030233	73.7491912	school	induschamps school CBSE					
+node	10574624797	18.6019015	73.7547927	school	SNBP international school wakad		एसएनबीपी शाळा वाकड			
+node	10574633157	18.5064329	73.8028899	school	Annasaheb Patil School					
+node	10574645036	18.5065954	73.8030994	school	Sahyadri Internationsal School					
+node	10574649086	18.5065799	73.7987350	school	Vasundhara Secondary School					
+node	10574649559	18.6046114	73.7584802	school	Snskruti international school Wakad		संस्कृती शाळा वाकड			
+node	10574652151	18.6067776	73.7614513	school	Mindseed preschool & daycare					
+node	10574657133	18.6042226	73.7640471	school	Kiddonia preschool wakad					
+node	10574663122	18.4985278	73.8094384	school	Athrava Ved School					
+node	10574673482	18.6067888	73.7617460	school	EuroKids Pre-School Choudhary Park					
+node	10574685104	18.5964865	73.7635408	kindergarten	Colours preschool	Colours preschool	कलर्स बालवाडी		private	
+node	10574691265	18.5937206	73.7614332	kindergarten	Podar jumbo kids	Podar jumbo kids	पोदार जंबो कीड्स		private	
+node	10574691480	18.5963003	73.7632241	kindergarten	The Learning Curve	The Learning Curve	लार्निंग कर्व्ह		private	
+node	10574692637	18.5973477	73.7639791	school	Early nest best preschool in wakad					
+node	10574693848	18.4997772	73.8097802	kindergarten	Brain Train Preschool					
+node	10574702328	18.5966516	73.7640309	kindergarten	Vivero International	Vivero International	विवेरो इंटरनॅशनल		private	
+node	10588583293	18.5967851	73.7741265	kindergarten	Stages Pre school	Stages Pre school	स्टेजेस बालवाडी			
+node	10596055593	18.5059952	73.8623128	school	Noble English School					
+node	10603771668	18.4818296	74.0298963	school	Abhinav School					
+node	10679656822	18.6002263	73.7635838	kindergarten	Foundree preschool and daycare	Foundree preschool and daycare	फाऊंडरी बालवाडी व पाळणाघर		private	
+node	10683612075	18.4713173	73.8669025	school	VidyaNiketan English Medium School					Bibwewadi
+node	10686667668	18.5691131	73.8335150	school	Late Anantrao Pawar memorial school	Late Anantrao Pawar memorial school	स्व. अनंतराव पवार स्मारक शाळा	"PMC, thermax foundation and Akanksha foundation"	government_local;ngo	
+node	10692744930	18.5915288	73.9267201	school	vaishnavi pre primary					
+node	10692758953	18.5736399	73.8843897	school	Royce international School					
+node	10692763680	18.4873064	73.8196892	school	Kidzee karve nagar					
+node	10692766417	18.5777685	73.8959348	school	st. ANTHONY SCHOOL					
+node	10692767075	18.5813808	73.8963823	school	RIMS international school					
+node	10692769362	18.5733551	73.9167695	school	air force school viman nagar					
+node	10692770226	18.5928737	73.9219416	school	masoom play school					
+node	10692770473	18.5709819	73.9021006	school	"Mahatma Gandhi school ,pune"					
+node	10692770474	18.5756121	73.9079897	college	Symbiosis School for Liberal Arts					
+node	10692770475	18.5754006	73.9087895	college	Symbiosis Summer School					
+node	10692782228	18.5899936	73.9269425	school	school					
+node	10692792823	18.4897544	73.8202498	school	dnyanda nutan balvikas					
+node	10692810140	18.4848591	73.8212115	school	bharatratna dr.APJ abdul kalam e-learning school					
+node	10692810141	18.4889072	73.8207628	school	blue bird nursey school					
+node	10692820321	18.4897341	73.8203595	school	tree house play group					
+node	10699077523	18.5208688	73.8327706	university	Gokhale Institute of Politics & Economics					Pune
+node	10701778768	18.4902870	73.7946790	kindergarten	Le papillon	Le papillon	ल पॅपिलॉन		private	
+node	10720362579	18.6085799	73.7199551	college	Allard College of Pharmacy.					
+node	10720387284	18.6095180	73.7195665	college	Allard College of Engineering and Management.					
+node	10724748486	18.5157190	73.8348415	school	SHARF					
+node	10724823959	18.5142410	73.8347069	school	Naad insitute					
+node	10724823960	18.5155519	73.8334982	school	little miracles					
+node	10724871527	18.5153736	73.8358628	school	leapbridge early childhood					
+node	10724871528	18.5156144	73.8311660	school	symbiosis sports center and primary and secondary school					
+node	10724889771	18.5179414	73.8424496	school	vidya mahamandal					
+node	10724927032	18.5186751	73.8304092	school	kedar bhagwat music academy					
+node	10724927253	18.5192589	73.8453597	school	Aandra association primary school					
+node	10724934783	18.5174108	73.8302381	school	maharastra vidya mandal					
+node	10724940584	18.5221251	73.8331905	school	MP international school and junior college					
+node	10724941696	18.5180488	73.8419446	school	ayan businness school					
+node	10724942627	18.5597760	73.8098708	school	indira kids					
+node	10724942844	18.5158727	73.8415697	school	fairyland children's center					
+node	10724949171	18.5184345	73.8403523	school	prasanna autism centre					
+node	10724949840	18.5158493	73.8310991	school	SSCD{symbiosis schools central dictorate}					
+node	10724950765	18.5178349	73.8449626	school	bhisma school of indic studies					
+node	10724950766	18.5138313	73.8405257	school	MES Sou vimlabai garware high school					
+node	10724952066	18.5223094	73.8331969	school	chandrakant Darode school		चंद्रकांत दरोडे शाळा			
+node	10724952253	18.5143420	73.8387649	school	rajal enterprices					
+node	10724952845	18.5547281	73.8163909	school	Khanderao Junawane Government School					
+node	10724957170	18.5553388	73.8104024	school	KLAY preschool and Daycare					
+node	10724964228	18.5143340	73.8369915	school	swatarang sangeet vidyalaya					
+node	10724970333	18.5146756	73.8345480	school	school of culture and language					
+node	10724970491	18.5644293	73.8129463	school	City international school Aundh					
+node	10724973517	18.5164573	73.8313088	school	E-learning school pmc					
+node	10724984551	18.5589754	73.8032954	school	kiddis nook					
+node	10724985104	18.5612300	73.8044716	school	spark nursery school					
+node	10724990195	18.5621889	73.8110242	school	Indira Gandhi school no 87B					
+node	10724992745	18.5606137	73.8053423	school	Mindseed Preschool and Daycare	Mindseed Preschool and Daycare	माईंडसीड बालवाडी व पाळणाघर			Pune
+node	10724993217	18.5598009	73.8013265	school	T.I.M.E kids aundh					
+node	10724999994	18.5576567	73.8028902	school	indus early learning centre aundh					
+node	10725000985	18.5578687	73.8041721	school	Vivero international pre school and childcare					
+node	10725002408	18.5607294	73.8051165	school	Kidzee	Kidzee	किडझी	Zee Learn Ltd.	private	Pune
+node	10725021533	18.5614802	73.8015411	school	little millenium preschool aundh					
+node	10725063186	18.6677104	73.8901407	school	shri pandurang appagi kale primary school					
+node	10725094589	18.6703718	73.8911504	school	oxford international school					
+node	10725098462	18.6692791	73.8895244	school	nagar parishad school no.3					
+node	10725103495	18.6712381	73.8913496	school	genix educational academy					
+node	10725134909	18.6726659	73.8895199	school	sant dnyaneshvar vidyalaya					
+node	10725135046	18.6752249	73.8900842	school	Sant patilbaba dyandan varakari shikshan sansta					
+node	10725160423	18.6704960	73.8876534	school	jayashree english medium school					
+node	10742654053	18.5968210	73.7645097	kindergarten	Shanti juniors	Shanti juniors	शांती ज्युनियर्स			
+node	10742654056	18.5962855	73.7640688	kindergarten	Snehalay	Snehalay	स्नेहालय			
+node	10765391648	18.4428063	73.7859013	school	Craze English Medium School					Pune
+node	10786090472	18.6191845	73.5213688	school	Z.P. School					
+node	10799641105	18.5447223	73.7807255	kindergarten		Little Kingdom Nursery School				
+node	10799668406	18.5447095	73.7818502	kindergarten		Jump thru Joy				
+node	10807028855	18.6315671	73.8482182	school	Shri Bhairavnath Secondary and Higher Secondary School					
+node	10807037929	18.6311902	73.8480258	college	Shri Bhairavnath Junior College					
+node	10807210899	18.5847280	73.7375623	college	I2IT Academic Building					Pune
+node	10807286708	18.6259149	73.8628498	school	SPG International School					Pimpri Chinchwad
+node	10871066099	18.5940955	73.7906642	kindergarten	Jumpstart	Jumpstart	जंपस्टार्ट			
+node	10914119006	18.6045841	73.5987448	school	Namdeo Mohol School					
+node	10925224505	18.6790597	73.9814555	school		Dhammananda Vipassana Centre				
+node	11058099797	18.5932132	73.7746687	kindergarten						
+node	11192329904	19.2437880	73.9574084	school	Netwad Primary School					
+node	11245293873	18.5680949	73.7774647	kindergarten	Colours	Colours				
+node	11245306879	18.5089200	73.6908160	school	Pirangut English Medium School					
+node	11256919867	18.7558300	73.8525412	school						
+node	11256919911	18.7663650	73.8154164	school	Dawarka School					
+node	11268778531	18.3574541	74.6263719	school	Sarasvati Vidyalaya Ravangaon					
+node	11375788736	18.5528472	73.8221594	university	Department of Computer Science					
+node	11375788747	18.5539915	73.8225086	university	Department of Media & Communication Studies					
+node	11375788749	18.5556206	73.8237104	university	International Students Cells					
+node	11375788758	18.5520754	73.8241664	university	Department of Chemistry					
+node	11375788759	18.5487768	73.8243987	university	Botany Department					
+node	11375788760	18.5493682	73.8237828	university	Zoology Department					
+node	11375788762	18.5517394	73.8238008	university	C-DAC					
+node	11375788763	18.5512829	73.8236788	university	Department of Physics					
+node	11375788764	18.5480718	73.8277203	university	Department of Commerce					
+node	11375788765	18.5483994	73.8275902	university	Department of Geology					
+node	11375788766	18.5490289	73.8274108	university	Department of Mathematics					
+node	11375788767	18.5485908	73.8292683	university	"Department of Scientific computing, modeling and simulations"					
+node	11375788768	18.5484079	73.8289722	university	IT cell					
+node	11375798469	18.5480567	73.8273208	university	Department of Geography			Pune University	government	"Ganeshkhind, Pune, Maharashtra"
+node	11375798470	18.5504583	73.8269321	university	"English, hindi, marathi Department"					
+node	11375798471	18.5462183	73.8297842	university	Microbiology Department					
+node	11375798472	18.5471660	73.8299225	university	Pune University MBA(PUMBA)					
+node	11375798473	18.5569168	73.8277317	university	Department of Technology					
+node	11375798474	18.5567516	73.8283360	university	Guest house					
+node	11375798475	18.5571490	73.8273561	university	Department of physical education					
+node	11375798476	18.5573503	73.8274106	university	Department of education					
+node	11375798477	18.5566673	73.8273989	university	department of psychology					
+node	11375798499	18.5569548	73.8263103	university	"School of Open Learning, SPPU"					
+node	11375798502	18.5585252	73.8256101	university	Department of Sports					
+node	11375798503	18.5594399	73.8256101	university	Inter University Centre for Astronomy and Astrophysics					Pune
+node	11375798504	18.5516812	73.8226376	university	Department of Electronic sciences					
+node	11375798505	18.5568199	73.8263028	university	Interdisciplinary School of science					
+node	11411783987	18.6449504	73.7601638	college	"Dr. D Y Patil College Of Pharmacy, Akurdi"					
+node	11411783988	18.6450117	73.7582226	college	"DY Patil College of Engineering,Akurdi"					
+node	11411784023	18.6445700	73.7587337	college	Dr. D. Y. Patil ACS Junior College					
+node	11411784068	18.6443535	73.7592859	college	"D.Y Patil Polytechnic, Akurdi, Pune"					
+node	11411784469	18.6458827	73.7601197	college	D. Y. Patil International University					
+node	11411784470	18.6467457	73.7603698	college	D. Y. PATIL INSTITUTE OF MASTER OF COMPUTER APPLICATIONS					
+node	11411784471	18.6477042	73.7604499	college	Dr D Y Patil College of Agricultural Business Management					
+node	11411784472	18.6473127	73.7603601	college	Dr. D. Y. Patil College of Architecture					
+node	11411784473	18.6443185	73.7600302	college	DYPCOE WORKSHOP					
+node	11422209903	18.4549968	73.8540900	college	"Sarhad College of Arts, Commerce and Science"					
+node	11507953891	18.6031043	73.7708442	school	Infant Jesus School			Ministry of School Education	government	
+node	11508114799	18.6469052	73.7551577	school				Ministry of School Education	government	
+node	11508379407	18.5792359	73.8309057	school	Hutatma Bhagatsing VidyaMandir			Pimpri Chinchwad Muncipal Corporation	government	Pune
+node	11533271708	18.7259541	73.6819035	school	Adarsh Vidya Mandir					Talegaon Dabhade
+node	11687981989	18.5325473	73.9501083	school	Old Orbis School					
+node	11703326044	18.5377210	73.7946627	school	Sahyadri international school and junior college					
+node	11736157589	19.1007464	73.9698801	college	Krushi Vindyan Kendra					Narayangaon
+node	12005356770	18.5069092	73.8571889	college	"S.B.B alias Appasaheb Jedhe Arts, Commerce & Science College"		"एस.बी.बी एलियास अप्पासाहेब जेधे आर्ट्स, कॉमर्स & सायन्स कॉलेज"			
+node	12049076645	18.6253160	73.8115033	school	Hindustan Antibiotics School					pimpri
+node	12085061433	18.5765948	73.7088998	school						
+node	12176164667	18.5173559	73.8531214	school						Pune
+node	12176173301	18.4655072	73.9237197	school	Delhi Public School					
+node	12216287902	18.5025631	73.7954838	college	Ekalavya Shikshan Sanstha					
+node	12222011052	18.5367557	73.7316055	college	SIMC					
+node	12222011062	18.5377294	73.7318071	college	SIBM					
+node	12317640136	18.7346465	73.6767914	college	MIMER Medical College					
+node	12317655160	18.7350034	73.6739725	college	Talegaon medical					
+node	12387348953	18.5081643	73.8743408	college	Government Urdu Teachers College (For Women)					
+node	12533862708	18.5463534	73.9011169	school	Lexicon International school Kalyani Nagar					Pune
+node	12823574693	18.6011942	73.7818015	kindergarten	Euro Kids	Euro Kids				Pimpri Chinchwad
+node	12976993801	18.5264219	73.8402377	college	"Biotechnology Department, Fergusson College"					
+node	12999468928	18.6074632	73.7694153	kindergarten						
+node	13070125201	18.7592035	73.7565717	college	Siddhant College Of Engineering					
+node	13134364701	18.4603162	73.8835996	university	Vishwakarma University					
+node	13154798745	18.6985262	73.8858303	school	MIT Gurukul			MIT	private_for_profit	Alandi
+node	13189105124	18.4542839	73.9233562	school	Dhruv Global School					
+node	13296572429	18.6327229	73.7762807	school	Rasiklal M. Dhariwal International School Ground					
+node	13371324936	18.7628488	73.5572059	kindergarten	Minimore Pre School					
+node	13380408108	18.6511964	73.8447243	school						
+node	13380437570	18.6320750	73.8407300	school	Swami Samarth					pune
+node	13380633652	18.5963998	73.9248726	school	ma na pa school					Pune
+node	13380637311	18.6021769	73.9286096	school	sant tukaram school graund					Pune
+node	13380912425	18.4917392	74.0259779	college	MIT institude					Pune
+node	13380912514	18.5976204	73.9241955	college	sant tukaram collage					Pune
+node	13381092356	18.7274319	73.6802127	school	sawamivivekanand school					
+node	13390674189	18.5184408	73.8513900	school	ahilyadevi high school					Pune
+node	13394413446	18.5305100	73.8579376	college	COEP	College Of Engineering Pune				
+node	13523471810	18.5557784	73.9614877	college	Ulhaas Ground			Dhole Patil Society	private	Pune
+node	13585374302	18.4568080	73.8832268	college	Vishwakarma Institute of Technology & Vishwakrma University Main Gate					
+node	13585374401	18.4609119	73.8837919	college	VIT College Back Gate					
+node	13592745101	18.4603208	73.8829304	college	Vishwakarma College of Arts Commerce and Science					
+node	13619832076	18.6474551	73.7587118	university	DY Patil Sports Ground		डी वाय स्पोर्ट्स मैदान			
+node	13619879541	18.6477620	73.7756971	college	Prof Ramkrishna More College					
+node	13621733707	18.7946382	73.7656140	school	Bhamchadra Madhyamik Vidyalay				private	
+node	13627095124	18.5916309	73.9184664	school	School Ground					
+node	13629118576	18.5858488	74.0006319	college	Jspm Ground					
+node	13629181690	18.5475884	73.8759001	college	Deccan College Ground					
+node	13629182096	18.5038989	73.9536684	college	Annasaheb Magar College					
+node	13629198407	18.5475884	73.8759001	college	Deceen College Ground					
+node	13629200603	18.5038924	73.9537568	college	AM College					
+node	13629200613	18.5076949	73.9575632	school	Euro School Ground				private	
+node	13629201421	18.5279867	73.8532932	college	Engineering College Ground					
+node	13629424776	18.7346874	73.6845710	school	Rambhau Parulekar Vidyaniketan					
+node	13629472707	18.7259720	73.6819137	school	"Adarsh Vidyamandir, Talegaon Dabhade"					
+node	13629515214	18.7348864	73.6769268	college	Mimer College					
+node	13638581260	18.6140132	73.7839822	school	MM School				private	
+node	13638581262	18.6154393	73.7849019	college	MM Polytechnic College					
+node	13638863513	18.7946314	73.7658314	school	Bhamchandra School Playground					
+node	13638885115	18.7942619	73.7659660	school	Bhamchandra English Medium School					
+node	13638885116	18.7940646	73.7665669	school	Bham Chandra Uchch Madhyamik Vidyalay					
+node	13640019463	18.6484827	73.7756577	school	Shree Mhalsakant Vidhyalaya					
+node	13640028199	18.5329912	73.8797026	college	N WADIA Science Building					
+node	13640028200	18.5329912	73.8797026	college	Tata Assembly Hall					
+node	13640037168	18.5327055	73.8797169	college	N Wadia Arts Building					
+node	13640160793	18.7298220	73.6761506	school	Hutching School Talegaon					
+node	13644823995	18.6348426	73.7747957	school	Gurumaya School					
+node	13649952150	18.5284958	73.8532395	college	Coep ground					
+node	13650015705	18.5303369	73.8567993	college	Coep College					
+node	13686924098	18.5202014	73.8174409	college	Vyas Building			MIT WPU	private	Pune
+node	13783935801	18.5705670	73.9076312	school	Symbiosis International School					
+node	13875722187	18.5267095	73.8401112	college	EVS Department					
+node	13974254801	18.5498732	73.8711884	school	Army Public School Khadki					
+node	13983802454	18.5846248	73.7382667	college	VikramShila Ground				university	
+node	14078156572	18.5372335	73.7315437	college	SIDTM					Pune
+node	14093818527	18.6197285	73.7491430	college	IIF				private	
+node	14103088914	18.7532631	73.5862944	college	Army Law College					
+node	14168842428	18.5223209	73.8298421	college	SCAC			Symbiosis	university	Pune
+node	14219150001	18.5315210	73.8671345	college	AISSMS IOIT					
+node	14268386101	18.5142142	73.9368416	school	Allen Hadapsar					
+node	14415681827	18.9944389	73.7559333	school	Kalavanam			Krishnamurti Foundation India		
+way	52755317	18.5176424	73.8923221	school	Army Public School					
+way	52768576	18.5181021	73.8862625	school	Kendriya Vidyalaya				government_non_profit	
+way	53273671	18.5171397	73.8279459	college	ILS Law College					Pune
+way	53348758	18.5874446	73.8353412	school	Kendriya Vidyalaya College of Military Engineering				government_non_profit	
+way	53369945	18.5078645	73.8883207	school	Army Public School Junior Wing					
+way	53370636	18.5127763	73.8744502	school	Saint Vincent's School					
+way	53455333	18.5380257	73.8841388	school	JN Petit Technical High School					
+way	53455430	18.5128822	73.8744502	school	St. Vincent's High School					
+way	53455444	18.5134515	73.8755637	school	Saint Anne's High School					
+way	53730045	18.5028462	73.8935819	college	Armed Forces Medical College			Indian Armed Forces	military	
+way	65158127	18.5150072	73.8748103	school	SM Choksey High School					Pune
+way	67170414	18.5243072	73.8771896	school	Sadhu Vaswani Mission					
+way	86919000	18.5367789	73.8052749	university	Indian Institute of Tropical Meteorology (IITM)					
+way	91712361	18.5255060	73.8464333	college	Modern College of Engineering					Pune
+way	91713334	18.5356514	73.8006044	university	Armament Research and Development Establishment					
+way	91716246	18.4565863	73.7677697	college	National Defence Academy					
+way	106483319	18.5286971	73.8755390	college	Indian Railways Institute of Civil Engineering					
+way	106620396	18.5966642	73.8458605	college	College of Military Engineering					
+way	108227535	18.5205486	73.8780756	school	Sardar Dastur High School		सरदार दस्तूर हायस्कूल			
+way	109748020	18.4916366	73.8102324	school	Millennium National School					
+way	109754327	18.4903950	73.8092725	school	Marathwada Mitramandal College of Engineering		मराठवाडा मित्रमंडळ अभियांत्रिकी महाविद्यालय			
+way	117380886	18.5534439	73.8938603	school	Don Bosco High School					
+way	121808792	18.5176760	73.9025799	school	Dobarwadi Municipal School					
+way	123302584	18.5238151	73.7308633	university	FLAME University	Foundations of Liberal and Management Education				Lavale
+way	125487665	18.4656077	73.9237645	school	Delhi Public School					
+way	127046361	18.5526719	73.9054579	school	Bishop's School					
+way	128965745	18.6587968	73.7985910	school	Kamalnayan Bajaj High School					
+way	129720099	18.6460655	73.7595862	college	D. Y. Patil Educational Complex		डी वाय पाटील शैक्षणिक संकुल			Pune
+way	132813468	18.5023531	73.8267482	school	Dr. Kalmadi Shamarao High School					
+way	145694256	18.4900103	73.8519546	school	Muktangan English School					Pune
+way	159301385	18.5372452	73.8369728	college	College of Agricultural Banking					
+way	164793354	18.6009155	73.7870927	school	SNBP international school					Pimpri-Chinchwad
+way	170934920	18.5268960	73.8543202	college	AISSMS College of Hotel Management					
+way	173257911	18.4753270	73.8997198	college	National Institute Of Bank Management					
+way	174216343	18.0936291	73.8284474	school						
+way	174216345	18.0935245	73.8295432	school						
+way	177084644	18.6527730	73.7620964	university	Pimpri Chinchwad College Of Engineering	Pimpri Chinchwad College Of Engineering	पिंपरी चिंचवड अभियांत्रिकी महाविद्यालय			
+way	178326748	18.4474636	73.8494539	school	Shri Chakradhar Swami School					
+way	180530085	18.5148683	73.8613919	school	Moula Mohammed Ali Johar Urdu School					
+way	187877571	18.5658502	73.9075795	school	Symbosis International School					Pune
+way	197313929	18.5132603	73.8265420	college	Film and Television Institute of India		भारतीय चित्रपट आणि दूरदर्शन संस्था			
+way	202062068	18.5181222	73.8392698	school	Bal Shikshan Mandir		बाल शिक्षण मंदिर			
+way	202296451	18.5178535	73.8409504	college						Pune
+way	204906699	18.5193463	73.8291789	college	Bhandarkar Oriental Research Institute		भांडारकर प्राच्यविद्या संशोधन संस्था			Pune
+way	207872390	18.5116932	73.8387677	college	Abasaheb Garware College		आबासाहेब गरवारे महाविद्यालय	Maharashtra Education Society		Pune
+way	207872395	18.5118511	73.8455092	school	Jnana Prabodhini Prashala		ज्ञान प्रबोधिनी			Pune
+way	207872400	18.5107124	73.8445298	school	"New English School , Tilak Road"		"न्यू इंग्लिश स्कूल, टिळक रस्ता"	Deccan Education Society		
+way	207872410	18.5062123	73.8485844	school	Sir Parshurambhau College	Sir Parshurambhau College	सर परशुरामभाऊ महाविद्यालय			
+way	207872411	18.5135238	73.8406174	school	Vimlabai Garware Prashala		विमलाबाई गरवारे प्रशाला			
+way	208180363	18.5210500	73.8353721	school	Brihan Maharashtra College of Commerce		बृहन्महाराष्ट्र वाणिज्य महाविद्यालय			
+way	208180365	18.5240695	73.8388337	college	Fergusson College		फर्ग्युसन महाविद्यालय			
+way	208180366	18.5206084	73.8369524	college	Gokhale Institute of Politics and Economics		गोखले राज्यशास्त्र व अर्थशास्त्र संस्था			
+way	208180367	18.5206074	73.8381567	college	Institute of Management Development and Research					Pune
+way	208180368	18.5205017	73.8388189	college	Marathwada Mitramandal College of Commerce		मराठवाडा मित्रमंडळ वाणिज्य महाविद्यालय			
+way	208240055	18.5172321	73.8491480	school	New English School Ramanbag		न्यू इंग्लिश स्कूल रमणबाग	Deccan Education Society		
+way	208588882	18.5088698	73.8274077	university	SNDT Women's University					
+way	208958214	18.5016419	73.8086122	school	Paranjape Nursery School					
+way	210343962	18.5599720	73.8039277	school	DAV Public School	DAV Public School	डीएव्ही पब्लिक स्कूल			Pune
+way	210343967	18.5544625	73.8183582	school	Kendriya Vidyalaya Ganeshkhind	Kendriya Vidyalaya Ganeshkhind	केंद्रीय विद्यालय गणेशखिंड		government_non_profit	Pune
+way	210576101	18.5589453	73.8115064	college	"Industrial Training Institute, Aundh"					
+way	210576104	18.5183884	73.8491526	school	Navin Marathi Shala		नवीन मराठी शाळा	Deccan Education Society		
+way	210576109	18.5189236	73.8494460	kindergarten	Ranade Balak Mandir		रानडे बालक मंदिर	Deccan Education Society		
+way	213830162	18.4976980	73.8666046	school	Kataria Highschool		कटारिया शाळा			
+way	213830169	18.4934626	73.8649299	university	Tilak Maharashtra Vidyapeeth					
+way	213874316	18.4637427	73.8683375	college	Vishwakarma Institute of Technology (VIT)					
+way	215998838	18.5324303	73.8799060	school	Wadia College					Pune
+way	216582071	18.5042882	73.8764661	college	Azam Campus		आझम कॅम्पस			pune
+way	217278788	18.5040997	73.8173358	school	MES Bal Shikshan Mandir English Medium School		बाल शिक्षण मंदिर	Maharashtra Education Society		Pune
+way	217278789	18.4860731	73.8162282	school	Cummins College of Engineering for Women					
+way	217278791	18.5227086	73.8260765	school	Vikhe Patil Memorial School					
+way	217295587	18.4867305	73.8483454	school	L. R. Shinde Highschool		ल. रा. शिंदे प्रशाला			
+way	217431353	18.5183228	73.8433409	school	Apte Prashala & Jn. College		आपटे प्रशाला			
+way	217631127	18.4878063	73.9971709	school	DSK Supinfocom					
+way	217773603	18.5183133	73.8513983	school	Ahilyadevi Girls' Highschool					
+way	217773606	18.5106777	73.8517471	school	Gopal Highschool					
+way	217773608	18.5150731	73.8530228	school	His Highness Chintamanrao Patwardhan Highschool					
+way	217773611	18.5097427	73.8477489	school		Maharashtriya Mandal				
+way	217773612	18.5153981	73.8543614	school	Nutan Marathi Vidyalaya	Nutan Marathi Vidyalaya	नूतन मराठी विद्यालय			
+way	217773613	18.5168238	73.8532623	school	Nutan Marathi Vidyalaya		नूतन मराठी विद्यालय			
+way	217773614	18.5109777	73.8472978	school	Perugate Bhave School					
+way	217773618	18.5091228	73.8517538	school	Pune Vidyarthi Gruha		पुणे विद्यार्थी गृह			
+way	217773619	18.5101577	73.8496741	school	Renuka Swaroop Highschool					
+way	217773620	18.5160839	73.8512347	school	Shrimati Nathibai Damodar Thakarsi Kanyashala		श्रीमती नाथीबाई दामोदर ठाकरसी कन्याशाळा			Pune
+way	218059562	18.5149676	73.8467820	school	Gogate Prashala		गोगटे प्रशाला			
+way	218059568	18.5024576	73.8135130	school	Vidya Niketan			Pune Municipal Corporation		
+way	218193801	18.4917341	73.8446237	college	Shahu College		शाहू महाविद्यालय			
+way	218405515	18.5244977	73.8450730	school	Government Technical Highschool					
+way	218405516	18.5249010	73.8483088	school	Modern Highschool		मॉडर्न शाळा			
+way	218691367	18.5182017	73.8152712	university	Maharashtra Institute of Technology World Peace University					Pune
+way	218697333	18.5086661	73.8202831	school	MIT School and Junior College of Commerce & Science					
+way	218834781	18.5173638	73.8302003	school	Panditrao Agashe School					
+way	224968992	18.4841044	73.9039183	school	Kroot Memorial School					Pune
+way	224968993	18.4828897	73.9044790	school	Sungrace High School					Pune
+way	229497106	18.5443327	73.5805905	school	UWC Mahindra College					
+way	229849148	18.5381989	73.8202033	school	Loyola High School					
+way	229849153	18.5395961	73.8199046	school	St. Joseph's Girl's Convent					
+way	234955734	18.1106491	74.2804369	college	Someshwar Engineering College					
+way	234955905	18.1073810	74.2794713	school	Someshwar Public School					
+way	234955906	18.1077838	74.2794666	school	Someshwar Vidyalay Public School					
+way	235076005	18.5476735	73.8983080	school	Dr Mrs Erin N Nagarwala Day School (E.N.N.S)					pune
+way	235084901	18.5188012	73.8162349	college	MIT Playground					
+way	235115299	18.5485516	73.8394372	college	Symbiosis Institute of Management Studies (SIMS)			Symbiosis International University		Pune
+way	235117501	18.5038764	73.8170370	school	MES Bal Shikshan Mandir English Medium School			Maharashtra Education Society	private	Pune
+way	235139833	18.5337638	73.7295155	university	Symbiosis International University					
+way	235293162	18.5112275	73.8121986	school	Raja Shree Shivrai Pratishthan School					Pune
+way	244401342	18.5054546	73.8532324	college	Abhinav Kala Mahavidyalaya		अभिनव कला महाविद्यालय			
+way	247454656	18.5835817	73.7379871	school	Mahindra International School					
+way	249147717	18.5150639	73.8252778	school	Bhaskaracharya Pratishthan		भास्कराचार्य प्रतिष्ठान			Pune
+way	250116192	18.5000603	73.8025464	school	Mahesh Vidyalaya		महेश विद्यालय			
+way	251878753	18.5097626	73.8365580	college	Dhondumama Sathe Homoeopathic Medical College					
+way	251878756	18.5010518	73.8320758	school	Sevasadan English Medium School		सेवासदन इंग्रजी मध्यम शाळा	Pune Sevasadan Society		Pune
+way	256157756	18.5062866	73.8509751	college	Ashtang Ayurved Mahavidyalaya		अष्टांग आयुर्वेद महाविद्यालय			
+way	260740119	18.1565285	73.8441146	school						
+way	260740122	18.1569474	73.8442545	school						
+way	260740124	18.1574387	73.8442639	school	Raja Raghunathrao Vidyalaya					
+way	260902552	18.5729063	74.2655930	school	Kailash Vidya Mandir					
+way	263813852	18.4600584	73.8122221	school	Sanas Vidyalaya		सणस विद्यालय			
+way	264444881	18.5141670	73.8529489	school	Sevasadan		सेवासदन			
+way	268605117	18.5454002	73.8071522	university	Indian Institute of Science Education and Research		"भारतीय विज्ञान शिक्षण आणि संशोधन संस्था, पुणे"	Ministry of Education (Govt. of India)	government	Pune
+way	273752898	18.5170709	73.8158193	college	SSPP College					
+way	273755372	18.5159552	73.8150124	college	MIT School of Management					
+way	274021268	18.5136169	73.8198340	university	Bharati Vidyapeeth					
+way	275490280	18.5052334	73.8184749	school	Jog College					Pune
+way	275688216	18.1799197	74.6101217	college	Vidya Pratishthans Arts Science and Commerce College					
+way	279548180	18.5293060	73.8562955	university	COEP TU South Campus					
+way	280784413	18.5268072	73.8529584	school	Shri Shivaji Preparatory Military School		श्री शिवाजी प्रिपरेटरी मिलिटरी स्कूल			
+way	281844134	18.5066652	73.8331625	school	Anusayabai Khilare Shala		अनुसयाबाई खिलारे शाळा			
+way	281844136	18.5379701	73.8425802	college	Krushi Mahavidyalay	Agriculture College	कृषी महाविद्यालय			
+way	281844137	18.5185943	73.8534694	school	N. V. Gadgil Vidyalay		न. वि. गाडगीळ विद्यालय			
+way	281883250	18.5380811	73.8324327	college	Government Polytechnic Pune	Government Polytechnic Pune	शासकीय तंत्रनिकेतन पुणे		government	Pune
+way	281883251	18.5659264	73.8196034	college	Spicer Adventist University	Spicer Adventist University	स्पायसर ॲडव्हेंटिस्ट विद्यापीठ			Pune
+way	281883252	18.5635456	73.8159508	school	Spicer Highschool		स्पायसर माध्यमिक विद्यालय			
+way	282054946	18.5137271	73.8505508	school	Annabhau Sathe Shalagruh		अण्णाभाऊ साठे शालागृह			
+way	282102069	18.4898635	73.8525527	college	PVG's College of Engineering and Technology					
+way	282102070	18.5218276	73.8665900	school	Rasta Peth Education Society		रास्ता पेठ एज्युकेशन सोसायटी			
+way	290034466	18.5085599	73.8652872	school	Acharya Vinoba Bhave Vidyalay		आचार्य विनोबा भावे विद्यालय			
+way	290034472	18.5088924	73.8586206	school	Sardar Kanhoji Angre Vidyalay		सरदार कान्होजी आंग्रे विद्यालय			
+way	290034473	18.5042955	73.8409203	school	Vasantrao Vaidya Vidyalay		वसंतराव वैद्य विद्यालय			
+way	292610071	18.5502991	73.8991865	school	Erin Nagarwala School		एरिन नगरवाला शाळा			
+way	293714118	18.2496141	73.8744021	school	Vijay Mukund Athawale Vidyalay		विजय मुकुंद आठवले विद्यालय			
+way	293996152	18.5592201	73.9089488	school	Subhedar Ramji Maloji Ambedkar Vidyalay		सुभेदार रामजी मालोजी आंबेडकर विद्यालय			
+way	295821182	18.5159551	73.8158337	college	MIT School of Business					Pune
+way	296193749	18.5183694	73.8625663	college	Tilak Ayurveda Mahavidyalay		टिळक आयुर्वेद महाविद्यालय			
+way	298298055	18.5116951	73.8336787	school	Kalmadi Shamrao Highschool		कलमाडी शामराव शाळा			
+way	301018026	18.5561459	73.8818543	school						
+way	317550149	18.5230654	73.8505944	school	Lal Bahadur Shastri Vidyalay		लाल बहादूर शास्त्री विद्यालय			
+way	331478717	18.5312321	73.8311882	school	Bharatiya Vidyabhavan		भारतीय विद्याभवन			
+way	331478723	18.5266428	73.8340886	school	Hutatma Rajguru Vidyalay		हुतात्मा राजगुरु विद्यालय			
+way	331478725	18.5311610	73.8320983	college	Maharashtra State Institute of Hotel Management and Catering Technology					
+way	331478726	18.5191163	73.8407178	college	Ranade Institute		रानडे इन्स्टिट्यूट			
+way	331478728	18.5224663	73.8298429	college	Symbiosis College of Arts & Commerce		सिंबायोसिस कला आणि वाणिज्य महाविद्यालय			Pune
+way	331478729	18.5309028	73.8384925	school	Vidya Bhavan High School And Junior College		विद्या भवन शाळा			
+way	331500152	18.5310387	73.8657568	college	AISSMS					
+way	331500158	18.5408169	73.8813131	school	St. Felix Highschool	St. Felix Highschool	सेंट फेलिक्स हायस्कूल			
+way	331532101	18.5334712	73.8279003	school	Aksharnandan		अक्षरनंदन	N.G. Naralkar Foundation	private	Pune
+way	331532102	18.5097171	73.8291571	school	Erandawane Madhyamik Vidyalay		एरंडवणे माध्यमिक विद्यालय			
+way	331532104	18.4921186	73.8321559	school	Kridaniketan Shala		क्रीडानिकेतन शाळा			
+way	331532106	18.5006565	73.8418271	school	Satyanarayan Shivlal Agarwal Shala		सत्यनारायण शिवलाल अगरवाल शाळा			
+way	331532108	18.5079464	73.8355317	school	Sinhagad Spring Dale School		सिंहगड स्प्रिंग डेल शाळा			
+way	342502162	18.3411937	73.8393338	school	"Jilha Parishad Shala, Shivapur"		"जिल्हा परिषद शाळा, शिवापुर"			
+way	342557169	18.4921425	73.8538125	college	Rajiv Gandhi Academy of E-Learning			Pune Municipal Corporation		Pune
+way	342875893	18.6528809	73.7722462	college	Rasiklal M. Dhariwal Institute of Management					
+way	359525300	18.6449639	73.7582388	college	DYP COE					
+way	359551281	18.5615528	73.7729794	kindergarten	Tulips Academy [Preschool & Daycare]					
+way	359552007	18.5966222	73.7423744	school	Rahul International School (RIS)					
+way	359567445	18.5688786	73.7760837	kindergarten	Jumpstart International Preschool and Learning Center					
+way	359571957	18.6251781	73.8115284	school						
+way	359719218	18.5672063	73.7712371	kindergarten	Mindseed Preschool & Daycare	Mindseed Preschool & Daycare	माईंडसीड प्रीस्कूल ॲन्ड डेकेयर			
+way	359749077	18.6067227	73.7639983	school	Spenglish medium school					
+way	359916770	18.5194560	73.8159246	college	Maitri Bulding					
+way	359925755	18.5157128	73.7721620	school	Periwinkle English medium school					
+way	359988654	18.4928747	73.8229923	school	GR Palkar Primary School					
+way	360291916	18.4617651	73.8327837	college	"Sinhagad Junior College of Arts, Science and Commerce"			Sinhagad Technical Education Society	private	Pune
+way	360321613	18.4564172	73.8339683	school	Podar International School					Ambegaon
+way	364911195	18.6026183	73.7648799	school	Sunday science school Wakad					
+way	367065697	18.5755836	73.7658971	college	MIS International School					Pune
+way	371368740	18.4412396	73.8011787	school	DSK School			D S Kulkarni Educational Trust		Pune
+way	380363652	18.5103265	73.8548519	school	Adarsh Vidyalay		आदर्श विद्यालय			
+way	380363653	18.5208581	73.8652058	school	Agarkar Madhyamik Vidyalay		आगरकर माध्यमिक विद्यालय			
+way	380363654	18.5113645	73.8454378	school	Ashok Vidyalay		अशोक विद्यालय			
+way	380363663	18.5166667	73.8698879	school	Ornellas Highschool		ऑर्नेलाज हायस्कूल			
+way	380363664	18.5185250	73.8636018	school	Raja Dhanraj Girji Madhyamik Vidyalay		राजा धनराज गिरजी माध्यमिक विद्यालय			
+way	380363666	18.5099187	73.8541192	school	Saraswati Mandir		सरस्वती मंदिर			
+way	380363667	18.5202455	73.8652930	school	Sardar Laxmibai Raste Prathamik Vidyalay		सरदार लक्ष्मीबाई रास्ते प्राथमिक विद्यालय			
+way	380417661	18.5413301	73.8278917	college	Modern College		मॉडर्न महाविद्यालय			
+way	380417663	18.5511808	73.8885026	school	Netaji Subhash Chandra Bose School		नेताजी सुभाषचंद्र बोस शाळा		public	
+way	380417667	18.5349476	73.8864578	college	St. Mira's College					
+way	395909426	18.5408698	73.7274690	university	Symbiosis International University (Hill-base)					
+way	402368938	18.5463916	73.8225636	school	Yashwantrao Chavan Academy of Development Administration		यशदा			
+way	440450850	18.7524195	73.4044214	school	VPS High School					
+way	448218376	18.5039116	73.8251992	school						
+way	448218377	18.5036902	73.8246481	school						
+way	450069556	18.4931654	74.0251464	school	Maeer's MIT and Gurukul Campus					
+way	462030789	18.5503390	73.9138944	school	St. Arnold's Central School					
+way	466296543	18.4825615	73.8153269	school	Tree house school					
+way	480244855	18.5488698	73.8826887	school	Abdul Hamid Urdu School					Pune
+way	480247146	18.5603349	73.8970192	school	Genba Sopanrao Moze School					Pune
+way	507971670	18.4489519	73.8249182	college	Zeal Education Society					Pune
+way	615881316	18.6387446	73.7960760	college	Audyogik Tantra Shikshan Sanstha College of Business Studies & Computer Application					
+way	618570139	18.5379818	73.7941518	school	Gora Kumbhar Highschool		गोरा कुंभार विद्यालय			
+way	623131484	18.8223378	74.0993161	school	"ZP School, Khairenagar"					Khairenagar
+way	632494949	18.5757257	73.9087771	university	Symbiosis International					
+way	641140495	18.5560967	73.8142481	school						
+way	652054932	18.5728330	73.7738116	college	SKP Campus					
+way	666675665	18.5229944	73.8635962	school	Baburao Sanas Kanyashala		बाबुराव सणस कन्याशाळा			
+way	666675670	18.5252280	73.8649832	school	Gurudev Ravindranath Tagore Vidyaniketan		गुरुदेव रवींद्रनाथ टागोर विद्यानिकेतन			
+way	674378540	18.5341345	73.8802248	university	College of Engineering	MESCOE		Modern Education Society		Pune
+way	700552485	18.4666831	73.8350060	college	Sinhagad College Wadgaon Campus			Sinhagad Institutes		
+way	704561327	18.5634258	73.7817840	school	The Orchid School	The Orchid School		Pradnya Niktan Education Society		Pune
+way	752309301	18.6772371	73.8503009	school	PCMC Marathi School					
+way	752309307	18.6102723	73.7547804	college	Balaji Institute					
+way	752309308	18.6095050	73.7503099	college	Indira Group of Institute (IGI)			PRIVATE	university	
+way	752309310	18.6147774	73.7496202	college	D.Y. Patil					
+way	789711167	18.5784053	73.6807812	school	Pawar Public School		पवार पब्लिक स्कूल			Hinjawadi
+way	817136392	18.7336759	73.6607176	school	Mount St. Ann High School					
+way	817136393	18.7345542	73.6609501	school	Mount St. Ann High School Ground			Mount St. Ann High School	private	
+way	843414696	18.4577521	73.8544231	university	Bharati Vidyapeeth Campus					
+way	899404945	18.4550836	73.8183618	college	Sinhgad Institute of Technology and Scinece					
+way	901183817	18.6179787	73.7488255	college	JSPM Institute					
+way	901916049	18.5622307	73.9559470	school	Phoenix World School					
+way	909292767	18.5316724	73.8490451	school	Bharat English School					
+way	939791575	18.7931198	73.8631257	school	Podar International School					
+way	944165746	18.7849968	73.8676772	school	Pius Memorial High School					
+way	944165753	18.7879374	73.8800734	school	Priyadarshani High School					
+way	963471590	18.5534722	73.8939284	school	Don Bosco high school					
+way	971355916	18.5512177	73.7352589	school	Dhruv Global School					
+way	984643010	18.7508784	73.8395167	school	Podar International					
+way	995138926	18.5512351	73.8261069	university	Savitribai Phule Pune University	Savitribai Phule Pune University	सावित्रीबाई फुले पुणे विद्यापीठ			Pune
+way	1003928568	18.8501355	73.8881187	college	"Hutatma Rajguru Arts, Science & Commerce College"					
+way	1003930183	18.8551307	73.8819712	school						
+way	1030256746	18.5480135	73.8300806	school	Aaruni Vidhya Mandir School (Vidhyapeet School)					Pune
+way	1030308667	18.6991462	73.6599898	school						
+way	1030564284	18.5871224	73.7832850	school	Vidya Vinay Niketan	Vidya Vinay Niketan	विद्या विनय निकेतन	चोंधे	private	
+way	1031504593	18.6666224	73.6908727	school	ग्रामप्रबोधिनी विद्यालय साळुंबरे					
+way	1031506794	18.6515798	73.6849376	school						
+way	1031860555	18.5840849	73.7819320	school						
+way	1046823457	18.7364904	73.8735753	college	PK College					
+way	1058936457	18.5919673	73.7622219	school	PC primary school		पिं.चिं. प्राथमिक शाळा	पिंपरी चिंचवड महानगर पालिका	government	
+way	1067538743	18.5439819	73.7796135	college	Abhinav Kala Mahavidyalay					
+way	1072183656	18.5467941	73.6653977	school	Zilla Parishad Primary School Shelkewadi					
+way	1084969936	18.5945067	73.7734444	school	कस्पटे वस्ती शाळा	Kaspate Vasti School	कस्पटे वस्ती शाळा			
+way	1085938283	18.5989298	73.7690369	school	Euro School	Euro School	युरो स्कूल		private	Pune
+way	1085938289	18.5964162	73.7681221	kindergarten	Euro kids	Euro kids	युरो किड्ज	Euro Kids	private	
+way	1086983391	18.6056301	73.7705250	school	Walnut School	Walnut School	वॅाल्नट् शाळा			
+way	1087019691	18.5967538	73.7691392	kindergarten	Euro kids	Euro kids	युरो किड्ज	Euro Kids	private	
+way	1092805747	18.6247144	73.7872072	school				Podar International School	private	
+way	1094976314	18.5969721	73.7284287	school	VIBGYOR school		विबग्योर शाळा			
+way	1096657641	18.5105880	73.7766709	school	Swami Vivekanand Vidyalay					
+way	1097297900	18.5051667	73.7211392	school	Sanskriti School					Bhukum
+way	1099315742	18.6340572	73.7779881	college						
+way	1105747977	18.4906982	73.8158781	school						
+way	1111285593	18.5068621	73.7710024	university	Centre for Development Studies and Activities					
+way	1111285594	18.5071552	73.7739570	university	Centre for Development Studies and Activities					
+way	1117066705	18.5439742	73.7563832	school	Vidya Valley School					
+way	1117310807	18.5866945	73.9908335	school	Sanskriti School					
+way	1120272919	18.2749944	74.1557769	college	Acharya Atre Vikas Pratishthan Arts College					
+way	1120737371	18.6753032	73.8916104	college	MITAOE play ground					
+way	1120737764	18.6747777	73.8920914	college	MIT Academy of Engineering					
+way	1122572184	18.6490815	73.8284431	school	pratapgad			Society of Saint Pius X	religious	
+way	1124737330	18.6003967	73.7726433	school	Dhaniraj school	Dhaniraj school	धनीराज स्कूल			
+way	1125337404	19.2532569	74.0030388	college	Waghire Ground					Otur
+way	1136404815	18.6491001	73.7829133	school	Cambridge school ground			school	private	akurdi
+way	1137545229	18.8584884	73.8892385	school	Z. P. School Ground					Khed (Rajgurunagar)
+way	1144239556	18.6031670	73.7704806	kindergarten	Pumpkin patch	Pumpkin patch	पम्प्किन पॅच			
+way	1144239558	18.6030493	73.7711441	school	Infant Jesus high school	Infant Jesus high school	इंफंट जिजस शाळा		private	
+way	1144240959	18.5992445	73.7704465	school	Mount Litera School		माउंट लिटेरा स्कूल			
+way	1158249816	18.1602902	74.5786125	college	Tuljaram Chaturchand College					
+way	1162003186	18.1593949	74.5768098	college	T.C College Ground					Baramati
+way	1162003975	18.7190302	73.6827907	school	Nathubhau Bhegade School ground					Talegaon Dabhade
+way	1162005801	18.1522716	74.5785288	school	M.E.S Ground					Baramati
+way	1162009042	18.6475973	73.7595100	school	D. Y. Patil Dnyanshanti School					Pune
+way	1162015879	18.6474736	73.7587100	college	Dy Patil Ground					RAVET
+way	1169252338	18.5437119	73.7334391	university	International School of Business and Media			07757029571	private	Pune
+way	1172951517	18.5121345	73.7676489	school	Ryan International School		रायन इंटरनॅशनल स्कूल			
+way	1176968166	18.8258297	73.3951549	school	जिल्हा परिषद प्राथमिक शाळा राजमाची (उधेवाडी)	ZP Primary school rajmachi (udhewadi)	जिल्हा परिषद प्राथमिक शाळा उधेवाडी			
+way	1197605287	18.4737662	73.8117242	school	Helios International School					
+way	1214982061	18.7663848	73.8155378	school						
+way	1215214577	18.5233838	73.9828975	school	K K Ghule School					Pune
+way	1215215267	18.5089546	73.9896265	school	Z P School					Pune
+way	1216177820	18.6819427	73.6542594	university						
+way	1216995320	18.9859086	73.7711771	school	Sahyadri School			Krishnamurti Foundation India	private_non_profit	Tal: Rajgurunagar (Khed)
+way	1218934442	18.1773241	74.6140209	college	Vidya Pratishthan Engineering College			Vidya Pratishthan trust	trust	
+way	1230531127	18.6444663	73.7586862	college	Dr. D. Y. Patil ACS Junior College					
+way	1230531128	18.6444058	73.7593053	college	"D.Y Patil Polytechnic, Akurdi, Pune"					
+way	1231306120	18.4557962	73.8545849	school	Bharti school ground					
+way	1238824620	18.6853897	73.8311635	school	SNBP School Ground			SNBP School	private	Chikhali
+way	1241275288	18.7190414	73.6827907	school	Nathubhau Bhagade Patil Primary School					Talegaon Dabhade
+way	1241281789	18.6506080	73.7452413	university	S. B Patil College					
+way	1245480881	18.4743676	73.7956125	school	Late Gulabrao Tukaram Wanjale School Ground					Pune
+way	1251544846	18.6238820	74.0223969	school	Zilla Parishad school Ground					Loni kand
+way	1255205284	19.1441894	74.0207742	school	Bloomingdell International Scool					14 Number
+way	1258975088	18.5273843	73.6123878	school	Chhatrapati Shivaji Vidhyalay and Junior College					
+way	1264492363	19.1630969	73.9107508	school	Jaihind Institute of Management and Research			JCEI	religious	Pune
+way	1271173140	18.4614871	73.7891014	school	Nanded City Ground					
+way	1271369893	18.5239909	73.6110342	college	Shri Bhagwanrao Napate Institute of Healthcare Education		श्री भगवानराव नपाते इन्स्टिटयूट ऑफ हेल्थकेअर एज्युकेशन			
+way	1271897720	18.5271886	73.9559276	school						
+way	1271971192	18.4450571	73.8345135	school	vision school ground					
+way	1272484689	18.5061538	73.9623254	school	Orchids The International School Ground					Manjari Bk
+way	1272877055	18.5585027	73.8459246	school	All Saints' High School	All Saints' High School				Pune
+way	1274488007	18.5846339	73.7369430	college	international institute of information technology					
+way	1274497264	18.6589569	73.7644471	school						
+way	1274576186	18.5972846	74.0206702	college	Shree Ramchandra College of Engineering					
+way	1274590541	18.5903360	73.9995395	school						
+way	1276369244	18.4776895	73.9496730	school	Little Flowers English Medium School CBSE					
+way	1279597430	18.5871968	73.9653532	school	Suyog Sunderji Wisdom School					"Wagholi, Pune, Maharashtra"
+way	1280451282	19.1323951	73.8995192	school	Shri Dnyaneshwar High school Gorund					Junnar
+way	1283234649	18.5539532	73.8417460	school	Kendriya Vidyalaya Range Hill Estate			government		Pune
+way	1283538598	18.1826118	74.5886566	school	"Z P School Ground, Tandulwadi, Baramati"					"Tandulwadi, Baramati"
+way	1318966587	18.2614927	74.3438037	school	Z.P school Tardoli			Ministry of School Education	government	Morgaon
+way	1320692580	18.5367506	73.7316009	college	SIMC					
+way	1320692582	18.5377236	73.7318365	college	SIBM					
+way	1338778650	18.2783170	74.3146886	school	SMVM_School_ground			Mayur	public	
+way	1355153896	18.5333584	73.5915818	school	Sanjay Ghodawat International School					
+way	1355601691	18.5420289	73.6034757	school	Shri Chhatrapati Shivaji Vidyalaya					
+way	1356854730	18.5240348	73.6061294	school	Zeal School					
+way	1359021761	18.5205827	73.6323673	college	Symbiosis Institute of Skill Development					
+way	1360828880	18.7638004	73.6973919	university	"Indian Institute of Information Technology(IIIT), Pune"					Talegaoion
+way	1378475733	18.6022023	73.9118339	school	Shantiniketan School of Unique Learning			FLY Foundation	private	Pune
+way	1379102902	18.5649854	73.7844671	school	Dr. Kalmadi Shamarao High School	Dr. Kalmadi Shamarao High School				
+way	1386565016	18.7399657	73.6430794	school						
+way	1386960250	18.4737449	73.8116364	school						
+way	1395150785	18.7222311	73.9996699	school						
+way	1395150791	18.7253866	73.9990760	school						
+way	1395774684	18.5904080	74.0036688	school						
+way	1409241152	18.7565929	73.6675771	college						
+way	1409747501	18.6104067	73.7210021	college	Solus Complex					
+way	1410098966	18.5709100	73.7669207	university	National Insurance Academy					
+way	1410120541	18.6220402	73.9109109	university	Ajeenkya DY Patil University					
+way	1410322284	18.5780171	73.8963098	school	Pune International School					
+way	1410358980	18.5905242	73.9994292	university	"Bharatiya Jain Sanghatana's Arts, Commerce & Science College"					
+way	1410504206	18.4917776	73.7885893	school	Rosary School					
+way	1410516760	18.5034438	73.9367089	college	S M Joshi College					
+way	1410817599	18.5740512	73.7684570	school	Genba Sopanrao Moze College of Engineering					
+way	1410819124	18.6116904	73.7487811	college	Universe Campus					
+way	1410838194	18.5783554	73.7420686	school	Blue Ridge Public School	Blue Ridge Public School	ब्लू रिज शाळा			Pimpri-Chinchwad
+way	1410870074	18.6555873	73.7458594	school	S.B.Patil Public School					
+way	1410873508	18.4437889	73.8335631	college	Maharshi Karve Stree Shikshan Samstha's School of Fashion Technology					
+way	1411074154	18.6019727	73.9190450	school	Shree Ram Hill View Preschool					
+way	1411451260	18.6108328	73.7505478	college	Tapasya Campus					
+way	1411753381	18.4723248	73.9369676	college	JSPM Group Of Institutes					
+way	1411758269	18.5858570	74.0027971	university	JSPM University					
+way	1411822801	18.5840784	74.0069101	school	SNBP International School					
+way	1411840075	18.6233046	73.8231578	college	Dr. D. Y. Patil Medical College and Hospital					
+way	1411846478	18.6219737	73.7133221	school	Crimson Anisha Global School					
+way	1412121488	18.4560161	73.8221313	college	Smt Kashibai Navale Medical College and Hospital					
+way	1412449386	18.5477193	73.9446588	college	PDEA Shankarrao Ursal College of Pharmacy					
+way	1412464541	18.6783607	73.8412393	college	PES Modern College of Pharmacy					
+way	1412482220	18.6513847	73.7453599	college	Pimpri Chinchwad College of Engineering and Research					
+way	1412655464	18.5739925	73.7668476	university	NICMAR University					
+way	1412964656	18.5777754	73.9779233	college	Parvatibai Genba Moze School and College					
+way	1415652701	18.6916502	73.6656072	school	Jilha Parishad Primary School Dhamane	Jilha Parishad Primary School Dhamane	जिल्हा परिषद प्राथमिक शाळा धामणे			
+way	1431105121	18.6977292	73.8856624	school	MIT Gurukul					
+way	1432747071	18.5405440	73.8151580	school	MODERN ENGLISH MEDIUM SCHOOL (NCL SCHOOL)					
+way	1444705978	18.6203254	73.9109318	college	D Y Patil Dental School					
+way	1458952920	18.5900286	73.8925352	school	narayanrao genba moze school ground					
+way	1459190962	18.5514034	73.9134692	school						Pune
+way	1459443713	18.5948492	73.7969220	school	P K International School					
+way	1459987738	18.6395279	73.8457867	school						pune
+way	1460410123	18.5491705	73.8999671	school						
+way	1460508464	18.5669436	73.7375190	school	Global Indian International school	Global Indian International school				
+way	1461492958	19.1241773	74.0546785	school	Bhorwadi school					
+way	1463435261	19.1965530	73.7873015	school	school groung					junnar
+way	1478876502	18.5203958	73.8353376	college	BMCC College Ground			BMCC		
+way	1481309682	18.6274680	73.7935083	school	Orchids International School Ground					Pune
+way	1481316890	18.6287288	73.7939039	school	Orchids International School					Pune
+way	1484109733	18.5722355	73.6921597	school	Door Step School - Maan Gaon					
+way	1489250514	18.5877438	73.9968356	school	Lexikon International School					Wagholi
+way	1492609371	18.7638069	73.5611552	school						
+way	1493317054	18.5235090	73.8946946	school	"Army Public School, Pune"			Army Welfare Education Society	private_aided	
+way	1517384413	18.4573945	73.8432284	school						
+way	1527577720	18.5685041	73.7812048	kindergarten	Enark Cradle	Enark Cradle				
+way	1531107140	18.5651141	73.8127118	school	Shri Shivaji Vidyamandir and Kanishtha Mahavidyalaya Aundh	Shri Shivaji Vidyamandir and Kanishtha Mahavidyalaya Aundh	श्री शिवाजी विद्यामंदिर व कनिष्ठ महाविद्यालय औंध			
+way	1532726223	18.6110216	73.7512857	school	My School	My School				
+way	1567163541	18.6017229	73.7449250	school	EuroSchool	EuroSchool				
+way	1569531225	18.5823645	73.7377710	school	Bliss International School	Bliss International School				
+way	1569531259	18.5549173	73.6985340	school	Zila Parishad Primary School Chande	Zila Parishad Primary School Chande				
+way	1570586153	18.5194534	73.8159266	college	Maitri Bulding					
+way	1570586160	18.5200783	73.8174842	college	Vyas Building					
+relation	3718263	18.5306134	73.8564875	college	"College of Engineering, Pune"	"College of Engineering, Pune"	"अभियांत्रिकी महाविद्यालय, पुणे"			Pune
+relation	4237127	18.5489176	73.8747731	college	Deccan College		डेक्कन कॉलेज			
+relation	5350002	18.6089221	73.7447483	school	Akshara International school and junior					
+relation	13973539	18.1414206	74.1362851	school						

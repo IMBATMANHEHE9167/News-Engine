@@ -1,0 +1,766 @@
+qid,label_en,label_mr,lat,lon,types,located_in_P131,in_pune_district_by_P131,in_bbox_18.0-19.0N_73.3-74.5E
+Q1538,"Pune","पुणे",18.521111111,73.855277777,"city","Pune district",1,1
+Q36123,"Viman Nagar","विमान नगर",18.56,73.91,"neighborhood","Maharashtra",0,1
+Q119219,"Pimpri-Chinchwad","पिंपरी चिंचवड",18.627777777,73.813055555,"municipality of India; town in India","Pune district",1,1
+Q142526,"Yerawada","येरवडा",18.5568,73.8865,"neighborhood","Pune district",1,1
+Q263955,"Karli","",18.785172222,73.470552777,"human settlement","Pune district",1,1
+Q580604,"Karhati","काऱ्हाटी",18.15,74.26,"village in India","Pune district",1,1
+Q589653,"Alandi","आळंदी",18.6771,73.8966,"human settlement","Pune district",1,1
+Q712015,"Baramati","बारामती",18.15,74.58,"city","Pune district",1,0
+Q797462,"Bhor","भोर",18.17,73.85,"human settlement","Pune district",1,1
+Q862087,"Birwadi","",18.1167,73.5,"human settlement","Raigad district",0,1
+Q989925,"Lavasa","लवासा",18.405280555,73.506269444,"human settlement","Maharashtra; Pune district; Pune division",1,1
+Q1020740,"Chakan","चाकण",18.76027778,73.86194444,"human settlement","Pune district",1,1
+Q1192430,"Dehu","देहू",18.72,73.77,"town","Pune district",1,1
+Q1193693,"Dehu Road","देहू रोड",18.6838,73.7318,"cantonment town","Pune district",1,1
+Q1194806,"Daund taluka","दौंड तालुका",18.4631,74.5789,"taluka of Maharashtra","Pune district",1,0
+Q1320215,"Manchar","",19.0,73.93,"human settlement","Pune district",1,1
+Q1592000,"Shirur","शिरूर",18.8275,74.374722222,"human settlement","Maharashtra; Pune district",1,1
+Q1753960,"Indapur","इंदापूर",18.12,75.03,"human settlement","Pune district",1,0
+Q1755879,"Jejuri","जेजुरी",18.272327777,74.1604,"city","Pune district",1,1
+Q1826859,"Aamby Valley City","",18.60939,73.38725,"human settlement","Maharashtra; Pune district; Pune division",1,1
+Q1929511,"Lonavala","लोणावळा",18.748061111,73.407219444,"hill station","Pune district",1,1
+Q2120453,"Khadkale","",18.772,73.5806,"human settlement","Pune district",1,1
+Q2234392,"Khadki","खडकी",18.562825,73.840811111,"cantonment town","Pune district",1,1
+Q2238564,"Mahad","महाड",18.083,73.417,"human settlement","Raigad district",0,1
+Q2241574,"Kusgaon Budruk","कुसगाव बुद्रुक",18.7239,73.3965,"human settlement","Pune district",1,1
+Q2283155,"Karjat","कर्जत",18.9234,73.3251,"city","Raigad district",0,1
+Q2445461,"Junnar","जुन्नर",19.2,73.88,"city","Maratha Empire; Pune district",1,0
+Q2544718,"Shirwal","शिरवळ",18.13,73.98,"human settlement","Satara district",0,1
+Q2544796,"Saswad","सासवड",18.55,74.0,"city","Pune district",1,1
+Q2719024,"Tathavade","",18.62799279,73.744217224,"neighborhood","Pimpri-Chinchwad",1,1
+Q2719032,"Shivatkar","",18.165,74.204,"human settlement","Pune district",1,1
+Q2719101,"Rajgurunagar","खेड तालुका",18.86666667,73.9,"town","Pune district",1,1
+Q2719127,"Talegaon Dabhade","तळेगाव",18.72,73.68,"human settlement","Maval taluka",1,1
+Q2719142,"Vadgaon","वडगाव",18.7486,73.641,"human settlement","Pune district",1,1
+Q2936867,"Pune Cantonment","पुणे छावणी",18.512542572,73.886044876,"cantonment town","Pune",1,1
+Q3309810,"Haveli Taluka","हवेली तालुका",18.5580346,73.890646,"taluka of Maharashtra","Pune district",1,1
+Q3524535,"Hinjawadi","हिंजवडी",18.594597222,73.718519444,"neighborhood","Pimpri-Chinchwad",1,1
+Q3595192,"Ralegan Siddhi","राळेगण सिद्धी",18.92,74.41,"village in India","Ahilyanagar district",0,1
+Q3595887,"Khandala","",18.758,73.372,"hill station","Pune district",1,1
+Q3632576,"Pune Junction railway station","पुणे रेल्वे स्थानक",18.529378,73.873086,"railway station","Pune",1,1
+Q3703003,"Daund","दौंड",18.47,74.6,"human settlement","Pune district",1,0
+Q3925582,"","",18.519096,73.894259,"human settlement","",0,1
+Q4699922,"Ajnuj","",18.03,74.01,"village in India","Satara district",0,1
+Q4714044,"Ale","आळेफाटा",19.17,74.12,"village in India","Pune district",1,0
+Q4740939,"Ambadwet","",18.531,73.662,"village in India","Maharashtra",0,1
+Q4741194,"Ambegaon","आंबेगाव",19.116666666,73.733333333,"human settlement","Pune district",1,0
+Q4741195,"Ambegaon taluka","आंबेगाव तालुका",19.03472222,73.83638889,"taluka of Maharashtra","Pune district",1,0
+Q4801087,"Baner","बाणेर",18.56,73.79027778,"suburb","Pune",1,1
+Q4801215,"Paud","पौड",18.524166666,73.615833333,"village in India","Pune district",1,1
+Q4821875,"Aundh","औंध",18.561733436,73.80840599,"neighborhood","Pune",1,1
+Q4850734,"Balewadi","बालेवाडी",18.58385833,73.76828611,"suburb","Pune",1,1
+Q4854831,"Baner-Pashan Biodiversity Park","",18.54777778,73.78333333,"human settlement","Pune district",1,1
+Q4858311,"Baramati taluka","बारामती तालुका",18.15,74.58,"taluka of Maharashtra","Pune district",1,0
+Q4901733,"Bhilkati","",18.019444444,74.373888888,"human settlement","Satara district",0,1
+Q4901852,"Bhivpuri","",18.7,73.551,"human settlement","Raigad district",0,1
+Q4901853,"Bhivpuri Road railway station","भिवपुरी रोड",18.970655,73.331324,"railway station","Raigad district",0,1
+Q4902048,"Bhor taluka","भोर तालुका",18.145362,73.84306,"taluka of Maharashtra","Pune district",1,1
+Q4902055,"Bhosari","भोसरी",18.560416666,73.836025,"human settlement","Pimpri-Chinchwad",1,1
+Q4903527,"Bibwewadi","बिबवेवाडी",18.47612778,73.86236667,"human settlement","Pune",1,1
+Q4945101,"Bori","",20.3482583,77.8565346,"town","Pune district",1,0
+Q4985080,"Budhwar Peth","बुधवार पेठ, पुणे",18.517052777,73.857994444,"human settlement","Pune",1,1
+Q4991803,"Swargate","स्वारगेट",18.5021724,73.8593976,"neighborhood","Pune",1,1
+Q4991859,"Deccan Gymkhana","डेक्कन जिमखाना",18.5184,73.8406,"neighborhood","Pune district",1,1
+Q4991869,"Lohegaon","लोहगाव",18.599166666,73.926944444,"neighborhood","Maharashtra; Pune district",1,1
+Q5074312,"Charholi Budruk","",18.655866,73.893685,"village in India","Pune district",1,1
+Q5087030,"Chas Ghodegaon","",19.052342,73.881426,"human settlement","Pune district",1,0
+Q5100311,"Chincholi Morachi","",18.815572,74.156502,"village in India","Maharashtra",0,1
+Q5100312,"Chincholi, Parner","",18.995928,74.364374,"village in India","Ahilyanagar district",0,1
+Q5100317,"Chinchwad Railway Station","चिंचवड रेल्वे स्थानक",18.638903,73.791392,"railway station","Pimpri-Chinchwad",1,1
+Q5228046,"Daund Junction","दौंड रेल्वे स्थानक",18.463547,74.578622,"railway station","Pune district",1,0
+Q5267004,"Devibhoaire","",18.998829,74.300966,"village in India","Ahilyanagar district",0,1
+Q5268817,"Dhamankhel","",19.19,73.88,"village in India","Pune district",1,0
+Q5268990,"Dhankawadi","धनकवडी",18.47222222,73.85388889,"human settlement","Pune",1,1
+Q5288872,"Dolavli railway station","डोलवली रेल्वे स्थानक",18.844675,73.318838,"railway station","Raigad district",0,1
+Q5321111,"Shivajinagar","शिवाजी नगर",18.531498,73.844638,"neighborhood","Pune",1,1
+Q5437880,"Fatimanagar","",18.504,73.9051,"human settlement","Pune",1,1
+Q5521341,"Ganj Peth","",18.50761,73.863831,"human settlement","",0,1
+Q5521376,"Ganji Bhoyare","",18.9584898,74.3619812,"village in India","Ahilyanagar district",0,1
+Q5527181,"Gatewadi","",18.9530145,74.4239302,"village in India","Ahilyanagar district",0,1
+Q5564308,"Girivan","",18.56198,73.5025261,"village in India","Maharashtra",0,1
+Q5587137,"Gosasi","",18.83127,73.98058,"village in India","Pune district",1,1
+Q5618492,"Gunaore","",18.909,74.3058,"village in India","Ahilyanagar district",0,1
+Q5620046,"Gurholi","",18.40527778,74.09416667,"village in India","Pune district",1,1
+Q5637596,"Hadapsar, Pune","हडपसर",18.496666666,73.941666666,"human settlement","Pune",1,1
+Q6013487,"Inamgaon","इनामगाव",18.605555555,74.544444444,"human settlement; village in India","Pune district",1,0
+Q6015690,"Indapur taluka","इंदापूर तालुका",18.12,75.03,"taluka of Maharashtra","Pune district",1,0
+Q6345782,"Kadus","",18.88333333,73.81666667,"village in India","Ahilyanagar district",0,1
+Q6354979,"Kalyani Nagar","कल्याणी नगर, पुणे",18.5481,73.9033,"neighborhood","Pune",1,1
+Q6359724,"Kamshet","कामशेत",18.761,73.555,"human settlement","Maval taluka",1,1
+Q6369226,"Karegaon","",18.7829894,74.2919326,"village in India","Ahilyanagar district",0,1
+Q6371235,"Karjat railway station","कर्जत रेल्वे स्थानक",18.911158,73.320691,"railway station","Raigad district",0,1
+Q6373821,"Kothrud","कोथरूड",18.50794921,73.807921232,"neighborhood","Pune",1,1
+Q6374070,"Kasba Peth","कसबा पेठ, पुणे",18.522098104,73.859375161,"human settlement","Pune",1,1
+Q6377847,"Katraj","कात्रज",18.45361111,73.86166667,"suburb","Pune district",1,1
+Q6385504,"Kelavli railway station","केळवली रेल्वे स्थानक",18.858158,73.31828,"railway station","Kelavali; Raigad district",0,1
+Q6398920,"Khadki railway station","खडकी रेल्वे स्थानक",18.56301,73.840513,"railway station","Pune",1,1
+Q6400213,"Khandala","खंडाळा, सातारा",18.059166666,74.0125,"human settlement","Satara district",0,1
+Q6400523,"Kharadi","खराडी",18.55222222,73.94361111,"neighborhood","Pune",1,1
+Q6401177,"Khed Shivapur","",18.338055555,73.846666666,"village in India","Pune district",1,1
+Q6401178,"Khed taluka","खेड तालुका, पुणे",18.8405356,73.8702859,"taluka of Maharashtra","Pune district",1,1
+Q6401965,"Khodad","खोडद (पुणे जिल्हा)",19.11666667,73.91666667,"human settlement","Pune district",1,0
+Q6402296,"Khopoli railway station","खोपोली रेल्वे स्थानक",18.7884484,73.3460214,"railway station","Raigad district",0,1
+Q6428991,"Kondhwali","",18.0018551,73.7061483,"human settlement","",0,1
+Q6432111,"Koregaon Park","कोरेगाव पार्क",18.535,73.895,"neighborhood","Maharashtra; Pune",1,1
+Q6502301,"Lavale","लवळे",18.5276343,73.6958286,"village in India","Pune district",1,1
+Q6669650,"Lonavala railway station","लोणावळा रेल्वे स्थानक",18.748883,73.407657,"railway station","Lonavala",1,1
+Q6671712,"Lonere","लोणेरे",18.16,73.32,"human settlement","",0,1
+Q6674611,"Loni Bhapkar","",18.234915459,74.374509173,"village in India","Pune district",1,1
+Q6694057,"Lowjee railway station","लौजी रेल्वे स्थानक",18.809955,73.335006,"railway station","Raigad district",0,1
+Q6741450,"Malavli","मळवली",18.74472222,73.48166667,"city","Pune district",1,1
+Q6748740,"Mangalwar Peth","मंगळवार पेठ, पुणे",18.5250195,73.8615974,"human settlement","Pune",1,1
+Q6750416,"Manjri","",16.55,74.68333333,"human settlement","Pune district",1,0
+Q6750460,"Manjur","",18.933333333,74.316666666,"village in India","Tamil Nadu",0,1
+Q6794115,"Maval","",18.756486111,73.456205555,"human settlement","Pune district",1,1
+Q6794120,"Maval taluka","मावळ तालुका",18.771916666,73.53075,"taluka of Maharashtra","Pune district",1,1
+Q6794341,"Mawale Wadi","",18.8751545,74.3704698,"village in India","Ahilyanagar district",0,1
+Q6826859,"Mhasane","",18.9423465,74.4849712,"village in India","Ahilyanagar district",0,1
+Q6933653,"Mukund Nagar","",18.4955086,73.8560276,"human settlement","Pune",1,1
+Q6934339,"Mulshi taluka","मुळशी",18.533333333,73.45,"taluka of Maharashtra","Pune district",1,1
+Q6935997,"Mungashi","",18.9640249,74.4799502,"village in India","Ahilyanagar district",0,1
+Q6963207,"Nanded City","",18.45,73.78,"human settlement","Pune",1,1
+Q6965476,"Narayan Gawhan","",18.8819246,74.4205927,"village in India","Ahilyanagar district",0,1
+Q6965557,"Narayangaon","नारायणगांव",19.116666666,73.916666666,"human settlement","Pune district",1,0
+Q6965572,"Narayanpur","",18.3016,73.9743,"village in India","Maharashtra",0,1
+Q6982514,"Navlakhumbre","",18.48,73.41,"village in India","Maharashtra",0,1
+Q7032200,"Nigdi","",18.61862222,73.80373056,"suburb","Pimpri-Chinchwad",1,1
+Q7039851,"Nira Narsingpur","",17.9835,75.12396,"village in India","Pune district",1,0
+Q7121516,"Pabal","पाबळ",18.83083333,74.05277778,"village in India","Shirur taluka",1,1
+Q7123199,"Padali Ranjangaon","",18.850609,74.467253,"village in India","Ahilyanagar district",0,1
+Q7126748,"Palasdari Dam","",18.880719444,73.320588888,"human settlement","Maharashtra",0,1
+Q7126749,"Palasdhari railway station","पळसदरी रेल्वे स्थानक",18.88409,73.32055,"railway station","Raigad district",0,1
+Q7128868,"Palwe Kd","",18.920037,74.476369,"village in India","Ahilyanagar district",0,1
+Q7128869,"Palwe Bk","",18.905154,74.483584,"village in India","Ahilyanagar district",0,1
+Q7155998,"Pavnanagar","",,,"village in India","Pune district",1,0
+Q7178323,"Peths in Pune","पुण्यातील पेठ",,,"human settlement","Pune",1,0
+Q7194691,"Pimpalner, Parner","",18.92,74.41,"village in India","Maharashtra",0,1
+Q7194714,"Pimple Saudagar","",18.5956,73.7981,"human settlement","Pimpri-Chinchwad",1,1
+Q7194721,"Pimpri-Chinchwad Bus Stand","",18.615952,73.816115,"bus station","",0,1
+Q7194726,"Pimpri Jalsen","",18.9784578,74.3542671,"village in India","Ahilyanagar district",0,1
+Q7194727,"Pimpri railway station","पिंपरी रेल्वे स्थानक",18.622977,73.801991,"railway station","Pimpri-Chinchwad",1,1
+Q7260101,"Pune City taluka","पुणे शहर तालुका",,,"taluka of Maharashtra","Pune district",1,0
+Q7260110,"Pune Metropolitan Region","पुणे महानगर क्षेत्र",18.647735731,73.767481575,"metropolitan area","Pune district",1,1
+Q7260115,"Pune Station Bus Stand","पुणे स्टेशन बस स्थानक",18.528084338,73.87220901,"bus station","Maharashtra",0,1
+Q7260837,"Purandar taluka","पुरंदर तालुका",,,"taluka of Maharashtra","Pune district",1,0
+Q7285054,"Raireshwar","रायरेश्वर",18.05,73.73333333,"human settlement","Pune district",1,1
+Q7286870,"Ralegan Therpal","",18.889277,74.344957,"village in India","Ahilyanagar district",0,1
+Q7289725,"Ramling","",18.833952,74.34165,"village in India","Pune district",1,1
+Q7293113,"Ranjangaon","रांजणगाव",18.75,74.23333333,"village in India","Maharashtra",0,1
+Q7296790,"Raviwar Peth","रविवार पेठ, पुणे",18.514227,73.8616059,"human settlement","Pune",1,1
+Q7402928,"Sakharwadipune","",18.0584731,74.2901927,"village in India","Maharashtra",0,1
+Q7418185,"Sangvi Surya","",18.935069,74.356005,"village in India","Ahilyanagar district",0,1
+Q7488655,"Shaniwar Peth","शनिवार पेठ, पुणे",18.518627499,73.8522085,"human settlement","Pune",1,1
+Q7499003,"Shirur taluka","शिरूर तालुका, पुणे जिल्हा",,,"taluka of Maharashtra","Pune district",1,0
+Q7560549,"Somwar Peth","सोमवार पेठ, पुणे",18.521414,73.867626,"human settlement","Pune",1,1
+Q7653873,"Swargate Bus Stand","स्वारगेट बस स्थानक",18.499,73.8583,"bus station; station located on surface","Pune",1,1
+Q7851955,"Tulapur","तुळापूर",18.6697,73.9944,"village in India","Pune district",1,1
+Q7881810,"Umroli","",18.959363888,73.324416666,"human settlement","Palghar district",0,1
+Q7901522,"Uruli Kanchan","उरुळी कांचन",18.483333333,74.133333333,"village in India","Pune district",1,1
+Q7908214,"Vadhu Budruk","",,,"village in India","Pune district",1,0
+Q7918914,"Velhe taluka","राजगड तालुका",,,"taluka of Maharashtra","Pune district",1,0
+Q7936018,"Vishrantwadi","विश्रांतवाडी",18.5726,73.8783,"neighborhood","Pune",1,1
+Q7959357,"Wadule","",18.9360944,74.3855416,"village in India","Ahilyanagar district",0,1
+Q7959562,"Wagholi, Pune","",18.52027778,73.85666667,"human settlement","Pune district",1,1
+Q7960750,"Wakad","वाकड",18.5993,73.7625,"human settlement","Pimpri-Chinchwad",1,1
+Q7969460,"Warje","वारजे",18.482119777,73.797180055,"human settlement","Pune",1,1
+Q8046537,"Yadavwadi","",18.864001,74.443362,"village in India","Ahilyanagar district",0,1
+Q11941642,"Pimpri","पिंपरी",18.61862222,73.80373056,"human settlement","Pimpri-Chinchwad",1,1
+Q12422734,"Khopoli","खोपोली",18.791430555,73.344183333,"town","Khalapur",0,1
+Q12429090,"Junnar taluka","जुन्नर तालुका",19.1997217,73.6432538,"taluka of Maharashtra","Pune district",1,0
+Q13116603,"Kondhwa Budruk","कोंढवा बुद्रुक",18.469567609,73.888964004,"neighborhood","Pune",1,1
+Q13116763,"Khalapur taluka","खालापूर तालुका",18.9167,73.33,"taluka of Maharashtra","Raigad district",0,1
+Q13117151,"Chinchwad","चिंचवड",18.61862222,73.80373056,"neighborhood","Pimpri-Chinchwad",1,1
+Q14475834,"Shivajinagar railway station","शिवाजीनगर रेल्वे स्थानक",18.531738,73.851147,"railway station","Pune",1,1
+Q15178790,"Akurdi railway station","आकुर्डी रेल्वे स्थानक",18.64812,73.764244,"railway station","Pimpri-Chinchwad",1,1
+Q15179133,"Alegaon Paga","",18.61944444,74.33444444,"village in India","Shirur taluka",1,1
+Q15197602,"Bavdhan","बावधन",18.5135,73.7699,"suburb","Pune district",1,1
+Q15198094,"Begdewadi railway station","बेगडेवाडी रेल्वे स्थानक",18.701176,73.7090392,"railway station","Pune district",1,1
+Q15198939,"Bhavani Peth","भवानी पेठ, पुणे",18.508261,73.868358,"human settlement","Pune",1,1
+Q15198984,"Bhugaon","",18.501284,73.750161,"village in India","Pune district",1,1
+Q15209195,"Chas, Khed","",18.92194444,73.83333333,"village in India","Khed taluka",1,1
+Q15212786,"Dapodi railway station","दापोडी रेल्वे स्थानक",18.58005,73.832799,"railway station","Pimpri-Chinchwad",1,1
+Q15213513,"Dehu Road railway station","देहू रोड रेल्वे स्थानक",18.680176,73.734169,"railway station","Dehu Road",1,1
+Q15221364,"Ganesh Peth","गणेश पेठ, पुणे",18.517295,73.862028,"human settlement","Pune",1,1
+Q15221629,"Ghorawadi railway station","घोरावाडी रेल्वे स्थानक",18.720585,73.696982,"railway station","",0,1
+Q15221630,"Ghorpade Peth, Pune","घोरपडे पेठ (पुणे)",18.501831,73.862629,"human settlement","",0,1
+Q15222330,"Guruwar Peth","गुरुवार पेठ, पुणे",18.506593,73.860676,"human settlement","Pune",1,1
+Q15233325,"Kamshet railway station","कामशेत रेल्वे स्थानक",18.766938,73.552352,"railway station","Kamshet",1,1
+Q15233505,"Kanhe railway station","कान्हे रेल्वे स्थानक",18.762352,73.594016,"railway station","",0,1
+Q15234068,"Kasarwadi railway station","कासारवाडी रेल्वे स्थानक",18.607555174,73.820701052,"railway station","Pimpri-Chinchwad",1,1
+Q15239667,"Koregaon Bhima","कोरेगाव भिमा",18.64555556,74.05916667,"village in India","Maharashtra; Shirur taluka",1,1
+Q15244125,"Malavli railway station","मळवली रेल्वे स्थानक",18.743833,73.48064,"railway station","Pune district",1,1
+Q15256452,"Moshi, Maharashtra","",18.6856,73.9441,"human settlement","Pune district",1,1
+Q15262323,"Nighoj","",18.95972222,74.27694444,"village in India","Parner taluka",0,1
+Q15262383,"Nira, Maharashtra","नीरा",18.10207,74.214508,"human settlement","Pune",1,1
+Q15265501,"Parodi","",18.66916667,74.26388889,"village in India","Shirur taluka",1,1
+Q15266369,"Pimpalgaon Tarf Khed","",18.73416667,73.95194444,"village in India","Khed taluka",1,1
+Q15266370,"Pimple Gurav","",18.5907721,73.8167953,"neighborhood","Pimpri-Chinchwad",1,1
+Q15271828,"Ranjangaon Sandas","",18.57194444,74.34472222,"village in India","Shirur taluka",1,1
+Q15277258,"Shikrapur","शिक्रापूर",18.69361111,74.13805556,"village in India","Shirur taluka",1,1
+Q15277620,"Siddhegavhan","",18.70416667,74.00277778,"village in India","Khed taluka",1,1
+Q16872655,"Shukrawar Peth","शुक्रवार पेठ, पुणे",18.507953007,73.856032724,"human settlement","Pune",1,1
+Q16877410,"Nana Peth","नाना पेठ, पुणे",18.516671,73.870285,"human settlement; neighborhood","Pune",1,1
+Q16878223,"Narayan Peth","नारायण पेठ, पुणे",18.5155793,73.8510765,"human settlement","Pune",1,1
+Q16878337,"Sadashiv Peth","सदाशिव पेठ, पुणे",18.508166666,73.836147222,"human settlement","Pune district",1,1
+Q16878505,"Navi Peth, Pune","नवी पेठ, पुणे",18.50611111,73.84111111,"human settlement","",0,1
+Q16878948,"Rasta Peth","रास्ता पेठ, पुणे",18.5180556,73.8644494,"human settlement","Pune",1,1
+Q16894320,"Loni Kalbhor-Patil","लोणी काळभोर",18.4833,74.0333,"village in India","Pune district",1,1
+Q16901085,"Talegaon Dhamdhere","",18.6678,74.1536,"village in India","Maharashtra",0,1
+Q16901089,"Talegaon railway station","तळेगाव रेल्वे स्थानक",18.734829,73.672014,"railway station","Talegaon Dabhade",1,1
+Q16902449,"Vadgaon railway station","वडगाव रेल्वे स्थानक",18.742927,73.636925,"railway station","Vadgaon",1,1
+Q16902747,"Vitthalwadi, Shirur","विठ्ठलवाडी (शिरूर)",18.6239,74.1728,"village in India","Maharashtra",0,1
+Q16902846,"Wadgaon Sheri","वडगाव शेरी",18.5184,73.8406,"neighborhood","Pune district",1,1
+Q16939374,"Rahatani","",18.60638889,73.78666667,"suburb","Pimpri-Chinchwad",1,1
+Q16951288,"Megapolis Pune","",18.5768759,73.6844565,"human settlement","",0,1
+Q17046105,"Kalewadi","",18.617018851,73.79048905,"neighborhood","Pimpri-Chinchwad",1,1
+Q17051804,"Dhayari","धायरी",18.437842016,73.817789339,"neighborhood","Pune",1,1
+Q17054669,"Haveli","",,,"human settlement","Pune district",1,0
+Q17064864,"Khandala railway station","खंडाळा रेल्वे स्थानक",18.755087,73.377469,"railway station","Khandala",1,1
+Q17088572,"Sangvi","",18.589451877,73.815754892,"human-geographic territorial entity","Pimpri-Chinchwad",1,1
+Q17143684,"Tulshibaug","तुळशी बाग",18.5144435,73.855525,"neighborhood","Pune",1,1
+Q17145648,"Vadgaon Budruk","",18.466293762,73.824824171,"human settlement","Pune",1,1
+Q17198852,"Amanora Park Town","अमनोरा पार्क टाउन",18.51917,73.9304592,"human settlement","Pune",1,1
+Q17199210,"Thergaon","थेरगाव",18.614412737,73.772291949,"neighborhood","Pimpri-Chinchwad",1,1
+Q18125106,"Ghorpuri railway station","घोरपडी रेल्वे स्थानक",18.527820923,73.893448392,"railway station","Pune",1,1
+Q18125398,"Hadapsar railway station","हडपसर रेल्वे स्थानक",18.526887,73.927844,"railway station","Pune",1,1
+Q18345781,"Punawale","",18.6312,73.738780555,"neighborhood","Pimpri-Chinchwad",1,1
+Q18351537,"Dhawalgaon, Ahilyanagar","",18.8014,74.4779,"village in India","Maharashtra",0,1
+Q18358172,"Mavadi Kadepathar","",18.16,74.13,"village in India","Maharashtra",0,1
+Q19059643,"Donje, Maharashtra","",18.4,73.76,"human settlement","Maharashtra",0,1
+Q19682417,"Gadilgaon","",18.909,74.3058,"human settlement","Maharashtra",0,1
+Q19682427,"Takali Haji","",18.903,74.245,"human settlement","Maharashtra",0,1
+Q19804937,"Undri","उंड्री",18.455315764,73.913627798,"neighborhood","Pune",1,1
+Q19843113,"Deoghar","",18.6472,73.4139,"human-geographic territorial entity","Pune district",1,1
+Q19891079,"Amboli","",18.8667,73.9,"human-geographic territorial entity","Pune district",1,1
+Q20568135,"","",,,"human settlement","Pune district",1,0
+Q21040918,"Veer railway station","वीर रेल्वे स्थानक",18.113401793,73.330077006,"railway station","",0,1
+Q21040920,"Sape Wamane railway station","सापे वामणे रेल्वे स्थानक",18.0582,73.3716,"railway station","",0,1
+Q24882769,"Kune N.m","",18.7656767,73.3478053,"village in India","Pune district",1,1
+Q24882772,"Kurvande","",18.7125479,73.3556052,"village in India","Pune district",1,1
+Q24882774,"Kusavali","",18.8611151,73.3764342,"village in India","Pune district",1,1
+Q24882791,"Kusgaon Kh","",18.7452401,73.5525226,"village in India","Pune district",1,1
+Q24882792,"Kusgaon P.m","",18.6097064,73.6400203,"village in India","Pune district",1,1
+Q24883060,"Badhalawadi","",18.8055698,73.4402884,"village in India","Pune district",1,1
+Q24883687,"Bebad Ohol","",18.6907946,73.3669319,"village in India","Pune district",1,1
+Q24883689,"Bedse","",18.7214342,73.5001043,"village in India","Pune district",1,1
+Q24883710,"Bhadawali","",18.5129699,73.8173167,"village in India","Pune district",1,1
+Q24883855,"Bhaje","",18.728398,73.4640362,"village in India","Pune district",1,1
+Q24883887,"Bhajgaon","",18.8135783,73.4917703,"village in India","Pune district",1,1
+Q24883893,"Bhoyare","",18.8628387,73.5936784,"village in India","Pune district",1,1
+Q24884314,"Chandkhed","",18.6465849,73.6385425,"village in India","Pune district",1,1
+Q24884355,"Chavsar","",18.6412842,73.3834738,"village in India","Pune district",1,1
+Q24884386,"Chikhalse","",18.7355966,73.561052,"village in India","Pune district",1,1
+Q24884529,"Dahuli","",18.8824197,73.4623603,"village in India","Pune district",1,1
+Q24884660,"Darumbare","",18.6481344,73.6712149,"village in India","Pune district",1,1
+Q24884938,"Devghar","",18.4768203,73.5753546,"village in India","Pune district",1,1
+Q24884982,"Dhalewadi","",18.7058751,73.4811702,"village in India","Pune district",1,1
+Q24884999,"Dhamane","धामणे",18.689616,73.6609078,"village in India","Pune district",1,1
+Q24885008,"Dhangavhan","",18.5206338,73.8549842,"village in India","Pune district",1,1
+Q24885026,"Divad","",18.5360252,73.7207848,"village in India","Pune district",1,1
+Q24885072,"Dudhivare","",18.6779155,73.4515044,"village in India","Pune district",1,1
+Q24885771,"Brahmanoli","",18.5204303,73.8567437,"village in India","Pune district",1,1
+Q24887411,"Budhavadi","",18.5204303,73.8567437,"village in India","Pune district",1,1
+Q24887475,"Gahunje","गहुंजे",18.6681709,73.6851847,"village in India","Pune district",1,1
+Q24887489,"Gevhande Apati","",18.6839348,73.3530569,"village in India","Pune district",1,1
+Q24887498,"Gevhande Khadak","",18.6302601,73.4920139,"village in India","Pune district",1,1
+Q24887531,"Ghonshet","",18.8218119,73.514741,"village in India","Pune district",1,1
+Q24887535,"Godumbare","",18.6043265,73.7728225,"village in India","Pune district",1,1
+Q24887542,"Govitri","",18.8059227,73.4825277,"village in India","Pune district",1,1
+Q24894384,"Induri","",18.7369867,73.6887303,"village in India","Pune district",1,1
+Q24894709,"Inglun","",18.909797,73.5434244,"village in India","Pune district",1,1
+Q24894740,"Jambavade","",18.5192746,73.8505322,"village in India","Pune district",1,1
+Q24896304,"Jambhavali","",18.8489447,73.4298603,"village in India","Pune district",1,1
+Q24896383,"Jambhul","",18.7667679,73.6043563,"village in India","Pune district",1,1
+Q24896690,"Kacharewadi","",17.895645,74.9039353,"village in India","Pune district",1,0
+Q24896698,"Kadadhe","",18.6964798,73.5165403,"village in India","Pune district",1,1
+Q24896852,"Kambare Andar","",18.87367,73.4848151,"village in India","Pune district",1,1
+Q24896966,"Adhale Budruk","",18.6573557,73.5637236,"village in India","Pune district",1,1
+Q24897057,"Adhale kh","",18.6506569,73.6200392,"village in India","Pune district",1,1
+Q24897079,"Adhe kh","",18.7040048,73.6003203,"village in India","Pune district",1,1
+Q24897239,"Ajivali","",18.9558751,73.1595452,"village in India","Pune district",1,0
+Q24897550,"Atvan","",18.6811849,73.332832,"village in India","Pune district",1,1
+Q24897569,"Ahirvade","",18.6817772,73.1226687,"village in India","Pune district",1,0
+Q24897586,"Aundhe kh","",18.7156852,73.4345352,"village in India","Pune district",1,1
+Q24897625,"Aundholi","",18.7156948,73.4387003,"village in India","Pune district",1,1
+Q24900582,"Kambare N.m","",18.7835351,73.5394501,"village in India","Pune district",1,1
+Q24900612,"Kanhe","",18.7621548,73.5917752,"village in India","Pune district",1,1
+Q24900623,"Karandoli","",18.776229,73.4472938,"village in India","Pune district",1,1
+Q24901363,"Karunj","",18.7096188,73.512311,"village in India","Pune district",1,1
+Q24901876,"Kondivade A.m","",18.8314798,73.5946254,"village in India","Pune district",1,1
+Q24901877,"Kolechafesar","",18.6714798,73.4221337,"village in India","Pune district",1,1
+Q24901883,"Kondivade N.m","",18.7963801,73.4857371,"village in India","Pune district",1,1
+Q24902197,"Kothurne","",18.6723994,73.5035026,"village in India","Pune district",1,1
+Q24902204,"Kune Ansute","",18.9081247,73.5480404,"village in India","Pune district",1,1
+Q24906010,"Murum Village","",18.07205556,74.30284444,"village in India","Pune district",1,1
+Q24913554,"Chandoli Budruk","",19.0241458,73.9727319,"village in India","Maharashtra; Pune district",1,0
+Q24928039,"Karjat taluka","कर्जत तालुका",18.9167,73.33,"taluka of Maharashtra","Raigad district",0,1
+Q24928680,"Nasrapur","",18.2494965,73.8743878,"village in India","Maharashtra",0,1
+Q24929032,"Goregaon Road railway station","गोरेगाव रोड रेल्वे स्थानक",18.162498,73.30253,"railway station","",0,1
+Q24939818,"Wanwadi","",18.49219,73.900082,"neighborhood","Maratha Empire; Pune",1,1
+Q24942845,"Loni railway station","लोणी रेल्वे स्थानक",18.491631,74.020514,"railway station","",0,1
+Q24942846,"Manjari Budruk railway station","मांजरी बुद्रुक रेल्वे स्थानक",18.512039,73.971424,"railway station","Manjri",1,1
+Q24942857,"Uruli railway station","उरुळी रेल्वे स्थानक",18.494237,74.13682,"railway station","Uruli Kanchan",1,1
+Q24942860,"Yawat railway station","यवत रेल्वे स्थानक",18.488935972,74.256317627,"railway station","",0,1
+Q24942862,"Jejuri railway station","जेजुरी रेल्वे स्थानक",18.286557,74.171451,"railway station","",0,1
+Q24943071,"Sanaswadi","",18.68055556,74.11166667,"village in India","Pune district",1,1
+Q24946467,"Lonikand","",18.622,74.026,"village in India","Pune district",1,1
+Q24947716,"Vadgaon Rasai","",18.563,74.434,"village in India","Pune district",1,1
+Q24948917,"Sasvad Road railway station","सासवड रोड रेल्वे स्थानक",18.473202311,73.954646112,"railway station; station located on surface","",0,1
+Q24948919,"Taradgaon railway station","",18.038,74.2377,"railway station; station located on surface","",0,1
+Q24949001,"Sangawi railway station","",18.0623,74.4783,"railway station; station located on surface","",0,1
+Q24950143,"Nigade","",18.8281734,73.6492537,"village in India","Ratnagiri district",0,1
+Q24950245,"Sakurde","",18.273904,74.120891,"village in India","Ratnagiri district",0,1
+Q24951557,"Somatane","सोमाटणे",18.695057,73.68217,"village in India","Pune district",1,1
+Q25231066,"Mahagaon,Mawal","",18.6644147,72.9295735,"village in India","Pune district",1,0
+Q25231068,"Majgaon,Mawal","",18.8525158,73.0919605,"village in India","Pune district",1,0
+Q25231079,"Malavandi Thule","",18.6441205,73.4598792,"village in India","Pune district",1,1
+Q25231080,"Malawali N.m.","",18.7357201,73.4733526,"village in India","Pune district",1,1
+Q25231081,"Malawali P.m.","",18.6829048,73.5596052,"village in India","Pune district",1,1
+Q25231085,"Malegaon Bk.","",18.1322983,74.4633902,"village in India","Pune district",1,1
+Q25231087,"Malegaon Kh.","",18.9145597,73.475042,"village in India","Pune district",1,1
+Q25231188,"Malewadi","मालेवाडी, पुणे जिल्हा",18.530406,73.8682428,"village in India","Pune district",1,1
+Q25231189,"Mangarul,Mawal","",18.7784648,73.5964969,"village in India","Pune district",1,1
+Q25231192,"Mau,Mawal","",18.8407299,73.5557407,"village in India","Pune district",1,1
+Q25231194,"Mendhewadi,Mawal","",18.7805398,73.5820241,"village in India","Pune district",1,1
+Q25231195,"Mohitewadi","",18.7427527,73.605491,"village in India","Pune district",1,1
+Q25231196,"Moramarwadi","",18.7922947,73.5239003,"village in India","Pune district",1,1
+Q25231197,"Morave,Mawal","",18.5204303,73.8567437,"village in India","Pune district",1,1
+Q25231199,"Mundhavare","",18.5327163,73.9159052,"village in India","Pune district",1,1
+Q25247422,"Karde","",18.75,74.35,"village in India","Ratnagiri district",0,1
+Q25248261,"Akurdi","आकुर्डी",18.5259577,73.4144679,"village in India","Pune district",1,1
+Q25248262,"Ambale","",18.6759853,72.9471722,"village in India","Pune district",1,0
+Q25248263,"Adavi","",18.6853441,73.5266323,"village in India","Pune district",1,1
+Q25248264,"Ambegaon","",19.1146805,73.4447985,"village in India","Pune district",1,0
+Q25248266,"Ambi","",18.760088,73.677181,"village in India","Pune district",1,1
+Q25248267,"Apati","",18.6876798,73.1663435,"village in India","Pune district",1,0
+Q25248270,"Belaj","",18.7814289,73.6161553,"village in India","Pune district",1,1
+Q25248271,"Boraj","",18.7456389,73.4845876,"village in India","Pune district",1,1
+Q25248272,"Borivali","",18.8777498,73.4834004,"village in India","Pune district",1,1
+Q25248274,"Brahmanwadi","",18.7154501,73.5012572,"village in India","Pune district",1,1
+Q25248275,"Dahivali","",18.7788707,73.4764982,"village in India","Pune district",1,1
+Q25248276,"Devale","",19.3067526,73.1795815,"village in India","Pune district",1,0
+Q25248277,"Done","",18.6618789,73.5636591,"village in India","Pune district",1,1
+Q25248278,"Baur","",18.7052708,73.5771484,"village in India","Pune district",1,1
+Q25248279,"Dongargaon","",18.5513583,73.3635854,"village in India","Pune district",1,1
+Q25248283,"Jadhavwadi","",18.7867151,73.682761,"village in India","Pune district",1,1
+Q25248286,"Jovan","",18.61258,73.4308371,"village in India","Pune district",1,1
+Q25248288,"Kadav","",18.6219007,73.4100799,"village in India","Pune district",1,1
+Q25248289,"Kalhat","",18.8651488,73.4878892,"village in India","Pune district",1,1
+Q25248290,"Kale","",18.6821801,73.4916002,"village in India","Pune district",1,1
+Q25248293,"Kamshet","",18.7644805,73.5381672,"village in India","Pune district",1,1
+Q25248296,"Karanjgaon","",18.8106985,73.5322666,"village in India","Pune district",1,1
+Q25248297,"Karla","",18.7593159,73.4446012,"village in India","Pune district",1,1
+Q25248301,"Kashal","",18.8640797,73.5805052,"village in India","Pune district",1,1
+Q25248302,"Katavi","",18.7424735,73.5995217,"village in India","Pune district",1,1
+Q25248303,"Keware","",18.6472933,73.4517714,"village in India","Pune district",1,1
+Q25248305,"Khand","",18.5204303,73.8567437,"village in India","Pune district",1,1
+Q25248306,"Kivale","",18.6600607,73.7201942,"neighborhood","Pimpri-Chinchwad",1,1
+Q25248307,"Khandashi","",18.5698748,73.5299708,"village in India","Pune district",1,1
+Q25248313,"Kusur","",19.1789969,73.777626,"village in India","Pune district",1,0
+Q25248339,"Lohagad","",18.7089088,73.4679122,"village in India","Maval taluka",1,1
+Q26778073,"Wafgaon","",18.9345,74.0127,"village in India","Pune district",1,1
+Q26787499,"Kharakvasla","",18.44,73.775555555,"village in India","Maharashtra",0,1
+Q26793755,"Shivaji Nagar","",18.53017,73.85263,"human settlement","",0,1
+Q26794335,"Hatwalan","",18.5275,74.44167,"village in India","",0,1
+Q27882256,"Sadapur","",18.7475404,73.4474521,"human-geographic territorial entity","Pune district",1,1
+Q27963318,"Dhanore","",18.6261738,74.1005603,"village in India","",0,1
+Q28153722,"Dapodi","दापोडी",18.5853,73.8334,"suburb","Pimpri-Chinchwad",1,1
+Q28169335,"Monkey Hill railway station","मंकी हिल रेल्वे स्थानक",18.7832,73.3664,"railway station","",0,1
+Q28173500,"Waghapur","वाघपूर गाव",18.3975,74.12666667,"village in India","Pune district",1,1
+Q28173808,"Manchar railway station","",19.0,73.93,"railway station; station located on surface","",0,1
+Q28174126,"Dasgaon","दासगांव",18.0968401,73.3522445,"village in India","Raigad district",0,1
+Q28180456,"Rajewadi railway station","",18.384143186,74.155129076,"railway station","",0,1
+Q28402346,"Nagathali","",18.517244,73.861094,"village in India","Pune district",1,1
+Q28402348,"Nanoli N.m.","",18.781865,73.5783874,"village in India","Pune district",1,1
+Q28402350,"Nane, Mawal","",18.7808996,73.5532039,"village in India","Pune district",1,1
+Q28402351,"Nanoli Tarf Chakan","",18.7603948,73.6899854,"village in India","Pune district",1,1
+Q28402377,"Nesave","",18.7964425,73.4957456,"village in India","Pune district",1,1
+Q28402378,"Nayagaon, Mawal","",18.5289014,73.8722019,"village in India","Pune district",1,1
+Q28402380,"Nigade, Mawal","",18.8308543,73.6401986,"village in India","Pune district",1,1
+Q28402422,"Ozarde","",18.7085405,73.5970674,"village in India","Pune district",1,1
+Q28402442,"Pachane","",18.6237139,73.6340188,"village in India","Pune district",1,1
+Q28402443,"Pale Nane","",18.8209047,73.5147053,"village in India","Pune district",1,1
+Q28402448,"Pangaloli","",18.5257406,73.8448347,"village in India","Pune district",1,1
+Q28402488,"Pansoli","",18.6639438,73.4745665,"village in India","Pune district",1,1
+Q28402508,"Parandvadi","",18.6978817,73.6539417,"village in India","Pune district",1,1
+Q28402565,"Paravadi","",18.7752201,73.5924156,"village in India","Pune district",1,1
+Q28402666,"Patan, Mawal","",18.7415538,73.4867871,"village in India","Pune district",1,1
+Q28402670,"Pathargaon","",18.7563562,73.5278328,"village in India","Pune district",1,1
+Q28402700,"Pawalewadi","",18.7821768,73.9088917,"village in India","Pune district",1,1
+Q28403789,"Phalane","",18.8158692,73.5910653,"village in India","Pune district",1,1
+Q28403951,"Pimpal Khunte","",18.6795297,73.6091751,"village in India","Pune district",1,1
+Q28404114,"Pimpaloli","",18.4884697,73.3174502,"village in India","Pune district",1,1
+Q28404116,"Pimpari","",18.6324307,73.7757029,"village in India","Pune district",1,1
+Q28404594,"Prabhachiwadi","",18.5204303,73.8567437,"village in India","Pune district",1,1
+Q28404595,"Rajpuri, Mawal","",18.7727651,73.6388951,"village in India","Pune district",1,1
+Q28404873,"Sangise","",18.786731,73.4508946,"village in India","Pune district",1,1
+Q28404894,"Sawale","",18.9467897,73.4145519,"village in India","Pune district",1,1
+Q28404926,"Shilimb","",18.6045917,73.3941015,"village in India","Pune district",1,1
+Q28404940,"Shindgaon","",18.6882211,73.473412,"village in India","Pune district",1,1
+Q28405024,"Shirdhe","",18.8485027,73.4854752,"village in India","Pune district",1,1
+Q28405651,"Somavadi","",18.8293148,73.4161865,"village in India","Pune district",1,1
+Q28405755,"Shivali","शिवली (मावळ)",18.6747981,73.4957994,"village in India","Pune district",1,1
+Q28405765,"Shivane, Maval","",18.4628952,73.7739852,"village in India","Pune district",1,1
+Q28406057,"Thakursai","",18.6535915,73.4823065,"village in India","Pune district",1,1
+Q29378774,"Wahangaon","",20.48333333,79.23333333,"human-geographic territorial entity","Pune district",1,0
+Q29378777,"Waksai","",,,"human-geographic territorial entity","Pune district",1,0
+Q30590036,"Rakaswadi","",18.8534798,73.4715153,"village in India","Pune district",1,1
+Q30591367,"Appa Balwant Chowk","अप्पा बळवंत चौक",18.5172026,73.8535344,"neighborhood","Pune",1,1
+Q30591477,"Blue Ridge Town Pune","",18.5777045,73.7342787,"human settlement","Pune",1,1
+Q30593326,"Kedgaon railway station","केडगांव रेल्वे स्थानक",18.482085398,74.376373099,"railway station; station located on surface","Kedgaon, Ahilyanagar district",0,1
+Q30593328,"Khutbav railway station","खुटबाव रेल्वे स्थानक",18.486104132,74.31546331,"railway station; station located on surface","Kedgaon, Ahilyanagar district",0,1
+Q30593330,"Patas railway station","पाटस रेल्वे स्थानक",18.4735,74.4708,"railway station; station located on surface","",0,1
+Q30593331,"Kadethan railway station","कडेठाण रेल्वे स्थानक",18.47780376,74.421733364,"railway station; station located on surface","",0,1
+Q30595154,"Salumbare","",,,"village in India","Pune district",1,0
+Q30595155,"Sangavade","",,,"village in India","Pune district",1,0
+Q30595164,"Shilatane","",,,"village in India","Pune district",1,0
+Q30595170,"Sudhavadi","",,,"village in India","Pune district",1,0
+Q30595174,"Sudumbare","",,,"village in India","Pune district",1,0
+Q30595307,"Vadeshwar","",,,"village in India","Pune district",1,0
+Q30595308,"Vadivale","",,,"village in India","Pune district",1,0
+Q30595309,"Valakh","",,,"village in India","Pune district",1,0
+Q30595310,"Vagheshwar","",,,"village in India","Pune district",1,0
+Q30595311,"Valavanti","",,,"village in India","Pune district",1,0
+Q30595312,"Varsoli","",18.66666667,72.86666667,"village in India","Pune district",1,0
+Q30595322,"Vehergaon","",21.1,74.41666667,"village in India","Pune district",1,0
+Q30595323,"Vaund","",,,"village in India","Pune district",1,0
+Q30595325,"Velhavali","",,,"village in India","Pune district",1,0
+Q30595331,"Udhewadi","",,,"village in India","Maval",1,0
+Q30595332,"Ukasan","",,,"village in India","Pune district",1,0
+Q30595335,"Umbare Navalakh","",,,"village in India","Pune district",1,0
+Q30595433,"Takave Budruk","",,,"village in India","Pune district",1,0
+Q30595440,"Takave Khurd","",,,"village in India","Pune district",1,0
+Q30595443,"Thugaon","",,,"village in India","Pune district",1,0
+Q30595593,"Yelase","",18.686354,73.521044,"village in India","Pune district",1,1
+Q30595596,"Yelghol","",18.659,73.553,"village in India","Pune district",1,1
+Q30595876,"Admal","आडमाळ",32.13333333,75.3,"village in India","Pune district",1,0
+Q30595877,"Amarale Wadi","",18.5566687,73.6831223,"village in India","Pune district",1,1
+Q30595879,"Ambarwet","",18.5006409,73.6391532,"village in India","Pune district",1,1
+Q30595880,"Ambavane","",18.268362,73.7957526,"village in India","Pune district",1,1
+Q30596078,"Andgaon","",18.456,73.6132,"village in India","Pune district",1,1
+Q30596079,"Andeshe","",18.5001701,73.5776403,"village in India","Pune district",1,1
+Q30601750,"Sate","",29.9,79.2,"village in India","Pune district",1,0
+Q30601751,"Sai","",,,"village in India","Pune district",1,0
+Q30601762,"Shirgaon","",18.7080143,73.6722194,"village in India","Pune district",1,1
+Q30601826,"Vadavali","",,,"village in India","Pune district",1,0
+Q30601828,"Varale","",,,"village in India","Pune district",1,0
+Q30601842,"Varu","",,,"village in India","Pune district",1,0
+Q30601845,"Urse","",,,"village in India","Pune district",1,0
+Q30601994,"Tung","",,,"village in India","Pune district",1,0
+Q30602124,"Adgaon","",18.5152,73.4063,"village in India","Pune district",1,1
+Q30602125,"Akole","",18.2052707,74.7355016,"village in India","Pune district",1,0
+Q30602255,"Ambegaon","",19.1837744,73.4425704,"village in India","Pune district",1,0
+Q30606461,"Chale","",18.5511949,73.5984742,"village in India","Pune district",1,1
+Q30606467,"Chande","",18.5545558,73.6997349,"village in India","Pune district",1,1
+Q30606468,"Chandivali, Mulshi","चांदीवली, मुळशी",18.5805046,73.4470433,"village in India","Pune district",1,1
+Q30621701,"Nimgaon Mhalungi","",18.695,74.225,"village in India","Pune district",1,1
+Q30621918,"Bhare","",18.518,73.681,"village in India","Pune district",1,1
+Q30623912,"Dasave","",18.4,73.5,"village in India","Pune district",1,1
+Q30624905,"Dattwadi","",18.96666667,76.68333333,"village in India","Pune district",1,0
+Q30633020,"Andhale","",18.6093646,73.5433853,"village in India","Pune district",1,1
+Q30633026,"Asade","",18.5412267,73.5578737,"village in India","Pune district",1,1
+Q30633037,"Barpe Bk.","",18.5587946,73.3856654,"village in India","Pune district",1,1
+Q30633038,"Bavadhan BK","",18.50468,73.7446706,"village in India","Pune district",1,1
+Q30633041,"Belawade","",18.48015,73.6069551,"village in India","Pune district",1,1
+Q30633340,"Bembatmal","",18.3786701,73.5425802,"village in India","Pune district",1,1
+Q30633507,"Bhadas Bk.","",18.5384546,73.5290254,"village in India","Pune district",1,1
+Q30633613,"Bhalgudi","",18.5840096,73.5257527,"village in India","Pune district",1,1
+Q30633948,"Bhambarde","",18.7278336,74.2834103,"village in India","Pune district",1,1
+Q30634378,"Bharekarwadi","",18.4560151,73.6475652,"village in India","Pune district",1,1
+Q30634382,"Bhegadewadi","",18.7006792,73.7062,"village in India","Pune district",1,1
+Q30634397,"Bhode","",18.4362451,73.5572218,"village in India","Pune district",1,1
+Q30637305,"Bhoini","",18.4149186,73.4702108,"village in India","Pune district",1,1
+Q30637307,"Bhoirwadi","",18.594596,73.718519,"village in India","Pune district",1,1
+Q30637308,"Bhukum","",18.4942968,73.7188786,"village in India","Pune district",1,1
+Q30637314,"Botarwadi","",18.4712646,73.672825,"village in India","Pune district",1,1
+Q30637468,"Chikhalgaon","चिखलगाव",18.5744046,73.1769402,"village in India","Pune district",1,0
+Q30637470,"Chikhali Bk.","",18.3950651,73.6173102,"village in India","Pune district",1,1
+Q30637481,"Dakhane","",18.2781496,73.2585653,"village in India","Pune district",1,0
+Q30639487,"Darawali","",18.5086269,73.59938,"village in India","Pune district",1,1
+Q30639489,"Dattawadi","",,,"village in India","Pune district",1,0
+Q30643544,"Dhadawali","",18.37228,73.5513302,"village in India","Pune district",1,1
+Q30646517,"Dhamanohol","",18.383617,73.402975,"village in India","Pune district",1,1
+Q30646522,"Disali","",18.51605,73.5247453,"village in India","Pune district",1,1
+Q30672063,"Sant Tukaram Nagar","",18.622857256,73.819931806,"human settlement","Pimpri-Chinchwad",1,1
+Q31213545,"Pusane","",18.6319514,73.6103296,"human-geographic territorial entity","Pune district",1,1
+Q31213546,"Ovale","",18.5041782,73.8383398,"human-geographic territorial entity","Pune district",1,1
+Q31213548,"Sangavi","",,,"village in India","Pune district",1,0
+Q31213549,"Taje","",,,"human-geographic territorial entity","Pune district",1,0
+Q31213550,"Davaje","",18.408,73.663,"human-geographic territorial entity","Pune district",1,1
+Q31213551,"Dongargaon","",18.742715,73.4456646,"human-geographic territorial entity","Pune district",1,1
+Q31292918,"Daundaj railway station","",18.230006566,74.176780918,"railway station","",0,1
+Q31738532,"","मांजरी खुर्द",,,"village in India","Pune district",1,0
+Q31739614,"Kharawade","खारावडे",18.4544,73.5911,"village in India","Mulshi taluka",1,1
+Q31746708,"Chandni Chowk","चांदणी चौक",18.507612014,73.783600508,"neighborhood","Pune",1,1
+Q38249781,"Vadgaon Khurd","",,,"human-geographic territorial entity","Pune district",1,0
+Q38251386,"Talawade, Pune","",18.694,73.795,"neighborhood","Pimpri-Chinchwad",1,1
+Q39048073,"Salpe-Kharmare","",18.859814,73.39436,"village in India","",0,1
+Q39048837,"Chincholi, Junnar","",19.1302735,73.8578009,"village in India","Junnar taluka",1,0
+Q39049888,"Ravet, Pune","",18.6606,73.7322,"village in India","Pune district",1,1
+Q48724415,"Ekole","",18.5490099,73.363253,"village in India","Pune district",1,1
+Q48733748,"Deulgaon Gada","",18.4145019,74.33928,"village in India","Pune district",1,1
+Q48734029,"Bhilarwadi","",18.2155,73.8669,"village in India","Mulshi taluka",1,1
+Q48734233,"Wadachiwadi","",18.4378184,73.9123926,"village in India","Solapur district",0,1
+Q55192633,"Ghodegaon","घोडेगाव",19.044409894,73.837665597,"human-geographic territorial entity","Pune district",1,0
+Q55603226,"Adivare","",16.7324,73.3602,"village in India","Pune district",1,0
+Q55603341,"Aghane","",19.1831644,73.5724908,"village in India","Pune district",1,0
+Q55603367,"Ahupe","",19.18333333,73.56666667,"village in India","Pune district",1,0
+Q55603758,"Amade, Ambegaon","",19.1549509,73.66347,"village in India","Pune district",1,0
+Q55603783,"Ambedara","",19.017775,73.7769253,"village in India","Pune district",1,0
+Q55603848,"Amondi","",19.1002604,73.806667,"village in India","Pune district",1,0
+Q55604090,"Apati, Ambegaon","",19.1233494,73.7515854,"village in India","Pune district",1,0
+Q55604281,"Asane, Ambegaon","",19.163025,73.6550353,"village in India","Pune district",1,0
+Q55604562,"Awasari Bk","",18.9628751,73.9931973,"village in India","Pune district",1,1
+Q55604564,"Awasari Khurd","",18.9731691,73.9600605,"village in India","Pune district",1,1
+Q55605310,"Bhagadi","",19.0352395,74.0919453,"village in India","Pune district",1,0
+Q55605337,"Bharadi","",20.78333333,75.63333333,"village in India","Pune district",1,0
+Q55605349,"Bhawadi","",18.6268995,73.9580803,"village in India","Pune district",1,1
+Q55605365,"Bhorwadi","",19.1564384,74.0568584,"village in India","Ambegaon taluka",1,0
+Q55605787,"Borghar, Ambegaon","",,,"village in India","Pune district",1,0
+Q55606971,"Chandoli Kh","",19.0165358,73.9757985,"village in India","Pune district",1,0
+Q55607022,"Chaptewadi kanas","",19.0993695,73.7522504,"village in India","Pune district",1,0
+Q55607139,"Chas, Ambegaon","",19.0530418,73.8771879,"village in India","Pune district",1,0
+Q55607343,"Chikhali","",18.6818934,73.789915,"village in India","Pune district",1,1
+Q55607410,"Chinchodi","",19.0238094,73.8676754,"village in India","Pune district",1,0
+Q55607412,"Chincholi, Ambegaon","",19.056055555,73.853611111,"village in India","Pune district",1,0
+Q55609434,"Devgaon, Ambegaon","",18.9844069,74.1345937,"village in India","Pune district",1,1
+Q55609456,"Dhakale","",19.0007694,73.7891804,"village in India","Pune district",1,0
+Q55609462,"Dhamani, Ambegaon","",18.9162183,73.9899728,"village in India","Pune district",1,1
+Q55609509,"Dhondmal Shindewadi","",19.0331644,73.8326154,"village in India","Pune district",1,0
+Q55609564,"Digad","",19.1347435,73.6805552,"village in India","Pune district",1,0
+Q55609600,"Dimbhe Bk","",19.0914849,73.7182403,"village in India","Pune district",1,0
+Q55609601,"Dimbhe Kh","",19.0860801,73.736685,"village in India","Pune district",1,0
+Q55609832,"Don, Ambegaon","",,,"village in India","Pune district",1,0
+Q55610633,"Eklahare, Ambegaon","",19.0276,73.9579,"village in India","Pune district",1,0
+Q55611436,"Falakewadi","",19.0688,73.8251952,"village in India","Pune district",1,0
+Q55612224,"Gadale","",18.3674196,73.4533353,"village in India","Pune district",1,1
+Q55612227,"Gadewadi","",19.0845945,73.6039154,"village in India","Pune district",1,0
+Q55612294,"Gangapur Bk","",19.0856044,73.7730303,"village in India","Pune district",1,0
+Q55612295,"Gangapur Kh","",19.1071214,73.7923604,"village in India","Pune district",1,0
+Q55612373,"Gavadewadi","",18.5405801,73.5451951,"village in India","Pune district",1,1
+Q55612374,"Gavdewadi","",18.9449895,73.9660053,"village in India","Pune district",1,1
+Q55612378,"Gawarwadi","",19.1448477,73.8048837,"village in India","Pune district",1,0
+Q55612628,"Ghotavade","",18.5498266,73.6598835,"village in India","Pune district",1,1
+Q55612632,"Ghutake","",18.5113095,73.3625653,"village in India","Pune district",1,1
+Q55612674,"Girawali","",19.08333333,73.85,"village in India","Pune district",1,0
+Q55612741,"Godambewadi","",18.5657995,73.6524703,"village in India","Pune district",1,1
+Q55612747,"Gohe Bk","",19.0606145,73.7158553,"village in India","Pune district",1,0
+Q55612748,"Gohe Kh","",19.0625794,73.6872903,"village in India","Pune district",1,0
+Q55613283,"Hadashi","",18.5962921,73.4958253,"village in India","Pune district",1,1
+Q55613978,"Hotale","",18.5696981,73.5442346,"village in India","Pune district",1,1
+Q55614049,"Hulavalewadi","",18.5303875,73.5955909,"village in India","Pune district",1,1
+Q55630059,"Pirangut","",18.5115,73.6801,"city","Pune district",1,1
+Q55640091,"Jadhavwadi, Ambegaon","",19.0587309,74.0745849,"village in India","Pune district",1,0
+Q55640101,"Jambe (Mulshi)","",13.78333333,75.23333333,"village in India","Pune district",1,0
+Q55640102,"Jambhori","",19.1158116,73.6533734,"village in India","Pune district",1,0
+Q55640111,"Jamgaon (Mulshi)","",18.5291139,73.5379744,"village in India","Pune district",1,1
+Q55640116,"Jatede","",18.451171,73.6304462,"village in India","Pune district",1,1
+Q55640119,"Jawal (Mulshi)","",18.5843511,73.6024836,"village in India","Pune district",1,1
+Q55640120,"Jawale","",18.9909668,74.0482163,"village in India","Pune district",1,1
+Q55640186,"Kadewadi","",19.0681529,73.8612403,"village in India","Pune district",1,0
+Q55640187,"Kalamb, Ambegaon","",19.0475324,73.9500669,"village in India","Pune district",1,0
+Q55640188,"Kalambai","",19.1066094,73.6809902,"village in India","Pune district",1,0
+Q55640189,"Kalamshet","",18.5204135,73.5769496,"village in India","Pune district",1,1
+Q55640190,"Kalewadi Darekarwadi","",19.00212,73.8164202,"village in India","Pune district",1,0
+Q55640204,"Kanase","",,,"village in India","Pune district",1,0
+Q55640213,"Karegaon, Ambegaon","",18.9493723,73.8994139,"village in India","Pune district",1,1
+Q55640215,"Karmoli","",26.46666667,82.06666667,"village in India","Pune district",1,0
+Q55640220,"Kasar Amboli","",18.5110864,73.6612218,"village in India","Pune district",1,1
+Q55640221,"Kasarsai","",18.6270164,73.6717947,"village in India","Pune district",1,1
+Q55640222,"Kashig","",18.6126201,73.5348352,"village in India","Pune district",1,1
+Q55640223,"Katar Khadak","",18.6090332,73.5462138,"village in India","Pune district",1,1
+Q55640225,"Katavadi","",18.4178624,73.66436,"village in India","Pune district",1,1
+Q55640227,"Kathapur Bk","",18.9626595,74.0838353,"village in India","Pune district",1,1
+Q55640236,"Kemasewadi","",18.5870196,73.6110484,"village in India","Pune district",1,1
+Q55640241,"Khadakamala","",18.9483645,73.9408603,"village in India","Pune district",1,1
+Q55640242,"Khadaki, Ambegaon","",19.0120156,73.985943,"village in India","Pune district",1,0
+Q55640243,"Khadakwadi, Ambegaon","",18.4204376,73.7110841,"village in India","Pune district",1,1
+Q55640244,"Khamboli","",18.604591,73.5914683,"village in India","Pune district",1,1
+Q55640245,"Kharavade","",18.4539187,73.5877562,"village in India","Pune district",1,1
+Q55640248,"Khechare","",18.4794545,73.5701053,"village in India","Pune district",1,1
+Q55640250,"Khubawali","",18.5440977,73.5685651,"village in India","Pune district",1,1
+Q55640270,"Kolavade","",19.7817959,72.7243513,"village in India","Pune district",1,0
+Q55640271,"Kolawali","",18.6071796,73.4066954,"village in India","Pune district",1,1
+Q55640273,"Koldara Gonawadi","",19.057795,73.8328302,"village in India","Pune district",1,0
+Q55640274,"Kolharwadi","",18.9698444,73.8547553,"village in India","Pune district",1,1
+Q55640276,"Koloshi (Mulshi)","",18.387965,73.4573553,"village in India","Pune district",1,1
+Q55640277,"Koltavade","",19.09977,73.7124202,"village in India","Pune district",1,0
+Q55640278,"Kolwadi Kotamdara","",19.0093394,73.8228403,"village in India","Pune district",1,0
+Q55640279,"Kolwan","",18.5817214,73.531038,"village in India","Pune district",1,1
+Q55640280,"Kondhare","",19.1486801,73.6771755,"village in India","Pune district",1,0
+Q55640281,"Kondhawale","",18.5077695,73.5846203,"village in India","Pune district",1,1
+Q55640282,"Kondhur","",19.56666667,77.31666667,"village in India","Pune district",1,0
+Q55640289,"Kule (Mulshi)","",18.5656745,73.5696203,"village in India","Pune district",1,1
+Q55640290,"Kumbhori","",18.5815396,73.3905752,"village in India","Pune district",1,1
+Q55640311,"Lavharde","",18.4544177,73.5436664,"village in India","Pune district",1,1
+Q55640955,"Maded","",18.4876545,73.5490902,"village in India","Pune district",1,1
+Q55640959,"Mahalunge","",18.7510945,73.7916668,"village in India","Pune district",1,1
+Q55640968,"Majgaon (Mulshi)","",18.5869947,73.3419553,"village in India","Pune district",1,1
+Q55640980,"Male (Mulshi)","",18.519166666,73.521111111,"village in India","Pune district",1,1
+Q55640982,"Malegaon (Mulshi)","",18.445024,73.6077683,"village in India","Pune district",1,1
+Q55640985,"Man (Mulshi)","",,,"village in India","Pune district",1,0
+Q55640998,"Maranewadi","",18.474099,73.6371516,"village in India","Pune district",1,1
+Q55641012,"Marunji","",18.6121172,73.7109123,"village in India","Pune district",1,1
+Q55641018,"Materewadi, Mulshi","",18.538295,73.67871,"village in India","Pune district",1,1
+Q55641139,"Morewadi","",18.71666667,76.36666667,"village in India","Pune district",1,0
+Q55641142,"Mose Kh.","",18.376715,73.5636253,"village in India","Pune district",1,1
+Q55641155,"Mugaon","",25.48333333,84.16666667,"village in India","Pune district",1,0
+Q55641156,"Mugavade","",18.5421268,73.6230003,"village in India","Pune district",1,1
+Q55641158,"Mukaiwadi","",18.4750001,73.6905853,"village in India","Pune district",1,1
+Q55641159,"Mulkhed","",18.5382801,73.6857601,"village in India","Pune district",1,1
+Q55641160,"Mulshi Kh.","",18.5002396,73.5022954,"village in India","Pune district",1,1
+Q55641167,"Muthe","",,,"village in India","Pune district",1,0
+Q55641198,"Nande","नांदे",18.5575977,73.7120465,"village in India","Pune district",1,1
+Q55641199,"Nandivali","",18.5485844,73.4878747,"village in India","Pune district",1,1
+Q55641200,"Nanegaon (Mulshi)","",18.549829,73.5812455,"village in India","Pune district",1,1
+Q55641245,"Nere (Mulshi)","",18.5010587,73.5111905,"village in India","Pune district",1,1
+Q55641269,"Nive (Mulshi)","",18.4874543,73.4323543,"village in India","Pune district",1,1
+Q55641367,"Padalghar","",18.39064,73.524876,"village in India","Pune district",1,1
+Q55641368,"Padalgharwadi","",18.571531,73.630843,"village in India","Pune district",1,1
+Q55641375,"Palase (Mulshi)","",18.476841,73.487569,"village in India","Pune district",1,1
+Q55641397,"Patharshet","",18.39212,73.566045,"village in India","Pune district",1,1
+Q55641429,"Peth Shahapur","",18.629695,73.382041,"village in India","Pune district",1,1
+Q55641478,"Pomgaon","",18.583809,73.425959,"village in India","Pune district",1,1
+Q55641544,"Ravade","",18.53038,73.586254,"village in India","Pune district",1,1
+Q55641593,"Rihe","",18.604215,73.614406,"village in India","Pune district",1,1
+Q55641672,"Saiv Kh","",18.385142,73.59514,"village in India","Pune district",1,1
+Q55641674,"Sakhari (Mulshi)","",21.06666667,77.45,"village in India","Pune district",1,0
+Q55641678,"Saltar","",18.569075,73.352533,"village in India","Pune district",1,1
+Q55641680,"Sambhave","",18.536349,73.520189,"village in India","Pune district",1,1
+Q55641693,"Satesai","",18.57773,73.545948,"village in India","Pune district",1,1
+Q55641695,"Savargaon","",20.104327,74.453816,"village in India","Pune district",1,0
+Q55641739,"Shedani","",18.56246,73.467387,"village in India","Pune district",1,1
+Q55641745,"Shileshwar","",,,"village in India","Pune district",1,0
+Q55641746,"Shindewadi","",,,"village in India","Pune district",1,0
+Q55641747,"Shirvali","",,,"village in India","Pune district",1,0
+Q55642207,"Tamhini Bk","",,,"village in India","Pune district",1,0
+Q55642215,"Tata Talav","",,,"village in India","Pune district",1,0
+Q55642505,"Uravade","",,,"village in India","Pune district",1,0
+Q55642512,"Valane","",,,"village in India","Pune district",1,0
+Q55642517,"Vandre (Mulshi)","",,,"village in India","Pune district",1,0
+Q55642523,"Vede","",,,"village in India","Pune district",1,0
+Q55642525,"Vegre (Mulshi)","",,,"village in India","Pune district",1,0
+Q55642612,"Visakhar","",,,"village in India","Pune district",1,0
+Q55642614,"Vitthalwadi (Mulshi)","विठ्ठलवाडी (मुळशी)",,,"village in India","Pune district",1,0
+Q55642628,"Wadavali (Mulshi)","",18.3762976,73.5091445,"village in India","Pune district",1,1
+Q55642631,"Wajale","",,,"village in India","Pune district",1,0
+Q55642632,"Walen","",,,"village in India","Mulshi taluka",1,0
+Q55642641,"Warak (Mulshi)","",30.0,79.98333333,"village in India","Pune district",1,0
+Q55642650,"Watunde","",,,"village in India","Pune district",1,0
+Q55643106,"Jarkarwadi","",18.9529095,74.0466053,"village in India","Pune district",1,1
+Q56063165,"Golegaon","",18.7845691,74.3777739,"village in India","Pune district",1,1
+Q56274854,"Kondhaval","",21.48333333,74.63333333,"village in India","Pune district",1,0
+Q56274855,"Kurwandi","",18.9822662,73.8536864,"village in India","Pune district",1,1
+Q56274860,"Kushire Bk","",19.1469094,73.6309652,"village in India","Pune district",1,0
+Q56274861,"Kushire Kh","",19.1452184,73.6514499,"village in India","Pune district",1,0
+Q60744798,"Shreepur, Maharashtra","",18.166666666,73.85,"village in India","",0,1
+Q61358505,"Jambrung Cabin","जामरुंग रेल्वे स्थानक",18.8531,73.3531,"railway station","Raigad district",0,1
+Q61358521,"Thakurvadi railway station","ठाकुरवाडी रेल्वे केबिन",18.852865,73.353331,"railway station","Raigad district",0,1
+Q61368066,"Fursungi","फुरसुंगी",18.470277777,73.975833333,"village in India","Haveli Taluka",1,1
+Q63355235,"Lonand railway station","",18.040769,74.190477,"railway station","",0,1
+Q63355363,"Nira railway station","",18.104964922,74.209082442,"railway station","",0,1
+Q63355727,"Valha railway station","",18.183634743,74.160553933,"railway station","",0,1
+Q63356172,"Phursungi railway station","",18.455829,74.026016,"railway station","Pune district",1,1
+Q63356522,"Shindawane railway station","",18.434555,74.163601,"railway station","",0,1
+Q63357265,"Ambale railway station","",18.398719,74.171511,"railway station","",0,1
+Q63357728,"Alandi railway station","",18.451229,74.093095,"railway station","",0,1
+Q63369220,"Ghorpuri Transh railway station","",18.525923599,73.898769487,"railway station","",0,1
+Q63369575,"Shelarwadi railway station","",18.70094,73.705901,"railway station","Pune district",1,1
+Q63370354,"Ghorpuri West railway station","",18.531687546,73.891789709,"railway station","",0,1
+Q65061948,"Otur, Maharashtra","",19.260157,73.9806024,"village in India","Junnar taluka",1,0
+Q65064120,"Maan","",18.5803105,73.7014646,"human settlement","Pune district",1,1
+Q65071971,"Sadavali, Mawal","",18.700244,73.585456,"human settlement","Maval taluka",1,1
+Q65071981,"Sawantwadi, Mawal","",18.696536,73.525243,"human settlement","Maval taluka",1,1
+Q65071997,"Shire, Mawal","",,,"human settlement","Maval taluka",1,0
+Q65072303,"Talegaon Dabhade","तळेगाव दाभाडे",,,"human settlement","Maval taluka",1,0
+Q65072312,"Thoran, Mawal","",,,"human settlement","Maval taluka",1,0
+Q65072321,"Tikona, Mawal","",,,"human settlement","Maval taluka",1,0
+Q65072391,"Nandgaon, Mawal","",18.7786636,73.4089967,"village in India","",0,1
+Q65072647,"Brahman Wadi","",,,"human settlement","Maval taluka",1,0
+Q65084699,"Lonand","",18.040833333,74.188888888,"human settlement","Satara district",0,1
+Q65119479,"Erandwane","एरंडवणे",18.509024778,73.83149455,"human settlement","Pune district",1,1
+Q65122970,"Nanded, Pune","",,,"neighborhood","Pune",1,0
+Q83109400,"Tambat Aali","",18.5192,73.8553,"neighborhood","Pune",1,1
+Q85692013,"Lakhangaon","",18.9522416,74.0825649,"village in India","Ambegaon taluka",1,1
+Q85773723,"Kasarwadi","कासारवाडी",16.8245,74.2618,"locality","Pune district",1,0
+Q85804348,"Sus","",18.5907721,73.8167953,"neighborhood","Pune district",1,1
+Q96385008,"Kadbanwadi","",18.0724794,74.8360918,"village in India","Pune district",1,0
+Q96387034,"Lauki, Ambegaon","",19.06,73.983888888,"village in India","Ambegaon taluka",1,0
+Q96390780,"Loni, Ambegaon","",18.893,74.082,"village in India","Ambegaon taluka",1,1
+Q98078895,"Pimpale Khalsa","",18.45,74.08,"human settlement","Pune district",1,1
+Q98802503,"Police Motor Vehicle Transport Office","",18.562535142,73.813445615,"police station","Pune",1,1
+Q98803775,"Deccan Gymkhana Police Station","",18.514221237,73.840504517,"police station","Pune",1,1
+Q98803845,"Perugate Police Chowkey","",18.511427069,73.848771836,"police station","Pune",1,1
+Q99639160,"Ambethan","आंबेठाण",18.840507,73.907187,"human settlement","Khed taluka",1,1
+Q104528356,"Phaltan railway station","",18.0086089,74.4154334,"railway station","",0,1
+Q104848267,"Kodit Khurd","कोडीत खुर्द",18.3434889,73.9777164,"village in India","Purandar taluka",1,1
+Q105475523,"Wada","वाडा, पुणे जिल्हा",18.75,73.85,"village in India","Khed taluka",1,1
+Q108336619,"Jambhali","",18.253888888,73.835833333,"village in India","",0,1
+Q108391954,"Karvenagar","कर्वेनगर",18.4874262,73.8197098,"neighborhood","Pune",1,1
+Q108827672,"","",18.153611111,74.6025,"human settlement","Pune district",1,0
+Q108836920,"","",18.746944444,73.866944444,"human settlement","Pune district",1,1
+Q108836992,"","",18.746944444,73.8425,"human settlement","Pune district",1,1
+Q108837324,"","",18.425555555,73.872222222,"human settlement","Pune district",1,1
+Q108868731,"","",18.098055555,73.44,"human settlement","Raigad district",0,1
+Q111197718,"Vanaz metro station","",18.507161474,73.805238201,"elevated station; metro station","Pune",1,1
+Q111197732,"Anand Nagar metro station","",18.509562052,73.814041495,"elevated station; metro station","Pune",1,1
+Q111197733,"Ideal Colony metro station","",18.509040664,73.822042486,"elevated station; metro station","Pune",1,1
+Q111197734,"Nal Stop metro station","",18.507313486,73.828676243,"elevated station; metro station","Pune",1,1
+Q111197735,"Garware College metro station","",18.511990591,73.838023001,"elevated station; metro station","Pune",1,1
+Q111197736,"PCMC Bhavan metro station","",18.626932806,73.805496938,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q111197737,"Sant Tukaram Nagar metro station","",18.614558579,73.815639324,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q111197738,"Nashik Phata metro station","",18.607336879,73.822314299,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q111197739,"Kasarwadi metro station","",18.599738467,73.827286289,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q111197740,"Phugewadi metro station","",18.591146409,73.831226767,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q111942147,"Dhamni","",,,"village in India","Ambegaon taluka",1,0
+Q113288838,"Mahalunge Padawal","",18.893,74.082,"village in India","Ambegaon taluka",1,1
+Q114068712,"Kedgaon, Pune district","केडगाव (दौंड)",18.4540659,74.3693303,"village in India","Pune district",1,1
+Q118995235,"Manjari Bk","",18.500555555,73.969444444,"village in India","Pune district",1,1
+Q121139876,"District Court Pune metro station","जिल्हा न्यायालय पुणे मेट्रो स्थानक",18.5283313,73.8565587,"elevated station; metro station; underground station","Pune",1,1
+Q121139922,"Shivaji Nagar metro station","",18.530387,73.848724,"elevated station; metro station; underground station","Pune",1,1
+Q121140108,"Bopodi metro station","",18.569728164,73.83814408,"elevated station; metro station","Pune",1,1
+Q121140110,"Dapodi metro station","",18.583772319,73.833835137,"elevated station; metro station","Pimpri-Chinchwad",1,1
+Q121161769,"Ruby Hall Clinic metro station","",18.532703619,73.877844395,"elevated station; metro station","Pune",1,1
+Q121161986,"Pune Railway Station metro station","",18.529688982,73.872562732,"elevated station; metro station","Pune",1,1
+Q121162379,"Mangalwar Peth metro station","",18.530021772,73.865230753,"elevated station; metro station","Pune",1,1
+Q121162817,"PMC Bhavan metro station","",18.522745505,73.853488289,"elevated station; metro station","Pune",1,1
+Q121163222,"Chhatrapati Sambhaji Udyan metro station","",18.520117093,73.84759485,"elevated station; metro station","Pune",1,1
+Q121163782,"Deccan Gymkhana metro station","",18.516331896,73.844489149,"elevated station; metro station","Pune",1,1
+Q123924865,"Keshavnagar-Mundwa","",18.532222222,73.943888888,"village in India","Pune City taluka",1,1
+Q124762850,"Bund Garden metro station","",18.540554327,73.883429797,"elevated station; metro station","Pune",1,1
+Q124793263,"Ramwadi metro station","",18.557231365,73.908699678,"elevated station; metro station","Pune",1,1
+Q124793268,"Yerwada metro station","",18.545418708,73.88672095,"elevated station; metro station","Pune",1,1
+Q124793273,"Kalyani Nagar metro station","",18.544484285,73.905762953,"elevated station; metro station","Pune",1,1
+Q125796999,"","एकलहरे",,,"human settlement","Maharashtra; Pune district",1,0
+Q126367218,"Nirgoodsar","",18.979722222,74.043611111,"village in India","Ambegaon taluka",1,1
+Q126680810,"Dehurood Cantonment Board","",,,"Cantonment Board in India","Pune district",1,0
+Q126680812,"Khadki Cantonment Board","",,,"Cantonment Board in India","Pune district",1,0
+Q126680813,"Pune Cantonment Board","",,,"Cantonment Board in India","Pune district",1,0
+Q130381226,"Kasba Peth metro station","",18.521221325,73.85954598,"metro station; underground station","Pune",1,1
+Q130381236,"Mandai metro station","",18.512996757,73.856930934,"metro station; underground station","Pune",1,1
+Q130381241,"Swargate metro station","",18.499625989,73.85774201,"metro station; underground station","Pune",1,1
+Q131374925,"Kanhersar","",18.830833333,74.052777777,"village in India","Khed taluka",1,1
+Q140528556,"Pimple Nilakh","पिंपळे निळख",18.5865,73.7815,"neighborhood","Pimpri-Chinchwad",1,1
+Q140773906,"Khadki metro station","",18.562108,73.841531,"elevated station; metro station","",0,1
+Q141988965,"Maan metro station","",18.5792129,73.6880159,"elevated station; metro station","Pune",1,1
+Q141989122,"Agriculture College metro station","",18.533006,73.8414867,"elevated station; metro station","Pune",1,1
+Q141993503,"Maan MIDC Circle - Phase 2 metro station","",18.5840185,73.6948179,"elevated station; metro station","Pune",1,1
+Q141993574,"Maan Bus Depot metro station","",18.5881015,73.7028954,"elevated station; metro station","Pune",1,1
+Q141993653,"Hinjawadi Phase 2 Circle 2 metro station","",18.5941952,73.7092228,"elevated station; metro station","Pune",1,1
+Q141993708,"Hinjawadi Phase 2 Circle 1 metro station","",18.59659,73.7171607,"elevated station; metro station","Pune",1,1
+Q141993804,"Padmabhushan Chowk metro station","",18.5944867,73.7278263,"elevated station; metro station","Pune",1,1
+Q141993897,"Shree Shiv Chhatrapati Shivaji Maharaj Chowk Hinjawadi metro station","",18.5923946,73.7373573,"elevated station; metro station","Pune",1,1
+Q141993948,"Hinjawadi Phase 1 metro station","",18.5909665,73.7463002,"elevated station; metro station","Pune",1,1
+Q142007073,"Wakad Chowk metro station","",18.5902986,73.7575587,"elevated station; metro station","Pune",1,1
+Q142007969,"Shree Shiv Chhatrapati Sports Complex Mahalunge metro station","",18.5797092,73.7615418,"elevated station; metro station","Pune",1,1
+Q142008919,"Mitcon Balewadi metro station","",18.5750336,73.7660624,"elevated station; metro station","Pune",1,1
+Q142009629,"R K Laxman Museum Balewadi metro station","",18.5743428,73.7718487,"elevated station; metro station","Pune",1,1
+Q142010465,"Balewadi High Street metro station","",18.570512,73.7748382,"elevated station; metro station","Pune",1,1
+Q142018889,"Balewadi Phata metro station","",18.5641859,73.7797665,"elevated station; metro station","Pune",1,1
+Q142018998,"Baner Gaon metro station","",18.5591961,73.7905982,"elevated station; metro station","Pune",1,1
+Q142019136,"Baner Pashan Link Road metro station","",18.5549554,73.7976669,"elevated station; metro station","Pune",1,1
+Q142019387,"Aundh metro station","",18.5503056,73.8082572,"elevated metro station; metro station","Pune",1,1
+Q142019467,"Sakal Nagar metro station","",18.5463251,73.8196654,"elevated station; metro station","Pune",1,1
+Q142019497,"Savitribai Phule Pune University metro station","",18.5423466,73.8271729,"elevated station; metro station","Pune",1,1
+Q142019589,"Bhosalenagar RBI metro station","",18.5363707,73.8366919,"elevated station; metro station","Pune",1,1

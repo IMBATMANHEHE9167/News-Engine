@@ -1,0 +1,1008 @@
+@type	@id	@lat	@lon	highway	amenity	railway	station	public_transport	name	name:en	name:mr	network	operator
+node	248156037	18.5133826	73.8411516	bus_stop				stop_position	Deccan Corner		डेक्कन कॉर्नर		
+node	276569986	18.7503694	73.4069436			station		station	Lonavala	Lonavala	लोणावळा	IR	CR
+node	343304315	18.5288773	73.8744146			station		station	Pune Junction	Pune Junction	पुणे जंक्शन	IR	CR
+node	506280911	18.7442145	73.4801637			station		station	Malavli	Malavli	मळवली	IR	CR
+node	533754608	18.7548469	73.3767092			station		station	Khandala	Khandala	खंडाळा बोगदा	IR	CR
+node	605257600	18.5024023	73.9276916	bus_stop					Noble Hospital				
+node	633121822	18.5211848	73.8647837	bus_stop				stop_position	Raste Wada		रास्ते वाडा		
+node	672219354	18.5244565	73.8721359	bus_stop				stop_position	Collector Kacheri		कलेक्टर कचेरी		
+node	672220644	18.5243669	73.8716973	bus_stop				platform	Collector Kacheri	Collector Kacheri	कलेक्टर कचेरी		
+node	678693424	18.5003932	73.8613380	bus_stop				platform	Swargate PMPML Depot				
+node	680016403	18.6498130	73.7791926	bus_stop				platform	Akurdi Village BS				
+node	691259390	18.6080927	73.8208678			station		station	Kasarwadi		कासारवाडी	IR	CR
+node	763446411	18.4956415	73.8102718	bus_stop				stop_position	Dahanukar Colony (Ram Mandir)		डहाणूकर कॉलनी (राम मंदिर)		
+node	763448439	18.5031489	73.7981298	bus_stop				stop_position	Kumbare Park		कुंबरे पार्क		
+node	763513035	18.5751841	73.8995588		bus_station			station	509				
+node	763549837	18.5325915	73.8513115			station		station	Shivajinagar		शिवाजीनगर	IR	CR
+node	811249554	18.5265286	73.8771409		bus_station			station	Pune Railway Station Bus Depot			PMPML	PMPML
+node	865754945	18.5635705	73.7829572	bus_stop				platform	Balewadi Phata	Balewadi Phata	बालेवाडी फाटा		
+node	865828962	18.5054496	73.8243601	bus_stop				stop_position	Paud Phata		पौड फाटा		
+node	871501131	18.5762113	73.7797577	bus_stop				platform	Balewadi Gaon	Balewadi Gaon	बालेवाडी गांव		
+node	871529595	18.5500105	73.8090210	bus_stop				platform	Baner Phata	Baner Phata	बाणेर फाटा		PMPML
+node	1011184954	18.5435299	73.7858079	bus_stop				platform	Sai Chowk				
+node	1054647784	18.5011157	73.8466642	bus_stop					Dandekar Bridge				
+node	1063806007	18.5440230	73.7826234	bus_stop					Pandavnagar				
+node	1065032002	18.6558102	73.7686947	bus_stop					Sindhunagar Corner				
+node	1065032014	18.6589999	73.7776887	bus_stop				platform	Pradhikaran Corner				
+node	1065043546	18.5390016	73.8096596	bus_stop					Panchavati				
+node	1065043550	18.5394695	73.8117625	bus_stop					NCL				
+node	1065043553	18.5378421	73.8048526	bus_stop				platform	IMD Colony				
+node	1065043556	18.5369875	73.7960554	bus_stop					Pashan				
+node	1065834431	18.5390267	73.8336457	bus_stop				platform	Rangehills Corner				
+node	1065838850	18.5239213	73.8540790	bus_stop				platform	PMC Mangala				
+node	1065896629	18.5386289	73.7814207	bus_stop					Sutarwadi				
+node	1067961977	18.5429523	73.7876496	bus_stop					Vishwakarma Nagar				
+node	1067961979	18.5447222	73.7795815	bus_stop					Abhinav College				
+node	1109153495	18.5081499	73.8093982	bus_stop				stop_position	Pratik Nagar		प्रतीक नगर		
+node	1109210919	18.5078508	73.7950431	bus_stop				stop_position	Kothrud Depot		कोथरुड डेपो		
+node	1109210921	18.5068404	73.8025744	bus_stop				platform	State Transport Bus stop				
+node	1131077453	18.8541084	73.8883572		bus_station			station	Rajgurunagar Bus Stop				
+node	1223958268	18.5089079	73.8319633	bus_stop				stop_position	Nal Stop		नळ स्टॉप		
+node	1226588499	18.5957701	73.9245544	bus_stop				platform	Lohgaon			PMPML	PMPML
+node	1280212979	18.6713320	73.8919510	bus_stop				platform	Dehu Phata			PMPML	PMPML
+node	1304739481	18.4748763	73.8136551		bus_station			station	Sun City			PMPML	PMPML
+node	1423283112	18.1537178	74.5782004			station		station	Baramati			IR	CR
+node	1423283672	18.3734810	74.5925184			station		station	Maladgaon			IR	CR
+node	1429382717	18.6300865	73.7798966		bus_station			station	Chaphekar Chowk		चाफेकर चौक		PMPML
+node	1455235579	18.5123529	73.8388440	bus_stop				stop_position	Garware Mahavidyalay		गरवारे महाविद्यालय		
+node	1604806183	18.1054456	74.2080780			station		station	Nira			IR	CR
+node	1645621321	18.5230248	73.8534229		bus_station			station	Manapa Bhavan		मनपा भवन	PMPML	PMPML
+node	1703097167	18.4511180	73.8375551	bus_stop				platform	Ambegaon				
+node	1743974575	18.5625343	73.8324730	bus_stop				platform	Shewale				
+node	1762191454	18.4513059	73.8110435	bus_stop	bus_station				JK Hill Park Bus Stop				
+node	1801285994	18.5707917	73.8792033		bus_station			station	mahalaxmi bus stop				
+node	1827286839	18.5405299	73.8200467	bus_stop									
+node	1868705570	18.4121837	73.7665893	bus_stop					Donje Phata				
+node	2006306826	18.4815680	73.9006330	bus_stop	bus_station				Indira Vasahat				
+node	2036485114	18.4848996	73.9004015	bus_stop					Borde Nagar				
+node	2036701176	18.4952055	73.8999973	bus_stop					Jambhulkar Chowk				
+node	2082135509	19.2051772	73.8699713		bus_station			station	Junnar ST Stand				
+node	2085669819	18.5081769	73.8285677	bus_stop				stop_position	SNDT		एस एन डी टी		
+node	2085669844	18.5128652	73.8397526	bus_stop				stop_position	Garware Mahavidyalay		गरवारे महाविद्यालय		
+node	2085669850	18.5134550	73.8410905	bus_stop				stop_position	Deccan Corner		डेक्कन कॉर्नर		
+node	2086912327	18.5418522	73.8277261	bus_stop				platform	Pune University		पुणे विद्यापीठ	PMPML	PMPML
+node	2086912362	18.5429264	73.8256999	bus_stop				platform	Pune University		पुणे विद्यापीठ	PMPML	PMPML
+node	2087084423	18.5125841	73.8288952	bus_stop				platform					
+node	2088125809	18.5091844	73.8217809	bus_stop				stop_position	Jog Hospital		जोग हॉस्पिटल		
+node	2092676651	18.5071912	73.8077089	bus_stop				stop_position	Vanaz Corner		वनाझ कॉर्नर		
+node	2092676679	18.5076422	73.8079861	bus_stop				stop_position	Vanaz Corner		वनाझ कॉर्नर		
+node	2147389184	18.4687483	73.8639307	bus_stop					Indira Nagar Bus Stop				
+node	2194045720	18.5038889	73.8076730			station	subway	station	Kothrud	Kothrud	कोथरूड	Pune Metro	
+node	2215897992	18.6073179	73.8225501	bus_stop				stop_position	Nashik phata		नाशिक फाटा		
+node	2257797308	18.5281480	73.8939317			station		station	Ghorpuri		घोरपडी	IR	CR
+node	2259729638	18.5159878	73.8591744	bus_stop				stop_position	Sonya Maruti Chowk		सोन्या मारुती चौक		
+node	2259729678	18.5204345	73.8674697	bus_stop				platform	KEM Hospital	KEM Hospital	केईएम रुग्णालय		
+node	2262882760	18.4754429	73.8562369	bus_stop				platform	Padmavati Bus Stop				
+node	2266620664	18.5223321	73.8663642	bus_stop				stop_position	15 August Chowk		१५ ऑगस्ट चौक		
+node	2279233397	18.4999434	73.8134087	bus_stop				stop_position	Kothrud Stand		कोथरूड स्टँड		
+node	2280623602	18.5007741	73.9379146	bus_stop				platform	Hadapsar				PMPML
+node	2358247540	18.5136511	73.8528438	bus_stop				stop_position	Vishrambag Wada		विश्रामबागवाडा		PMPML
+node	2358247541	18.5136795	73.8528447	bus_stop				platform	Vishrambag Wada		विश्रामबागवाडा		PMPML
+node	2383665107	19.0011086	73.9439936		bus_station			station	Manchar ST Stand				MSRTC
+node	2384540047	18.6641129	73.7868217	bus_stop				platform	Yamuna Nagar				
+node	2429344218	18.4572003	74.0021566			station		station	Phursungi			IR	CR
+node	2429344304	18.4728180	73.9545184			station		station	Sasvad Road			IR	CR
+node	2429759339	18.4258426	74.1181556			station		station	Shindawane			IR	CR
+node	2429759591	18.4629033	74.0641899			station		station	Alandi			IR	CR
+node	2429803156	18.2871679	74.1716695			station		station	Jejuri			IR	CR
+node	2429803227	18.3843334	74.1555240			station		station	Rajevadi			IR	CR
+node	2429803275	18.4137735	74.1870373			station		station	Ambale			IR	CR
+node	2432308147	18.5814473	73.8326856			station		station	Dapodi			Pune Metro	Central Railway
+node	2432308277	18.6229526	73.8025117			station		station	Pimpri	Pimpri	पिंपरी	IR	CR
+node	2432308544	18.6403548	73.7917128			station		station	Chinchwad		चिंचवड	IR	CR
+node	2432308802	18.6486364	73.7647160			station		station	Akurdi			IR	CR
+node	2445818924	18.6558556	73.7734848	bus_stop				platform	Lokmanya Hospital Pradhikaran				
+node	2455119582	18.5028438	73.7995615	bus_stop				stop_position	Guruganesh Nagar		गुरुगणेश नगर		
+node	2455119590	18.5029620	73.7994865	bus_stop				stop_position	Guruganesh Nagar		गुरुगणेश नगर		
+node	2539975310	18.5269670	73.9278252			station		station	Hadapsar		हडपसर	IR	CR
+node	2539975321	18.4908467	74.0208082			station		station	Loni	Loni	लोणी	IR	CR
+node	2539975328	18.5122093	73.9719339			station		station	Manjari Budruk		मांजरी बुद्रुक	IR	CR
+node	2552632312	18.4820871	74.3767149			station		station	Kedgaon		केडगाव	IR	CR
+node	2552632321	18.4860042	74.3156554			station		station	Khutbav		खुटबाव	IR	CR
+node	2552632327	18.4890124	74.2566509			station		station	Yavat		यवत	IR	CR
+node	2572819971	18.5885743	73.7813309	bus_stop					Apple hospital bus stop		अॅपल रुग्णालय बस स्थानक		
+node	2680535548	18.5968638	73.7911733	bus_stop				stop_position	Kokane Chowk		कोकणे चौक		
+node	2680535692	18.5991037	73.8076053	bus_stop				stop_position	काटे पाटील चौक	Kate Patil chowk	काटे पाटील चौक		
+node	2787978003	18.5036332	73.8201261	bus_stop				stop_position	Maruti Mandir		मारुती मंदिर		
+node	2787979370	18.5036045	73.8202879	bus_stop				stop_position	Maruti Mandir		मारुती मंदिर		
+node	2787995165	18.5023184	73.8165041	bus_stop				stop_position	Karve Putala		कर्वे पुतळा		
+node	2788028603	18.5104613	73.8195239	bus_stop				stop_position	More Vidyalaya		मोरे विद्यालय		
+node	2788056298	18.5108084	73.8185112	bus_stop				stop_position	LIC Colony		एल आय सी कॉलनी		
+node	2801208413	18.4986966	73.8387012	bus_stop					Rakshalekha Society		रक्षालेखा सोसायटी		
+node	2801208414	18.4987169	73.8388610	bus_stop					Rakshalekha Society		रक्षालेखा सोसायटी		
+node	2864314826	18.5128912	73.8447895	bus_stop				stop_position	Alka Talkies		अलका टॉकीज		
+node	2864314827	18.5133175	73.8449935	bus_stop				stop_position	Alka Talkies		अलका टॉकीज		
+node	2864314828	18.5240990	73.8673735	bus_stop				platform	Ambedkar Bhavan		आंबेडकर भवन		
+node	2864314829	18.5241044	73.8674666	bus_stop				stop_position	Ambedkar Bhavan		आंबेडकर भवन		
+node	2864314830	18.5095652	73.8144337	bus_stop				stop_position	Anandnagar		आनंदनगर		
+node	2864314831	18.5097081	73.8144315	bus_stop				stop_position	Anandnagar		आनंदनगर		
+node	2864314832	18.4960452	73.8033806	bus_stop				platform	Gandhi Bhavan		गांधी भवन		
+node	2864314833	18.4961031	73.8033959	bus_stop				stop_position	Gandhi Bhavan		गांधी भवन		
+node	2864314835	18.5194896	73.8645808	bus_stop				stop_position	Apollo Talkies		अपोलो टॉकीज		
+node	2864314836	18.5148942	73.8537471	bus_stop				stop_position	Appa Balwant Chowk (Hujurpaga)		अप्पा बळवंत चौक (हुजूरपागा)		
+node	2864314837	18.5130861	73.8467444	bus_stop				stop_position	Chitrashala		चित्रशाळा		
+node	2864314838	18.5131254	73.8467406	bus_stop				platform	Chitrashala		चित्रशाळा		
+node	2864314839	18.5157161	73.8566591	bus_stop				stop_position	City Post		सिटी पोस्ट		
+node	2864314840	18.5143807	73.8515993	bus_stop				stop_position	Commonwealth		कॉमनवेल्थ		
+node	2864314841	18.5177947	73.8539004	bus_stop				platform	Dakshinmukhi Maruti		दक्षिणमुखी मारुती		
+node	2864314842	18.5177930	73.8539774	bus_stop				stop_position	Dakshinmukhi Maruti		दक्षिणमुखी मारुती		
+node	2864314843	18.5235332	73.8755069	bus_stop				platform	GPO		जी पी ओ		
+node	2864314844	18.5001396	73.8048194	bus_stop				stop_position	Gananjay Society		गणंजय सोसायटी		
+node	2864314846	18.5148843	73.8549154	bus_stop				platform	Ganpati Chowk		गणपती चौक		
+node	2864314847	18.5149638	73.8549032	bus_stop				stop_position	Ganpati Chowk		गणपती चौक		
+node	2864314848	18.5129259	73.8397219	bus_stop				platform	Garware Mahavidyalay		गरवारे महाविद्यालय		
+node	2864314849	18.5140682	73.8491322	bus_stop				stop_position	Gokhale Hall		गोखले हॉल		
+node	2864314852	18.5102141	73.8171140	bus_stop				stop_position	Ideal Colony		आयडियल कॉलनी		
+node	2864314853	18.5093847	73.8125209	bus_stop				stop_position	Jay Bhavani Nagar		जय भवानी नगर		
+node	2864314854	18.5095335	73.8125146	bus_stop				stop_position	Jay Bhavani Nagar		जय भवानी नगर		
+node	2864314855	18.5233718	73.8692447	bus_stop				platform	Zilla Parishad	Zilla Parishad	जिल्हा परिषद		
+node	2864314856	18.5205286	73.8558408	bus_stop				stop_position	Kasba Peth Police Chowki		कसबा पेठ पोलीस चौकी		
+node	2864314857	18.5205611	73.8558757	bus_stop				platform	Kasba Peth Police Chowki		कसबा पेठ पोलीस चौकी		
+node	2864314858	18.5185508	73.8566475	bus_stop				stop_position	Lal Mahal		लाल महाल		
+node	2864314860	18.4998645	73.8022036	bus_stop				stop_position	Mahesh Vidyalaya		महेश विद्यालय		
+node	2864314861	18.4998770	73.8020954	bus_stop				stop_position	Mahesh Vidyalaya		महेश विद्यालय		
+node	2864314863	18.5100850	73.8209852	bus_stop				stop_position	More Vidyalaya		मोरे विद्यालय		
+node	2864314864	18.5091330	73.8320531	bus_stop				stop_position	Nal Stop		नळ स्टॉप		
+node	2864314865	18.5068943	73.8238500	bus_stop				stop_position	Paud Phata		पौड फाटा		
+node	2864314866	18.5073528	73.8233481	bus_stop				stop_position	Paud Phata		पौड फाटा		
+node	2864314867	18.5105082	73.8348422	bus_stop				stop_position	Petrol Pump (Karve Road)		पेट्रोल पंप (कर्वे रस्ता)		
+node	2864314868	18.5104965	73.8350321	bus_stop				stop_position	Petrol Pump (Karve Road)		पेट्रोल पंप (कर्वे रस्ता)		
+node	2864314869	18.5188684	73.8601444	bus_stop				stop_position	Phadke Houd		फडके हौद		
+node	2864314871	18.5276102	73.8729670	bus_stop				stop_position	Pune Station Bus Stand		पुणे स्टेशन बस स्थानक		
+node	2864314872	18.5211750	73.8648477	bus_stop				platform	Raste Wada		रास्ते वाडा		
+node	2864314873	18.5211941	73.8647408	bus_stop				platform	Raste Wada		रास्ते वाडा		
+node	2864314874	18.5135108	73.8506376	bus_stop				stop_position	Sadashiv Peth Houd		सदाशिव पेठ हौद		
+node	2864314875	18.5255769	73.8765892	bus_stop				stop_position	Sadhu Vaswani Chowk		साधु वास्वाणी चौक		
+node	2864314876	18.4963603	73.8020771	bus_stop				stop_position	Sahajanand		सहजानंद		
+node	2864314877	18.4963634	73.8019682	bus_stop				stop_position	Sahajanand		सहजानंद		
+node	2864314878	18.5250469	73.8715502	bus_stop				platform	Sassoon Hospital	Sassoon Hospital	ससून रुग्णालय		
+node	2864314879	18.5196781	73.8544934	bus_stop				stop_position	Shaniwarwada		शनिवारवाडा		
+node	2864314880	18.5083378	73.8097254	bus_stop				stop_position	Shivtirth Nagar		शिवतीर्थ नगर		
+node	2864314881	18.5159403	73.8591721	bus_stop				platform	Sonya Maruti Chowk		सोन्या मारुती चौक		
+node	2864314885	18.5072076	73.8077817	bus_stop				platform	Vanaz Corner		वनाझ कॉर्नर		
+node	2864314886	18.5137283	73.8461613	bus_stop				stop_position	Vijay Talkies		विजय टॉकीज		
+node	2864314888	18.5040593	73.8054527	bus_stop				stop_position	Vivekanand Society		विवेकानंद सोसायटी		
+node	2864316826	18.5222667	73.8663741	bus_stop				platform	15 August Chowk		१५ ऑगस्ट चौक		
+node	2864316827	18.5223998	73.8663430	bus_stop				platform	15 August Chowk		१५ ऑगस्ट चौक		
+node	2868690835	18.4949314	73.8133194	bus_stop				stop_position	Gandhibhavan Corner		गांधीभवन कॉर्नर		
+node	2868690836	18.4957595	73.8133582	bus_stop				stop_position	Gandhibhavan Corner		गांधीभवन कॉर्नर		
+node	2868690837	18.5017568	73.8151114	bus_stop					Karve Putala		कर्वे पुतळा		
+node	2868690838	18.4992732	73.8137365	bus_stop				stop_position	Kothrud Stand		कोथरूड स्टँड		
+node	2868690839	18.5055329	73.8242118	bus_stop				stop_position	Paud Phata		पौड फाटा		
+node	2868690840	18.5071341	73.8284528	bus_stop				stop_position	SNDT		एस एन डी टी		
+node	2870389528	18.5133030	73.8450142	bus_stop				platform	Alka Talkies		अलका टॉकीज		
+node	2870389529	18.5134183	73.8443831	bus_stop				stop_position	Alka Talkies		अलका टॉकीज		
+node	2870389530	18.5164089	73.8531058	bus_stop				stop_position	Appa Balwant Chowk		अप्पा बळवंत चौक		
+node	2870389531	18.5076602	73.7970293	bus_stop				platform	Bharati Nagar		भारती नगर		
+node	2870389532	18.5077269	73.7970411	bus_stop				stop_position	Bharati Nagar		भारती नगर		
+node	2870389533	18.5078301	73.7970494	bus_stop				stop_position	Bharati Nagar		भारती नगर		
+node	2870389534	18.5074591	73.7993259	bus_stop				stop_position	Kachra Depot		कचरा डेपो		
+node	2870389535	18.5075375	73.7998674	bus_stop				stop_position	Kachra Depot		कचरा डेपो		
+node	2870389536	18.5163274	73.8508081	bus_stop				platform	Kanyashala		कन्याशाळा		
+node	2870389537	18.5164014	73.8508112	bus_stop				stop_position	Kanyashala		कन्याशाळा		
+node	2870389538	18.5164585	73.8508089	bus_stop				platform	Kanyashala		कन्याशाळा		
+node	2870389539	18.5161391	73.8490922	bus_stop				platform	Kesariwada		केसरीवाडा		
+node	2870389540	18.5161990	73.8490922	bus_stop				stop_position	Kesariwada		केसरीवाडा		
+node	2870389541	18.5077706	73.7950301	bus_stop				platform	Kothrud Depot		कोथरुड डेपो		
+node	2870389542	18.5079364	73.7957057	bus_stop				stop_position	Kothrud Depot		कोथरुड डेपो		
+node	2870389543	18.5157742	73.8467218	bus_stop				stop_position	Mati Ganapati		माती गणपती		
+node	2870389544	18.5159612	73.8475353	bus_stop				platform	Mati Ganapati		माती गणपती		
+node	2870389545	18.5160293	73.8475116	bus_stop				stop_position	Mati Ganapati		माती गणपती		
+node	2870389546	18.5183421	73.8562164	bus_stop				stop_position	Nana Wada		नाना वाडा		
+node	2870389547	18.5070168	73.8042777	bus_stop				stop_position	Paramhans Corner		परमहंस कॉर्नर		
+node	2870389548	18.5071357	73.8039608	bus_stop				stop_position	Paramhans Corner		परमहंस कॉर्नर		
+node	2870389550	18.5043491	73.8039771	bus_stop				stop_position	Shastrinagar		शास्त्रीनगर		
+node	2870389551	18.5175013	73.8562412	bus_stop				stop_position	Vasant Talkies		वसंत टॉकीज		
+node	2928879495	18.8907615	74.1759862	bus_stop					Kavathe				
+node	2947586774	18.6099724	74.1283969	bus_stop									
+node	2947586787	18.6093166	74.1304354	bus_stop									
+node	3222981651	18.7541823	73.4069090	bus_stop				platform	Lonavala ST Stand PMPML Bus Stop			PMPML	PMPML
+node	3376012874	18.5162246	73.8291643	bus_stop				platform					
+node	3376049720	18.5190151	73.8312717	bus_stop				platform					
+node	3377423144	18.5251916	73.8767304	bus_stop				platform	Income Tax Office	Income Tax Office			
+node	3476057893	18.5144797	73.9242753	bus_stop									
+node	3504367616	18.4470544	73.8037137	bus_stop				platform	DSK Vishwa Road				
+node	3506824327	18.4449182	73.8214983	bus_stop					Shree/Oneness Controls				
+node	3506849385	18.4910236	73.8331955	bus_stop				platform	Vitthalwadi Jagat Naka				
+node	3686791977	18.5548956	73.8899727	bus_stop				platform	Sales Tax Office				PMPML
+node	3718634778	18.4471004	73.7997794	bus_stop				platform	DSK Vishwa Main Gate;DSK VIshwa Main Gate Bus Stop			PMPML	PMPML
+node	3785964205	18.2297610	74.1773903			station		station	Daundaj			IR	CR
+node	3842308493	18.6320904	73.8494433	bus_stop				platform	Bhosari-Sadguru Nagar Bus Depot				
+node	4153573589	18.4256584	73.7659054	bus_stop					DIAT				
+node	4306186289	18.5012540	73.5152418		bus_station								
+node	4359520989	18.4955755	73.8282438	bus_stop						Navsahyadri bus stop			PMC
+node	4359880110	18.5882200	73.7841586	bus_stop					Vishal Nagar	Vishal Nagar	विशाल नगर बस स्थानक		PMPML
+node	4407012691	18.5026904	73.8780126	bus_stop						Golibar Maidan busstop			
+node	4415723151	18.5073892	73.8289997	bus_stop				stop_position	SNDT		एस एन डी टी		
+node	4520573390	18.5553512	73.8185384	bus_stop				platform	Kasturba Gandhi Vasahat	Kasturba Gandhi Vasahat	कस्तुरबा गांधी वसाहत		PMPML
+node	4520573690	18.5528813	73.8159890	bus_stop					Kendriya Vidyalaya Bus Stop	Kendriya Vidyalaya Bus Stop	केंद्रीय विद्यालय		PMPML
+node	4616977774	18.5589393	73.8162004	bus_stop				platform	Bremen Chowk	Bremen Chowk	ब्रेमेन चौक	PMPML	PMPML
+node	4616978809	18.5598505	73.8152579	bus_stop					Bremen Chowk bus stop			PMPML	PMPML
+node	4616980288	18.5616389	73.8138495	bus_stop					MSRTC bus stop				
+node	4634647192	18.4309769	73.7690536	bus_stop						MILIT Gate			
+node	4666604389	18.4993574	73.8525199	bus_stop									
+node	4721561023	18.4954862	73.9713563		bus_station			station	Shewalewadi Bus Depot			PMPML	PMPML
+node	4805790723	18.4630680	73.8150696	bus_stop				platform	Patil Colony / Abhiruchi Mall				PMPL
+node	4846861222	18.4671456	73.8183264	bus_stop				platform	Vadgaon BK Bridge				PMPML
+node	4846864322	18.4777330	73.8238539	bus_stop				platform					
+node	4872493521	18.4387878	73.7732243	bus_stop						Khdakwasla			
+node	5005664235	18.5751179	73.8259842	bus_stop				platform	Sangvi Gaon Bus Stand			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	5104468321	18.5004434	73.8578268	bus_stop				platform	Natraj	Natraj	नटराज		
+node	5149101049	18.8275211	74.3733401		bus_station			station	Shirur S.T Stand				
+node	5149282123	18.7556023	73.8589109	bus_stop					Talegaon Phata S.T. Stand				
+node	5149306800	18.2330554	74.5958191			station		station	Katphal			IR	CR
+node	5149351032	18.7566483	73.8586681		bus_station				Chakan				
+node	5149351035	18.7566033	73.8589482		bus_station				Chakan				
+node	5149351036	18.7555737	73.8591253		bus_station				Talegaon Phata S.T. Stand				
+node	5320264921	18.4752985	73.8161816	bus_stop						Suncity Bus Stop Home			
+node	5331712304	18.4616911	73.8901174	bus_stop					Kondhwa Bus Stand				
+node	5331712305	18.4611959	73.8905120	bus_stop					Kondhwa Bus Stand				
+node	5518857951	18.5962388	73.7202364	bus_stop				platform	Wipro Company Circle	Wipro Company Circle	विप्रो कंपनी सर्कल	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	5518866210	18.5924470	73.7616190	bus_stop				platform	Wakad Chowk	Wakad Chowk	वाकड चौक	PMPML	PMPML
+node	5613507622	18.5654818	73.9440402	bus_stop				platform	Janak Baba Dargah				
+node	5764399442	18.6800470	73.7343306			station		station	Dehu Road			IR	CR
+node	5764400556	18.7009452	73.7080003			station		station	Begdewadi	Begdewadi		IR	CR
+node	5764400577	18.7351057	73.6720899			station		station	Talegaon	Talegaon	तळेगाव	Indian Railways	Central Railway
+node	5764400593	18.7425866	73.6366603			station		station	Vadgaon		वडगाव	Indian Railways	Central Railway
+node	5764400632	18.7669374	73.5524324			station		station	Kamshet	Kamshet	कामशेत	Indian Railways	Central Railway
+node	5764400645	18.7620969	73.5940460			station		station	Kanhe	Kanhe	कान्हे	Indian Railways	Central Railway
+node	5823516369	18.6502123	73.7853156	bus_stop				platform	Akurdi chowk			Red Bus	
+node	5839779120	18.4914276	73.8220847	bus_stop					Kaivilas Bhai Burat Bus stop				
+node	5982741585	18.4923891	73.8498176	bus_stop				platform	Lakshmi Nagar				
+node	5982741586	18.4899588	73.8498570	bus_stop				platform	sarang society				PMPML
+node	5986210353	18.5640407	73.5772131	bus_stop				platform	Kule		कुळे		MSRTC
+node	5986210354	18.5657116	73.5751057	bus_stop				platform	NANEGAON BUS STOP				
+node	6038661594	18.5559230	73.8092348	bus_stop									
+node	6045966843	18.5323493	73.8422295	bus_stop				platform	Mhasoba Gate	Mhasoba Gate	म्हसोबा गेट	PMPML	PMPML
+node	6046025724	18.5347779	73.8387526	bus_stop				platform	Pumping Station Khairewadi				
+node	6123882602	18.5872076	73.9124955	bus_stop						Khese Park			
+node	6128879904	18.5642133	73.7811589	bus_stop				platform					
+node	6128879918	18.5661699	73.7712022	bus_stop				platform	Rajyog Society	Rajyog Society	राजयोग सोसायटी		
+node	6131097721	18.5639148	73.8074522	bus_stop				platform					
+node	6161092133	18.4779352	74.4224221			station		station	Kadethan		कडेथाण	IR	CR
+node	6161092134	18.4734171	74.4710129			station		station	Patas			IR	CR
+node	6161155805	18.3173026	74.7745532			station		station	Bhigwan			IR	CR
+node	6161155817	18.3690510	74.7242940			station		station	Malthan			IR	CR
+node	6161155824	18.4079309	74.6490189			station		station	Boribel			IR	CR
+node	6161155828	18.4639145	74.5793013			station		station	Daund Junction		दौंड	IR	CR
+node	6162853057	18.1832830	74.1604193			station		station	Valha			IR	CR
+node	6164531181	18.3147616	74.5783322			station		station	Shirsai			IR	CR
+node	6168664138	18.5360173	73.8804387	bus_stop				platform					
+node	6283615890	18.5291463	73.8270677	bus_stop				platform		"Kusalkar putala, PMPL"			
+node	6586492676	18.7213273	73.6962042			station		station	Ghorawadi			IR	CR
+node	6587909738	18.4937197	74.1369658			station		station	Uruli		उरुळी	IR	CR
+node	6590375051	18.3067959	74.5735880			station		station	Sirsuphal			IR	CR
+node	6735922061	18.5765564	73.6881796	bus_stop				platform	Hinjawadi Maan Phase 3	Hinjawadi Maan Phase 3	हिंजवडी माण फेज ३	PMPML	PMPML
+node	6735965172	18.5960293	73.7128372	bus_stop				platform	Emcure Hinjawadi Road	Emcure Hinjawadi Road	एमक्युअर हिंजवडी रोड	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6735971454	18.5810205	73.6876401	bus_stop				platform	Tech Mahindra Bus Stop - DOWN		टेक महेंद्रा	Pune Mahanagar Parivahan Mahamandal Ltd	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6735989258	18.5933129	73.7076507	bus_stop				platform	Infosys Phase 2	Infosys Phase 2	इन्फोसिस फेज २	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6735991797	18.5851307	73.6963882	bus_stop				platform	DLF Company	DLF Company	डीएलएफ कंपनी	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6735999721	18.5945319	73.7280769	bus_stop				platform	Tata Johnson	Tata Johnson	टाटा जॉन्सन	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6736007354	18.5936535	73.7368768	bus_stop				platform	शिवाजी चौक	Shivaji Chowk		Pune Mahanagar Parivahan Mahamandal Ltd	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6736008247	18.5883312	73.7847443	bus_stop					Vishal Nagar	Vishal Nagar	विशाल नगर बस स्थानक		PMPML
+node	6736013662	18.5909767	73.7469406	bus_stop				platform	Hinjawadi Jakat Naka	Hinjawadi Jakat Naka	हिंजवडी जकात नाका		Pune Mahanagar Parivahan Mahamandal Ltd
+node	6736015125	18.5920443	73.7543007	bus_stop				platform	Savtamali Mandir	Savtamali Mandir	सावतामाळी मंदिर	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6736078144	18.5876707	73.7895284	bus_stop				platform	Wakad Phata	Wakad Phata	वाकड फाटा		
+node	6736099516	18.5811223	73.7987225	bus_stop				platform	Rakshak Chowk	Rakshak Chowk	रक्षक चौक		
+node	6738093136	18.5759101	73.6885610	bus_stop				platform	Hinjawadi Maan Phase 3	Hinjawadi Maan Phase 3	हिंजवडी माण फेज ३	PMPML	PMPML
+node	6738185202	18.5812271	73.6878133	bus_stop				platform	Tech Mahindra Bus Stop - UP		टेक महेंद्रा	Pune Mahanagar Parivahan Mahamandal Ltd	Pune Mahanagar Parivahan Mahamandal Ltd
+node	6897634385	18.5302357	73.8300745	bus_stop				platform					
+node	6977375394	18.8561334	73.4492139	bus_stop				platform					
+node	6987221137	18.7630077	73.8613441	bus_stop				platform	Ambethan Chowk				
+node	6992010620	18.7415846	73.8592324	bus_stop				platform	Vijay Oil Mill				
+node	6992010621	18.7416222	73.8589989	bus_stop				platform	Vijay Oil Mill				
+node	6994138429	18.5861947	73.7332800	bus_stop				platform					
+node	6994138430	18.5903878	73.7328120	bus_stop				platform	Siemens	Siemens			
+node	6994138431	18.5930015	73.7326179	bus_stop				platform					
+node	6994138432	18.5936556	73.7324761	bus_stop				platform					
+node	7004059242	18.7430188	73.8923724	bus_stop				platform	Rashe Phata				
+node	7036192285	18.4970748	73.8552546	bus_stop						Neeta Bus Stop (Goa)			
+node	7098135071	18.2570083	73.9316307	bus_stop				platform	Prati Balaji Mandir (Ketkawale)			PMPML	PMPML
+node	7098135072	18.2571243	73.9315865	bus_stop				platform	Prati Balaji Mandir (Ketkawale)			PMPML	PMPML
+node	7098135073	18.2576120	73.9263237	bus_stop				platform	Poultry Farm			PMPML	PMPML
+node	7098135074	18.2577066	73.9263664	bus_stop				platform	Poultry Farm			PMPML	PMPML
+node	7098135075	18.2443805	73.9200223	bus_stop				platform	Diwale Gaon			PMPML	PMPML
+node	7098135076	18.2444620	73.9199150	bus_stop				platform	Diwale Gaon			PMPML	PMPML
+node	7098135077	18.2322965	73.9128644	bus_stop				platform	Kapurhoal			PMPML	PMPML
+node	7098135078	18.2323796	73.9128481	bus_stop				platform	Kapurhoal			PMPML	PMPML
+node	7098135079	18.2321209	73.9126448	bus_stop				platform	Kapurhoal			PMPML	PMPML
+node	7116579907	18.7508640	73.5533928	bus_stop				platform	Kamshet			PMPML	PMPML
+node	7116579908	18.7571493	73.5547465	bus_stop				platform	Bhaji Mandai Kamshet			PMPML	PMPML
+node	7116579909	18.7570118	73.5548182	bus_stop				platform	Bhaji Mandai Kamshet			PMPML	PMPML
+node	7116579910	18.7614095	73.5571169	bus_stop				platform	Kamshet Corner			PMPML	PMPML
+node	7116579911	18.7611733	73.5573000	bus_stop				platform	Kamshet Corner			PMPML	PMPML
+node	7590035189	18.5833239	73.8241571	bus_stop				platform	Raviraj Hotel		रविराज हॉटेल	PMPML	PMPML
+node	7590035190	18.5834676	73.8242458	bus_stop				platform	Raviraj Hotel		रविराज हॉटेल	PMPML	PMPML
+node	7590035191	18.5860259	73.8215323	bus_stop				platform	Ramkrushna Mangal Karyalay		रामकृष्ण मंगल कार्यालय	PMPML	PMPML
+node	7590035192	18.5855181	73.8218858	bus_stop				platform	Ramkrushna Mangal Karyalay		रामकृष्ण मंगल कार्यालय	PMPML	PMPML
+node	7590057563	18.5889036	73.8199757	bus_stop				platform	Pooja Hospital		पूजा रुग्णालय	PMPML	PMPML
+node	7590057564	18.5888228	73.8200867	bus_stop				platform	Pooja Hospital		पूजा रुग्णालय	PMPML	PMPML
+node	7590085485	18.5911932	73.8195868	bus_stop				platform	Suvarna Park		सुवर्णा पार्क	PMPML	PMPML
+node	7590085486	18.5912745	73.8195063	bus_stop				platform	Suvarna Park		सुवर्णा पार्क		
+node	7590101276	18.5920042	73.8187320	bus_stop				platform	Navin Manapa School		नविन मनपा शाळा	PMPML	PMPML
+node	7590103285	18.5930389	73.8188741	bus_stop				platform	Pimple Gurav		पिंपळेगुरव	PMPML	PMPML
+node	7590103287	18.5931278	73.8185818	bus_stop				platform	Pimple Gurav		पिंपळेगुरव	PMPML	PMPML
+node	7596618402	18.7438014	73.6307937	bus_stop				platform	Vadgaon Mawal			PMPML	PMPML
+node	7596719872	18.5060341	73.8821368	bus_stop				platform	Pulgate			PMPML	PMPML
+node	7596799204	18.5434148	73.8523989		bus_station			station	New Wakadewadi MSRTC Bus Stand			MSRTC	MSRTC
+node	7597447244	18.5665501	73.8120453	bus_stop				platform	Aundh Gaon	Aundh Gaon	औंधगाव	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	7600640290	18.6045974	73.7779335	bus_stop					Kalewadi Phata		काळेवाडी फाटा		PMPML
+node	7610080761	18.6598134	73.7772821		bus_station			station	Nigdi			PMPML	PMPML
+node	7615324875	18.5338511	73.8602685		bus_station			station	PMPML Bus Parking			PMPML	PMPML
+node	7616289709	18.6709343	73.8915120	bus_stop				platform	Dehu Phata			PMPML	PMPML
+node	7628339382	18.6010447	73.8027923	bus_stop				platform	Pimple Saudagar			Pune Mahanagar Parivahan Mahamandal Ltd	PMPML
+node	7628339383	18.6007308	73.8030334	bus_stop				platform	Pimple Saudagar			Pune Mahanagar Parivahan Mahamandal Ltd	PMPML
+node	7628764450	18.6339646	73.8747511	bus_stop				platform	Magzine Chowk			PMPML	PMPML
+node	7628764452	18.6338373	73.8748982	bus_stop				platform	Magzine Chowk			PMPML	PMPML
+node	7628764454	18.6330548	73.8751346	bus_stop				platform	Magzine Chowk			PMPML	PMPML
+node	7628764455	18.6330979	73.8743942	bus_stop				platform	Magzine Chowk			PMPML	PMPML
+node	7633263262	18.5282973	73.5172598	bus_stop				platform	Shedani Phata			Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	7635224853	18.4986771	73.8578427	bus_stop				platform	Swargate	Swargate	स्वारगेट	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	7635224854	18.4994549	73.8580866	bus_stop				platform	Swargate	Swargate	स्वारगेट	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	7635224856	18.4989302	73.8585049	bus_stop				platform	Swargate	Swargate	स्वारगेट	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	7682976844	18.6237985	73.8511190	bus_stop				platform	Bhosari Gaon			PMPML	PMPML
+node	7682976845	18.6245395	73.8514606	bus_stop				platform	Bhosari Terminal			PMPML	PMPML
+node	7683563092	18.5807136	73.9875865		bus_station			station	Kesnand Phata			PMPML	PMPML
+node	7683563093	18.5807042	73.9877302		bus_station			station	Kesnand Phata			PMPML	PMPML
+node	7683783250	18.3450232	74.0313494		bus_station			station	Saswad Pmpml Bus Stand			PMPML	PMPML
+node	7812504402	18.5436062	73.8270770	bus_stop				platform	Pune University		पुणे विद्यापीठ	PMPML	PMPML
+node	7812504403	18.5428369	73.8255443	bus_stop				platform	Pune University		पुणे विद्यापीठ	PMPML	PMPML
+node	7812504406	18.5415896	73.8299276	bus_stop				platform	Pune University	Pune University	पुणे विद्यापीठ	PMPML	PMPML
+node	7813253122	18.5285520	73.8749691	bus_stop				platform	Pune Railway Station		पुणे रेल्वे स्टेशन	PMPNL	PMPML
+node	7813253123	18.5285494	73.8748898	bus_stop				platform	Pune Railway Station		पुणे रेल्वे स्टेशन	PMPML	PMPML
+node	7843109304	18.6333380	73.7676895	bus_stop				platform	Chinchwade Farm			"307, 310, 322"	
+node	7843127846	18.6489881	73.7653526	bus_stop				platform	Akurdi Railway Station			Red Bus	
+node	7843127847	18.6490357	73.7652694	bus_stop				platform	Akurdi Railway Station			"303, 322, 322 (Ladies)"	
+node	7843127849	18.6511778	73.7751105	bus_stop				platform	Ashok Bus Stop				
+node	7843127850	18.6497377	73.7853682	bus_stop				platform	Shree Khandoba Chowk Akurdi				
+node	7843127851	18.6506140	73.7851758	bus_stop				platform	Akurdi			"12, 42, 43, 123, 139,281, 284,329, 336, 337, 348, 355, 366, 372"	
+node	7843127852	18.6508878	73.7843729	bus_stop				platform	Akurdi				
+node	7843127853	18.6537199	73.7821169	bus_stop				platform	Bajaj Auto				
+node	7843127855	18.6562826	73.7799536	bus_stop				platform	Nigdi Rudra Bus Parking				
+node	7944584959	18.5304297	73.8487146			station	subway	station	Shivajinagar	Shivajinagar	शिवाजीनगर	Pune Metro Pink Line	PMRDA
+node	7944584963	18.5911058	73.8311472			station	subway	station	Phugewadi		फुगेवाडी	Pune Metro	
+node	7944584964	18.5797092	73.7615418			station	subway	station	Shree Shiv Chhatrapati Sports Complex Mahalunge	Shree Shiv Chhatrapati Sports Complex Mahalunge	श्री शिवछत्रपती क्रीडा संकुल महाळुंगे	Pune Metro Pink Line	PMRDA
+node	7944584965	18.5881015	73.7028954			station	subway	station	Maan Bus Depot	Maan Bus Depot	माण बस डेपो	Pune Metro Pink Line	PMRDA
+node	7944584969	18.5502871	73.8458072			station	subway	station	Range Hills			Pune Metro	Maha Metro
+node	7944584973	18.5792129	73.6880159			station	subway	station	Maan	Maan	माण	Pune Metro Pink Line	PMRDA
+node	7944584975	18.5837649	73.8337656			station	subway	station	Dapodi		दापोडी	Pune Metro	
+node	7944584980	18.5227443	73.8533499			station	subway	station	PMC Bhavan		पुणे मनपा स्थानक	Pune Metro	
+node	7944584983	18.5941952	73.7092228			station	subway	station	Hinjawadi Phase 2 Circle 2	Hinjawadi Phase 2 Circle 2	हिंजवडी फेज २ सर्कल २	Pune Metro Pink Line	PMRDA
+node	7944584984	18.5327176	73.8777486			station	subway	station	Ruby Hall Clinic		रुबी हॉल क्लिनिक	Pune Metro	
+node	7944597685	18.5267201	73.8577478			station	subway	station	District Court (Aqua Line)		जिल्हा न्यायालय	Pune Metro	
+node	7944597688	18.5840185	73.6948179			station	subway	station	Maan MIDC Circle - Phase 2	Maan MIDC Circle - Phase 2	मान एमआयडीसी सर्कल - फेज २	Pune Metro Pink Line	PMRDA
+node	7944597690	18.6145248	73.8157455			station	subway	station	Sant Tukaram Nagar		संत तुकाराम नगर	Pune Metro	Pune Metro
+node	7944597693	18.5492369	73.9058662			station		station	Kalyani Nagar Station				
+node	7944597694	18.5128979	73.8570097			station	subway	station		Mahatma Phule Mandai	महात्मा फुले मंदाई	Pune Metro	MahaMetro
+node	7944597695	18.5330060	73.8414867			station	subway	station	Agriculture College	Agriculture College	कृषि महाविद्यालय	Pune Metro Pink Line	PMRDA
+node	7944597696	18.5965900	73.7171607			station	subway	station	Hinjawadi Phase 2 Circle 1	Hinjawadi Phase 2 Circle 1	हिंजवडी फेज २ सर्कल १	Pune Metro Pink Line	PMRDA
+node	7944597699	18.5996201	73.8272644			station	subway	station	Kasarwadi		कासारवाडी	Pune Metro	
+node	7944597700	18.5363707	73.8366919			station	subway	station	Bhosalenagar RBI	Bhosalenagar RBI	भोसलेनगर आरबीआय	Pune Metro Pink Line	PMRDA
+node	7944597702	18.5902986	73.7575587			station	subway	station	Wakad Chowk	Wakad Chowk	वाकड चौक	Pune Metro Pink Line	PMRDA
+node	7944597706	18.6093030	73.8200965			station	subway	station	Nashik Phata		नाशिक फाटा	Pune Metro	Pune Metro
+node	7944597710	18.4997453	73.8574604			station	subway	station	Swargate	Swargate	स्वारगेट	Pune Metro	
+node	7944597711	18.5696611	73.8381029			station	subway	station	Bopodi		बोपोडी	Pune Metro	
+node	8035317727	18.4633074	73.8539771	bus_stop				platform					
+node	8422632001	18.6932392	74.1334059	bus_stop				platform	Shikrapur			Jalgoan Aurangabad Nagpur MP	MSRTC
+node	8422634068	18.6919604	74.1349682	bus_stop				platform	Talegoan Phata			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634069	18.6919972	74.1350973	bus_stop				platform	Talegoan Phata			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634070	18.6901081	74.1368605	bus_stop				platform	Karanje Nagar 2			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634071	18.6899269	74.1370623	bus_stop				platform	Karanje Nagar 2			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634072	18.6861384	74.1393514	bus_stop				platform	Kshitij vihar Society			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634073	18.6860031	74.1393623	bus_stop				platform	Kshitij Vihar Society			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634074	18.6817221	74.1418718	bus_stop				platform	Laxmi Mandir			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422634075	18.6816763	74.1420097	bus_stop				platform	Laxmi Mandir			MaNaPa- Talegoan Dhamdhere	PMPML
+node	8422639017	18.6918766	74.1341024	bus_stop				platform	Shikrapur Bus Stand				MSRTC
+node	8441745290	18.5338459	73.8404741	bus_stop				platform	Mhasoba Gate	Mhasoba Gate	म्हसोबा गेट	PMPML	PMPML
+node	9152005063	18.5778259	73.9030670		bus_station			station	Kendriya Vidyalaya Lohgaon				PMPML
+node	9152005064	18.5778484	73.9029879		bus_station			station	Kendriya Vidyalaya Lohgaon				PMPML
+node	9350842858	18.5731845	73.8813476	bus_stop				platform	Vishrantwadi			PMPML	PMPML
+node	9350893515	18.5958799	73.9247019	bus_stop				platform	Lohgaon			PMPML	PMPML
+node	9546560196	18.5485137	73.8280070	bus_stop				platform	Health Centre				
+node	9546560197	18.5426929	73.8287098	bus_stop				platform	University gate				
+node	9546560198	18.5514754	73.8281451	bus_stop				platform	Girls' Hostel				
+node	9546624587	18.5545058	73.8255250	bus_stop				platform					
+node	9546624588	18.5557212	73.8224216	bus_stop				platform					
+node	9555748522	18.5381403	73.7977034	bus_stop				platform	Pashan				
+node	9555748524	18.5376292	73.7958473	bus_stop				platform	Pashan				
+node	9555748525	18.5392669	73.7938250	bus_stop				platform	Kokate aali				
+node	9555748526	18.5410673	73.7927896	bus_stop				platform	दत्त मंदीर पाषाण रस्ता	Dutta Mandir Pashan Road		Pune Mahanagar Parivahan Mahamandal Ltd	Pune Mahanagar Parivahan Mahamandal Ltd
+node	9555748527	18.5413496	73.7927896	bus_stop				platform	दत्त मंदीर पाषाण रस्ता	Datta Mandir Pashan Road		Pune Mahanagar Parivahan Mahamandal Ltd	Pune Mahanagar Parivahan Mahamandal Ltd
+node	9555748528	18.5421557	73.7911776	bus_stop				platform	Balaji Mandir				
+node	9555748529	18.5419650	73.7910864	bus_stop				platform	Balaji Mandir				
+node	9555748531	18.5433407	73.7857140	bus_stop				platform	Sai Chowk				
+node	9556066811	18.5392135	73.8095682	bus_stop				platform	Panchvati		पंचवटी		
+node	9556066812	18.5389719	73.8093348	bus_stop				platform	Panchvati		पंचवटी		PMPML
+node	9556066813	18.5396267	73.8119688	bus_stop				platform	NCL				PMPML
+node	9599243853	18.5071853	73.8051948			station	subway	station	Vanaz		वनाज	Pune Metro	
+node	9599243854	18.5095724	73.8140749			station	subway	station	Anandnagar		आनंदनगर	Pune Metro	
+node	9599243855	18.5088850	73.8221440			station	subway	station	Paud Phata		पौड फाटा	Pune Metro	
+node	9599243856	18.5073567	73.8287815			station	subway	station	SNDT College		एसएनडीटी कॉलेज	Pune Metro	
+node	9599243857	18.5119886	73.8380505			station	subway	station	Garware College		गरवारे महाविद्यालय	Pune Metro	
+node	9603810739	18.5074957	73.8289274	bus_stop				stop_position	SNDT		एस एन डी टी		
+node	9612829332	18.1418569	74.1360833	bus_stop				stop_position					
+node	9644737055	18.5617384	73.8966809	bus_stop				platform	Maharashtra Housing Board Bus Stop				
+node	9644749116	18.5632318	73.8931842	bus_stop				platform	Nagpurchawl Bus Stop				
+node	9816864805	18.3374975	74.3797218		bus_station			station	Supa Bus Station			"Baramati, Pune, Shirur, Daund, Saswad"	MSRTC
+node	9825097760	18.5669824	73.7689519	bus_stop				platform	DMart Balewadi	DMart Balewadi	डी मार्ट बालेवाडी		
+node	9825097761	18.5666970	73.7693194	bus_stop				platform	DMart Balewadi	DMart Balewadi	डी मार्ट बालेवाडी		
+node	9841482775	18.7528823	73.4081223	bus_stop				platform	Lonavala Railway Station PMPML Bus Stop			PMPML	PMPML
+node	9887954431	18.5897420	73.7742290	bus_stop				platform	Mankar Chowk	Mankar Chowk	मानकर चौक		
+node	10109217032	18.6118232	73.7841624	bus_stop				platform	तापकीर चौक	Tapkir chowk	तापकीर चौक		
+node	10115879727	18.4432672	73.7990024	bus_stop	bus_station			station	DSK Vishwa Bus Stand;DSK Vishwa Bus Stop			PMPML	PMPML
+node	10115879728	18.4469170	73.8016884	bus_stop				platform	C Bhausaheb Chavan Nagar Bus Stop			PMPML	PMPML
+node	10169271619	18.4729949	73.9347951	bus_stop				platform	Kumar Pebble Park Bus Stop				
+node	10172945802	18.4474738	73.8102021	bus_stop				platform	Umbrya Ganapati Chowk				PMPML
+node	10172945803	18.4506165	73.8109561	bus_stop				platform	Azad Mandal Bus Stop				PMPML
+node	10172945804	18.4521205	73.8111919	bus_stop				platform	Ganesh Nagar Bus Stop				PMPML
+node	10172945805	18.4538636	73.8115090	bus_stop				platform	Raikar Vasti Bus Stop				PMPML
+node	10172945806	18.4540256	73.8117326	bus_stop				platform	Raikar Vasti Bus Stop				PMPML
+node	10172945807	18.4521976	73.8113585	bus_stop				platform	Ganesh Nagar Bus Stop				PMPML
+node	10172945808	18.4605466	73.8126473	bus_stop				platform	Sanas School				PMPML
+node	10172945809	18.4604657	73.8128140	bus_stop				platform	Dhayari Phata				PMPML
+node	10172945810	18.4611636	73.8128384	bus_stop				platform	Dhayari Ph.				PMPML
+node	10172945811	18.4612807	73.8132052	bus_stop				platform	Sanas Ground				PMPML
+node	10172945812	18.4641486	73.8154330	bus_stop				platform	Patil Colony / Abhiruchi Mall				PMPML
+node	10172945813	18.4666418	73.8173877	bus_stop				platform	Vadgaon BK Bridge				PMPML
+node	10172945814	18.4704935	73.8204146	bus_stop				platform	Indian Hume Pipe Company				PMPML
+node	10172945815	18.4704685	73.8206400	bus_stop				platform	Indian Hume Pipe Company				PMPML
+node	10172945816	18.4735946	73.8216942	bus_stop				platform	Manik Baug				PMPML
+node	10172956417	18.4733258	73.8217783	bus_stop				platform	Manikaug				PMPML
+node	10172956418	18.4782576	73.8238070	bus_stop				platform	Anand Nagar				PMPML
+node	10172956419	18.4820208	73.8263520	bus_stop				platform	Ranka				PMPML
+node	10172956420	18.4874651	73.8286246	bus_stop				platform	Rajaram Bridge				PMPML
+node	10172956421	18.4875808	73.8291206	bus_stop				platform	Rajaram Bridge				PMPML
+node	10172956422	18.4850441	73.8279864	bus_stop				platform	Vitthalvadi				PMPML
+node	10174928034	18.1414792	74.1402283	bus_stop				platform					
+node	10214268972	18.6293185	73.8032857			station	subway	station	Pimpri Chinchwad Municipal Corporation (PCMC)		पिंपरी-चिंचवड मनपा भवन	Pune Metro	
+node	10219140954	18.5807162	73.9875743	bus_stop				platform	Kesanand Phata Bus Stop				PMPML
+node	10219198230	18.5806973	73.9877113	bus_stop				platform	Kesnand Phata				
+node	10222895354	18.4976012	73.8324717	bus_stop				stop_position	Patwardhan Baug				
+node	10230168178	18.6019249	73.8160938	bus_stop				stop_position	Kalpataru Society		कल्पतरू सोसायटी		
+node	10230168179	18.5932784	73.7844522	bus_stop				platform	Jagtap Dairy	Jagtap Dairy	जगताप डेअरी		
+node	10230168180	18.6109502	73.8236234	bus_stop				stop_position	Nashik phata		नाशिक फाटा		
+node	10230168182	18.5981366	73.7990888	bus_stop				stop_position	Vishwa Shanti Colony		विश्व शांती कॉलनी पी.के. चौक		
+node	10230168183	18.5973287	73.8035777	bus_stop				stop_position	Govind yashada Chowk		गोविंद यशदा चौक		
+node	10230168185	18.6026434	73.7766737	bus_stop				stop_position	Kalewadi Phata		काळेवाडी फाटा		PMPML
+node	10235274254	18.5895330	73.8317891		bus_station			station			फुगेवाडी जकात नाका		
+node	10235274256	18.5964630	73.8288356		bus_station			station	Atlas Copco				
+node	10243761322	18.5154515	73.8078251	bus_stop				platform	Sutardara				
+node	10246145056	18.5270232	73.8647756	bus_stop				platform	Mangalwar Peth Gadital	Mangalwar Peth Gadital	मंगळवार पेठ गाडीतळ		
+node	10246145057	18.5270055	73.8645224	bus_stop				platform	Mangalwar Peth Gadital	Mangalwar Peth Gadital	मंगळवार पेठ गाडीतळ		
+node	10246254344	18.5247685	73.8748013	bus_stop				stop_position	Hotel Woodland				
+node	10246254373	18.5247770	73.8779455	bus_stop				stop_position	Council Hall				
+node	10258392450	18.5906389	73.7732913	bus_stop				platform	मानकर चौक	Mankar chowk	मानकर चौक		
+node	10269917157	18.6077182	73.7720169	bus_stop				platform	Santosh Nagar	Santosh Nagar	संतोष नगर		
+node	10285662728	18.5750647	73.7658234	bus_stop				platform	MITCON Bus Stop				
+node	10285662729	18.5749887	73.7698866	bus_stop				platform	Moze College Bus Stop				
+node	10285662730	18.5747301	73.7706780	bus_stop				platform	Sai Chowk	Sai Chowk	साई चौक		
+node	10285662751	18.5751288	73.7667764	bus_stop				platform	MITCON Company	MITCON Company			
+node	10290779821	19.2605024	73.9832920		bus_station			station	Otur Bus Stand				
+node	10302575666	18.5769262	73.8031326	bus_stop				platform	Aundh Hospital	Aundh Hospital			
+node	10568096958	19.1175381	73.9736558	bus_stop				platform	Narayangaon ST Stand				MSRTC
+node	10582053893	18.4735113	73.9752078	bus_stop				platform	Fursungi Bus Stop			Hadapsar-Fursungi	PMPML
+node	10590934021	18.6073316	73.7803213	bus_stop					Rahatani Phata		रहाटणी फाटा		PMPML
+node	10590934028	18.5944300	73.7735725	bus_stop				stop_position	Kaspate Vasti Shala		कस्पटे वस्ती शाळा		
+node	10590934029	18.6109718	73.7832737	bus_stop					Dhangarbaba Mandir	Dhangarbaba Mandir	धनगरबाबा मंदिर		PMPML
+node	10590934031	18.5945417	73.7737152	bus_stop				stop_position	Kaspate Vasti Shala		कस्पटे वस्ती शाळा		
+node	10610464541	18.5799648	73.8763899	bus_stop				platform	Kalas				
+node	10648169751	18.5564699	73.8092899	bus_stop				platform	Anand Park ITI Road	Anand Park ITI Road	आनंद पार्क आय टी आय रोड		
+node	10722854891	18.5237519	73.8551732	bus_stop				platform	Ma Na Pa Shramik Bhavan	Ma Na Pa Shramik Bhavan			
+node	10722854892	18.5262040	73.8529471	bus_stop				platform	Chhatrapati Shivaji Maharaj Statue	Chhatrapati Shivaji Maharaj Statue	छत्रपती शिवाजी महाराज पुतळा		
+node	10722921456	18.5747416	73.7638583	bus_stop				platform	Balewadi Stadium	Balewadi Stadium	बालेवाडी स्टेडीयम		
+node	10725512714	18.5913804	73.7570676	bus_stop				platform	Hinjawadi MSRTC Bus Stand	Hinjawadi MSRTC Bus Stand	हिंजवडी मरामापम बस थांबा		
+node	10726412388	18.6044200	73.7507956	bus_stop				platform	Sant Tukaram Mangal Karyalaya				
+node	10726423377	18.6091349	73.7506611	bus_stop				platform	Shivneri Wakad Bus Stop	Shivneri Wakad Bus Stop			MSRTC
+node	10726437583	18.6033064	73.7498450	bus_stop				platform	Bhumkar Vasti Bus Stop				
+node	10726443000	18.6030272	73.7494134	bus_stop				platform	Bhumkar Nagar				
+node	10748064043	18.6442614	73.7693083	bus_stop				platform	Bijli Nagar			"322, 322 (ladies)"	
+node	10766095481	18.4447807	73.7849623	bus_stop				platform	Kolhewadi / CWPRS Main Gate PMPML Bus Stop			PMPML	PMPML
+node	10766095482	18.4446253	73.7851702	bus_stop				platform	Kolhewadi / CWPRS Main Gate PMPML Bus Stop			PMPML	PMPML
+node	10766095483	18.4463007	73.7888904	bus_stop				platform	Kirkatwadi PMPML Bus Stop			PMPML	PMPML
+node	10766095484	18.4469640	73.7890265	bus_stop				platform	Kirkatwadi PMPML Bus Stop			PMPML	PMPML
+node	10772958286	18.4717266	73.8635676	bus_stop				platform	Bharat Jyoti Bus Stop				
+node	10773036828	18.4721812	73.8630277	bus_stop				platform	Bharat Jyoti Bus Stop				
+node	10799577805	18.5452526	73.7785126	bus_stop				platform		Abhinav College			
+node	10807027572	18.6661935	73.8013403	bus_stop				platform	Shiv Parvati Mandir			Gharkul-Nigdi	PMPML
+node	10807064971	18.5698312	73.7650405	bus_stop				platform	Radha Chowk	Radha Chowk	राधा चौक		
+node	10807071475	18.5913375	73.7391175	bus_stop				platform	Shivaji Chowk	Shivaji Chowk	शिवाजी चौक		
+node	10807081509	18.5865002	73.7333108	bus_stop				platform	Infosys Circle Phase 1	Infosys Circle Phase 1			
+node	10807084239	18.5907618	73.7388897	bus_stop				platform	Shivaji Chowk	Shivaji Chowk	शिवाजी चौक		
+node	10871041756	18.5940357	73.7910072	bus_stop				platform	Kunal icon society	Kunal icon society	कुणाल आयकॉन सोसायटी		
+node	11097510271	18.5321720	73.8496602			station	subway	station	Shivaji Nagar	Shivaji Nagar	शिवाजी नगर	Pune Metro	Maha Metro
+node	11097510274	18.5267856	73.8568986			station	subway	station	District Court (Purple Line)	District Court	जिल्हा न्यायालय	Pune Metro	
+node	11097527718	18.5200806	73.8473830			station	subway	station	Chhatrapati Sambhaji Udyan		छत्रपती संभाजी उद्यान	Pune Metro	
+node	11097527725	18.5164485	73.8444458			station	subway	station	Deccan Gymkhana		डेक्कन जिमखाना	Pune Metro	
+node	11111744741	18.5548675	73.7987268	bus_stop				platform	Mahabaleshwar Hotel	Mahabaleshwar Hotel	महाबळेश्वर हॉटेल	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	11111744742	18.5550700	73.7987084	bus_stop				platform	Mahabaleshwar Hotel	Mahabaleshwar Hotel	महाबळेश्वर हॉटेल	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	11145740240	18.5349060	73.9442523	bus_stop				platform	Keshav Nagar Bus Stop				PMC
+node	11178769738	18.3991003	73.7685421		bus_station					Pune city bus last stop			
+node	11292638606	18.4582300	73.8080676	bus_stop				platform	Lagad Mala PMPML Bus Stop				PMPML
+node	11292638607	18.4580052	73.8079482	bus_stop				platform	Lagad Mala PMPML Bus Stop				PMPML
+node	11301588931	18.5074941	73.7812335	bus_stop				platform	Chandani Chowk MSRTC			MSRTC	MSRTC
+node	11436625766	18.5443616	73.7808340	bus_stop				stop_position	Vitbhatti Pashan				
+node	11436625767	18.5444681	73.7808670	bus_stop				stop_position	Vitbhatti Pashan				
+node	11462482469	18.6570864	73.7651889	bus_stop				platform	Big India chowk				
+node	11471961153	18.5815443	73.6810133	bus_stop				platform	TCS Company	TCS Company	टीसीएस कंपनी		
+node	11471961154	18.5818535	73.6811186	bus_stop				platform	TCS Company	TCS Company	टीसीएस कंपनी		
+node	11471961155	18.5767426	73.6821586	bus_stop				platform	Maan Megapolis Junction	Maan Megapolis Junction			
+node	11699340649	18.5405933	73.8834394			station	subway	station	Bund Garden		बंड गार्डन	Pune Metro	
+node	11699340652	18.5453027	73.8866211			station	subway	station	Yerwada		येरवडा	Pune Metro	
+node	11699340655	18.5444806	73.9056979			station	subway	station	Kalyani Nagar		कल्याणी नगर	Pune Metro	
+node	11699340657	18.5570280	73.9085628			station	subway	station	Ramwadi	Ramwadi	रामवाडी	Pune Metro	Maha Metro
+node	11760955738	18.4806742	73.9435018			station		station	Saswad Road Station				
+node	12064374627	18.4638279	73.8188517	bus_stop				platform	Vadgaon BK Highway Bridge				
+node	12064374628	18.4633903	73.8195653	bus_stop				platform	Vadgaon BK Highway Bridge				
+node	12064374629	18.4599857	73.8231277	bus_stop				platform	Navale Bridge				
+node	12064374630	18.4589452	73.8253760	bus_stop				platform	Krushnai Mangal Karyalaya				
+node	12064374631	18.4563806	73.8312554	bus_stop				platform	Hotel Srushti Bypass Road				
+node	12064374632	18.4566994	73.8309073	bus_stop				platform	Hotel Srushti Bypass Road				
+node	12064374633	18.4544594	73.8370091	bus_stop				platform	Ambegaon BK				
+node	12064374634	18.4553377	73.8351202	bus_stop				platform	Ambegaon BK				
+node	12079553630	18.4465350	73.7999078	bus_stop				platform	DSK Vishwa Main Gate;DSK VIshwa Main Gate Bus Stop			PMPML	PMPML
+node	12079553631	18.4468155	73.8015494	bus_stop				platform	C Bhausaheb Chavan Nagar Bus Stop			PMPML	PMPML
+node	12079553632	18.4469926	73.8036136	bus_stop				platform	DSK Vishwa Road				
+node	12211880200	18.5213749	73.8596235			station	subway	station	Kasba Peth कसबा पेठ	Kasba Peth	कसबा पेठ	Pune Metro	
+node	12595038299	18.6672692	73.7279537	bus_stop				platform	Indraprabha Society(Shinde petrol pump)				
+node	12595038311	18.6698109	73.7303457	bus_stop				platform	TC Colony				
+node	12595038312	18.6696455	73.7328461	bus_stop				platform	TC Colony				
+node	12638341626	18.5301836	73.5856300	bus_stop				platform	Raodegaon		रावडेगाव		Maharashtra State Road Transport Corporation (MSRTC)
+node	12638341627	18.5301784	73.5855533	bus_stop				platform	Raodegaon		रावडेगाव		Maharashtra State Road Transport Corporation (MSRTC)
+node	12651972104	18.5621008	73.8373996	bus_stop				platform					
+node	12724940574	18.5243265	73.6165550	bus_stop				platform	Tahsildar Kacheri				Maharashtra State Road Transport Corporation
+node	12895623505	18.4499361	73.8534763	bus_stop				platform	Wonder City (Katraj)				PMPML
+node	12895623506	18.4495819	73.8533816	bus_stop				platform	Wonder City (Katraj)			PMPML	
+node	13002093578	18.5343608	73.8302744	bus_stop				platform					
+node	13002101234	18.5298278	73.8350599	bus_stop				platform					
+node	13002119042	18.5301555	73.8298442	bus_stop				platform					
+node	13067898901	18.6594387	73.7776334	bus_stop					Tilak Chowk				
+node	13120226348	18.5379131	73.8300459	bus_stop				platform	Chaturshringi temple Bus stop				
+node	13271104284	18.5271142	73.8576874	bus_stop				platform	District Court Bus Stop			PMPML	PMPML
+node	13360802101	18.4667083	74.5526912			station		station	Daund Junction Chord Line			IR	CR
+node	13380357586	18.5771688	73.8766068	bus_stop				platform	RND Bus Stop				
+node	13380465651	18.6131481	73.8729335	bus_stop				platform	Dighi Bus Stop				
+node	13380495304	18.5939250	73.8639978	bus_stop				platform					
+node	13380495305	18.5973752	73.8731731	bus_stop				platform					
+node	13380496883	18.6134271	73.8727986	bus_stop				platform	Dighi Bus Stop				
+node	13380882386	18.5726561	73.8793844	bus_stop				platform	Vishrantwadi Bus stop				
+node	13380897046	18.7197308	73.6827627	bus_stop				platform	Maruti Mandir Bus top				
+node	13381064952	18.5742141	73.8771963	bus_stop				platform					
+node	13382589986	18.5587678	73.9124845	bus_stop				platform					
+node	13384688348	18.5563653	73.8404487	bus_stop				platform					
+node	13384688353	18.5525591	73.8432386	bus_stop				platform					
+node	13384706799	18.5562482	73.8423692	bus_stop				platform					
+node	13384711685	18.5560192	73.8424856	bus_stop				platform					
+node	13384717082	18.7155784	73.6755277	bus_stop				platform					
+node	13384717556	18.7180592	73.6798803	bus_stop				platform					
+node	13384721517	18.5445282	73.8777699	bus_stop				platform	Shadal baba darga Bus stop				
+node	13384727690	18.7216587	73.6844028	bus_stop				platform	Jijamata chowk				
+node	13384729506	18.7242785	73.6817814	bus_stop				platform					
+node	13385238062	18.7255337	73.6805666	bus_stop				platform					
+node	13389962122	18.5572994	73.8469780	bus_stop				platform					
+node	13389968380	18.5569859	73.8465877	bus_stop				platform					
+node	13392226293	18.6609726	73.8865635	bus_stop				platform	Charholi Phata			Pune and pimpri-chinchwad	PMPML
+node	13392305498	18.6403704	73.8769770	bus_stop				platform	Thorya Paduka Temple				PMPML
+node	13392333096	18.6369364	73.8747603	bus_stop				platform	Mauli Nagar				PMPML
+node	13392353632	18.6545958	73.8844301	bus_stop				platform	Wadmukhwadi phata				PMPML
+node	13392357058	18.6327382	73.8749615	bus_stop				platform	Magzine Chowk				PMPML
+node	13392357779	18.6461559	73.8804840	bus_stop				platform	Balaji Mandir				PMPML
+node	13392358742	18.6579792	73.8858732	bus_stop				platform	Chovisawadi phata				PMPML
+node	13392364462	18.6500031	73.8817823	bus_stop				platform	Sankalp Garden				PMPML
+node	13404050313	19.1983020	73.7840846	bus_stop				platform	Amale wadi Bus stop		आमाले वाडी बस स्टॉप		MSRTC
+node	13418325144	18.5616689	73.7856961	bus_stop				platform	Baner Odha	Baner Odha	बाणेर ओढा		
+node	13418325145	18.5636522	73.7825170	bus_stop				platform	Balewadi Phata	Balewadi Phata	बालेवाडी फाटा		
+node	13418325146	18.5642855	73.7788814	bus_stop				platform	Prabhavee Tech Park	Prabhavee Tech Park	प्रभावी टेक पार्क		
+node	13418325148	18.5643550	73.7755344	bus_stop				platform	Kalamkar Vasti	Kalamkar Vasti	कळमकर वस्ती		
+node	13418325181	18.5683887	73.7670082	bus_stop				platform	Sadanand Hotel	Sadanand Hotel	सदानंद हॉटेल		
+node	13418738391	18.5661793	73.7707138	bus_stop				platform	Rajyog Society	Rajyog Society	राजयोग सोसायटी		
+node	13418738394	18.5696127	73.7642171	bus_stop				platform	Radha Chowk	Radha Chowk	राधा चौक		
+node	13418738395	18.5698061	73.7642567	bus_stop				platform	Radha Chowk	Radha Chowk	राधा चौक		
+node	13418738396	18.5721903	73.7587496	bus_stop				platform	Shitaladevi Nagar	Shitaladevi Nagar	शितळादेवी नगर		
+node	13418738397	18.5723443	73.7587689	bus_stop				platform	Shitaladevi Nagar	Shitaladevi Nagar	शितळादेवी नगर		
+node	13418759407	18.5737498	73.7562532	bus_stop				platform	Suryamukhi Ganesh Mandir	Suryamukhi Ganesh Mandir			
+node	13418759408	18.5737171	73.7564870	bus_stop				platform	Suryamukhi Ganesh Mandir	Suryamukhi Ganesh Mandir	सुर्यमुखी गणेश मंदिर		
+node	13418759409	18.5685555	73.7506649	bus_stop				platform	Sutar Vasti	Sutar Vasti	सुतार वस्ती		
+node	13418759475	18.5669668	73.7420140	bus_stop				platform					
+node	13418759476	18.5661640	73.7394944	bus_stop				platform	Waghjai Nagar Mhalunge	Waghjai Nagar Mhalunge	वाघजाई नगर म्हाळुंगे		
+node	13418759548	18.5646158	73.7357921	bus_stop				platform	Mhalunge Gaon (Bajirao Padale Chowk)	Mhalunge Gaon (Bajirao Padale Chowk)			
+node	13418914514	18.5651769	73.7355761	bus_stop				platform	Mhalunge Gaon (Bajirao Padale Chowk)	Mhalunge Gaon (Bajirao Padale Chowk)			
+node	13429998538	18.4999769	73.8590294	bus_stop				platform	Swargate	Swargate	स्वारगेट		
+node	13460700035	18.5589378	73.7916339	bus_stop				platform	Kapil Malhar	Kapil Malhar	कपिल मल्हार		
+node	13556630797	18.4494051	73.8582561	bus_stop				platform	More Baug / Sawant Vihar BRT				PMPML
+node	13556637825	18.4475906	73.8584810	bus_stop				platform	Katraj				PMPML
+node	13556651711	18.4468092	73.8586593	bus_stop				platform	Katraj				PMPML
+node	13556651712	18.4467624	73.8590746	bus_stop				platform	Katraj				PMPML
+node	13556672520	18.4534566	73.8584239		bus_station			station	Late Rajiv Gandhi Udyan BRT				PMPML
+node	13556711604	18.4484090	73.8577264	bus_stop				platform	Katraj (Bypass) Bus Stop				
+node	13556724492	18.4508339	73.8499642	bus_stop				platform	Datta Nagar Katraj Dehu Road Bypass				
+node	13556724493	18.4508998	73.8488598	bus_stop				platform	Datta Nagar Katraj Dehu Road Bypass				
+node	13556724494	18.4523348	73.8440192	bus_stop				platform	Trimurti Garden				
+node	13556724495	18.4525184	73.8442876	bus_stop				platform	Trimurti Garden				
+node	13556724496	18.4534878	73.8400852	bus_stop				platform	Abhinav College Ambegaon BK				
+node	13556724497	18.4537940	73.8398885	bus_stop				platform	Abhinav College Ambegaon BK				
+node	13556724498	18.4554889	73.8358649	bus_stop				platform	Shivsrushti Ambegaon BK				
+node	13556724499	18.4555660	73.8359008	bus_stop				platform	Shivsrushti Ambegaon BK				
+node	13556724500	18.4576169	73.8353436	bus_stop				platform	Indu Lawns Bus Stop				
+node	13556728901	18.4575408	73.8353779	bus_stop				platform	Indu Lawns Bus Stop				
+node	13556728902	18.4589354	73.8355888	bus_stop				platform	Vishwa Vihar Society				
+node	13556728903	18.4588360	73.8356299	bus_stop				platform	Vishwa Vihar Society				
+node	13556728904	18.4610934	73.8359449	bus_stop				platform	Saurabh Palace				
+node	13556728905	18.4610332	73.8360290	bus_stop				platform	Saurabh Palace				
+node	13556728908	18.4628809	73.8364369	bus_stop				platform	Sinhgad College (Ambegaon BK)				
+node	13556728910	18.4628565	73.8363803	bus_stop				platform	Sinhgad College (Ambegaon BK)				
+node	13570390374	18.5283954	73.8560123			station	subway	station	District Court (Pink Line)	District Court (Pink Line)	जिल्हा न्यायालय (गुलाबी लाईन)	Pune Metro Pink Line	PMRDA
+node	13577528831	18.4572881	73.8513859	bus_stop				platform	Bharati Vidyapeeth				PMPML
+node	13577528832	18.4556392	73.8510149	bus_stop				platform	Icchapurti Ganesh Mandir Bus Stop				PMPML
+node	13577528833	18.4540122	73.8513710	bus_stop				platform	Thorve School				PMPML
+node	13577528834	18.4566331	73.8534034	bus_stop				platform	Bharati Vidyapeeth School				PMPML
+node	13577528835	18.4547969	73.8536860	bus_stop				platform	Rajaram Gas Agency				
+node	13577528836	18.4545193	73.8538901	bus_stop				platform	Rajaram Gas Agency				
+node	13577528837	18.4544323	73.8580786	bus_stop				platform	Katraj Dairy				
+node	13577528838	18.4542876	73.8580864	bus_stop				platform	Katraj Dairy				
+node	13577556362	18.4691008	73.8337052	bus_stop				platform	Venutai Chavan College				
+node	13577556363	18.4692091	73.8334999	bus_stop				platform	Venutai Chavan College				
+node	13577556364	18.4687021	73.8328628	bus_stop				platform	Venutai Chavan College Paytha				
+node	13577556365	18.4687966	73.8328566	bus_stop				platform	Venutai Chavan College Paytha				
+node	13577556366	18.4676108	73.8283542	bus_stop				platform	Brahma Chaitanya				
+node	13577556367	18.4674967	73.8282928	bus_stop				platform	Brahma Chaitanya				
+node	13577556368	18.4666311	73.8244336	bus_stop				platform	Jadhavnagar Galli No.11				
+node	13577556369	18.4666028	73.8245781	bus_stop				platform	Jadhavnagar Galli No.11				
+node	13577556370	18.4674799	73.8217951	bus_stop				platform	Vadgaon Budruk Bus Stand				
+node	13577556371	18.4674272	73.8221150	bus_stop				platform	Vadgaon Budruk				
+node	13577556372	18.4701253	73.8231284	bus_stop				platform	Ganga Goel Society				
+node	13577621813	18.4843203	73.9532582	bus_stop				platform	Bhekrainagar Depot				
+node	13577621814	18.4878810	73.9518451	bus_stop				platform	Ganganagar Saswad Road				
+node	13577621815	18.4879509	73.9515801	bus_stop				platform	Ganganagar Saswad Road				
+node	13577621816	18.4893616	73.9505071	bus_stop				platform	IBM				
+node	13577621817	18.4894438	73.9506412	bus_stop				platform	IBM				
+node	13577621818	18.4914355	73.9489198	bus_stop				platform	Satyapuram / Tukai Darshan				
+node	13577621819	18.4914120	73.9491227	bus_stop				platform	Satyapuram / Tukai Darshan				
+node	13582724606	18.5917700	73.7569422	bus_stop				platform	Wakad Bridge	Wakad Bridge	वाकड ब्रीज		
+node	13582724607	18.5907859	73.7579242	bus_stop				platform	Wakad Bridge	Wakad Bridge	वाकड ब्रीज		
+node	13582741397	18.5909433	73.7504804	bus_stop				platform	Hinjawadi Jakat Naka	Hinjawadi Jakat Naka	हिंजवडी जकात नाका		
+node	13583137991	18.5544256	73.8012033	bus_stop				platform	Trimurti Bungalow	Trimurti Bungalow	त्रिमूर्ती बंगलो		
+node	13583153808	18.5519650	73.8038368	bus_stop				platform	Green Park	Green Park	ग्रीन पार्क		
+node	13583153809	18.5511127	73.8050764	bus_stop				platform	Someshwarwadi Phata	Someshwarwadi Phata	सोमेश्वरवाडी फाटा		
+node	13583153862	18.5551742	73.7955280	bus_stop				platform	Ambedkar Nagar Baner	Ambedkar Nagar Baner	अंबेडकर नगर बाणेर		
+node	13585356688	18.5499736	73.8100813	bus_stop				platform	Baner Phata	Baner Phata	बाणेर फाटा		PMPML
+node	13585519604	18.4837043	73.8713942	bus_stop				platform	Marketyard				PMPML
+node	13585519605	18.4837662	73.8715384	bus_stop				platform	Marketyard				PMPML
+node	13585519606	18.4876944	73.8705767	bus_stop				platform	Godown Gultekdi				PMPML
+node	13585519607	18.4899323	73.8700477	bus_stop				platform	Wakhar Mahamandal Marketyard				PMPML
+node	13585519608	18.4899037	73.8699158	bus_stop				platform	Wakhar Mahamandal Marketyard				PMPML
+node	13585519609	18.4927820	73.8693738	bus_stop				platform	P&T Colony / Giridhar Bhavan				PMPML
+node	13585519610	18.4932971	73.8691437	bus_stop				platform	P&T Colony / Giridhar Bhavan				PMPML
+node	13585519611	18.4959564	73.8691865	bus_stop				platform	Dias Plot				PMPML
+node	13585519612	18.4957662	73.8693798	bus_stop				platform	Dias Plot				PMPML
+node	13585519613	18.4997366	73.8692878	bus_stop				platform	Apsara Talkies				PMPML
+node	13585519614	18.5001346	73.8694996	bus_stop				platform	Apsara Talkies				
+node	13586876711	18.5075453	73.7810091	bus_stop				platform	Chandani Chowk				PMPML
+node	13586876712	18.5079149	73.7808748	bus_stop				platform	Chandani Chowk				PMPML
+node	13586876713	18.5084205	73.7827506	bus_stop				platform	Chandani Chowk				PMPML
+node	13586876714	18.5070546	73.7871427	bus_stop				platform	Ved Bhavan				PMPML
+node	13586876715	18.5046976	73.7921639	bus_stop				platform	Vedant Colony				
+node	13586876716	18.5021828	73.7924411	bus_stop				platform	Vedant Colony Bypass Road				
+node	13586876717	18.4983173	73.7891395	bus_stop				platform	Wonder Futura Complex				
+node	13586876718	18.4979560	73.7891578	bus_stop				platform	Wonder Futura Complex				
+node	13597448018	18.5749201	73.7663759		bus_station			station					
+node	13597493256	18.5813109	73.7613795	bus_stop				platform	Digambar Marble / PICT School	Digambar Marble / PICT School	दिगंबर मार्बल / पीआयसीटी स्कूल		
+node	13597860224	18.5653696	73.7732156	bus_stop				platform					
+node	13598166296	18.5644475	73.7759630	bus_stop				platform	Kalamkar Vasti	Kalamkar Vasti	कळमकर वस्ती		
+node	13598173618	18.5634175	73.7832251	bus_stop				platform	Balewadi Phata	Balewadi Phata	बालेवाडी फाटा		
+node	13598173619	18.5640237	73.7825814	bus_stop				platform	Balewadi Phata	Balewadi Phata	बालेवाडी फाटा		
+node	13598173620	18.5615316	73.7854051	bus_stop				platform	Baner Odha	Baner Odha	बाणेर ओढा		
+node	13598173642	18.5597080	73.7890924	bus_stop				platform	Baner Gaon	Baner Gaon	बाणेर गांव		
+node	13598173643	18.5588053	73.7912059	bus_stop				platform	Baner Gaon;Satyam Hardware & Plywood	Baner Gaon;Satyam Hardware & Plywood	बाणेर गांव;सत्यम हार्डवेअर आणि प्लावुड		
+node	13598173721	18.5480063	73.8142849	bus_stop				platform	Sindh Colony Baner Road	Sindh Colony Baner Road	सिंद्ध कॉलनी बाणेर रोड		
+node	13598173722	18.5466042	73.8193555	bus_stop				platform	Sakal Nagar Baner Road	Sakal Nagar Baner Road	सकाळ नगर बाणेर रोड		
+node	13598173723	18.5447963	73.8235126	bus_stop				platform	Chavan Nagar Baner Road	Chavan Nagar Baner Road	चव्हाण नगर बाणेर रोड		
+node	13598251060	18.5416946	73.8265087	bus_stop				platform	Pune University	Pune University	पुणे विद्यापीठ	PMPML	PMPML
+node	13598368671	18.5335361	73.8405430	bus_stop				platform	Mhasoba Gate				
+node	13598368672	18.5349068	73.8389289	bus_stop				platform	Pumping Station Khairewadi				
+node	13598401780	18.5307848	73.8477869	bus_stop				platform	Simla Office Shivajinagar				
+node	13598401781	18.5306487	73.8475349	bus_stop				platform	Simla Office Shivajinagar				
+node	13598402094	18.5271719	73.8729107	bus_stop				platform	Pune Station	Pune Station	पुणे स्टेशन		
+node	13601971305	18.5747168	73.7712017	bus_stop				platform	Sai Chowk	Sai Chowk	साई चौक		
+node	13601971306	18.5737349	73.7738149	bus_stop				platform					
+node	13601971307	18.5736610	73.7753357	bus_stop				platform	Dasara Chowk	Dasara Chowk	दसरा चौक		
+node	13601971312	18.5751319	73.7776499	bus_stop				platform					
+node	13601971321	18.5761659	73.7796773	bus_stop				platform	Balewadi Gaon	Balewadi Gaon	बालेवाडी गांव		
+node	13601971322	18.5731742	73.7807537	bus_stop				platform	Laxmi Mata Mandir Balewadi	Laxmi Mata Mandir Balewadi	लक्ष्मी माता मंदिर बालेवाडी		
+node	13601971330	18.5701240	73.7811767	bus_stop				platform	Era Bakery	Era Bakery	ईरा बेकरी		
+node	13601971331	18.5696948	73.7811739	bus_stop				platform	Era Bakery	Era Bakery	ईरा बेकरी		
+node	13601971336	18.5664112	73.7824153	bus_stop				platform	Chakankar Mala	Chakankar Mala	चाकणकर मळा		
+node	13602362802	18.5471715	73.8166137	bus_stop				platform	Abhimanshree Baner Road	Abhimanshree Baner Road	अभिमानश्री बाणेर रोड		
+node	13602362803	18.5474647	73.8162789	bus_stop				platform	Abhimanshree Baner Road	Abhimanshree Baner Road	अभिमानश्री बाणेर रोड		
+node	13602440667	18.5275809	73.8514843	bus_stop				platform	JM Road Engineering Hostel	JM Road Engineering Hostel			
+node	13602440668	18.5263497	73.8525934	bus_stop				platform	Chhatrapati Shivaji Maharaj Statue	Chhatrapati Shivaji Maharaj Statue	छत्रपती शिवाजी महाराज पुतळा		
+node	13605635899	18.5387273	73.8334986	bus_stop				platform	Rangehills Corner				
+node	13605940269	18.5565756	73.7945082	bus_stop				platform	Kundan Garden	Kundan Garden	कुंदन गार्डन		
+node	13605940270	18.5226563	73.8535016		bus_station			station					
+node	13607210203	18.5910489	73.7443767	bus_stop				platform	DMart Hinjawadi	DMart Hinjawadi	डी मार्ट हिंजवडी		
+node	13607210204	18.5912429	73.7443827	bus_stop				platform	DMart Hinjawadi	DMart Hinjawadi	डी मार्ट हिंजवडी		
+node	13607210207	18.5920078	73.7379816	bus_stop				platform	Mezza Nine	Mezza Nine	मेझा नाईन		
+node	13607210210	18.5938808	73.7315117	bus_stop				platform	Bank of Maharashtra Hinjawadi	Bank of Maharashtra Hinjawadi	बँक ऑफ महाराष्ट्र हिंजवडी		
+node	13607210225	18.5967058	73.7180986	bus_stop				platform	Wipro Company Circle	Wipro Company Circle	विप्रो कंपनी सर्कल		
+node	13607210227	18.5934439	73.7081490	bus_stop				platform	Infosys Phase 2	Infosys Phase 2	इन्फोसिस फेज २		
+node	13607210228	18.5895899	73.7058288	bus_stop				platform	Power House Hinjawadi	Power House Hinjawadi	पॉवर हाऊस हिंजवडी		
+node	13607210229	18.5892976	73.7052654	bus_stop				platform	Power House Hinjawadi	Power House Hinjawadi	पॉवर हाऊस हिंजवडी		
+node	13607210238	18.5832092	73.6938375	bus_stop				platform	Gangaramwadi Circle	Gangaramwadi Circle	गंगारामवाडी सर्कल		
+node	13608215935	18.5840700	73.6934485	bus_stop				platform					
+node	13608215936	18.5975937	73.6924519	bus_stop				platform					
+node	13608215937	18.5947778	73.6902700	bus_stop				platform					
+node	13608215938	18.5838804	73.6942661	bus_stop				platform	Gangaramwadi Circle	Gangaramwadi Circle	गंगारामवाडी सर्कल		
+node	13608215939	18.5685713	73.7670821	bus_stop				platform	Sadanand Hotel	Sadanand Hotel	सदानंद हॉटेल		
+node	13612126996	18.5868171	73.6999459	bus_stop				platform	Tata Motors	Tata Motors	टाटा मोटर्स		
+node	13620640258	18.4615753	73.8760592	bus_stop				platform	Bus Stop				
+node	13620774433	18.6837871	73.8141990		bus_station			station	Chikli Bus Stop				
+node	13620973259	18.5022662	73.8169464	bus_stop				platform	Karve Putala			PMPML	PMPML
+node	13624387976	18.5134865	73.8443580	bus_stop				platform					
+node	13629225866	18.7367437	73.6705457			station		station	Talegaon Railway Station				
+node	13631327581	18.5924059	73.7617379	bus_stop				platform	Wakad Chowk	Wakad Chowk	वाकड चौक		
+node	13631453231	18.5896661	73.7744765	bus_stop				platform	Mankar Chowk	Mankar Chowk	मानकर चौक		
+node	13631453232	18.5882004	73.7841907	bus_stop				platform	Vishal Nagar				
+node	13632425434	18.5900879	73.7697489	bus_stop				platform	Mount Vert Society Wakad	Mount Vert Society Wakad	मॉन्ट व्हर्ट सोसायटी वाकड		
+node	13632649973	18.5885970	73.7805234	bus_stop				platform	Apple Hospital				
+node	13638752942	18.6754222	73.7873485	bus_stop				platform	Rupi Nagar Bus Stop				
+node	13638898935	18.6966651	73.7916232	bus_stop				platform	Talwade Chowk		तळवडे चौक		
+node	13638955286	18.7869569	73.7765018		bus_station			station	Pmpml Bus Stand				
+node	13638969660	18.7940012	73.7671880		bus_station			station	Pmpml Bus Stand				
+node	13639026924	18.7867621	73.7766589	bus_stop				platform	Pmpml Bus				
+node	13639042587	18.7873615	73.7715226		bus_station			station	Pmpml Bus Stand				
+node	13639132927	18.7833351	73.7768208		bus_station			station	Pmpml Bus Stand				
+node	13639895694	18.7662193	73.7749133		bus_station			station	Pampml Bus Stand				
+node	13640060834	18.5323977	73.8513848			station	subway	station	Shivaji Nagar Railway Station				
+node	13644302877	18.5622619	73.8420825			station	subway	station	Khadki			Pune Metro	Maha Metro
+node	13644823988	18.6482198	73.7648994			station		station	Akurdi Railway Station				
+node	13645348069	18.6754236	73.7873184	bus_stop				platform	Rupi Nagar				
+node	13645348070	18.6785529	73.7876398	bus_stop				platform	Ganesh Nagar Bus Stop				
+node	13647113362	18.5423466	73.8271729			station	subway	station	Savitribai Phule Pune University		सावित्रीबाई फुले पुणे विद्यापीठ		PMRDA
+node	13647113363	18.5463251	73.8196654			station	subway	station	Sakal Nagar	Sakal Nagar	सकाळ नगर	Pune Metro Pink Line	PMRDA
+node	13647113364	18.5503056	73.8082572			station	subway	station	Aundh	Aundh	औंध	Pune Metro Pink Line	PMRDA
+node	13647113365	18.5549554	73.7976669			station	subway	station	Baner Pashan Link Road	Baner Pashan Link Road	बाणेर पाषाण लिंक रोड	Pune Metro Pink Line	PMRDA
+node	13647113366	18.5591961	73.7905982			station	subway	station	Baner Gaon	Baner Gaon	बाणेर गाव	Pune Metro Pink Line	PMRDA
+node	13647113367	18.5641859	73.7797665			station	subway	station	Balewadi Phata	Balewadi Phata	बालेवाडी फाटा	Pune Metro Pink Line	PMRDA
+node	13647113368	18.5705120	73.7748382			station	subway	station	Balewadi High Street	Balewadi High Street	बालेवाडी हाय स्ट्रीट	Pune Metro Pink Line	PMRDA
+node	13647113369	18.5750336	73.7660624			station	subway	station	Mitcon Balewadi	Mitcon Balewadi	मिटकॉन बालेवाडी	Pune Metro Pink Line	PMRDA
+node	13647113373	18.5909665	73.7463002			station	subway	station	Hinjawadi Phase 1	Hinjawadi Phase 1	हिंजवडी फेज १	Pune Metro Pink Line	PMRDA
+node	13647113374	18.5923946	73.7373573			station	subway	station	Shree Shiv Chhatrapati Shivaji Maharaj Chowk Hinjawadi		श्री शिव छत्रपती शिवाजी महाराज चौक हिंजवडी	Pune Metro Pink Line	PMRDA
+node	13647412351	18.6625606	73.7745745			station	subway	station	Bhakti Shakti			Pune Metro	Maha Metro
+node	13647412352	18.6583986	73.7783980			station	subway	station	Nigdi			Pune Metro	Maha Metro
+node	13647412354	18.6511600	73.7847467			station	subway	station	Akurdi			Pune Metro	Maha Metro
+node	13647412355	18.6391732	73.7949314			station	subway	station	Chinchwad			Pune Metro	Maha Metro
+node	13648773326	18.5929563	73.9212508	bus_stop				platform	Lohegaon Bus Stop				
+node	13650180484	18.5663635	73.8786711	bus_stop				platform	Mental Corner				
+node	13650200836	18.5664118	73.8787020	bus_stop				platform	Mental Corner				
+node	13650205401	18.5702746	73.8789287	bus_stop				platform	Sathe Biscuit Bus Stop				
+node	13661267088	18.5036702	73.9227746			station	subway	station	Hadapsar			Pune Metro	Maha Metro
+node	13665653277	18.5956806	73.7125612	bus_stop				platform	Emcure Hinjawadi Road	Emcure Hinjawadi Road	एमक्युअर हिंजवडी रोड	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	13665666009	18.5942442	73.7285245	bus_stop				platform	Tata Johnson	Tata Johnson	टाटा जॉन्सन	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	13665666010	18.5940868	73.7328450	bus_stop				platform	Bank of Maharashtra Hinjawadi	Bank of Maharashtra Hinjawadi	बँक ऑफ महाराष्ट्र हिंजवडी		
+node	13665666018	18.5906990	73.7499093	bus_stop				platform	Hinjawadi Jakat Naka	Hinjawadi Jakat Naka			
+node	13665666020	18.5911811	73.7530685	bus_stop				platform	Savtamali Mandir	Savtamali Mandir	सावतामाळी देऊळ	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Ltd
+node	13691738272	18.5849299	73.6965747	bus_stop				platform	TCS Company	TCS Company	टीसीएस कंपनी		
+node	13691738273	18.5866841	73.7000551	bus_stop				platform	Tata Motors	Tata Motors	टाटा मोटर्स		
+node	13691738274	18.5882209	73.7375575	bus_stop				platform	IT Park Road	IT Park Road			
+node	13695507493	18.5681700	73.7665147	bus_stop				platform	Radha Chowk	Radha Chowk	राधा चौक		
+node	13755228771	18.5546924	73.9053075	bus_stop				platform	Ramwadi Jakat Naka	Ramwadi Jakat Naka	रामवाडी जकात नाका		
+node	13762832074	18.5566925	73.7941342	bus_stop				platform	Kundan Garden	Kundan Garden	कुंदन गार्डन		
+node	13762832075	18.5552544	73.7959363	bus_stop				platform	Ambedkar Nagar Baner	Ambedkar Nagar Baner	अंबेडकर नगर बाणेर		
+node	13767096879	18.5640320	73.7793195	bus_stop				platform	Prabhavee Tech Park	Prabhavee Tech Park	प्रभावी टेक पार्क		
+node	13767535926	18.5715819	73.7651939	bus_stop				platform	Radha Chowk	Radha Chowk	राधा चौक		
+node	13770332863	18.5685253	73.7509791	bus_stop				platform	Sutar Vasti	Sutar Vasti	सुतार वस्ती		
+node	13770332864	18.5679733	73.7448313	bus_stop				platform	Green Hills Colony	Green Hills Colony			
+node	13770332865	18.5668421	73.7421620	bus_stop				platform					
+node	13770332866	18.5660150	73.7393677	bus_stop				platform	Waghjai Nagar Mhalunge	Waghjai Nagar Mhalunge	वाघजाई नगर म्हाळुंगे		
+node	13770362251	18.5782614	73.7373205	bus_stop				platform	Blue Ridge	Blue Ridge			
+node	13781681733	18.4654198	73.8501520	bus_stop				platform	Dhankawadi		धनकवडी	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13781681734	18.4654467	73.8500047	bus_stop				platform	Dhankawadi		धनकवडी	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13781681735	18.4659610	73.8537407	bus_stop				platform	Gulab Nagar		गुलाब नगर	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13781681736	18.4658750	73.8538299	bus_stop				platform	Gulab Nagar		गुलाब नगर	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13781681737	18.4640797	73.8563526	bus_stop				platform	Daulatnagar Dhankawadi Road		दौलतनगर धनकवडी रोड	Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13787881122	18.5369886	73.8361388	bus_stop				platform	E-Square				
+node	13787881123	18.5376169	73.8348818	bus_stop				platform	E-Square				
+node	13791004871	18.5748690	73.8235866	bus_stop				platform	Chandramani Nagar Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004877	18.5749489	73.8235827	bus_stop				platform	Chandramani Nagar Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004878	18.5759887	73.8191655	bus_stop				platform	Makan Hospital			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004879	18.5761095	73.8195727	bus_stop				platform	Makan Hospital			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004881	18.5754738	73.8168302	bus_stop				platform	PWD Colony Navi Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004882	18.5755309	73.8170419	bus_stop				platform	PWD Colony Navi Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004883	18.5752905	73.8151136	bus_stop				platform	PWD Panyachi Taki			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004884	18.5753529	73.8150779	bus_stop				platform	PWD Panyachi Taki			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004885	18.5756135	73.8153389	bus_stop				platform	PWD Panyachi Taki Navi Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004886	18.5762158	73.8120576	bus_stop				platform	Navi Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004887	18.5762713	73.8119877	bus_stop				platform	Navi Sangvi			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004888	18.5752695	73.8085304	bus_stop				platform	B.R.Gholap Vidyalaya			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004889	18.5750109	73.8083455	bus_stop				platform	B.R.Gholap Vidyalaya			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13791004890	18.5729350	73.8071423	bus_stop				platform	Sangvi Phata (Non BRT Stop)			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13838663904	18.5398250	73.8297859	bus_stop				platform	Chaturshrungi Mandir Paytha			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13838663905	18.5394914	73.8296571	bus_stop				platform	Chaturshrungi Mandir			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13844495369	18.5288340	73.8762508	bus_stop				platform	अलंकार टॉकीज	Alankar Talkies	अलंकार टॉकीज		
+node	13852176936	18.5945580	73.7395583	bus_stop				platform	Hinjawadi Gavthan	Hinjawadi Gavthan	हिंजवडी गावठाण	PMPML	PMPML
+node	13852176942	18.5988939	73.7437694	bus_stop				platform	Sant Tukaram Mangal Karyalay	Sant Tukaram Mangal Karyalay	संत तुकाराम मंगल कार्यालय		
+node	13857149701	18.5078120	73.8495471	bus_stop					Swargare				
+node	13878523101	18.5467491	73.9213289	bus_stop				platform	Dutt Mandir Bus Stop				
+node	13878531103	18.5495366	73.9185536	bus_stop				platform	Matchwell Company Bus Stop				
+node	13879580719	18.5004192	73.9392677		bus_station			station	Hadpsar Gadi Tal				
+node	13880502526	18.5711183	73.8387038	bus_stop				platform					
+node	13880509101	18.5536867	73.9162903	bus_stop				platform	Sainakwadi Bus Stop				
+node	13880509102	18.5545800	73.9151670	bus_stop				platform	Vrundavan Bus Stop				
+node	13880509201	18.5583818	73.9115193	bus_stop				platform	Wadgaon Sheri Phata Bus Stop				
+node	13880514802	18.5458133	73.8892630	bus_stop					Gunjan Corner Bus Stop				
+node	13880516801	18.5480153	73.8921166	bus_stop				platform	Wadia Bungla				
+node	13884413402	18.5435268	73.9230756	bus_stop					Wadgaon Sheri Last Stop				
+node	13884425001	18.5576290	73.9097120	bus_stop				platform	Ramwadi Gaon				
+node	13887242001	18.5517194	73.8958911	bus_stop				platform	Shastri Nagar Nagar Road				
+node	13901740098	18.5680865	73.7448186	bus_stop				platform	Green Hills Colony	Green Hills Colony			
+node	13906817597	18.5826430	73.6867569	bus_stop				platform	Tech Mahindra	Tech Mahindra	टेक महिंद्र		
+node	13906817598	18.5826853	73.6868172	bus_stop				platform	Tech Mahindra	Tech Mahindra	टेक महिंद्र		
+node	13906817620	18.5821604	73.6868511	bus_stop				platform	Hinjawadi Maan Phase 3	Hinjawadi Maan Phase 3	हिंजवडी माण फेज ३		
+node	13906955664	18.5900447	73.7695401	bus_stop				platform	Mount Vert Society Wakad	Mount Vert Society Wakad	मॉन्ट व्हर्ट सोसायटी वाकड		
+node	13920500443	18.5730626	73.7808993	bus_stop				platform	Laxmi Mata Mandir Balewadi	Laxmi Mata Mandir Balewadi	लक्ष्मी माता मंदिर बालेवाडी		
+node	13920500485	18.5717832	73.7906687	bus_stop				platform	Ingawale Chowk	Ingawale Chowk			
+node	13920500486	18.5777164	73.7872444	bus_stop				platform	Petrol Pump Pimple Nilakh	Petrol Pump Pimple Nilakh	पेट्रोल पंप पिंपळे निलख		
+node	13920500487	18.5544924	73.8015433	bus_stop				platform	Trimurti Bungalow	Trimurti Bungalow	त्रिमूर्ती बंगलो		
+node	13920500493	18.5521050	73.8039485	bus_stop				platform	Green Park	Green Park	ग्रीन पार्क		
+node	13920500494	18.5511325	73.8094599	bus_stop				platform	Baner Phata	Baner Phata	बाणेर फाटा		PMPML
+node	13920500495	18.5534947	73.8094320	bus_stop				platform	Sanewadi	Sanewadi	सानेवाडी		
+node	13920500496	18.5534136	73.8095910	bus_stop				platform	Sanewadi	Sanewadi	सानेवाडी		
+node	13920500497	18.5564648	73.8091253	bus_stop				platform	Anand Park ITI Road	Anand Park ITI Road	आनंद पार्क आय टी आय रोड		
+node	13920500498	18.5593133	73.8089571	bus_stop				platform	ITI Aundh	ITI Aundh	आय टी आय औंध		
+node	13920500499	18.5593308	73.8091519	bus_stop				platform	ITI Aundh	ITI Aundh	आय टी आय औंध		
+node	13954668010	18.5667660	73.8116529	bus_stop				platform	Aundh Gaon	Aundh Gaon	औंधगाव	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	13954668021	18.5631968	73.8131447	bus_stop				platform	Bodygate	Bodygate	बॉडीगेट		
+node	13954668022	18.5629462	73.8135205	bus_stop				platform	Bodygate	Bodygate	बॉडीगेट		
+node	13954668035	18.5552805	73.8188958	bus_stop				platform	Kasturba Gandhi Vasahat	Kasturba Gandhi Vasahat	कस्तुरबा गांधी वसाहत		PMPML
+node	13958011016	18.5246705	73.8718018	bus_stop				platform	Sassoon Hospital	Sassoon Hospital	ससून रुग्णालय		
+node	13964487997	18.5222870	73.8501618	bus_stop				platform					
+node	13965408978	18.5201873	73.8678257	bus_stop				platform	KEM Hospital	KEM Hospital	केईएम रुग्णालय		
+node	13965408979	18.5187849	73.8684856	bus_stop				platform	Power House Rastapeth	Power House Rastapeth	पॉवर हाऊस रस्तापेठ		
+node	13965408988	18.5148492	73.8687558	bus_stop				platform	Nana Peth	Nana Peth	नाना पेठ		
+node	13965425529	18.5097655	73.8683433	bus_stop				platform	Ramoshigate	Ramoshigate			
+node	13965425530	18.5125480	73.8688566	bus_stop				platform	A.D. Camp Chowk	A.D. Camp Chowk			
+node	13965425531	18.5057962	73.8686047	bus_stop				platform	Sonawane Hospital	Sonawane Hospital	सोनवणे हॉस्पिटल		
+node	13965425544	18.5010282	73.8681889	bus_stop				platform	S.T. Office	S.T. Office	एस टी कार्यालय		
+node	13965425545	18.4997733	73.8640984	bus_stop				platform	Ghorpade Peth	Ghorpade Peth	घोरपडे पेठ		
+node	13965425550	18.5001294	73.8612829	bus_stop				platform	Swargate	Swargate	स्वारगेट		
+node	13965425563	18.5005821	73.8600177	bus_stop				platform	Swargate Police Line	Swargate Police Line			
+node	13968372122	18.6072488	73.7516613	bus_stop				platform	Bhumkar Chowk	Bhumkar Chowk	भूमकर चौक		
+node	13968372123	18.6060264	73.7527583	bus_stop				platform	Bhumkar Chowk	Bhumkar Chowk	भूमकर चौक		
+node	13968372124	18.6056398	73.7526652	bus_stop				platform	Bhumkar Chowk	Bhumkar Chowk	भूमकर चौक		
+node	13972484493	18.5443789	73.7806731	bus_stop				platform					
+node	13972529444	18.5489045	73.7660076	bus_stop				platform					
+node	13975452787	18.5667508	73.8121526	bus_stop				platform	Aundh Gaon	Aundh Gaon	औंधगाव	Pune Mahanagar Parivahan Mahamandal Limited	PMPML
+node	13976239866	18.5769193	73.6817469	bus_stop				platform	Maan Megapolis Junction	Maan Megapolis Junction			
+node	13978123356	18.5726748	73.8072098	bus_stop				platform	Sangvi Phata BRT	Sangvi Phata BRT		Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13978123357	18.5725718	73.8073527	bus_stop				platform	Sangvi Phata BRT	Sangvi Phata BRT		Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+node	13978123364	18.5768551	73.8032523	bus_stop				platform	Aundh Hospital	Aundh Hospital			
+node	13982137519	18.6555861	73.8110315	bus_stop				platform	Shahunagar Bus Stop				
+node	14024342615	18.6075865	73.7560935	bus_stop				platform	Kala Khadak Colony	Kala Khadak Colony	काळा खडक वहासत		
+node	14048026887	18.6160922	73.8142583	bus_stop				platform	Vallabh Nagar Bus Stop			PMPML (Pune Mahanagar Parivahan Mahamandal Limited)	PMPML
+node	14048075346	18.6142061	73.8161931	bus_stop				platform	Vallabh Nagar Bus Stop			PMPML (Pune Mahanagar Parivahan Mahamandal Limited)	PMPML
+node	14106770106	18.4984865	73.8500816	bus_stop				platform	Mahila Mandal Bus stop				
+node	14129206368	19.1245939	74.0560140	bus_stop				platform	Bhorwadi Bus Stop				MSRTC
+node	14129206369	19.1392790	74.0200598	bus_stop				platform	Jambut Phata Bus Stop				MSRTC
+node	14129206370	19.1443929	74.0268696	bus_stop				platform	14 No. Bus Stop				MSRTC
+node	14137889248	18.5012980	73.8469452	bus_stop				platform	Dandekar Pul			PMPML	PMPML
+node	14203177448	18.5221709	73.8291670	bus_stop				platform	Symbiosis bus stop			tp pcmc	pmc
+node	14271590390	18.5920257	73.7391247	bus_stop				platform	Shivaji Chowk	Shivaji Chowk	शिवाजी चौक		
+node	14293313270	18.5513935	73.9388742	bus_stop				platform					
+node	14297411343	18.6058202	73.7527357	bus_stop				platform	Bhumkar Chowk	Bhumkar Chowk	भूमकर चौक		
+node	14297663136	18.5978780	73.7423183	bus_stop				platform	Hinjawadi Jakat Naka	Hinjawadi Jakat Naka	हिंजवडी जकात नाका	PMPML	PMPML
+node	14304167147	18.6144631	73.7660600	bus_stop				platform	Dange Chowk	Dange Chowk	डांगे चौक		
+node	14304167148	18.6146039	73.7659234	bus_stop				platform	Dange Chowk	Dange Chowk	डांगे चौक		
+node	14304167153	18.6113374	73.7686086	bus_stop				platform	Laxman Nagar	Laxman Nagar	लक्ष्मण नगर		
+node	14304167154	18.6114504	73.7684862	bus_stop				platform	Laxman Nagar	Laxman Nagar	लक्ष्मण नगर		
+node	14304167159	18.6044234	73.7760960	bus_stop				platform	Kalewadi Phata	Kalewadi Phata	काळेवाडी फाटा		
+node	14304167162	18.6045047	73.7759392	bus_stop				platform	Kalewadi Phata	Kalewadi Phata	काळेवाडी फाटा		
+node	14304167168	18.6077986	73.7718715	bus_stop				platform	Santosh Nagar	Santosh Nagar	संतोष नगर		
+node	14304167191	18.5994439	73.7805696	bus_stop				platform	Shivraj Nagar	Shivraj Nagar	शिवराज नगर		
+node	14304167192	18.5995514	73.7804668	bus_stop				platform	Shivraj Nagar	Shivraj Nagar	शिवराज नगर		
+node	14304231202	18.5933833	73.7843557	bus_stop				platform	Jagtap Dairy	Jagtap Dairy	जगताप डेअरी		
+node	14304231227	18.5878101	73.7893161	bus_stop				platform	Wakad Phata	Wakad Phata	वाकड फाटा		
+node	14304231242	18.5812007	73.7985966	bus_stop				platform	Rakshak Chowk	Rakshak Chowk	रक्षक चौक		
+node	14331119702	18.5897540	73.8883903	bus_stop				platform					
+node	14331119704	18.5919998	73.8904861	bus_stop				platform					
+node	14331126001	18.5956271	73.8946309	bus_stop				platform	Dhanori Shala				
+node	14333256900	18.4511659	73.8982081	bus_stop				platform	बालाजी हॉटेल	Balaji hotel	बालाजी हॉटेल		
+node	14333285336	18.4510607	73.8981796	bus_stop				platform					
+node	14334230170	18.5944867	73.7278263			station	subway	station	Padmabhushan Chowk	Padmabhushan Chowk	पद्मभूषण चौक	Pune Metro Pink Line	PMRDA
+node	14334230175	18.5743428	73.7718487			station	subway	station	R K Laxman Museum Balewadi	R K Laxman Museum Balewadi	आर के लक्ष्मण म्युझियम बालेवाडी	Pune Metro Pink Line	PMRDA
+node	14338110036	18.5827028	73.6903051	bus_stop				platform	Tech Mahindra	Tech Mahindra	टेक महिंद्र		
+way	118263727	18.5060637	73.8820992		bus_station				Pulgate		पुलगेट		PMPML
+way	125482924	18.4993645	73.8592663		bus_station			station	Swargate ST Stand		स्वारगेट एस टी स्टँड		
+way	174216341	18.1537637	73.8457485		bus_station				Bhor				
+way	215351901	19.0763508	73.5347934		bus_station				Bhimashankar Bus Stand				
+way	218059628	18.5270901	73.8574048			station	subway	station	Civil Court		वखार महामंडळ		
+way	222604212	18.1456504	74.5754904		bus_station				Baramati Bus Stand				
+way	238544592	19.1177365	73.9730572		bus_station			station					MSRTC
+way	242682734	18.6150917	73.8159247		bus_station			station	Pimpri-Chinchwad Bus Stand		पिंपरी-चिंचवड बस स्थानक		
+way	244656923	18.2795351	74.1593563		bus_station			station					
+way	247298369	18.1535644	73.8459522		bus_station				Bhor Bus Station				
+way	264404139	18.4552543	73.8592418		bus_station			station	Katraj-Sarpodyan Bus Depot				PMPML
+way	316184792	18.7538107	73.4064626		bus_station			station	Lonavala Bus Stand				
+way	352313352	18.4730677	73.8890483	bus_stop	bus_station			station	Kondhwa Bus Stop				
+way	359575801	18.6315751	73.7718101		bus_station			station	PK Stop				
+way	359814400	18.5379338	73.8630383		bus_station			station	rajani miss			270000	rajani sapkal
+way	360225128	18.4836088	73.8708281		bus_station			station	PMPML Marketyard Depot				
+way	360275604	18.6279232	73.7823773		bus_station			station	Chinchwad Bus Station	Chinchwad Bus Station	चिंचवड बस स्थानक	PMPML	PMPML
+way	395901738	18.5416504	73.7790949		bus_station			station	Sutarwadi Bus Terminus				PMPML
+way	477473046	18.4844169	73.9530353		bus_station			station	Bhekrainagar Depot				
+way	480597336	18.6744615	73.8972460		bus_station			station	Alandi Darshan			PMPML	PMPML
+way	481953177	18.6603853	73.7315681		bus_station			station	"Mukai Chowk, Kiwale Terminal"			PMPML	PMPML
+way	740885998	18.3513310	74.0293528		bus_station			station	MSRTC Bus Station				
+way	747206241	18.7545817	73.8601511		bus_station			station	Chakan				
+way	814138922	18.6494138	73.7651056		bus_station			station	VRL Logistics Akurdi				
+way	814294566	18.7208315	73.7660719		bus_station			station	Dehu Gaon			PMPML	PMPML
+way	814703524	18.6565071	73.7808055		bus_station			station	Rudra Bus Parking Nigdi			Rudra Bus Parking Nigdi	Rudra Bus Parking Nigdi
+way	815070255	18.7346856	73.6712787		bus_station			station	Talegaon Dabhade ST Stand			MSRTC	MSRTC
+way	815335441	18.5374376	73.8632774		bus_station			station	Sangamwadi BRT Stop			PMPML	PMPML
+way	815335442	18.5366017	73.8624300		bus_station			station	Sangamwadi BRT Stop			PMPML	PMPML
+way	815335445	18.5353425	73.8607280		bus_station			station	Sangamwadi Private Bus Stand 1				
+way	815335446	18.5371253	73.8636117		bus_station			station	Sangamwadi Private Bus Stand 2				
+way	815378126	18.5338199	73.8604418		bus_station			station	PMPML Bus Parking			PMPML	PMPML
+way	815931848	18.5065196	73.7952473		bus_station			station	Kothrud Depot		कोथरूड डेपो	PMPML	PMPML
+way	817467530	18.5429734	73.8526269		bus_station			station	New Wakadewadi MSRTC Bus Stand			MSRTC	MSRTC
+way	817474247	18.4999546	73.8590071		bus_station			station	Swargate MSRTC Bus Stand	Swargate MSRTC Bus Stand	स्वारगेट राज्य परिवहन महामंडळ बस स्थानक	MSRTC	MSRTC
+way	817474249	18.4995135	73.8597144		bus_station			station	Swargate MSRTC Bus Stand-2			MSRTC	MSRTC
+way	817532714	18.4991536	73.8578988		bus_station			station	Swargate PMPML Bus Stand		स्वारगेट पीएमपीएमएल बस स्थानक	PMPML	PMPML
+way	817897620	18.4835631	73.8708497		bus_station			station	PMPML Marketyard Depot			PMPML	PMPML
+way	819476932	18.6271443	73.8506651		bus_station			station	PMPML Bhosari Depot			PMPML	PMPML
+way	819476936	18.6275450	73.8515108		bus_station			station	Private Bus Parking Bhosari				
+way	822883220	18.6244549	73.8514715		bus_station			station	Bhosari Terminal		भोसरी टर्मिनल	PMPML	PMPML
+way	822886377	18.6797795	73.7861484		bus_station			station	PMPML Ashok Leyland Workshop			Ashok Leyland	Ashok Leyland
+way	822889441	18.6654702	73.7723245		bus_station			station	Bhakti Shakti Pmpml Terminal			PMPML	PMPML
+way	822923032	18.6653100	73.7705453		bus_station			station	Bhakti Shakti Electric Bus Depot			PMPML	PMPML
+way	822948570	18.5809466	73.9876385		bus_station			station	Wagholi Kesnand Phata PMPML Bus Stand			PMPML	PMPML
+way	822975458	18.3449927	74.0313873		bus_station			station	Saswad Pmpml Stand			PMPML	PMPML
+way	823056420	18.6321718	73.8494517		bus_station			station	Bhosari Sadgurunagar Depot			PMPML	PMPML
+way	823069798	18.3506385	74.0294702		bus_station			station	Saswad ST Stand			MSRTC	MSRTC
+way	869784183	18.6626834	74.3717097		bus_station			station	Nhavare Bus Stand				
+way	888608978	18.4469020	73.8585085		bus_station			station	Katraj PMPML Bus Stand				PMPML
+way	888608981	18.4474467	73.8596577		bus_station			station	Katraj PMPML Bus Stand				PMPML
+way	905005583	18.5230763	73.8537243		bus_station			station	Manapa Bhavan PMPML Bus Station				PMPML
+way	907026943	18.6917847	74.1341712		bus_station			station	Shikrapur Bus Stand			Pune	MSRTC
+way	959539031	18.5002932	73.9392000		bus_station			station	Hadapsar Gadital PMPML Bus Stand			Bus	PMPML
+way	979384588	18.4842758	73.9532360		bus_station			station	Bhekrainagar Depot				
+way	979384589	18.4842186	73.9529439		bus_station			station	Bhekrainagar PMPML Bus Depot Road				
+way	991871759	18.2765696	74.3212561		bus_station			station	Morgaon MSRTC ST Stand			MSRTC	MSRTC
+way	1013534009	18.5732231	73.8813423		bus_station			station	Vishrantwadi			PMPML	PMPML
+way	1037195829	18.4747695	74.2737057		bus_station			station	Yavat PMPML Bus Stand			PMPML	PMPML
+way	1049394556	18.4605249	73.8720529		bus_station			station	Upper Depot			PMPML	PMPML
+way	1078895379	18.4405177	73.8602436		bus_station			station	Gujarwadi Phata (Katraj) PMPML Bus Stand				
+way	1089388118	18.6142031	73.7851696		bus_station			station	M M School	M M School	एम एम शाळा		
+way	1105752516	18.4912768	73.8116309		bus_station			station	MP Group				
+way	1109900435	18.5715247	73.7940867		bus_station			station	Pimple Nilakh Bus Stand	Pimple Nilakh Bus Stand			PMP
+way	1137491625	18.6578231	73.7222953		bus_station			station	Kiwale Goan Bus Stop				PMPL
+way	1148132542	18.4773102	73.8559447		bus_station			station	Padmavati Bus Depot				
+way	1148254327	18.8275142	74.3733307		bus_station			station	Shirur ST Stand				
+way	1187420177	18.8540495	73.8883060		bus_station			station	RAJGURUNAGAR ST STAND				
+way	1187420180	18.8536292	73.8884798		bus_station			station	RAJGURUNAGAR ST DEPOT				
+way	1268084423	18.5240851	73.6190634		bus_station			station	Paud Bus Stand				Maharashtra State Road Transport Corporation
+way	1270580315	18.5917292	73.7682304		bus_station			station					
+way	1362882432	19.1825409	74.0958887		bus_station			station	Aalephata Bus Stand			MSRTC	MSRTC
+way	1378473624	18.4632439	73.8200184		bus_station			station	VRL Vadagaon Budruk Pune Bus Stand				
+way	1411428449	18.4844242	73.9529673		bus_station			station	Bhekrai Nagar PMT Depot				
+way	1433507004	18.6563983	73.7205995		bus_station			station	Kiwalegaon  last bus stop				#tt_event
+way	1452021203	18.1168967	75.0283715		bus_station				Indapur MSRTC Bus Stand				
+way	1455821248	18.6620542	73.7351752		bus_station			station	Malawale Nagar			PMPML Bus	PMPML
+way	1455821249	18.6643444	73.7392556		bus_station			station	Aadarshnagar			PMPML Bus	PMPML
+way	1455821250	18.6654591	73.7434321		bus_station			station	Gharkul Ravet			PMPML Bus	PMPML
+way	1455821251	18.6636789	73.7462209		bus_station			station	Mhaske Wasti Corner Ravet			PMPML Bus	PMPML
+way	1455821252	18.6628082	73.7493893		bus_station			station	Bhondve Patil Estate Ravet			PMPML Bus	PMPML
+way	1455821253	18.6611368	73.7527957		bus_station			station	Ganesh Nagar Ravet			PMPML Bus	PMPML
+way	1455821254	18.6613288	73.7645279		bus_station			station	Durga Devi Tekadi / Appughar			PMPML Bus	PMPML
+way	1455821255	18.6625064	73.7690100		bus_station			station	Vahatuknagari			PMPML Bus	PMPML
+way	1477879214	18.4494038	73.8582564		bus_station			station					PMPML
+way	1477879218	18.4534583	73.8584209		bus_station			station					
+way	1479314591	18.5201153	73.8474109			station	subway	station					
+way	1479321809	18.5227125	73.8532850			station	subway	station					
+way	1488485366	18.6654667	73.7728344		bus_station			station	Bhakti-Shakti Bus stop				
+way	1488485733	18.6653881	73.7727363		bus_station			station					
+way	1488485903	18.6653339	73.7726563		bus_station			station					
+way	1494691943	18.5297592	73.8724090			station	subway	station	Pune Railway Station	Pune Railway Station	पुणे रेल्वे स्थानक	Pune Metro	
+way	1508410170	18.5751351	73.8259857		bus_station			station	Sangvi Gaon Bus Stand			Pune Mahanagar Parivahan Mahamandal Limited	Pune Mahanagar Parivahan Mahamandal Limited
+way	1531434079	18.5274645	73.8727602		bus_station			station	Pune Station Bus Stand		पुणे स्टेशन बस स्थानक		
+way	1531434093	18.5279983	73.8721971		bus_station			station	Pune Railway Station Bus Terminus				
+way	1532296305	18.5300694	73.8651036			station	subway	station	Mangalwar Peth	Mangalwar Peth	मंगळवार पेठ	Pune Metro	Maha Metro

@@ -1,0 +1,187 @@
+@type	@id	@lat	@lon	amenity	shop	name	name:en	name:mr	opening_hours
+node	521318983	18.5393901	73.9052966	bar		High Spirits			
+node	622955755	18.5397983	73.9060086	bar		Mix@36			
+node	2034767421	18.4771220	73.8950700	bar		The Village			
+node	2784753192	18.5104170	73.8166493	bar		Shreeman Hotel			
+node	2787018254	18.5177814	73.8436294	bar		Hotel Khybar			
+node	2827466757	18.5096421	73.9281767		alcohol	It's Miller Time			
+node	3692855303	18.5176544	73.7801955	bar		D Palace			
+node	3991320899	18.5436635	73.7859974		alcohol	Shakti Wines			
+node	4306948597	18.6330799	73.8399757	pub		43 Madhughat hou soc			
+node	4327639889	18.5621294	73.8030476		beverages	JM beer shopee			
+node	4365875192	18.6428223	73.7558760		wine		Prathmesh Wines		
+node	4520491890	18.5213697	73.8439223	bar			Sun and Moon		
+node	4666548389	18.5009006	73.8455638		wine		Uttam wines		
+node	4816001722	18.4480159	73.8306007		alcohol				
+node	5149338420	19.2103498	73.8708005		beverages	Subhash General Stores			
+node	5314547521	18.6143482	73.7645307		wine		Ashoka Wines		
+node	5518858917	18.5938055	73.7299433	bar		4 Seasons			
+node	5518859622	18.5938253	73.7299741	bar		Underground			
+node	5578775812	18.5909776	73.7529870	bar		Thikana		ठिकाणा	
+node	5578781072	18.5909395	73.7529241	bar		Spice Factory			
+node	5583646398	18.5711657	73.8785243		beverages	Fresh Juice Centre			
+node	5613646640	18.5880299	73.7849082	bar		Valentine Square			
+node	5730286723	18.4892690	73.7949546	bar					
+node	6128594959	18.5937351	73.7571055	bar		Talli Twist		टल्ली ट्विस्ट	
+node	6128598688	18.6038223	73.7532632	bar		Tool Bar		टूल बार	
+node	6186406670	18.5457289	73.9064495	bar		Company		कंपनी	
+node	6186406674	18.5448427	73.9111662	bar		The Urban Foundry		द अर्बन फाउंड्री	
+node	6186406679	18.5449940	73.9057682	bar		Lord of the Drinks		लॉर्ड ऑफ द ड्रिंक्स	
+node	6199355626	18.5550370	73.8095091	bar		Mad About Drinks		मॅड अबाउट ड्रिंक्स	
+node	6218945891	18.5188022	73.9336618	bar		Oh Live Pune			Mo-Su 11:00-24:00
+node	6228868385	18.5153198	73.8647743		alcohol		Beer Shoppee		
+node	6968329911	18.4935842	73.7385250	bar		New Sarovar			
+node	6991662767	18.7539853	73.8621908		alcohol	Safeway Wines			
+node	6991662773	18.7555058	73.8556491		alcohol	Chakan Wines			
+node	7003932987	18.7541373	73.4050165		wine		HP Petrol Pump - Lonavala Petrol Depot		Mo-Su 05:00-23:00
+node	7004081195	18.7632778	73.8618337		alcohol				
+node	7011007178	18.6497845	73.8399956		alcohol				
+node	7031749480	18.6246098	73.7442418		alcohol				
+node	7031750720	18.5909321	73.7528542	bar		Bar Stock Exchange			
+node	7031750721	18.5908936	73.7528298	bar		Publiq			
+node	7031750723	18.5938410	73.7570414	bar		Barkhana			
+node	7031750727	18.6419826	73.7544634	bar		Top 87			
+node	7031881186	18.4920389	73.7345942	bar		CO2			
+node	7031881187	18.4935842	73.7330552	bar		Thalasso			
+node	7031881188	18.4938928	73.7323944	bar		90 Degree			
+node	7031881191	18.4967082	73.7329944	bar		Wrong Turn			
+node	7031881192	18.4994465	73.7317651	bar		New Saiba			
+node	7031881193	18.4877460	73.7147124	bar		Smokey Beach			
+node	7031881247	18.4979500	73.7145217	bar		Mix			
+node	7083553550	18.6332937	73.8004563	bar		Bar Stories			
+node	7098304332	18.4960042	73.7318903	bar		Thikana			
+node	7134839237	18.6290142	73.7833300		beverages	Keventres			
+node	7207627090	18.6053997	73.7526920		alcohol				
+node	7207627091	18.5556214	73.7714362	bar		Ice N Fire Skylouge			
+node	7207627093	18.5566688	73.8088812	pub		Billy's BrewStris			
+node	7207627094	18.5446440	73.9107106	bar		The Theka			
+node	7207627095	18.5674710	73.7762320	bar		The 3 Musketeers Pub			
+node	8227845725	18.5671883	73.7435608	pub		Bombay Bistro	Bombay Bistro		
+node	8361154883	18.5883019	73.7823133		alcohol	Arvind Wine Shop			
+node	8720767793	18.7593934	73.8580217		alcohol				
+node	9201926502	18.6097826	73.9113853		alcohol	Enjoy Beer Shoppee			
+node	9245617736	18.4990414	73.8191883	bar		N.I.P.R Bar			Mo-Su 11:00-23:00
+node	9314425195	18.4860665	73.8604629	bar		2BHK Restaurant & Bar			Mo-Su 08:00-23:00
+node	9350374892	18.4936289	73.8147861	bar		BarBerry Kothrud			Mo-Su 011:30-01:00
+node	9480253247	18.5643913	73.7803936	pub		Elephant and Co.		एलिफंट आणि को. बनेर	
+node	9591938786	18.5373058	73.9336854	bar		Gypsi House by Slay			Tu-Su 14:00-02:30
+node	9816888506	18.3382548	74.3757565	bar		Hotel Kaushalya			
+node	9817027065	18.3451342	74.3804875	bar		ShivTara Resto and Bar			Mo-Su 09:00-21:00
+node	9817048793	18.3364849	74.3790406	bar		Shivsagar Resto And Bar			Mo-Su 09:00-21:00
+node	9866082392	18.5700422	73.9085300	nightclub		Players Lounge			
+node	9937295143	18.5946379	73.7639408		wine	श्री वाईन्स	Shree wines	श्री वाईन्स	
+node	9937295144	18.5946415	73.7638951		wine	रेवा वाईन्स	Rewa wines	रेवा वाईन्स	
+node	9969225720	18.5949212	73.7685695		alcohol	Premium beer and wines	Premium beer and wines	प्रीमियम बिअर व वाईन्स	
+node	9990987340	18.5903561	73.7690587		wine	Sakee Wine	Sakee Wine		
+node	10028884155	18.5953894	73.7670362		wine	Mukesh wines	Mukesh wines	मुकेश वाइन्स	
+node	10029942615	18.5232970	73.9331436		alcohol	Wine shop			
+node	10159297170	18.5164489	73.8794043	bar		Effingut			
+node	10269917158	18.6079068	73.7652792	bar		One peg down	One peg down	वन पेग डाउन	
+node	10302188520	18.4447639	73.7866178		alcohol	Beer & Wine			
+node	10567046813	18.5601760	73.9386334		alcohol	Smart Beer Shoppe			
+node	10618657259	18.6279904	73.7834565	bar		1s Beer Shopee			Mo-Su 10:00-22:00
+node	10657393624	18.6427639	73.7558936		alcohol	Prathamesh Wines			
+node	10660484796	18.6599064	73.7323971		alcohol	Waghade Wine Shop			
+node	10660656484	18.6326210	73.7849442		wine	Pooja Wine Shop			
+node	10689960796	18.6303901	73.7797367		wine	Anil Wines			
+node	10709903443	18.4872069	73.8983226		wine	Diamond Wines			
+node	10719633224	18.5888536	73.7387431	bar		H2O Sports Bar and Rooftop.			
+node	10737340195	18.5411637	73.8856861	bar		Chandrama Bar			
+node	10795206719	18.5103035	73.9416095	bar		Quik Fizzy Mocktail Bar			Mo-Su 11:00-23:00
+node	10806939785	18.5796451	73.7359450	pub		The Spirit Cafe and Bar			
+node	10993747307	18.6099368	73.7827495		alcohol	Vikrant wines	Vikrant wines	विक्रांत वाईन्स	
+node	11111744724	18.5586363	73.7921402		alcohol	V. R. Wines	V. R. Wines	व्ही आर वाईन्स	
+node	11246929859	18.7345042	73.6913460		alcohol	Vaibhav Beer and Wine Shoppe			
+node	11269059288	18.4936921	73.8137206	bar		The Tipsy Duckling			
+node	11269059291	18.4954344	73.8130805	bar		Jalsa Bar			
+node	11274030991	18.5396478	73.8870305	bar		Hidden Place- The Hang out			
+node	11274112987	18.5079894	73.8349218	bar		Takshashila Restaurant and Bar			
+node	11298061991	18.5609400	73.7883407		alcohol	Legends	Legends	लेजंड्स	
+node	11336819203	18.5812362	73.7352834	pub		The 3 Musketeers	The 3 Musketeers		
+node	11494079895	18.5994718	73.7439918		alcohol				
+node	11522954075	18.6468689	73.7430854		alcohol				
+node	11539934869	18.5606326	73.8058627		wine	SSD Wine Shop	SSD Wine Shop		
+node	11680868854	18.5322947	73.8709134	bar		The Mills Social			
+node	11680872748	18.5324407	73.8707620	bar		2BHK Diner & Key Club			
+node	11680876534	18.5325717	73.8705364	nightclub		Dimora Dance & Kitchen			
+node	11726884485	18.5397636	73.8938156	bar		SWIG - Bar & Eatery - Koregaon Park			Mo-Su 10:00-22:00
+node	11744767155	18.5345152	73.8997344	bar		Talli Bar & Kitchen			
+node	11909448981	18.5709468	73.7723978	bar		P Town			
+node	11922649186	18.6091097	73.7820479		alcohol	Deshi Daruche Dukan		देशी दारूचे दुकान	
+node	11998324345	18.5535635	73.9482678	pub					
+node	12343180501	18.5534322	73.9484670		beverages	Mikachi			
+node	12484474303	18.5542506	73.7981724	bar		TTF - The Tenth Floor			
+node	12728436912	18.5260122	73.6175605		alcohol	Lavanya Beer Shoppe			
+node	12728566453	18.6808115	73.8481058		wine	Pritam Wineshop			
+node	12770261271	18.5624180	73.7837424		alcohol	Shrushti Wines	Shrushti Wines	सृष्टी वाईन्स	
+node	12806062617	18.5544965	73.7983116	nightclub		Ole Ole	Ole Ole		
+node	12806062618	18.5544750	73.7983980	pub		Bovi	Bovi		
+node	12861335418	18.5675209	73.7756226	pub		Effingut	Effingut		
+node	12864847371	18.5911040	73.7418656		alcohol	Raj Wines	Raj Wines	राज वाईन्स	
+node	12864847372	18.5911894	73.7407407		alcohol	Ellora Wines	Ellora Wines	एलोरा वाईन्स	
+node	12914058038	18.7522971	73.8375659		alcohol				
+node	12952156157	18.6493791	73.7353245		alcohol				
+node	12952156159	18.6210928	73.7822882		alcohol	beer shoppe			
+node	12952156160	18.6209826	73.7822782		alcohol	beer shoppe			
+node	12952180366	18.6289792	73.7809726	bar		Alpana Bar			
+node	12952182553	18.6309131	73.7772618		wine				
+node	12952182554	18.6310523	73.7771851		alcohol				
+node	12952182555	18.6409101	73.7740873		alcohol	Beer Shopee			
+node	12952183394	18.6494084	73.7353097	bar					
+node	12952191013	18.6268758	73.7829122	bar		Chetana Bar	Chetna Bar	चेतना बार	
+node	12952191620	18.6403157	73.7826860		alcohol	Beer Shopee			
+node	12952193268	18.6300721	73.7937356	bar		Aditya Bar & Restaurant			
+node	12952200180	18.6341785	73.7876221		alcohol	Saurav Beer Shopee			
+node	12952206115	18.6298798	73.7929735	bar		Chanakya Bar and Restaurant			
+node	12953436772	18.6529131	73.7327462	bar		Hotel Sentosa Bar and Restaurant			
+node	12953454504	18.6525867	73.7331780	bar		Punjanb Rasoi Bar and restaurant			
+node	13020965811	18.5073023	73.7688213	bar		Jackson Resto Bar		जॅक्सन रेस्टो बार	Mo-Su 11:00-00:30
+node	13144484773	18.7610108	73.8593515		alcohol				
+node	13232384155	18.5464449	73.9036197		alcohol	The Wine Library		पेगविन बियर शॉपी	
+node	13371356706	18.7616239	73.5583735	bar		Punam Bar Kamshet			
+node	13371397341	18.7629505	73.5563974		alcohol	J J wines			
+node	13371397342	18.7629479	73.5564078	bar		Reena Bar Restaurant			
+node	13371404977	18.6991281	73.6977137	bar		Angan	Angan	Angan	
+node	13380349871	18.4920948	73.8999258		alcohol	keep walking			Mo-Su 10:00-23:00
+node	13380507715	18.6321064	73.8371140		alcohol	Bhagyashree Wine			
+node	13380522251	18.6323331	73.8373230		alcohol	Kunal Wine Mart			
+node	13380661036	18.5196556	73.8650032		wine	Rahul wines			
+node	13381127911	18.6288568	73.8338210		alcohol				
+node	13383261108	18.7616985	73.5574583	bar		Atharva Permit Room	Atharva Permit Room	Atharva Permit Room	
+node	13383491282	18.5132743	73.6772170		alcohol	A-one Beer And Wine Shopee			
+node	13392508034	18.6579494	73.8854491		wine	Prathamjay wines			
+node	13461268159	18.5643566	73.7777672		alcohol	Bottle Story	Bottle Story	बॉटल स्टोरी	
+node	13598173698	18.5590759	73.7913722	pub		Flipside Cafe & Bar	Flipside Cafe & Bar		
+node	13602828674	18.5656830	73.7716547	pub		Mitra The Quarter Bar	Mitra The Quarter Bar		
+node	13616217308	18.5202344	73.8491990		beverages	Nira Vikri Kendra			
+node	13624507258	18.3462550	74.0296491	bar		Bhonsle Wine Shop			
+node	13629200610	18.5076193	73.9548813	bar					
+node	13629462841	18.4996930	73.9508647	bar					
+node	13645260303	18.7519624	73.8353501		alcohol				
+node	13645260304	18.7518509	73.8353379	bar					
+node	13770732037	18.5903974	73.7481477	nightclub		Favela	Favela	फवेला	
+node	13797759068	18.5061214	73.7839300	bar		Windmill Pune			
+node	13852176757	18.5887395	73.7387244	pub		Karolbaug The Theka	Karolbaug The Theka		
+node	13906817524	18.5743394	73.6881784		alcohol	The Liquor Store	The Liquor Store	द लिकर स्टोरी	
+node	13920500348	18.5611012	73.7857530	bar		Parallel	Parallel	पॅरलल	
+node	13920500351	18.5614436	73.7854702		alcohol	Downpour	Downpour	डाऊनपौर	
+node	13930909038	18.5494668	73.9025828	bar		Cobbler & Crew			
+node	13954126584	18.5329654	73.8710384	bar		Bira Taproom			
+node	13959845287	18.4507556	73.8968973		alcohol	Air King Wines			
+node	13982088661	18.6511268	73.8092950		wine				
+node	13983097810	18.4764198	73.9088619		wine	Current Wine & Beer Shoppee			
+node	14023945100	18.5386007	73.9076446	bar		Koregaon Park Social			
+node	14182952528	18.5166823	73.7816270		wine	Highway Wines			"Mon-Sun, 10:00 AM - 10:30 PM"
+node	14182962384	18.5170798	73.7813829		wine	Ghule wines			"Mo-Su, 11:00 AM - 11:00 PM"
+node	14183194367	18.5144814	73.7826006		wine	The Wine and Beer Shop			"Mo-Su, 10 am–10:30 pm"
+node	14212083235	18.5125127	73.7820629	bar		Suru Wine & Resto Bar			Mo-Su 9 am–1:30 am
+node	14248962635	18.5738621	73.7742508		alcohol	Samiksha Wines	Samiksha Wines	समिक्षा वाईन्स	
+node	14271588278	18.5646147	73.7767363		alcohol	Tonique	Tonique	टॉनिक	
+node	14292898334	18.5344559	73.8972317		alcohol	Silver Steel			
+way	359789389	18.5634445	73.8024938	bar		Vintage 7 Bar			
+way	752309314	18.6531822	73.7321438	bar		Marriage bar			
+way	822891085	18.6658082	73.7703149	bar		Hotel Sundaram Restaurant & Bar			
+way	1080912696	18.5437941	73.8385688	bar		Symphony Resto Bar			
+way	1124219095	18.5882961	73.7795195	pub		Azzuro	Azzuro		
+way	1458940516	18.5197602	73.8649860		wine	Rahul wines			
+way	1561934876	18.5269937	73.7765929	bar		Shivprasad family resto & Bar			Mon-Sun 11 am–12 am
