@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:29:15.675Z",
+ "updated": "2026-11-30T12:27:51.437Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -277,19 +277,19 @@
   "judged_same_kept_apart": 11,
   "date_spread": 39,
   "waiting_for_judge": 4,
-  "pairs_judged": 14951,
-  "pairs_judged_same": 10591,
-  "judge_checked_by_expert": 3897,
+  "pairs_judged": 15024,
+  "pairs_judged_same": 10646,
+  "judge_checked_by_expert": 3947,
   "judge_overturned_by_expert": 1506,
   "non_incident_wording": 7,
-  "area_disagreement": 61,
+  "area_disagreement": 65,
   "silent_days": 0,
-  "source_gap_days": 77,
+  "source_gap_days": 76,
   "unverified": 11,
-  "ruled_out_by_ai": 1010,
+  "ruled_out_by_ai": 1013,
   "future_times": 0,
-  "reports": 5157,
-  "cases": 2013
+  "reports": 5171,
+  "cases": 2016
  },
  "examples": {
   "split_cases": [
@@ -342,19 +342,19 @@
   ],
   "date_spread": [
    {
-    "t": "A disturbing case of alleged kidnapping and brutal torture has emerged from Pune. Four men allegedly held two youths captive for eight days, assaulted them with iron rods, administered electric shocks and recorded…",
-    "days": [
-     "2026-08-22",
-     "2026-10-13"
-    ]
-   },
-   {
-    "t": "Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injured . . A tragic late-night accident near Pune Municipal Corporation claimed the lives of two 19-year-old students, Rajaram Teke and Saksham…",
+    "t": "Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PMC Building",
     "days": [
      "2026-07-10",
      "2026-07-13",
      "2026-08-04",
      "2026-11-30"
+    ]
+   },
+   {
+    "t": "Two Men Allegedly Abducted and Tortured Over Relationship Dispute; One Arrested",
+    "days": [
+     "2026-08-22",
+     "2026-10-13"
     ]
    },
    {
@@ -417,6 +417,16 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PMC Building",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
+   },
+   {
+    "t": "Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PMC Building",
+    "case_area": "Saswad / Jejuri",
+    "reading": "Shivajinagar"
+   },
+   {
     "t": "Two 19-Year-Old College Students Killed in Tilak Bridge Accident",
     "case_area": "Saswad / Jejuri",
     "reading": "Shivajinagar"
@@ -445,20 +455,22 @@
     "t": "Research firm employee killed in Nigdi road accident",
     "case_area": "Saswad / Jejuri",
     "reading": "Nigdi / Akurdi"
-   },
-   {
-    "t": "26-Year-Old Research Professional Killed in Tempo Collision in Nigdi",
-    "case_area": "Saswad / Jejuri",
-    "reading": "Nigdi / Akurdi"
-   },
-   {
-    "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
-    "case_area": "Saswad / Jejuri",
-    "reading": "Nigdi / Akurdi"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pkn",
+    "days": 10,
+    "examples": [
+     "2026-07-22",
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
    {
     "source": "ptm",
     "days": 12,
@@ -487,18 +499,6 @@
      "2026-05-30",
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 11,
-    "examples": [
-     "2026-07-22",
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
