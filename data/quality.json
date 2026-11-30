@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T09:28:18.089Z",
+ "updated": "2026-11-30T10:26:02.369Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -274,22 +274,22 @@
  ],
  "detectors": {
   "split_cases": 3,
-  "judged_same_kept_apart": 15,
-  "date_spread": 38,
-  "waiting_for_judge": 5,
-  "pairs_judged": 14759,
-  "pairs_judged_same": 10418,
+  "judged_same_kept_apart": 17,
+  "date_spread": 39,
+  "waiting_for_judge": 1,
+  "pairs_judged": 14869,
+  "pairs_judged_same": 10513,
   "judge_checked_by_expert": 3847,
   "judge_overturned_by_expert": 1469,
   "non_incident_wording": 8,
   "area_disagreement": 56,
   "silent_days": 0,
-  "source_gap_days": 79,
-  "unverified": 11,
-  "ruled_out_by_ai": 999,
+  "source_gap_days": 77,
+  "unverified": 12,
+  "ruled_out_by_ai": 1005,
   "future_times": 0,
-  "reports": 5116,
-  "cases": 2007
+  "reports": 5133,
+  "cases": 2011
  },
  "examples": {
   "split_cases": [
@@ -324,6 +324,10 @@
     "FDA Seizes Banned Tobacco, Pan Masala Worth ₹61.86 Lakh In Pune Raids"
    ],
    [
+    "पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागीच मृत्यू punemunicipalcorporation bike metrostation death student",
+    "Two 19-Year-Old College Students Killed in Tilak Bridge Accident"
+   ],
+   [
     "Pune: गुंतवणूक, नोकरीच्या आमिषाने पुण्यात लूट; विश्रामबाग, नऱ्हे आणि खराडीत गुन्हे दाखल; तिघांना ६१ लाखांना गंडा",
     "Cybercrooks pose as Mum cops to threaten techie with arrest, dupe her of Rs 14L"
    ],
@@ -334,10 +338,6 @@
    [
     "Pune Police Solve 13 Chain-Snatching Cases; Gold Jewellery Worth Rs 21.21 Lakh Recovered",
     "61-Year-Old Woman’s Gold Chain Snatched Amid Ganesh Visarjan Crowd Near Pune’s Belbaug Chowk"
-   ],
-   [
-    "Police arrest 61-year-old for sexual assault of two minor sisters",
-    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
@@ -459,15 +459,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 12,
     "examples": [
@@ -477,6 +468,15 @@
      "2026-08-15",
      "2026-08-16",
      "2026-10-10"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
     ]
    },
    {
@@ -490,7 +490,7 @@
    },
    {
     "source": "pkn",
-    "days": 12,
+    "days": 11,
     "examples": [
      "2026-07-22",
      "2026-07-23",
@@ -538,7 +538,7 @@
    },
    {
     "source": "ht",
-    "days": 27,
+    "days": 26,
     "examples": [
      "2026-10-08",
      "2026-10-10",
