@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T15:37:45.870Z",
+ "updated": "2026-11-30T16:32:24.615Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of a young man in Katraj over a land dispute; same_accused murder of Shubham Chavan in Katraj",
+   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of an eatery owner following a dispute over a plot of land; same_accused murder of Shubham Chavan in Ka",
    "bad": []
   },
   {
@@ -429,27 +429,27 @@
   }
  ],
  "detectors": {
-  "split_cases": 3,
-  "judged_same_kept_apart": 3,
+  "split_cases": 4,
+  "judged_same_kept_apart": 2,
   "date_spread": 40,
-  "waiting_for_judge": 4,
+  "waiting_for_judge": 378,
   "pairs_judged": 15228,
-  "pairs_judged_same": 10800,
-  "judge_checked_by_expert": 3949,
+  "pairs_judged_same": 10801,
+  "judge_checked_by_expert": 3952,
   "judge_overturned_by_expert": 1509,
   "non_incident_wording": 7,
   "area_disagreement": 70,
   "silent_days": 0,
-  "source_gap_days": 67,
-  "placed_spot": 308,
-  "placed_neighbourhood": 346,
-  "placed_area_only": 1274,
-  "named_place_not_spotted": 1066,
-  "unverified": 27,
-  "ruled_out_by_ai": 1052,
+  "source_gap_days": 65,
+  "placed_spot": 307,
+  "placed_neighbourhood": 347,
+  "placed_area_only": 1275,
+  "named_place_not_spotted": 1070,
+  "unverified": 43,
+  "ruled_out_by_ai": 1062,
   "future_times": 0,
-  "reports": 5281,
-  "cases": 2036
+  "reports": 5334,
+  "cases": 2038
  },
  "examples": {
   "split_cases": [
@@ -460,6 +460,10 @@
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
     "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
+   ],
+   [
+    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण",
+    "Pune hooch tragedy probe widens; CID to take over FDA’s methanol seizure case"
    ],
    [
     "Delivery partner held after fatal accident in Pune turns out to be murder",
@@ -474,15 +478,11 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
-   ],
-   [
-    "Pune Shocker! Fake Wi-Fi Worker Ties Up Pregnant Woman, Steals Gold In Pimple Saudagar",
-    "Pune: Armed robbery in Pimple Saudagar's Dwarkadhish Residency! Posing as a delivery boy asking for an OTP, an accused brandished a knife at a two women who opened the door & looted ~3 tolas of gold. He tied them up…"
    ]
   ],
   "date_spread": [
    {
-    "t": "Pune Crime News : पायल झांबरे प्रकरण! जमिनीची मागणी पूर्ण न केल्याने पायलला काढले होते घराबाहेर; नणंदेचा अटकपूर्व जामीन फेटाळला",
+    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
     "days": [
      "2026-09-24",
      "2026-11-02"
@@ -599,27 +599,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 3,
-    "examples": [
-     "2026-05-30",
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 12,
-    "examples": [
-     "2026-07-11",
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 7,
     "examples": [
@@ -638,6 +617,26 @@
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 12,
+    "examples": [
+     "2026-07-11",
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10"
     ]
    },
    {
@@ -666,7 +665,7 @@
    },
    {
     "source": "toi",
-    "days": 8,
+    "days": 7,
     "examples": [
      "2026-08-16",
      "2026-08-17",
@@ -721,15 +720,15 @@
     "d": "2026-11-30"
    },
    {
-    "place": "Boripardhi",
-    "area": "Daund",
-    "t": "Man Booked For Allegedly Attacking Wife With Axe Over Refusal To Convert To Islam",
-    "d": "2026-11-30"
-   },
-   {
     "place": "Triveni Nagar Chowk, Nigdi",
     "area": "Nigdi / Akurdi",
     "t": "Drunk Men Attack Cops In Pune; 5 Booked For Obstructing Police Duty By Pimpri-Chinchwad Po",
+    "d": "2026-11-30"
+   },
+   {
+    "place": "Ozharde village",
+    "area": "Talegaon Dabhade",
+    "t": "How colleague who joined search for missing Pune man was held for his murder",
     "d": "2026-11-30"
    },
    {
