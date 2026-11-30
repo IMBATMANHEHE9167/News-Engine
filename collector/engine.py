@@ -355,29 +355,22 @@ def locate(title, text=''):
     return best['id'] if best else None
 
 
-# ------------------------------------------------------------------ the exact place (OpenStreetMap place list)
+# ------------------------------------------------------------------ the exact place (places.py)
 #
-# locate() finds the area (one of the hand-made AREAS). spot() then looks for a named place inside that area — a hill,
-# chowk, bridge, station, society, village — from data/places.json, so the incident is drawn where it happened.
-# Marathi text is matched to OpenStreetMap's English names by sound: both are reduced to a consonant skeleton
-# ("वेताळ टेकडी" and "Vetal Tekdi" -> "vtltkd"). A name that exists in several places is accepted only inside the
-# incident's area. Precision: 'x' a specific spot, 'n' a neighbourhood or village. No match: the area centre ('a').
+# locate() finds the area (one of the hand-made AREAS). spot() then looks for a named place inside that area, from the
+# place list (OpenStreetMap + Overture, data/places.json.gz) through the place resolver places.py, so the incident is
+# drawn where it happened. Precision: 'x' a named spot, 'n' a neighbourhood or village (known to about a kilometre).
+# No match: the area only (p is left out and the page says so; an area's centre is never drawn as a spot).
+# p = [name, lat, lon, precision, place id, source, confidence]; the page reads the first four.
 
-PLACES_FILE = Path(__file__).resolve().parent.parent / 'data' / 'places.json'
-SPOT_KINDS = {'hill', 'junction', 'bridge', 'station', 'landmark', 'society', 'worship'}
-RADIUS_KM = {'city': 5.0, 'pcmc': 6.0, 'rural': 22.0}
+import places as PL
+
 _DEV_CONS = {}
 for chars, cls in [('कख', 'k'), ('गघ', 'g'), ('चछ', 'c'), ('जझ', 'j'), ('टठतथ', 't'), ('डढदध', 'd'), ('ङञणनमं', 'n'),
                    ('पफ', 'p'), ('बभ', 'b'), ('य', 'y'), ('रऱ', 'r'), ('लळ', 'l'), ('व', 'v'), ('शषस', 's')]:
     for ch in chars:
         _DEV_CONS[ch] = cls
 _DEV_WORDS = {'पूल': 'bridge', 'पुल': 'bridge', 'उड्डाणपूल': 'flyover', 'उड्डाणपुल': 'flyover'}
-_MR_SUFFIX = sorted(['मध्ये', 'मधील', 'मधल्या', 'तील', 'च्या', 'चा', 'ची', 'चे', 'ला', 'त', 'जवळ', 'जवळील', 'येथे', 'येथील',
-                     'वर', 'वरील', 'कडे', 'साठी', 'ने', 'ना', 'पर्यंत', 'हून', 'मधून', 'वरून', 'तून', 'ावर', 'ात', 'ाजवळ'], key=len, reverse=True)
-_EN_STOP = set('the a an of in at on near to from and for with by police station road pune city area village chowk bridge hill '
-               'temple mandir hospital school college market society nagar colony new old east west north south main '
-               'case youth man woman girl boy accused arrested held booked killed dies dead attack fire theft crime '
-               'house home shop office building apartment apartments flat flats hotel room street lane gate park garden ground'.split())
 
 
 def skeleton(s):
@@ -405,13 +398,6 @@ def skeleton(s):
     return re.sub(r'(.)\1+', r'\1', sk)
 
 
-def _km(lat1, lon1, lat2, lon2):
-    return ((lat1 - lat2) ** 2 + ((lon1 - lon2) * 0.948) ** 2) ** 0.5 * 111.0
-
-
-# Matched by sound only for names that are transliterations of Marathi (villages, hills, chowks, bridges, stations);
-# societies, landmarks and temples are matched only by their exact written name.
-SOUND_KINDS = {'locality', 'hill', 'junction', 'bridge', 'station'}
 _AREA_KEYS = None
 
 
@@ -425,104 +411,26 @@ def area_keys():
     return _AREA_KEYS
 
 
-_PLACES = None
-
-
-def places():
-    """Index of the place list: key -> [(name, lat, lon, kind)]. Keys are lower-case names and consonant skeletons."""
-    global _PLACES
-    if _PLACES is None:
-        idx = {}
-        try:
-            rows = json.loads(PLACES_FILE.read_text('utf-8'))
-        except (OSError, ValueError):
-            rows = []
-        for name, mr, kind, lat, lon in rows:
-            # A police station is where a case is registered, not where it happened; a place named after another
-            # district is a mention of that district.
-            if re.search(r'police|पोलीस|पोलिस|chowki|चौकी', name + ' ' + mr, re.I) or ELSEWHERE.search(name + ' ' + mr):
-                continue
-            words = re.findall(r'[a-z]+', name.lower())
-            if not words or (len(words) == 1 and (len(words[0]) < 5 or words[0] in _EN_STOP)):
-                continue
-            if all(w in _EN_STOP for w in words):
-                continue
-            entry = (name, lat, lon, kind)
-            keys = {'e:' + ' '.join(words)}
-            sk = skeleton(name)
-            if len(sk) >= 4:
-                keys.add('s:' + sk)
-            if mr:
-                msk = skeleton(mr)
-                if len(msk) >= 4:
-                    keys.add('s:' + msk)
-            for k in keys:
-                idx.setdefault(k, []).append(entry)
-        _PLACES = idx
-    return _PLACES
-
-
-def _phrases(text, limit):
-    """Word sequences (1-4 words) in the text, with their position, in a form that can be looked up."""
-    toks = [(m.start(), m.group(0)) for m in re.finditer(r'[A-Za-z]+|[ऀ-ॿ]+', text[:limit])]
-    for i in range(len(toks)):
-        for n in (4, 3, 2, 1):
-            if i + n > len(toks):
-                continue
-            seq = toks[i:i + n]
-            words = [w for _, w in seq]
-            pos, end = seq[0][0], seq[-1][0] + len(seq[-1][1])
-            if re.search('[ऀ-ॿ]', words[-1]):
-                last = words[-1]
-                forms = [last] + [last[:-len(s)] for s in _MR_SUFFIX if last.endswith(s) and len(last) - len(s) >= 2]
-                for f in dict.fromkeys(forms):
-                    yield pos, end, n, 's:' + skeleton(' '.join(words[:-1] + [f]))
-            else:
-                low = [w.lower() for w in words]
-                if (n == 1 and (len(low[0]) < 5 or low[0] in _EN_STOP)) or min(len(w) for w in low) < 2:
-                    continue
-                yield pos, end, n, 'e:' + ' '.join(low)        # English text: exact names only, never by sound
+def _tied(src, pos, end):
+    """Whether the article's wording ties a place to the incident ("in Kothrud", "कोथरूडमध्ये"), not where someone lives."""
+    before, after = src[max(0, pos - 28):pos], src[end:end + 24]
+    if LIVES.search(before):
+        return False
+    return bool(AT.search(before) or AT_MR.search(after) or re.search(r'^\s*(परिसरात|परिसरातील|भागात|येथे|हद्दीत)', after)
+                or re.match('[ऀ-ॿ]', src[pos:end]) and re.search('(मध्ये|त|जवळ|वर|येथे)$', src[pos:end]))
 
 
 def spot(area_id, title, text='', slug=''):
-    """The named place where the incident happened, inside its area: [name, lat, lon, precision] or None.
+    """The named place where the incident happened, inside its area: p (see above) or None.
     The headline wins, then the article (only where the wording ties the place to the incident), then the English words
     of the address, which on Marathi sites are machine-written and so come last."""
-    idx = places()
-    if not idx or not area_id or area_id not in AREA:
+    if not area_id or area_id not in AREA:
         return None
-    a = AREA[area_id]
-    radius = RADIUS_KM.get(a['r'], 6.0)
-    own = area_keys()
-    best, best_key = None, None
-    for where, src, limit in (('title', clean_place(title), 400), ('body', clean_place(text), 2500), ('title', slug, 300)):
-        for pos, end, n, key in _phrases(src, limit):
-            if key.startswith('s:') and len(key) < 7:          # skeletons shorter than 5 consonants are too loose
-                continue
-            if key in own or len(idx.get(key, ())) >= 3:      # an area's name, or a name too common to point anywhere
-                continue
-            hits = [e for e in idx.get(key, ()) if _km(e[1], e[2], a['lat'], a['lon']) <= radius
-                    and (key.startswith('e:') or e[3] in SOUND_KINDS)
-                    and 'e:' + ' '.join(re.findall('[a-z]+', e[0].lower())) not in own and 's:' + skeleton(e[0]) not in own]
-            if not hits:
-                continue
-            if where == 'body':
-                before, after = src[max(0, pos - 28):pos], src[end:end + 24]
-                if LIVES.search(before):
-                    continue
-                tied = AT.search(before) or AT_MR.search(after) or re.search(r'^\s*(परिसरात|परिसरातील|भागात|येथे|हद्दीत)', after) \
-                    or re.match('[ऀ-ॿ]', src[pos:end]) and re.search('(मध्ये|त|जवळ|वर|येथे)$', src[pos:end])
-                if not tied:
-                    continue
-            e = min(hits, key=lambda e: _km(e[1], e[2], a['lat'], a['lon']))
-            rank = (0 if where == 'title' else 1, 0 if e[3] in SPOT_KINDS else 1, -n, pos)
-            if best_key is None or rank < best_key:
-                best, best_key = e, rank
-        if best:
-            break
-    if not best:
-        return None
-    return [best[0], best[1], best[2], 'x' if best[3] in SPOT_KINDS else 'n']
+    for src, limit, tied in ((clean_place(title), 400, None), (clean_place(text), 2500, _tied), (slug, 300, None)):
+        r = PL.scan(src, area_id, limit, tied) if src else None
+        if r:
+            return PL.as_p(r)
+    return None
 
 
 # ------------------------------------------------------------------ when it happened
@@ -1046,8 +954,7 @@ def group_events(items, vec=None):
         e['last'] = e['reports'][0]['d']
         e['d'] = day_str(e['day']) + 'T06:30:00.000Z'
         # The most precise place any report gives (a spot before a neighbourhood), and the gravest outcome.
-        spots = [r['p'] for r in e['reports'] if r.get('p') and r.get('a') == e['a']]
-        e['p'] = min(spots, key=lambda p: (p[3] != 'x',)) if spots else None
+        e['p'] = PL.choose_p([r.get('p') for r in e['reports'] if r.get('a') == e['a'] or PL.in_area(r.get('p'), e['a'])])
         outs = {r.get('o') for r in e['reports']}
         e['o'] = 'fatal' if 'fatal' in outs else 'injured' if 'injured' in outs else None
     return events
@@ -1120,6 +1027,12 @@ def situation(title, link='', pub=None, text='', source='', kind=None):
     if not in_pune(t, text) or HAPPENED_ELSEWHERE.search(slug_title(link)):
         return None
     a = locate(t, text[:800])
+    p = None
+    if not a:
+        # No area word, but a spot named so exactly that it needs none ("वैकुंठ स्मशानभूमीची दुरावस्था"): its area. A new
+        # report then joins its situation at once, before the AI has read it (30 Nov 2026, a TV9 Marathi report).
+        a, r_ = PL.scan_anywhere(t)
+        p = PL.as_p(r_)
     if not a and not PUNE.search(ROADS.sub(' ', t)):         # "Pune-Bengaluru highway" alone does not put it in Pune
         return None
     planned = bool(SITU_PLANNED.search(t))
@@ -1130,7 +1043,7 @@ def situation(title, link='', pub=None, text='', source='', kind=None):
         out['st'] = 'plan'
     elif ongoing:
         out['st'] = 'on'
-    p = spot(a, t, text[:800]) if a else None
+    p = p or (spot(a, t, text[:800]) if a else None)
     if p:
         out['p'] = p
     return out
@@ -1144,12 +1057,17 @@ def group_situations(rows, vec=None):
         day = (date.fromisoformat(r['w']) - date(1970, 1, 1)).days
         hit = None
         for g in out:
-            if abs(day - g['day']) > 1 or not ((r.get('a') and r.get('a') == g['a']) or not r.get('a') or not g['a']):
+            if abs(day - g['day']) > 1:
+                continue
+            # The same named spot (a crematorium, a chowk), the same kind, within a day: one situation, whatever area
+            # each paper filed it under and whatever language it was written in (the Vaikunth protest, 30 Nov 2026).
+            same_spot = r['k'] == g['k'] and PL.same_spot(r.get('p'), g.get('ps', []))
+            if not same_spot and not ((r.get('a') and r.get('a') == g['a']) or not r.get('a') or not g['a']):
                 continue
             sim = similarity(vec, r['id'], g['ids'])
             # Situations are rare, so the same kind on the same day needs less likeness than crimes do (0.6, tuned:
             # every same-kind, same-day pair at 0.6 or above was the same event; the first wrong pair was at 0.56).
-            if (r['k'] == g['k'] and sim >= SAME_SITUATION) or sim >= SAME_STORY:
+            if (r['k'] == g['k'] and sim >= SAME_SITUATION) or sim >= SAME_STORY or same_spot:
                 hit = g
                 break
         if not hit:
@@ -1160,12 +1078,13 @@ def group_situations(rows, vec=None):
         if SITU_NAMES and [x[0] for x in SITU_KINDS].index(r['k']) < [x[0] for x in SITU_KINDS].index(hit['k']):
             hit['k'] = r['k']
         hit['a'] = hit['a'] or r.get('a')
-        hit['p'] = hit['p'] or r.get('p')
+        hit.setdefault('ps', []).append(r.get('p'))
         if r.get('st') == 'plan' and r['w'] > hit['w']:
             hit['w'] = r['w']
         if r.get('st') and hit['st'] != 'plan':
             hit['st'] = r['st']
     for g in out:
+        g['p'] = PL.choose_p(g.pop('ps', []))
         g['reports'].sort(key=lambda r: r['d'], reverse=True)
         g['last'] = g['reports'][0]['d']
     return out
@@ -1364,11 +1283,29 @@ def apply_llm(rec):
     if a and a != old:
         rec['a'] = a
         rec.pop('p', None)
-    if rec.get('a') and (v.get('pl') or v.get('lo')):
-        p = spot(rec['a'], v.get('pl', ''), v.get('lo', ''))
-        old = rec.get('p')
-        if p and (not old or (old[3] == 'n' and p[3] == 'x')):
-            rec['p'] = p
+    # Exact place: the reading's place and neighbourhood go through the place resolver (places.py: Marathi and English
+    # names, crematoriums, chowks, lodges, courts ...). The reader names only where it happened, never a residence, a
+    # hospital or a court hearing the case, so its place decides. The rules' place (a name found anywhere in the
+    # headline: a victim called Mandar, the hospital he was taken to) stays only where the reading names it too, or
+    # where the rules alone decided. No place: the area only (the page says so; its centre is never drawn as a spot).
+    rp = rec.get('p')
+    if v.get('ro'):
+        p = rp
+    else:
+        pl, lo = v.get('pl') or '', v.get('lo') or ''
+        p = PL.as_p(PL.resolve(pl, rec['a'], lo)) if rec.get('a') else None
+        if not rec.get('a'):
+            # No area from the words, but a place so exactly named that it needs none ("Pune Municipal Corporation Metro
+            # Station"): the area is the one it lies in (30 Nov 2026: two Marathi reports of the Shivajinagar crash had none).
+            a2, r2 = PL.resolve_anywhere(pl)
+            if a2:
+                rec['a'], p = a2, PL.as_p(r2)
+        if not p and rp and PL.mentioned(rp, pl + ', ' + lo):
+            p = rp
+    if p:
+        rec['p'] = p
+    else:
+        rec.pop('p', None)
     tm = v.get('tm', '')
     m = re.match(r'^(\d{1,2}):(\d{2})$', tm)
     if m and int(m.group(1)) < 24:

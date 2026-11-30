@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,11 +24,42 @@ jobs:
         with:
           path: ~/.cache/fastembed
           key: fastembed-paraphrase-multilingual-minilm-l12-v2
+      # The place list (gazetteer.py), built the way gazetteer.yml builds it, kept between test runs until the builder changes.
+      - uses: actions/cache@v4
+        id: places
+        with:
+          path: data/places.json.gz
+          key: places-${{ hashFiles('collector/gazetteer.py') }}
+      - name: Build the place list (only when the builder changed)
+        if: steps.places.outputs.cache-hit != 'true' && hashFiles('data/places.json.gz') == ''
+        run: |
+          mkdir -p _test
+          sudo apt-get install -y -qq osmium-tool > /dev/null
+          curl -sSL -o /tmp/west.osm.pbf https://download.geofabrik.de/asia/india/western-zone-latest.osm.pbf
+          osmium extract -b 73.30,17.85,75.25,19.40 /tmp/west.osm.pbf -o /tmp/pune.osm.pbf
+          osmium tags-filter /tmp/pune.osm.pbf nwr/name -o /tmp/named.osm.pbf
+          osmium export /tmp/named.osm.pbf -f geojsonseq --add-unique-id=type_id -o /tmp/named.geojsonseq
+          pip install -q overturemaps pyarrow
+          (timeout 1200 overturemaps download --bbox=73.30,17.85,75.25,19.40 -f geoparquet --type=place -o /tmp/ovt.parquet 2>&1 | tail -3) || echo "overture download failed"
+          ls -la /tmp/ovt.parquet || true
+          python collector/gazetteer.py /tmp/named.geojsonseq /tmp/ovt.parquet 2>&1 | tee _test/gazetteer.txt
       - run: pip install -q -r collector/requirements.txt
-      - run: mkdir -p _test && (python -m py_compile collector/*.py && echo "compile ok" || echo "COMPILE FAILED") > _test/result.txt 2>&1 && DIAG="Digital arrest. victim made to show" python collector/selftest.py >> _test/result.txt 2>&1 || true
-      - run: (GEMINI_API_KEY= timeout 900 python collector/collect.py > _test/collect.txt 2>&1; echo "exit $?" >> _test/collect.txt) || true
+      - run: mkdir -p _test && (python collector/placecheck.py > _test/places.txt 2>&1; echo "exit $?" >> _test/places.txt) || true
+      - name: Save the place check now (the rest takes a while)
+        run: |
+          git config user.name "vidraksh-collector"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f _test/places.txt $(ls _test/gazetteer.txt 2>/dev/null)
+          git commit -q -m "place check" && (git push -q || echo "a newer test was pushed meanwhile") || true
+      - run: (GEMINI_API_KEY= GROQ_API_KEY= timeout 600 python collector/situations.py > _test/situations.txt 2>&1; echo "exit $?" >> _test/situations.txt) || true
+      - run: mkdir -p _test && (python -m py_compile collector/*.py && echo "compile ok" || echo "COMPILE FAILED") > _test/result.txt 2>&1 && DIAG="Accident Outside PMC Building;;Royal Enfield Bullet Coll" python collector/selftest.py >> _test/result.txt 2>&1 || true
+      - name: Contradiction sets sorted once by the AI cluster judge (a few free requests; nothing saved)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: (timeout 600 python collector/clustercheck.py > _test/clusters.txt 2>&1; echo "exit $?" >> _test/clusters.txt) || true
+      - run: (GEMINI_API_KEY= GROQ_API_KEY= timeout 900 python collector/collect.py > _test/collect.txt 2>&1; echo "exit $?" >> _test/collect.txt) || true
       - run: |
           git config user.name "vidraksh-collector"
           git config user.email "actions@users.noreply.github.com"
-          git add -f _test/result.txt _test/collect.txt
+          git add -f _test/result.txt _test/collect.txt _test/situations.txt _test/clusters.txt data/events.json data/situations.json data/quality.json
           git commit -q -m "engine test result" && (git push -q || echo "a newer test was pushed meanwhile; this result is not saved")

@@ -99,9 +99,16 @@ def apply_reading(r):
         if S['a'] != r.get('a'):
             r.pop('p', None)
         r['a'] = S['a']
-        p = E.spot(r['a'], S.get('vn', ''), '')
+        # The venue the reader names ("Vaikunth Smashanbhumi, Navi Peth") through the place resolver: a named spot or a
+        # neighbourhood. The rules' place from the headline stays only where the venue names it too. Otherwise the
+        # area only (its centre is never drawn as the place).
+        p = E.PL.as_p(E.PL.resolve(S.get('vn') or '', r['a']))
+        if not p and r.get('p') and E.PL.mentioned(r['p'], S.get('vn') or ''):
+            p = r['p']
         if p:
             r['p'] = p
+        else:
+            r.pop('p', None)
 
 
 def main():
