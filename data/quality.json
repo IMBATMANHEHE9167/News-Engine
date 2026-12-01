@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T10:31:53.944Z",
+ "updated": "2026-12-01T11:25:20.459Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 7,
+  "judged_same_kept_apart": 6,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 16337,
-  "pairs_judged_same": 11711,
-  "judge_checked_by_expert": 4048,
+  "pairs_judged": 16356,
+  "pairs_judged_same": 11734,
+  "judge_checked_by_expert": 4115,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 317,
+  "placed_spot": 318,
   "placed_neighbourhood": 356,
   "placed_area_only": 1294,
   "named_place_not_spotted": 1085,
   "unverified": 31,
-  "ruled_out_by_ai": 1109,
+  "ruled_out_by_ai": 1113,
   "future_times": 0,
-  "reports": 5464,
-  "cases": 2079
+  "reports": 5471,
+  "cases": 2080
  },
  "examples": {
   "split_cases": [
@@ -507,10 +507,6 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
-   ],
-   [
-    "Pune: Fake Wi-Fi Technician Holds Two Women at Knifepoint, Flees With Gold . . A man posing as a Wi-Fi technician allegedly entered a house in Pimple Saudagar, tied up two women at knifepoint and escaped with gold…",
-    "Fake Wi-Fi Technician Robs Pregnant Woman at Knifepoint in Pimple Saudagar"
    ]
   ],
   "date_spread": [
@@ -633,6 +629,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -716,14 +720,6 @@
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
