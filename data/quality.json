@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T03:23:12.009Z",
+ "updated": "2026-12-01T04:23:35.829Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -432,9 +432,9 @@
   "split_cases": 7,
   "judged_same_kept_apart": 6,
   "date_spread": 41,
-  "waiting_for_judge": 1,
-  "pairs_judged": 16084,
-  "pairs_judged_same": 11486,
+  "waiting_for_judge": 0,
+  "pairs_judged": 16120,
+  "pairs_judged_same": 11522,
   "judge_checked_by_expert": 4045,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 318,
-  "placed_neighbourhood": 356,
-  "placed_area_only": 1287,
-  "named_place_not_spotted": 1081,
+  "placed_neighbourhood": 355,
+  "placed_area_only": 1289,
+  "named_place_not_spotted": 1082,
   "unverified": 43,
-  "ruled_out_by_ai": 1096,
+  "ruled_out_by_ai": 1098,
   "future_times": 0,
-  "reports": 5434,
-  "cases": 2073
+  "reports": 5439,
+  "cases": 2074
  },
  "examples": {
   "split_cases": [
@@ -489,6 +489,14 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
+    "Two friends killed as car hits motorcycle near Daund",
+    "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू"
+   ],
+   [
+    "Two friends killed as car hits motorcycle near Daund",
+    "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू"
+   ],
+   [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
    ],
@@ -499,19 +507,11 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
-   ],
-   [
-    "Two friends killed as car hits motorcycle near Daund",
-    "2 engineering students killed, 3 injured as bike hits e-scooter in Pune"
-   ],
-   [
-    "Two friends killed as car hits motorcycle near Daund",
-    "2 engineering students killed, 3 injured as bike hits e-scooter in Pune"
    ]
   ],
   "date_spread": [
    {
-    "t": "2 engineering students killed, 3 injured as bike hits e-scooter in Pune",
+    "t": "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू",
     "days": [
      "2026-07-10",
      "2026-07-13",
@@ -641,6 +641,13 @@
     ]
    },
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -716,13 +723,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xppl",
     "days": 5,
     "examples": [
@@ -751,6 +751,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "parking lot of a commercial-cum-residential building in Chinchwad",
+    "area": "Chinchwad",
+    "t": "Minor, accomplice detained after petrol theft attempt sparks fire that damages 17 vehicles",
+    "d": "2026-12-01"
+   },
    {
     "place": "Kharadi and Chandan Nagar areas",
     "area": "Chandan Nagar",
@@ -833,12 +839,6 @@
     "place": "Jakmatha",
     "area": "Junnar / Ambegaon taluka",
     "t": "Otur Police : जुन्नर तालुक्यातील जाकमाथा येथे पहाटे सोयाबीन चोरीचा प्रयत्न; ओतूर पोलिसांनी",
-    "d": "2026-11-28"
-   },
-   {
-    "place": "Randive Vasti, Nimgaon Mhalungi",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Nimgaon Mhalungi burglary: निमगाव म्हाळुंगीतील रणदिवे वस्तीमध्ये दिवसा घरफोडी; १० लाखांचा ",
     "d": "2026-11-28"
    }
   ],
