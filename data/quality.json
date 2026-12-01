@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:28:21.992Z",
+ "updated": "2026-12-01T15:26:34.596Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,25 +430,25 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 19,
+  "judged_same_kept_apart": 4,
   "date_spread": 42,
-  "waiting_for_judge": 2,
-  "pairs_judged": 16398,
-  "pairs_judged_same": 11772,
-  "judge_checked_by_expert": 4240,
-  "judge_overturned_by_expert": 1625,
+  "waiting_for_judge": 1,
+  "pairs_judged": 16408,
+  "pairs_judged_same": 11779,
+  "judge_checked_by_expert": 4315,
+  "judge_overturned_by_expert": 1653,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 319,
-  "placed_neighbourhood": 355,
-  "placed_area_only": 1294,
+  "placed_neighbourhood": 354,
+  "placed_area_only": 1295,
   "named_place_not_spotted": 1085,
   "unverified": 31,
-  "ruled_out_by_ai": 1115,
+  "ruled_out_by_ai": 1116,
   "future_times": 0,
-  "reports": 5483,
+  "reports": 5485,
   "cases": 2081
  },
  "examples": {
@@ -489,32 +489,16 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+    "Two friends killed as car hits motorcycle near Daund",
+    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
    ],
    [
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+    "Two friends killed as car hits motorcycle near Daund",
+    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
    ],
    [
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
@@ -759,6 +743,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Sangharsh Colony, Moshi",
+    "area": "Chikhali / Moshi",
+    "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
+    "d": "2026-12-01"
+   },
+   {
     "place": "near Hyatt Hotel U-turn, Pune-Nagar highway",
     "area": "Yerawada",
     "t": "Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू",
@@ -840,12 +830,6 @@
     "place": "Borhade Mala",
     "area": "Shirur",
     "t": "Shirur Police : पुणे-अहिल्यानगर रस्त्यावर गांजा घेऊन जाणारे दोघे शिरूर पोलिसांच्या जाळ्यात",
-    "d": "2026-11-29"
-   },
-   {
-    "place": "Bhusari Colony, Kothrud",
-    "area": "Kothrud",
-    "t": "84-year-old retired teacher falls into digital arrest trap, loses ₹45L",
     "d": "2026-11-29"
    }
   ],
