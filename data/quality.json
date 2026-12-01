@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T15:26:34.596Z",
+ "updated": "2026-12-01T16:32:38.554Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -432,9 +432,9 @@
   "split_cases": 7,
   "judged_same_kept_apart": 4,
   "date_spread": 42,
-  "waiting_for_judge": 1,
-  "pairs_judged": 16408,
-  "pairs_judged_same": 11779,
+  "waiting_for_judge": 0,
+  "pairs_judged": 16416,
+  "pairs_judged_same": 11780,
   "judge_checked_by_expert": 4315,
   "judge_overturned_by_expert": 1653,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 319,
-  "placed_neighbourhood": 354,
+  "placed_neighbourhood": 355,
   "placed_area_only": 1295,
-  "named_place_not_spotted": 1085,
+  "named_place_not_spotted": 1086,
   "unverified": 31,
   "ruled_out_by_ai": 1116,
   "future_times": 0,
-  "reports": 5485,
-  "cases": 2081
+  "reports": 5486,
+  "cases": 2082
  },
  "examples": {
   "split_cases": [
@@ -620,6 +620,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -644,15 +653,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
     ]
    },
    {
@@ -743,6 +743,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Datta Mandir, Lohgaon-Wagholi Road",
+    "area": "Wagholi",
+    "t": "Pune News : लोहगाव-वाघोली रस्त्यावर डंपरच्या धडकेत ३२ वर्षीय महिलेचा जागीच मृत्यू",
+    "d": "2026-12-01"
+   },
+   {
     "place": "Sangharsh Colony, Moshi",
     "area": "Chikhali / Moshi",
     "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
@@ -824,12 +830,6 @@
     "place": "educational complex, Rambaug Colony, Kothrud",
     "area": "Kothrud",
     "t": "Koyta Gang : किशोरवयीन मुलांमध्ये कोयता गँगचे आकर्षण वाढतेय; रामबाग कॉलनीतील घटनेने अल्पवय",
-    "d": "2026-11-29"
-   },
-   {
-    "place": "Borhade Mala",
-    "area": "Shirur",
-    "t": "Shirur Police : पुणे-अहिल्यानगर रस्त्यावर गांजा घेऊन जाणारे दोघे शिरूर पोलिसांच्या जाळ्यात",
     "d": "2026-11-29"
    }
   ],
