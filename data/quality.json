@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T08:25:21.956Z",
+ "updated": "2026-12-01T09:32:50.008Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 7,
+  "judged_same_kept_apart": 6,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 16321,
-  "pairs_judged_same": 11706,
-  "judge_checked_by_expert": 4045,
+  "pairs_judged": 16326,
+  "pairs_judged_same": 11710,
+  "judge_checked_by_expert": 4048,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 318,
+  "placed_spot": 317,
   "placed_neighbourhood": 356,
   "placed_area_only": 1293,
   "named_place_not_spotted": 1084,
-  "unverified": 31,
+  "unverified": 32,
   "ruled_out_by_ai": 1106,
   "future_times": 0,
-  "reports": 5455,
-  "cases": 2079
+  "reports": 5459,
+  "cases": 2078
  },
  "examples": {
   "split_cases": [
@@ -507,10 +507,6 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
-   ],
-   [
-    "Hard disk stolen from PMC headquarters, recovered later",
-    "PMC Data Breach Scare: Hard Disk With 15 Lakh Property Records Goes Missing in Pune"
    ]
   ],
   "date_spread": [
@@ -756,15 +752,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Autadewadi, Gharvasti, Mohammadwadi-Undri",
-    "area": "NIBM / Undri",
-    "t": "Pune: Rs 3 Lakh Allegedly Demanded from Each of 50 Homeowners to Reopen Road in Mohammadwa",
+    "place": "Kunal Market Society, Chinchwad village",
+    "area": "Chinchwad",
+    "t": "Pune: What Appeared To Be Accidental Fire in Chinchwad Was Caused By Petrol Theft Bid; Two",
     "d": "2026-12-01"
    },
    {
-    "place": "parking lot of a commercial-cum-residential building in Chinchwad",
-    "area": "Chinchwad",
-    "t": "Minor, accomplice detained after petrol theft attempt sparks fire that damages 17 vehicles",
+    "place": "Triveninagar Chowk, Nigdi",
+    "area": "Nigdi / Akurdi",
+    "t": "Pune: Five Drunk Men Booked For Assaulting Police Personnel in Nigdi",
+    "d": "2026-12-01"
+   },
+   {
+    "place": "Autadewadi, Gharvasti, Mohammadwadi-Undri",
+    "area": "NIBM / Undri",
+    "t": "Pune: Rs 3 Lakh Allegedly Demanded from Each of 50 Homeowners to Reopen Road in Mohammadwa",
     "d": "2026-12-01"
    },
    {
@@ -777,12 +779,6 @@
     "place": "Boripardhi",
     "area": "Daund",
     "t": "Man Booked For Allegedly Attacking Wife With Axe Over Refusal To Convert To Islam",
-    "d": "2026-11-30"
-   },
-   {
-    "place": "Triveni Nagar Chowk, Nigdi",
-    "area": "Nigdi / Akurdi",
-    "t": "Drunk Men Attack Cops In Pune; 5 Booked For Obstructing Police Duty By Pimpri-Chinchwad Po",
     "d": "2026-11-30"
    },
    {
