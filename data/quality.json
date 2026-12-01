@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T07:24:21.807Z",
+ "updated": "2026-12-01T08:25:21.956Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,11 +430,11 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 6,
+  "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 16173,
-  "pairs_judged_same": 11558,
+  "pairs_judged": 16321,
+  "pairs_judged_same": 11706,
   "judge_checked_by_expert": 4045,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 318,
-  "placed_neighbourhood": 355,
+  "placed_neighbourhood": 356,
   "placed_area_only": 1293,
-  "named_place_not_spotted": 1083,
-  "unverified": 43,
-  "ruled_out_by_ai": 1103,
+  "named_place_not_spotted": 1084,
+  "unverified": 31,
+  "ruled_out_by_ai": 1106,
   "future_times": 0,
-  "reports": 5453,
-  "cases": 2078
+  "reports": 5455,
+  "cases": 2079
  },
  "examples": {
   "split_cases": [
@@ -490,11 +490,11 @@
    ],
    [
     "Two friends killed as car hits motorcycle near Daund",
-    "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…"
+    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
    ],
    [
     "Two friends killed as car hits motorcycle near Daund",
-    "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…"
+    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -507,11 +507,15 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Hard disk stolen from PMC headquarters, recovered later",
+    "PMC Data Breach Scare: Hard Disk With 15 Lakh Property Records Goes Missing in Pune"
    ]
   ],
   "date_spread": [
    {
-    "t": "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…",
+    "t": "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…",
     "days": [
      "2026-07-10",
      "2026-07-13",
