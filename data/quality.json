@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:27:59.922Z",
+ "updated": "2026-12-01T13:26:23.357Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 6,
+  "judged_same_kept_apart": 19,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 16389,
+  "pairs_judged": 16391,
   "pairs_judged_same": 11763,
-  "judge_checked_by_expert": 4140,
-  "judge_overturned_by_expert": 1575,
+  "judge_checked_by_expert": 4190,
+  "judge_overturned_by_expert": 1596,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 318,
+  "placed_spot": 319,
   "placed_neighbourhood": 356,
   "placed_area_only": 1295,
   "named_place_not_spotted": 1086,
   "unverified": 31,
-  "ruled_out_by_ai": 1114,
+  "ruled_out_by_ai": 1115,
   "future_times": 0,
-  "reports": 5477,
-  "cases": 2082
+  "reports": 5480,
+  "cases": 2083
  },
  "examples": {
   "split_cases": [
@@ -489,24 +489,32 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Two friends killed as car hits motorcycle near Daund",
-    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
-   ],
-   [
-    "Two friends killed as car hits motorcycle near Daund",
-    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
-   ],
-   [
-    "Police arrest 61-year-old for sexual assault of two minor sisters",
-    "Protest march to condemn Wakad minor rape incident"
-   ],
-   [
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
-    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+   ],
+   [
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+   ],
+   [
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+   ],
+   [
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
    ]
   ],
   "date_spread": [
@@ -629,12 +637,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 3,
+    "source": "ptm",
+    "days": 13,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -642,6 +653,15 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
     ]
    },
    {
@@ -661,18 +681,6 @@
      "2026-11-01",
      "2026-11-20",
      "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
      "2026-11-29"
     ]
    },
@@ -776,12 +784,6 @@
     "d": "2026-12-01"
    },
    {
-    "place": "Triveninagar Chowk, Nigdi",
-    "area": "Nigdi / Akurdi",
-    "t": "Pune: Five Drunk Men Booked For Assaulting Police Personnel in Nigdi",
-    "d": "2026-12-01"
-   },
-   {
     "place": "Kharadi and Chandan Nagar areas",
     "area": "Chandan Nagar",
     "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
@@ -839,6 +841,12 @@
     "place": "Borhade Mala",
     "area": "Shirur",
     "t": "Shirur Police : पुणे-अहिल्यानगर रस्त्यावर गांजा घेऊन जाणारे दोघे शिरूर पोलिसांच्या जाळ्यात",
+    "d": "2026-11-29"
+   },
+   {
+    "place": "Bhusari Colony, Kothrud",
+    "area": "Kothrud",
+    "t": "84-year-old retired teacher falls into digital arrest trap, loses ₹45L",
     "d": "2026-11-29"
    }
   ],
