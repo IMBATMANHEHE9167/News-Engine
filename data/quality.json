@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T02:22:09.364Z",
+ "updated": "2026-12-01T03:23:12.009Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 4,
+  "judged_same_kept_apart": 6,
   "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 15843,
-  "pairs_judged_same": 11266,
+  "waiting_for_judge": 1,
+  "pairs_judged": 16084,
+  "pairs_judged_same": 11486,
   "judge_checked_by_expert": 4045,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 317,
+  "placed_spot": 318,
   "placed_neighbourhood": 356,
-  "placed_area_only": 1285,
-  "named_place_not_spotted": 1082,
+  "placed_area_only": 1287,
+  "named_place_not_spotted": 1081,
   "unverified": 43,
   "ruled_out_by_ai": 1096,
   "future_times": 0,
-  "reports": 5422,
-  "cases": 2070
+  "reports": 5434,
+  "cases": 2073
  },
  "examples": {
   "split_cases": [
@@ -499,11 +499,19 @@
    [
     "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Two friends killed as car hits motorcycle near Daund",
+    "2 engineering students killed, 3 injured as bike hits e-scooter in Pune"
+   ],
+   [
+    "Two friends killed as car hits motorcycle near Daund",
+    "2 engineering students killed, 3 injured as bike hits e-scooter in Pune"
    ]
   ],
   "date_spread": [
    {
-    "t": "Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू",
+    "t": "2 engineering students killed, 3 injured as bike hits e-scooter in Pune",
     "days": [
      "2026-07-10",
      "2026-07-13",
@@ -512,17 +520,17 @@
     ]
    },
    {
+    "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
+    "days": [
+     "2026-08-22",
+     "2026-10-13"
+    ]
+   },
+   {
     "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
     "days": [
      "2026-09-24",
      "2026-11-02"
-    ]
-   },
-   {
-    "t": "Two Men Allegedly Abducted and Tortured Over Relationship Dispute; One Arrested",
-    "days": [
-     "2026-08-22",
-     "2026-10-13"
     ]
    },
    {
@@ -621,6 +629,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -691,30 +723,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "xppl",
     "days": 5,
     "examples": [
@@ -747,7 +755,7 @@
     "place": "Kharadi and Chandan Nagar areas",
     "area": "Chandan Nagar",
     "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
-    "d": "2026-11-30"
+    "d": "2026-12-01"
    },
    {
     "place": "Boripardhi",
@@ -792,12 +800,6 @@
     "d": "2026-11-30"
    },
    {
-    "place": "near Deulgaon Raje village, Daund-Siddhatek road",
-    "area": "Daund",
-    "t": "Car driver booked after two men killed in head-on collision in Daund",
-    "d": "2026-11-30"
-   },
-   {
     "place": "Wadgaon Maval",
     "area": "Lonavala / Maval",
     "t": "Elderly man loses ₹13 lakh in bid to get senior citizen card",
@@ -831,6 +833,12 @@
     "place": "Jakmatha",
     "area": "Junnar / Ambegaon taluka",
     "t": "Otur Police : जुन्नर तालुक्यातील जाकमाथा येथे पहाटे सोयाबीन चोरीचा प्रयत्न; ओतूर पोलिसांनी",
+    "d": "2026-11-28"
+   },
+   {
+    "place": "Randive Vasti, Nimgaon Mhalungi",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Nimgaon Mhalungi burglary: निमगाव म्हाळुंगीतील रणदिवे वस्तीमध्ये दिवसा घरफोडी; १० लाखांचा ",
     "d": "2026-11-28"
    }
   ],
