@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T13:26:23.357Z",
+ "updated": "2026-12-01T14:28:21.992Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -431,25 +431,25 @@
  "detectors": {
   "split_cases": 7,
   "judged_same_kept_apart": 19,
-  "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 16391,
-  "pairs_judged_same": 11763,
-  "judge_checked_by_expert": 4190,
-  "judge_overturned_by_expert": 1596,
+  "date_spread": 42,
+  "waiting_for_judge": 2,
+  "pairs_judged": 16398,
+  "pairs_judged_same": 11772,
+  "judge_checked_by_expert": 4240,
+  "judge_overturned_by_expert": 1625,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 319,
-  "placed_neighbourhood": 356,
-  "placed_area_only": 1295,
-  "named_place_not_spotted": 1086,
+  "placed_neighbourhood": 355,
+  "placed_area_only": 1294,
+  "named_place_not_spotted": 1085,
   "unverified": 31,
   "ruled_out_by_ai": 1115,
   "future_times": 0,
-  "reports": 5480,
-  "cases": 2083
+  "reports": 5483,
+  "cases": 2081
  },
  "examples": {
   "split_cases": [
@@ -489,35 +489,42 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे",
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy",
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
    ],
    [
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
    ],
    [
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
    ],
    [
     "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Four Pune Rural Policemen Suspended Over Alleged Links to Accused in Spurious Liquor Tragedy"
    ]
   ],
   "date_spread": [
+   {
+    "t": "Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू",
+    "days": [
+     "2026-07-27",
+     "2026-11-30"
+    ]
+   },
    {
     "t": "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…",
     "days": [
@@ -571,14 +578,6 @@
      "2026-11-15",
      "2026-11-16",
      "2026-11-17"
-    ]
-   },
-   {
-    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
-    "days": [
-     "2026-05-09",
-     "2026-10-06",
-     "2026-11-06"
     ]
    }
   ],
@@ -637,6 +636,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -662,14 +669,6 @@
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -760,6 +759,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Hyatt Hotel U-turn, Pune-Nagar highway",
+    "area": "Yerawada",
+    "t": "Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू",
+    "d": "2026-12-01"
+   },
+   {
     "place": "Parvati Darshan",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : पर्वती दर्शन परिसरात टोळक्याची दहशत; पाच जणांविरुद्ध गुन्हा",
@@ -775,12 +780,6 @@
     "place": "Rajyog Colony, Valhekarwadi, Chinchwad",
     "area": "Chinchwad",
     "t": "Crime News: चारित्र्याच्या संशयावरून पत्नीवर चाकूने केले वार",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Kunal Market Society, Chinchwad village",
-    "area": "Chinchwad",
-    "t": "Pune: What Appeared To Be Accidental Fire in Chinchwad Was Caused By Petrol Theft Bid; Two",
     "d": "2026-12-01"
    },
    {
