@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:22:22.294Z",
+ "updated": "2026-12-01T07:24:21.807Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,8 +433,8 @@
   "judged_same_kept_apart": 6,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 16152,
-  "pairs_judged_same": 11549,
+  "pairs_judged": 16173,
+  "pairs_judged_same": 11558,
   "judge_checked_by_expert": 4045,
   "judge_overturned_by_expert": 1575,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 318,
-  "placed_neighbourhood": 356,
-  "placed_area_only": 1288,
-  "named_place_not_spotted": 1082,
+  "placed_neighbourhood": 355,
+  "placed_area_only": 1293,
+  "named_place_not_spotted": 1083,
   "unverified": 43,
-  "ruled_out_by_ai": 1101,
+  "ruled_out_by_ai": 1103,
   "future_times": 0,
-  "reports": 5444,
-  "cases": 2074
+  "reports": 5453,
+  "cases": 2078
  },
  "examples": {
   "split_cases": [
@@ -490,11 +490,11 @@
    ],
    [
     "Two friends killed as car hits motorcycle near Daund",
-    "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू"
+    "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…"
    ],
    [
     "Two friends killed as car hits motorcycle near Daund",
-    "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू"
+    "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -511,7 +511,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाविद्यालयीन विद्यार्थ्यांचा मृत्यू",
+    "t": "CCTV footage has emerged of the midnight road accident near the Pune Municipal Corporation (PMC) area in which two students lost their lives. The deceased have been identified as Saksham Uike and Raj Ram Teke, while…",
     "days": [
      "2026-07-10",
      "2026-07-13",
@@ -629,10 +629,22 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
+    "source": "xpkn",
     "days": 1,
     "examples": [
-     "2026-11-22"
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
     ]
    },
    {
@@ -645,6 +657,13 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -677,25 +696,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -751,6 +751,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Autadewadi, Gharvasti, Mohammadwadi-Undri",
+    "area": "NIBM / Undri",
+    "t": "Pune: Rs 3 Lakh Allegedly Demanded from Each of 50 Homeowners to Reopen Road in Mohammadwa",
+    "d": "2026-12-01"
+   },
    {
     "place": "parking lot of a commercial-cum-residential building in Chinchwad",
     "area": "Chinchwad",
@@ -834,12 +840,6 @@
     "area": "Baramati",
     "t": "Baramati Fake IPS Officer: बारामतीत तोतया आयपीएसला पोलिसांकडून बेड्या",
     "d": "2026-11-29"
-   },
-   {
-    "place": "Jakmatha",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Otur Police : जुन्नर तालुक्यातील जाकमाथा येथे पहाटे सोयाबीन चोरीचा प्रयत्न; ओतूर पोलिसांनी",
-    "d": "2026-11-28"
    }
   ],
   "future_times": []
