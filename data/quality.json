@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T16:32:38.554Z",
+ "updated": "2026-12-01T17:32:18.496Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 4,
+  "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
   "pairs_judged": 16416,
-  "pairs_judged_same": 11780,
-  "judge_checked_by_expert": 4315,
-  "judge_overturned_by_expert": 1653,
+  "pairs_judged_same": 11778,
+  "judge_checked_by_expert": 4340,
+  "judge_overturned_by_expert": 1670,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 319,
+  "placed_spot": 320,
   "placed_neighbourhood": 355,
-  "placed_area_only": 1295,
-  "named_place_not_spotted": 1086,
+  "placed_area_only": 1296,
+  "named_place_not_spotted": 1087,
   "unverified": 31,
   "ruled_out_by_ai": 1116,
   "future_times": 0,
-  "reports": 5486,
-  "cases": 2082
+  "reports": 5487,
+  "cases": 2084
  },
  "examples": {
   "split_cases": [
@@ -487,14 +487,6 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
-   ],
-   [
-    "Two friends killed as car hits motorcycle near Daund",
-    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
-   ],
-   [
-    "Two friends killed as car hits motorcycle near Daund",
-    "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -779,6 +771,12 @@
     "d": "2026-12-01"
    },
    {
+    "place": "Deulgaon Raje village on Daund-Siddhtek road",
+    "area": "Daund",
+    "t": "Two friends killed as car hits motorcycle near Daund",
+    "d": "2026-12-01"
+   },
+   {
     "place": "Kharadi and Chandan Nagar areas",
     "area": "Chandan Nagar",
     "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
@@ -824,12 +822,6 @@
     "place": "Wadgaon Maval",
     "area": "Lonavala / Maval",
     "t": "Elderly man loses ₹13 lakh in bid to get senior citizen card",
-    "d": "2026-11-29"
-   },
-   {
-    "place": "educational complex, Rambaug Colony, Kothrud",
-    "area": "Kothrud",
-    "t": "Koyta Gang : किशोरवयीन मुलांमध्ये कोयता गँगचे आकर्षण वाढतेय; रामबाग कॉलनीतील घटनेने अल्पवय",
     "d": "2026-11-29"
    }
   ],
