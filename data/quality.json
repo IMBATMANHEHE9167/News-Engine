@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T07:23:07.134Z",
+ "updated": "2026-12-02T08:38:02.787Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -432,9 +432,9 @@
   "split_cases": 7,
   "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 1,
-  "pairs_judged": 16456,
-  "pairs_judged_same": 11792,
+  "waiting_for_judge": 0,
+  "pairs_judged": 16461,
+  "pairs_judged_same": 11793,
   "judge_checked_by_expert": 4365,
   "judge_overturned_by_expert": 1695,
   "non_incident_wording": 8,
@@ -443,13 +443,13 @@
   "source_gap_days": 66,
   "placed_spot": 321,
   "placed_neighbourhood": 355,
-  "placed_area_only": 1304,
-  "named_place_not_spotted": 1093,
+  "placed_area_only": 1306,
+  "named_place_not_spotted": 1095,
   "unverified": 31,
-  "ruled_out_by_ai": 1123,
+  "ruled_out_by_ai": 1124,
   "future_times": 0,
-  "reports": 5511,
-  "cases": 2092
+  "reports": 5516,
+  "cases": 2094
  },
  "examples": {
   "split_cases": [
@@ -613,18 +613,26 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -644,14 +652,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -727,6 +727,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Shivai Park along the Karegaon-Babhulsar road",
+    "area": "Shirur",
+    "t": "Two men have been arrested within 48 hours following an incident in Shirur. A 40–45-year-o",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "near Datta Mandir, Lohgaon-Wagholi road",
+    "area": "Wagholi",
+    "t": "Pune: आधी वडील, मग आजी-आजोबा अन् आता आईचा अपघाती मृत्यू; १४ वर्षीय मुलाच्या वाट्याला आले प",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shri Ram Temple, Nandur",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Nashik Highway: नांदूरच्या श्रीराम मंदिरातील मूर्तीची विटंबना; पुणे-नाशिक महामार्गावर",
+    "d": "2026-12-02"
+   },
+   {
     "place": "Mugawade, Ghotawade",
     "area": "Mulshi / Pirangut",
     "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
@@ -775,12 +793,6 @@
     "d": "2026-12-02"
    },
    {
-    "place": "Lohegaon-Wagholi road near Datta temple",
-    "area": "Lohegaon",
-    "t": "Dumper truck fatally hits scooter rider",
-    "d": "2026-12-02"
-   },
-   {
     "place": "Sangharsh Colony, Moshi",
     "area": "Chikhali / Moshi",
     "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
@@ -802,18 +814,6 @@
     "place": "Rajyog Colony, Valhekarwadi, Chinchwad",
     "area": "Chinchwad",
     "t": "Crime News: चारित्र्याच्या संशयावरून पत्नीवर चाकूने केले वार",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Deulgaon Raje village on Daund-Siddhtek road",
-    "area": "Daund",
-    "t": "Two friends killed as car hits motorcycle near Daund",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Kharadi and Chandan Nagar areas",
-    "area": "Chandan Nagar",
-    "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
     "d": "2026-12-01"
    }
   ],
