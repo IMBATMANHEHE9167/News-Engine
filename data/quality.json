@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T09:27:32.638Z",
+ "updated": "2026-12-02T10:25:00.693Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 6,
+  "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16592,
-  "pairs_judged_same": 11892,
-  "judge_checked_by_expert": 4365,
-  "judge_overturned_by_expert": 1695,
+  "pairs_judged": 16623,
+  "pairs_judged_same": 11927,
+  "judge_checked_by_expert": 4470,
+  "judge_overturned_by_expert": 1740,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 320,
-  "placed_neighbourhood": 356,
+  "placed_neighbourhood": 357,
   "placed_area_only": 1307,
-  "named_place_not_spotted": 1097,
+  "named_place_not_spotted": 1098,
   "unverified": 23,
-  "ruled_out_by_ai": 1129,
+  "ruled_out_by_ai": 1131,
   "future_times": 0,
-  "reports": 5522,
-  "cases": 2095
+  "reports": 5525,
+  "cases": 2096
  },
  "examples": {
   "split_cases": [
@@ -489,24 +489,8 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
-    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
-   ],
-   [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
-   ],
-   [
-    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
-    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
-   ],
-   [
-    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
-    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
-   ],
-   [
-    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
-    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
    ]
   ],
   "date_spread": [
@@ -629,17 +613,17 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
      "2026-11-22"
     ]
    },
@@ -743,6 +727,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near the goddess temple, Phakte",
+    "area": "Shirur",
+    "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-02"
+   },
+   {
     "place": "near Shivai Park along the Karegaon-Babhulsar road",
     "area": "Shirur",
     "t": "Two men have been arrested within 48 hours following an incident in Shirur. A 40–45-year-o",
@@ -776,12 +772,6 @@
     "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-02"
    },
    {
@@ -824,12 +814,6 @@
     "place": "Autadewadi, Gharevasti, Mohammadwadi-Undri",
     "area": "NIBM / Undri",
     "t": "Pune News : मोहम्मदवाडी-उंड्रीत रस्ता अडवून खंडणीची मागणी; 50 कुटुंबांची पोलीस आयुक्तांकडे",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Rajyog Colony, Valhekarwadi, Chinchwad",
-    "area": "Chinchwad",
-    "t": "Crime News: चारित्र्याच्या संशयावरून पत्नीवर चाकूने केले वार",
     "d": "2026-12-01"
    }
   ],
