@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:27:13.758Z",
+ "updated": "2026-12-02T17:25:46.086Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,8 +433,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16707,
-  "pairs_judged_same": 11995,
+  "pairs_judged": 16748,
+  "pairs_judged_same": 12029,
   "judge_checked_by_expert": 4622,
   "judge_overturned_by_expert": 1870,
   "non_incident_wording": 8,
@@ -443,13 +443,13 @@
   "source_gap_days": 66,
   "placed_spot": 321,
   "placed_neighbourhood": 358,
-  "placed_area_only": 1309,
-  "named_place_not_spotted": 1101,
-  "unverified": 23,
+  "placed_area_only": 1310,
+  "named_place_not_spotted": 1102,
+  "unverified": 24,
   "ruled_out_by_ai": 1133,
   "future_times": 0,
-  "reports": 5539,
-  "cases": 2100
+  "reports": 5542,
+  "cases": 2101
  },
  "examples": {
   "split_cases": [
@@ -613,14 +613,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -635,6 +627,14 @@
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -727,6 +727,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pune Nagar Road near Pritam Prakash Nagar, Shirur",
+    "area": "Shirur",
+    "t": "Shirur Drug Seizure : पुणे-नगर रस्त्यावर पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह पाच लाखांची ",
+    "d": "2026-12-02"
+   },
+   {
     "place": "near Gitai Vishnu Mangal Karyalaya, Talegaon Dhamdhere",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shikrapur Police : शिक्रापूर पोलिस ठाण्यात अज्ञात चोरट्याविरुद्ध गुन्हा दाखल; पोलीस असल्या",
@@ -808,12 +814,6 @@
     "place": "near Rajmudra Chowk, Pune-Ahmednagar Road",
     "area": "Shirur",
     "t": "Tribunal awards ₹1.03 crore to labourer who lost leg in accident",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near Vinay School, Bhavani Peth",
-    "area": "Old city peths",
-    "t": "Autorickshaw, two-wheelers, valuables stolen in five incidents",
     "d": "2026-12-02"
    }
   ],
