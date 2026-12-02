@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T12:26:04.471Z",
+ "updated": "2026-12-02T13:26:24.921Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -435,8 +435,8 @@
   "waiting_for_judge": 0,
   "pairs_judged": 16632,
   "pairs_judged_same": 11931,
-  "judge_checked_by_expert": 4541,
-  "judge_overturned_by_expert": 1805,
+  "judge_checked_by_expert": 4591,
+  "judge_overturned_by_expert": 1851,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
@@ -448,7 +448,7 @@
   "unverified": 23,
   "ruled_out_by_ai": 1131,
   "future_times": 0,
-  "reports": 5528,
+  "reports": 5530,
   "cases": 2097
  },
  "examples": {
@@ -625,6 +625,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -700,18 +712,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -738,6 +738,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kondgaon–Sangvi village road, Velvand valley",
+    "area": "Bhor",
+    "t": "Bhor Murder Case: Two Maternal Uncles Arrested for Allegedly Killing Nephew",
+    "d": "2026-12-02"
+   },
    {
     "place": "Parvati Darshan area",
     "area": "Parvati / Sahakarnagar",
@@ -784,12 +790,6 @@
     "place": "Mugawade, Ghotawade",
     "area": "Mulshi / Pirangut",
     "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Kondgaon-Sangvi, Bhor",
-    "area": "Bhor",
-    "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
     "d": "2026-12-02"
    },
    {
