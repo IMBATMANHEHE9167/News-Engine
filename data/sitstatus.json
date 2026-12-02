@@ -1,14 +1,11 @@
 {
- "scanned": "2026-12-02T14:45:30.773Z",
+ "scanned": "2026-12-02T15:00:44.578Z",
  "every": 15,
- "sources_ok": 32,
+ "sources_ok": 35,
  "sources_failed": [
-  "xlks",
-  "xmet",
-  "xpmc",
   "xppl"
  ],
- "reports": 504,
- "situations": 231,
+ "reports": 505,
+ "situations": 232,
  "new": 2
 }
