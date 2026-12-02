@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T17:25:46.086Z",
+ "updated": "2026-12-02T18:26:32.331Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -443,13 +443,13 @@
   "source_gap_days": 66,
   "placed_spot": 321,
   "placed_neighbourhood": 358,
-  "placed_area_only": 1310,
-  "named_place_not_spotted": 1102,
-  "unverified": 24,
+  "placed_area_only": 1312,
+  "named_place_not_spotted": 1104,
+  "unverified": 23,
   "ruled_out_by_ai": 1133,
   "future_times": 0,
-  "reports": 5542,
-  "cases": 2101
+  "reports": 5543,
+  "cases": 2103
  },
  "examples": {
   "split_cases": [
@@ -727,9 +727,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "isolated spot",
+    "area": "Kharadi",
+    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
+    "d": "2026-12-02"
+   },
+   {
     "place": "Pune Nagar Road near Pritam Prakash Nagar, Shirur",
     "area": "Shirur",
     "t": "Shirur Drug Seizure : पुणे-नगर रस्त्यावर पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह पाच लाखांची ",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Darbar Bakery lane, Lakshminagar, Yerwada",
+    "area": "Yerawada",
+    "t": "Pune News : लक्ष्मीनगर पोलिसांची तिहेरी धडक कारवाई! सराईत गुन्हेगार जेरबंद, २४ तासांत जबरी",
     "d": "2026-12-02"
    },
    {
@@ -802,18 +814,6 @@
     "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Hadapsar flyover",
-    "area": "Hadapsar",
-    "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyov",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near Rajmudra Chowk, Pune-Ahmednagar Road",
-    "area": "Shirur",
-    "t": "Tribunal awards ₹1.03 crore to labourer who lost leg in accident",
     "d": "2026-12-02"
    }
   ],
