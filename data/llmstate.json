@@ -60,8 +60,8 @@
  "lx_reset": 1,
  "xx_day": "2026-12-02",
  "last_run": {
-  "busy": 4,
-  "stop": "this run's share of the day's allowance used"
+  "busy": 0,
+  "stop": "nothing left to read, or this run's share used"
  },
  "read": 5545,
  "older": 0,
@@ -69,7 +69,7 @@
  "second": 0,
  "expert": 24,
  "not_incident": 1133,
- "updated": "2026-12-02T20:26:01.193Z",
+ "updated": "2026-12-02T21:19:44.138Z",
  "judged": 263,
  "waiting": 0,
  "audited": 4622,
