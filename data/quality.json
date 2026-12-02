@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:38:02.787Z",
+ "updated": "2026-12-02T09:27:32.638Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,26 +430,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 6,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16461,
-  "pairs_judged_same": 11793,
+  "pairs_judged": 16592,
+  "pairs_judged_same": 11892,
   "judge_checked_by_expert": 4365,
   "judge_overturned_by_expert": 1695,
   "non_incident_wording": 8,
-  "area_disagreement": 73,
+  "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
-  "placed_spot": 321,
-  "placed_neighbourhood": 355,
-  "placed_area_only": 1306,
-  "named_place_not_spotted": 1095,
-  "unverified": 31,
-  "ruled_out_by_ai": 1124,
+  "placed_spot": 320,
+  "placed_neighbourhood": 356,
+  "placed_area_only": 1307,
+  "named_place_not_spotted": 1097,
+  "unverified": 23,
+  "ruled_out_by_ai": 1129,
   "future_times": 0,
-  "reports": 5516,
-  "cases": 2094
+  "reports": 5522,
+  "cases": 2095
  },
  "examples": {
   "split_cases": [
@@ -489,8 +489,24 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
+    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
+    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
+   ],
+   [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
+    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
+   ],
+   [
+    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
+    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
+   ],
+   [
+    "Pune Crime: पुणे पोलिस भरतीतील प्रमाणपत्र घोटाळा; २५ आरोपींना अटक, १३ हजार पानांचे दोषारोपपत्र न्यायालयात",
+    "Fake Kurash Certificates Scam: कुराशच्या बनावट प्रमाणपत्रांचे प्रकरण; १३ हजार ४८६ पानांचे दोषारोपपत्र दाखल"
    ]
   ],
   "date_spread": [
@@ -570,6 +586,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
+    "case_area": "Bhor",
+    "reading": "Pimple Saudagar / Sangvi"
+   },
+   {
     "t": "Research firm employee killed in Nigdi road accident",
     "case_area": "Shivajinagar",
     "reading": "Nigdi / Akurdi"
@@ -603,15 +624,17 @@
     "t": "Wari Accident: जेजुरी अपघातानंतर आरोग्य विभागाची युद्धपातळीवर धाव; मृत वारकऱ्यांचे पार्थिव मूळ गावी पोहोचवण्याची शासनाची व्यवस्था",
     "case_area": "Shivajinagar",
     "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Jejuri Palkhi Accident : तापाच्या गोळ्या घेतल्या, चक्कर आली अन्... जेजुरीतील वारकऱ्यांच्या अपघाताचे धक्कादायक कारण समोर",
-    "case_area": "Shivajinagar",
-    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
    {
     "source": "lkm",
     "days": 2,
@@ -645,13 +668,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -751,14 +767,8 @@
     "d": "2026-12-02"
    },
    {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
-    "d": "2026-12-02"
-   },
-   {
     "place": "Kondgaon-Sangvi, Bhor",
-    "area": "Pimple Saudagar / Sangvi",
+    "area": "Bhor",
     "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
     "d": "2026-12-02"
    },
@@ -766,6 +776,12 @@
     "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-02"
    },
    {
