@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T01:21:22.760Z",
+ "updated": "2026-12-02T02:23:21.041Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,8 +433,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16416,
-  "pairs_judged_same": 11778,
+  "pairs_judged": 16426,
+  "pairs_judged_same": 11779,
   "judge_checked_by_expert": 4365,
   "judge_overturned_by_expert": 1695,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 320,
-  "placed_neighbourhood": 355,
-  "placed_area_only": 1296,
-  "named_place_not_spotted": 1087,
+  "placed_neighbourhood": 354,
+  "placed_area_only": 1300,
+  "named_place_not_spotted": 1090,
   "unverified": 31,
-  "ruled_out_by_ai": 1116,
+  "ruled_out_by_ai": 1117,
   "future_times": 0,
-  "reports": 5487,
-  "cases": 2084
+  "reports": 5493,
+  "cases": 2087
  },
  "examples": {
   "split_cases": [
@@ -612,6 +612,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "prb",
     "days": 3,
     "examples": [
@@ -682,30 +706,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "xabp",
     "days": 3,
     "examples": [
@@ -726,10 +726,28 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Datta Mandir, Lohgaon-Wagholi Road",
-    "area": "Wagholi",
-    "t": "Pune News : लोहगाव-वाघोली रस्त्यावर डंपरच्या धडकेत ३२ वर्षीय महिलेचा जागीच मृत्यू",
-    "d": "2026-12-01"
+    "place": "near Rajmudra Chowk, Pune-Ahmednagar Road",
+    "area": "Shirur",
+    "t": "Tribunal awards ₹1.03 crore to labourer who lost leg in accident",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "near Vinay School, Bhavani Peth",
+    "area": "Old city peths",
+    "t": "Autorickshaw, two-wheelers, valuables stolen in five incidents",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Dasharath Nagar, Dharmalwadi-Bhekrai Nagar",
+    "area": "Aundh",
+    "t": "Four cheating cases reported across Pune; victims lose property worth ₹23.65 lakh",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Lohegaon-Wagholi road near Datta temple",
+    "area": "Lohegaon",
+    "t": "Dumper truck fatally hits scooter rider",
+    "d": "2026-12-02"
    },
    {
     "place": "Sangharsh Colony, Moshi",
@@ -796,24 +814,6 @@
     "area": "Koregaon Park",
     "t": "Koregaon Park Dog Row: Two Cases Registered After Stone-Pelting Clash Over Pet Dog In Pune",
     "d": "2026-11-30"
-   },
-   {
-    "place": "near Vadacha Mal to Dehu Alandi road",
-    "area": "Chikhali / Moshi",
-    "t": "Chikhali Scrap Yard Fire: चिखलीत भंगाराच्या कचऱ्याला भीषण आग; विद्युत केबल आणि फिडर जळाल्य",
-    "d": "2026-11-30"
-   },
-   {
-    "place": "Triveni Chowk, Walhekarwadi, Chinchwad",
-    "area": "Chinchwad",
-    "t": "Three assault bus driver in Chinchwad after overtaking row",
-    "d": "2026-11-30"
-   },
-   {
-    "place": "Wadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Elderly man loses ₹13 lakh in bid to get senior citizen card",
-    "d": "2026-11-29"
    }
   ],
   "future_times": []
