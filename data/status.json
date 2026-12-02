@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T22:21:55.538Z",
- "total": 5546,
- "added": 1,
- "removed": 0,
+ "updated": "2026-12-02T23:20:04.081Z",
+ "total": 5545,
+ "added": 0,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -192,7 +192,7 @@
    "id": "xie",
    "name": "Express Pune on X",
    "ok": true,
-   "found": 2,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -200,7 +200,7 @@
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
    "ok": true,
-   "found": 13,
+   "found": 6,
    "added": 0,
    "note": ""
   },
@@ -208,7 +208,7 @@
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 27,
+   "found": 34,
    "added": 0,
    "note": ""
   },
@@ -231,18 +231,18 @@
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xmet",
@@ -255,10 +255,10 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpmp",
@@ -271,10 +271,10 @@
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -287,18 +287,18 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
-  },
-  {
-   "id": "xlks",
-   "name": "Loksatta on X",
    "ok": true,
    "found": 0,
    "added": 0,
    "note": ""
+  },
+  {
+   "id": "xlks",
+   "name": "Loksatta on X",
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
   },
   {
    "id": "xabp",
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }

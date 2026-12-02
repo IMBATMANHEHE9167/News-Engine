@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T22:28:11.010Z",
+ "updated": "2026-12-02T23:25:19.733Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,22 +433,22 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16753,
-  "pairs_judged_same": 12032,
-  "judge_checked_by_expert": 4622,
-  "judge_overturned_by_expert": 1870,
+  "pairs_judged": 16748,
+  "pairs_judged_same": 12029,
+  "judge_checked_by_expert": 4647,
+  "judge_overturned_by_expert": 1894,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 321,
-  "placed_neighbourhood": 358,
-  "placed_area_only": 1313,
+  "placed_neighbourhood": 359,
+  "placed_area_only": 1312,
   "named_place_not_spotted": 1104,
   "unverified": 24,
   "ruled_out_by_ai": 1133,
   "future_times": 0,
-  "reports": 5546,
+  "reports": 5545,
   "cases": 2104
  },
  "examples": {
@@ -613,18 +613,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -695,6 +683,18 @@
     ]
    },
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -708,12 +708,6 @@
    }
   ],
   "named_place_not_spotted": [
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
-    "d": "2026-12-02"
-   },
    {
     "place": "isolated spot",
     "area": "Kharadi",
@@ -772,6 +766,12 @@
     "place": "near the goddess temple, Phakte",
     "area": "Shirur",
     "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-02"
    },
    {
