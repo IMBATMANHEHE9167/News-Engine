@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T11:28:38.464Z",
+ "updated": "2026-12-02T12:26:04.471Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,25 +430,25 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 5,
   "date_spread": 42,
   "waiting_for_judge": 0,
   "pairs_judged": 16632,
-  "pairs_judged_same": 11927,
-  "judge_checked_by_expert": 4516,
-  "judge_overturned_by_expert": 1785,
+  "pairs_judged_same": 11931,
+  "judge_checked_by_expert": 4541,
+  "judge_overturned_by_expert": 1805,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 320,
-  "placed_neighbourhood": 358,
-  "placed_area_only": 1307,
+  "placed_neighbourhood": 357,
+  "placed_area_only": 1308,
   "named_place_not_spotted": 1099,
   "unverified": 23,
   "ruled_out_by_ai": 1131,
   "future_times": 0,
-  "reports": 5527,
+  "reports": 5528,
   "cases": 2097
  },
  "examples": {
@@ -491,6 +491,18 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Pune Homes Targeted During Laxmi Pujan, Thieves Steal Gold And Cash Worth Over ₹64 Lakh",
+    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक"
+   ],
+   [
+    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक",
+    "Thieves steal cash, valuables worth ₹47L after Laxmi Pujan"
+   ],
+   [
+    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक",
+    "Pune Homes Targeted During Laxmi Pujan, Thieves Steal Gold And Cash Worth Over ₹64 Lakh"
    ]
   ],
   "date_spread": [
@@ -613,6 +625,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -629,14 +649,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -727,6 +739,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Parvati Darshan area",
+    "area": "Parvati / Sahakarnagar",
+    "t": "Pune Crime: पर्वती दर्शन परिसरात टोळक्याची दहशत; गुन्हा दाखल",
+    "d": "2026-12-02"
+   },
+   {
     "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
@@ -808,12 +826,6 @@
     "place": "Sangharsh Colony, Moshi",
     "area": "Chikhali / Moshi",
     "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Parvati Darshan",
-    "area": "Parvati / Sahakarnagar",
-    "t": "Pune News : पर्वती दर्शन परिसरात टोळक्याची दहशत; पाच जणांविरुद्ध गुन्हा",
     "d": "2026-12-01"
    }
   ],
