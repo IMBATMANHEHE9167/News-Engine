@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T06:22:05.214Z",
+ "updated": "2026-12-02T07:23:07.134Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -432,24 +432,24 @@
   "split_cases": 7,
   "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 0,
-  "pairs_judged": 16446,
-  "pairs_judged_same": 11788,
+  "waiting_for_judge": 1,
+  "pairs_judged": 16456,
+  "pairs_judged_same": 11792,
   "judge_checked_by_expert": 4365,
   "judge_overturned_by_expert": 1695,
   "non_incident_wording": 8,
   "area_disagreement": 73,
   "silent_days": 0,
   "source_gap_days": 66,
-  "placed_spot": 320,
-  "placed_neighbourhood": 354,
-  "placed_area_only": 1303,
-  "named_place_not_spotted": 1091,
+  "placed_spot": 321,
+  "placed_neighbourhood": 355,
+  "placed_area_only": 1304,
+  "named_place_not_spotted": 1093,
   "unverified": 31,
-  "ruled_out_by_ai": 1120,
+  "ruled_out_by_ai": 1123,
   "future_times": 0,
-  "reports": 5503,
-  "cases": 2089
+  "reports": 5511,
+  "cases": 2092
  },
  "examples": {
   "split_cases": [
@@ -613,11 +613,30 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
     "days": 2,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
     ]
    },
    {
@@ -625,6 +644,14 @@
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -680,33 +707,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xabp",
     "days": 3,
     "examples": [
@@ -727,15 +727,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
+    "place": "Mugawade, Ghotawade",
+    "area": "Mulshi / Pirangut",
+    "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
     "d": "2026-12-02"
    },
    {
     "place": "Shivajinagar police headquarters",
     "area": "Shivajinagar",
     "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Kondgaon-Sangvi, Bhor",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
     "d": "2026-12-02"
    },
    {
@@ -803,18 +815,6 @@
     "area": "Chandan Nagar",
     "t": "Pune Kidnapping Case : पुण्यात माणुसकीला काळिमा फासणारी घटना ! दोन तरुणांचे अपहरण करून अमा",
     "d": "2026-12-01"
-   },
-   {
-    "place": "Boripardhi",
-    "area": "Daund",
-    "t": "Man Booked For Allegedly Attacking Wife With Axe Over Refusal To Convert To Islam",
-    "d": "2026-11-30"
-   },
-   {
-    "place": "Ozharde village",
-    "area": "Talegaon Dabhade",
-    "t": "How colleague who joined search for missing Pune man was held for his murder",
-    "d": "2026-11-30"
    }
   ],
   "future_times": []
