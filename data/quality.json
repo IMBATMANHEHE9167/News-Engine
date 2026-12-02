@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T14:32:33.421Z",
+ "updated": "2026-12-02T15:30:19.024Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,23 +433,23 @@
   "judged_same_kept_apart": 5,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16633,
-  "pairs_judged_same": 11932,
+  "pairs_judged": 16671,
+  "pairs_judged_same": 11966,
   "judge_checked_by_expert": 4591,
   "judge_overturned_by_expert": 1851,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
-  "placed_spot": 320,
-  "placed_neighbourhood": 357,
+  "placed_spot": 321,
+  "placed_neighbourhood": 359,
   "placed_area_only": 1308,
-  "named_place_not_spotted": 1099,
-  "unverified": 26,
-  "ruled_out_by_ai": 1131,
+  "named_place_not_spotted": 1101,
+  "unverified": 23,
+  "ruled_out_by_ai": 1132,
   "future_times": 0,
-  "reports": 5533,
-  "cases": 2097
+  "reports": 5537,
+  "cases": 2100
  },
  "examples": {
   "split_cases": [
@@ -625,6 +625,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -678,14 +695,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -710,15 +719,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
-    ]
-   },
-   {
     "source": "xabp",
     "days": 3,
     "examples": [
@@ -738,6 +738,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Gitai Vishnu Mangal Karyalaya, Talegaon Dhamdhere",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Shikrapur Police : शिक्रापूर पोलिस ठाण्यात अज्ञात चोरट्याविरुद्ध गुन्हा दाखल; पोलीस असल्या",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Savitribai Phule Pune University quarters",
+    "area": "Pashan",
+    "t": "Pune University : पुणे विद्यापीठातील दृष्टिहीन प्राध्यापकाचा अपमान केल्याचा आरोप; दिव्यांग",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Shri Ram Temple, Nandur",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune-Nashik Highway Blocked After Shri Ram Temple Idol Vandalised in Nandur; Five Police T",
+    "d": "2026-12-02"
+   },
    {
     "place": "Kondgaon–Sangvi village road, Velvand valley",
     "area": "Bhor",
@@ -781,12 +799,6 @@
     "d": "2026-12-02"
    },
    {
-    "place": "Shri Ram Temple, Nandur",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Nashik Highway: नांदूरच्या श्रीराम मंदिरातील मूर्तीची विटंबना; पुणे-नाशिक महामार्गावर",
-    "d": "2026-12-02"
-   },
-   {
     "place": "Mugawade, Ghotawade",
     "area": "Mulshi / Pirangut",
     "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
@@ -815,18 +827,6 @@
     "area": "Old city peths",
     "t": "Autorickshaw, two-wheelers, valuables stolen in five incidents",
     "d": "2026-12-02"
-   },
-   {
-    "place": "Dasharath Nagar, Dharmalwadi-Bhekrai Nagar",
-    "area": "Aundh",
-    "t": "Four cheating cases reported across Pune; victims lose property worth ₹23.65 lakh",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Sangharsh Colony, Moshi",
-    "area": "Chikhali / Moshi",
-    "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
-    "d": "2026-12-01"
    }
   ],
   "future_times": []
