@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:25:00.693Z",
+ "updated": "2026-12-02T11:28:38.464Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,23 +433,23 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16623,
+  "pairs_judged": 16632,
   "pairs_judged_same": 11927,
-  "judge_checked_by_expert": 4470,
-  "judge_overturned_by_expert": 1740,
+  "judge_checked_by_expert": 4516,
+  "judge_overturned_by_expert": 1785,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 320,
-  "placed_neighbourhood": 357,
+  "placed_neighbourhood": 358,
   "placed_area_only": 1307,
-  "named_place_not_spotted": 1098,
+  "named_place_not_spotted": 1099,
   "unverified": 23,
   "ruled_out_by_ai": 1131,
   "future_times": 0,
-  "reports": 5525,
-  "cases": 2096
+  "reports": 5527,
+  "cases": 2097
  },
  "examples": {
   "split_cases": [
@@ -613,6 +613,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -633,25 +652,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -726,6 +726,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
+    "area": "Kalewadi / Thergaon",
+    "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
+    "d": "2026-12-02"
+   },
    {
     "place": "near the goddess temple, Phakte",
     "area": "Shirur",
@@ -808,12 +814,6 @@
     "place": "Parvati Darshan",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : पर्वती दर्शन परिसरात टोळक्याची दहशत; पाच जणांविरुद्ध गुन्हा",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "Autadewadi, Gharevasti, Mohammadwadi-Undri",
-    "area": "NIBM / Undri",
-    "t": "Pune News : मोहम्मदवाडी-उंड्रीत रस्ता अडवून खंडणीची मागणी; 50 कुटुंबांची पोलीस आयुक्तांकडे",
     "d": "2026-12-01"
    }
   ],
