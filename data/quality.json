@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:30:19.024Z",
+ "updated": "2026-12-02T16:27:13.758Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -430,25 +430,25 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 5,
+  "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16671,
-  "pairs_judged_same": 11966,
-  "judge_checked_by_expert": 4591,
-  "judge_overturned_by_expert": 1851,
+  "pairs_judged": 16707,
+  "pairs_judged_same": 11995,
+  "judge_checked_by_expert": 4622,
+  "judge_overturned_by_expert": 1870,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 321,
-  "placed_neighbourhood": 359,
-  "placed_area_only": 1308,
+  "placed_neighbourhood": 358,
+  "placed_area_only": 1309,
   "named_place_not_spotted": 1101,
   "unverified": 23,
-  "ruled_out_by_ai": 1132,
+  "ruled_out_by_ai": 1133,
   "future_times": 0,
-  "reports": 5537,
+  "reports": 5539,
   "cases": 2100
  },
  "examples": {
@@ -491,18 +491,6 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
-   ],
-   [
-    "Pune Homes Targeted During Laxmi Pujan, Thieves Steal Gold And Cash Worth Over ₹64 Lakh",
-    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक"
-   ],
-   [
-    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक",
-    "Thieves steal cash, valuables worth ₹47L after Laxmi Pujan"
-   ],
-   [
-    "Pune Crime News : लक्ष्मीपूजनाच्या दिवशी घरातील देवघराच्या खिडकीतून प्रवेश करून सोन्याचे दागिने आणि रोकड चोरणाऱ्या आरोपीला पोलिसांनी केली अटक",
-    "Pune Homes Targeted During Laxmi Pujan, Thieves Steal Gold And Cash Worth Over ₹64 Lakh"
    ]
   ],
   "date_spread": [
@@ -625,6 +613,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -677,14 +673,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
