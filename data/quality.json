@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T03:22:43.522Z",
+ "updated": "2026-12-02T04:23:19.757Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -432,9 +432,9 @@
   "split_cases": 7,
   "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 0,
-  "pairs_judged": 16426,
-  "pairs_judged_same": 11779,
+  "waiting_for_judge": 4,
+  "pairs_judged": 16437,
+  "pairs_judged_same": 11783,
   "judge_checked_by_expert": 4365,
   "judge_overturned_by_expert": 1695,
   "non_incident_wording": 8,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 66,
   "placed_spot": 320,
-  "placed_neighbourhood": 355,
-  "placed_area_only": 1299,
+  "placed_neighbourhood": 354,
+  "placed_area_only": 1300,
   "named_place_not_spotted": 1090,
   "unverified": 31,
-  "ruled_out_by_ai": 1117,
+  "ruled_out_by_ai": 1119,
   "future_times": 0,
-  "reports": 5493,
-  "cases": 2087
+  "reports": 5498,
+  "cases": 2086
  },
  "examples": {
   "split_cases": [
@@ -495,9 +495,10 @@
   ],
   "date_spread": [
    {
-    "t": "Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू",
+    "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees",
     "days": [
      "2026-07-27",
+     "2026-11-29",
      "2026-11-30"
     ]
    },
@@ -612,15 +613,18 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ht",
-    "days": 22,
+    "source": "skl",
+    "days": 2,
     "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -636,20 +640,24 @@
     ]
    },
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "prb",
     "days": 3,
     "examples": [
      "2026-11-15",
      "2026-11-17",
      "2026-11-21"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -699,13 +707,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xabp",
     "days": 3,
     "examples": [
@@ -725,6 +726,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "Hadapsar flyover",
+    "area": "Hadapsar",
+    "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyov",
+    "d": "2026-12-02"
+   },
    {
     "place": "near Rajmudra Chowk, Pune-Ahmednagar Road",
     "area": "Shirur",
@@ -753,12 +766,6 @@
     "place": "Sangharsh Colony, Moshi",
     "area": "Chikhali / Moshi",
     "t": "Pune Crime : मुलीवर लैंगिक अत्याचार करणाऱ्या बापाला २० वर्षे सक्तमजुरी",
-    "d": "2026-12-01"
-   },
-   {
-    "place": "near Hyatt Hotel U-turn, Pune-Nagar highway",
-    "area": "Yerawada",
-    "t": "Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू",
     "d": "2026-12-01"
    },
    {
@@ -807,12 +814,6 @@
     "place": "near Baba Ghorpade College, Sangvi",
     "area": "Pimple Saudagar / Sangvi",
     "t": "Midnight Thrill in Sangvi! Driver Loses Control as Speeding Scorpio Rams Directly into Mil",
-    "d": "2026-11-30"
-   },
-   {
-    "place": "near a bakery behind Bhimjyot Mandal, Maharaj Vasti, Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Koregaon Park Dog Row: Two Cases Registered After Stone-Pelting Clash Over Pet Dog In Pune",
     "d": "2026-11-30"
    }
   ],
