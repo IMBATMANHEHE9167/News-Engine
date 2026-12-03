@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T11:24:47.741Z",
+ "updated": "2026-12-03T12:28:31.241Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,25 +434,25 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 15,
+  "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 7,
-  "pairs_judged": 17091,
-  "pairs_judged_same": 12313,
-  "judge_checked_by_expert": 4747,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17178,
+  "pairs_judged_same": 12411,
+  "judge_checked_by_expert": 4831,
   "judge_overturned_by_expert": 1951,
   "non_incident_wording": 9,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 267,
+  "placed_spot": 268,
   "placed_neighbourhood": 373,
-  "placed_area_only": 1359,
-  "named_place_not_spotted": 1165,
+  "placed_area_only": 1358,
+  "named_place_not_spotted": 1164,
   "unverified": 22,
   "ruled_out_by_ai": 1145,
   "future_times": 0,
-  "reports": 5578,
+  "reports": 5580,
   "cases": 2112
  },
  "examples": {
@@ -493,32 +493,8 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई",
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!"
-   ],
-   [
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई",
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!"
-   ],
-   [
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई",
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!"
-   ],
-   [
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई",
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!"
-   ],
-   [
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई",
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!"
-   ],
-   [
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!",
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई"
-   ],
-   [
-    "ATM security : एटीएमच्या सुरक्षेचा बोजवारा; चोरट्यांचा बँकेला दणका!",
-    "Talegaon Station Crime : गॅस कटरने एटीएम फोडणारा सराईत आरोपी गजाआड; १५ दिवस वेशांतर करुन हरीयानात पोलिसाची धाडसी कारवाई"
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
@@ -642,6 +618,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -684,25 +679,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -737,12 +713,6 @@
    }
   ],
   "named_place_not_spotted": [
-   {
-    "place": "Sangvi ATM",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Pune crime branch detains Haryana suspect in ₹20 lakh Sangvi ATM theft . . Pimpri Chinchwa",
-    "d": "2026-12-03"
-   },
    {
     "place": "near solar panel on Pimpalgaon road, Chandoli Khurd",
     "area": "Junnar / Ambegaon taluka",
@@ -825,6 +795,12 @@
     "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "near the goddess temple, Phakte",
+    "area": "Shirur",
+    "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
     "d": "2026-12-02"
    }
   ],
