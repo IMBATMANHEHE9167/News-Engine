@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T05:23:18.640Z",
+ "updated": "2026-12-03T06:22:41.193Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,7 +437,7 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16967,
+  "pairs_judged": 16985,
   "pairs_judged_same": 12242,
   "judge_checked_by_expert": 4647,
   "judge_overturned_by_expert": 1894,
@@ -447,13 +447,13 @@
   "source_gap_days": 60,
   "placed_spot": 267,
   "placed_neighbourhood": 370,
-  "placed_area_only": 1357,
-  "named_place_not_spotted": 1160,
-  "unverified": 28,
-  "ruled_out_by_ai": 1140,
+  "placed_area_only": 1360,
+  "named_place_not_spotted": 1162,
+  "unverified": 27,
+  "ruled_out_by_ai": 1143,
   "future_times": 0,
-  "reports": 5563,
-  "cases": 2106
+  "reports": 5568,
+  "cases": 2109
  },
  "examples": {
   "split_cases": [
@@ -617,6 +617,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -633,13 +652,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -697,21 +709,21 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Chandgudewadi",
+    "area": "Baramati",
+    "t": "Baramati Crime: सुपेतील खुनाचा तपास वेगात; मृत तरुणाची ओळख पटली, आरोपींच्या शोधासाठी पथके ",
+    "d": "2026-12-03"
+   },
+   {
+    "place": "Burunjwadi",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Burunjwadi Land Dispute: जमिनीच्या वादातून सासू-सुनेला मारहाण; सावत्र सासू, दोन नणंदांसह प",
+    "d": "2026-12-03"
+   },
    {
     "place": "isolated spot",
     "area": "Kharadi",
@@ -788,18 +800,6 @@
     "place": "near Shivai Park along the Karegaon-Babhulsar road",
     "area": "Shirur",
     "t": "Two men have been arrested within 48 hours following an incident in Shirur. A 40–45-year-o",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near Datta Mandir, Lohgaon-Wagholi road",
-    "area": "Wagholi",
-    "t": "Pune: आधी वडील, मग आजी-आजोबा अन् आता आईचा अपघाती मृत्यू; १४ वर्षीय मुलाच्या वाट्याला आले प",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Mugawade, Ghotawade",
-    "area": "Mulshi / Pirangut",
-    "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
     "d": "2026-12-02"
    }
   ],
