@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:21:33.076Z",
+ "updated": "2026-12-03T02:22:01.705Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,8 +433,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16748,
-  "pairs_judged_same": 12029,
+  "pairs_judged": 16755,
+  "pairs_judged_same": 12034,
   "judge_checked_by_expert": 4647,
   "judge_overturned_by_expert": 1894,
   "non_incident_wording": 8,
@@ -442,13 +442,13 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 321,
-  "placed_neighbourhood": 358,
-  "placed_area_only": 1313,
+  "placed_neighbourhood": 359,
+  "placed_area_only": 1312,
   "named_place_not_spotted": 1104,
   "unverified": 24,
-  "ruled_out_by_ai": 1133,
+  "ruled_out_by_ai": 1134,
   "future_times": 0,
-  "reports": 5545,
+  "reports": 5548,
   "cases": 2104
  },
  "examples": {
@@ -613,6 +613,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -693,26 +705,20 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-03"
+   },
+   {
     "place": "isolated spot",
     "area": "Kharadi",
     "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
-    "d": "2026-12-02"
+    "d": "2026-12-03"
    },
    {
     "place": "Pune Nagar Road near Pritam Prakash Nagar, Shirur",
@@ -766,12 +772,6 @@
     "place": "near the goddess temple, Phakte",
     "area": "Shirur",
     "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-02"
    },
    {
