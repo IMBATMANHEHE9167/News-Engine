@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:19:40.436Z",
+ "updated": "2026-12-03T21:22:27.097Z",
  "total": 5595,
  "added": 0,
  "removed": 0,
@@ -184,7 +184,7 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 5,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -192,23 +192,23 @@
    "id": "xie",
    "name": "Express Pune on X",
    "ok": true,
-   "found": 12,
+   "found": 5,
    "added": 0,
    "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": true,
-   "found": 13,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 34,
+   "found": 27,
    "added": 0,
    "note": ""
   },
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 3,
+   "found": 6,
    "added": 0,
    "note": ""
   },
@@ -224,7 +224,7 @@
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 1,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -232,17 +232,17 @@
    "id": "xprp",
    "name": "Pune Rural Police on X",
    "ok": true,
-   "found": 4,
+   "found": 1,
    "added": 0,
    "note": ""
   },
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": true,
-   "found": 3,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xmet",
@@ -263,10 +263,10 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xpmc",
@@ -280,7 +280,7 @@
    "id": "xlkm",
    "name": "Lokmat on X",
    "ok": true,
-   "found": 2,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -303,10 +303,10 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
