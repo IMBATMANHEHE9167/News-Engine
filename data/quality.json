@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T13:29:38.776Z",
+ "updated": "2026-12-03T14:24:37.234Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,11 +434,11 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 3,
   "date_spread": 42,
-  "waiting_for_judge": 2,
-  "pairs_judged": 17215,
-  "pairs_judged_same": 12447,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17251,
+  "pairs_judged_same": 12481,
   "judge_checked_by_expert": 4856,
   "judge_overturned_by_expert": 1973,
   "non_incident_wording": 9,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 268,
-  "placed_neighbourhood": 372,
-  "placed_area_only": 1358,
-  "named_place_not_spotted": 1164,
-  "unverified": 23,
-  "ruled_out_by_ai": 1148,
+  "placed_neighbourhood": 373,
+  "placed_area_only": 1360,
+  "named_place_not_spotted": 1165,
+  "unverified": 22,
+  "ruled_out_by_ai": 1149,
   "future_times": 0,
-  "reports": 5586,
-  "cases": 2111
+  "reports": 5589,
+  "cases": 2114
  },
  "examples": {
   "split_cases": [
@@ -491,6 +491,10 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "Car catches fire in Kothrud; no one injured",
+    "Pune: Hyundai i20 Catches Fire on DP Road in Kothrud, All Occupants Escape Unhurt"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -714,6 +718,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Bus Accident : मोठा अपघात टळला, विद्यार्थी बचावले! निरगुडसर येथे अपूर्ण असलेल्या रस्त्याच्",
+    "d": "2026-12-03"
+   },
+   {
     "place": "near solar panel on Pimpalgaon road, Chandoli Khurd",
     "area": "Junnar / Ambegaon taluka",
     "t": "Crime News : चांडोली खुर्दमध्ये सव्वा लाखांचा गांजा जप्त; दोघांवर गुन्हा दाखल",
@@ -726,6 +736,12 @@
     "d": "2026-12-03"
    },
    {
+    "place": "isolated spot",
+    "area": "Pune Station / Bund Garden",
+    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
+    "d": "2026-12-03"
+   },
+   {
     "place": "Chandgudewadi",
     "area": "Baramati",
     "t": "Baramati Crime: सुपेतील खुनाचा तपास वेगात; मृत तरुणाची ओळख पटली, आरोपींच्या शोधासाठी पथके ",
@@ -735,12 +751,6 @@
     "place": "Burunjwadi",
     "area": "Shikrapur / Ranjangaon",
     "t": "Burunjwadi Land Dispute: जमिनीच्या वादातून सासू-सुनेला मारहाण; सावत्र सासू, दोन नणंदांसह प",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "isolated spot",
-    "area": "Yerawada",
-    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
     "d": "2026-12-03"
    },
    {
@@ -795,12 +805,6 @@
     "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near the goddess temple, Phakte",
-    "area": "Shirur",
-    "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
     "d": "2026-12-02"
    }
   ],
