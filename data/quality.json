@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T14:24:37.234Z",
+ "updated": "2026-12-03T15:27:58.300Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of an eatery owner following a dispute over a plot of land; revenge murder of the brother of the main a",
+   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of a young man in Katraj over land and financial dispute; revenge murder of the brother of the main acc",
    "bad": []
   },
   {
@@ -434,13 +434,13 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 3,
+  "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17251,
-  "pairs_judged_same": 12481,
-  "judge_checked_by_expert": 4856,
-  "judge_overturned_by_expert": 1973,
+  "waiting_for_judge": 1,
+  "pairs_judged": 17302,
+  "pairs_judged_same": 12515,
+  "judge_checked_by_expert": 4913,
+  "judge_overturned_by_expert": 1990,
   "non_incident_wording": 9,
   "area_disagreement": 118,
   "silent_days": 0,
@@ -452,7 +452,7 @@
   "unverified": 22,
   "ruled_out_by_ai": 1149,
   "future_times": 0,
-  "reports": 5589,
+  "reports": 5593,
   "cases": 2114
  },
  "examples": {
@@ -491,10 +491,6 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
-   ],
-   [
-    "Car catches fire in Kothrud; no one injured",
-    "Pune: Hyundai i20 Catches Fire on DP Road in Kothrud, All Occupants Escape Unhurt"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -622,33 +618,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -673,6 +642,33 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
