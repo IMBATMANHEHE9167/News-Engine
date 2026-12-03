@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:25:53.455Z",
+ "updated": "2026-12-03T17:29:07.517Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17303,
-  "pairs_judged_same": 12515,
+  "pairs_judged": 17305,
+  "pairs_judged_same": 12517,
   "judge_checked_by_expert": 4913,
   "judge_overturned_by_expert": 1990,
   "non_incident_wording": 9,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 268,
-  "placed_neighbourhood": 372,
-  "placed_area_only": 1361,
-  "named_place_not_spotted": 1165,
+  "placed_neighbourhood": 374,
+  "placed_area_only": 1358,
+  "named_place_not_spotted": 1164,
   "unverified": 22,
-  "ruled_out_by_ai": 1149,
+  "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5593,
-  "cases": 2114
+  "reports": 5595,
+  "cases": 2113
  },
  "examples": {
   "split_cases": [
@@ -618,6 +618,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -634,22 +650,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -713,6 +713,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shivai Park parisar, Babhulsar road, Karegaon",
+    "area": "Shirur",
+    "t": "Shirur Crime : कारेगाव येथे शेतात आढळलेल्या अनोळखी मृतदेहाचे गुढ उलगडले; बेदम मारहाण करून ",
+    "d": "2026-12-03"
+   },
    {
     "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
     "area": "Junnar / Ambegaon taluka",
@@ -795,12 +801,6 @@
     "place": "Parvati Darshan area",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune Crime: पर्वती दर्शन परिसरात टोळक्याची दहशत; गुन्हा दाखल",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
-    "area": "Kalewadi / Thergaon",
-    "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
     "d": "2026-12-02"
    }
   ],
