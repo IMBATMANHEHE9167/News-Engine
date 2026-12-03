@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:35:57.965Z",
+ "updated": "2026-12-03T09:34:01.953Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17013,
-  "pairs_judged_same": 12243,
+  "pairs_judged": 17050,
+  "pairs_judged_same": 12279,
   "judge_checked_by_expert": 4647,
   "judge_overturned_by_expert": 1894,
   "non_incident_wording": 9,
@@ -450,9 +450,9 @@
   "placed_area_only": 1361,
   "named_place_not_spotted": 1165,
   "unverified": 22,
-  "ruled_out_by_ai": 1143,
+  "ruled_out_by_ai": 1144,
   "future_times": 0,
-  "reports": 5571,
+  "reports": 5574,
   "cases": 2114
  },
  "examples": {
@@ -714,6 +714,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shriram Temple, Nandur",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Nandur Shriram Temple Vandalism: नांदूरच्या प्राचीन श्रीराम मंदिरात मूर्तींची तोडफोड; चांद",
+    "d": "2026-12-03"
+   },
+   {
     "place": "Sangvi ATM",
     "area": "Pimple Saudagar / Sangvi",
     "t": "Pune crime branch detains Haryana suspect in ₹20 lakh Sangvi ATM theft . . Pimpri Chinchwa",
@@ -777,12 +783,6 @@
     "place": "Savitribai Phule Pune University quarters",
     "area": "Pashan",
     "t": "Pune University : पुणे विद्यापीठातील दृष्टिहीन प्राध्यापकाचा अपमान केल्याचा आरोप; दिव्यांग",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Shri Ram Temple, Nandur",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune-Nashik Highway Blocked After Shri Ram Temple Idol Vandalised in Nandur; Five Police T",
     "d": "2026-12-02"
    },
    {
