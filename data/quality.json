@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:34:01.953Z",
+ "updated": "2026-12-03T10:27:48.736Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17050,
-  "pairs_judged_same": 12279,
-  "judge_checked_by_expert": 4647,
-  "judge_overturned_by_expert": 1894,
+  "pairs_judged": 17075,
+  "pairs_judged_same": 12305,
+  "judge_checked_by_expert": 4697,
+  "judge_overturned_by_expert": 1910,
   "non_incident_wording": 9,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 268,
   "placed_neighbourhood": 372,
-  "placed_area_only": 1361,
-  "named_place_not_spotted": 1165,
+  "placed_area_only": 1360,
+  "named_place_not_spotted": 1164,
   "unverified": 22,
-  "ruled_out_by_ai": 1144,
+  "ruled_out_by_ai": 1145,
   "future_times": 0,
-  "reports": 5574,
-  "cases": 2114
+  "reports": 5576,
+  "cases": 2113
  },
  "examples": {
   "split_cases": [
@@ -618,6 +618,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -703,13 +710,6 @@
      "2026-11-17",
      "2026-11-21"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
@@ -780,12 +780,6 @@
     "d": "2026-12-02"
    },
    {
-    "place": "Savitribai Phule Pune University quarters",
-    "area": "Pashan",
-    "t": "Pune University : पुणे विद्यापीठातील दृष्टिहीन प्राध्यापकाचा अपमान केल्याचा आरोप; दिव्यांग",
-    "d": "2026-12-02"
-   },
-   {
     "place": "Kondgaon–Sangvi village road, Velvand valley",
     "area": "Bhor",
     "t": "Bhor Murder Case: Two Maternal Uncles Arrested for Allegedly Killing Nephew",
@@ -801,6 +795,12 @@
     "place": "open space on the road from Pawar Estate towards the Pavana river, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Two Held With 103.88g Suspected MD Drugs in Thergaon; Contraband Worth Rs 6.21 Lakh ",
+    "d": "2026-12-02"
+   },
+   {
+    "place": "near the goddess temple, Phakte",
+    "area": "Shirur",
+    "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
     "d": "2026-12-02"
    }
   ],
