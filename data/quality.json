@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T12:28:31.241Z",
+ "updated": "2026-12-03T13:29:38.776Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of an eatery owner following a dispute over a plot of land; same_accused murder of Shubham Chavan in Ka",
+   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of an eatery owner following a dispute over a plot of land; revenge murder of the brother of the main a",
    "bad": []
   },
   {
@@ -436,24 +436,24 @@
   "split_cases": 7,
   "judged_same_kept_apart": 2,
   "date_spread": 42,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17178,
-  "pairs_judged_same": 12411,
-  "judge_checked_by_expert": 4831,
-  "judge_overturned_by_expert": 1951,
+  "waiting_for_judge": 2,
+  "pairs_judged": 17215,
+  "pairs_judged_same": 12447,
+  "judge_checked_by_expert": 4856,
+  "judge_overturned_by_expert": 1973,
   "non_incident_wording": 9,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 268,
-  "placed_neighbourhood": 373,
+  "placed_neighbourhood": 372,
   "placed_area_only": 1358,
   "named_place_not_spotted": 1164,
-  "unverified": 22,
-  "ruled_out_by_ai": 1145,
+  "unverified": 23,
+  "ruled_out_by_ai": 1148,
   "future_times": 0,
-  "reports": 5580,
-  "cases": 2112
+  "reports": 5586,
+  "cases": 2111
  },
  "examples": {
   "split_cases": [
@@ -618,6 +618,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -637,14 +664,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -653,29 +672,10 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
     ]
    },
    {
