@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T06:22:41.193Z",
+ "updated": "2026-12-03T07:21:53.978Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16985,
-  "pairs_judged_same": 12242,
+  "pairs_judged": 17011,
+  "pairs_judged_same": 12243,
   "judge_checked_by_expert": 4647,
   "judge_overturned_by_expert": 1894,
   "non_incident_wording": 8,
   "area_disagreement": 118,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 267,
-  "placed_neighbourhood": 370,
-  "placed_area_only": 1360,
-  "named_place_not_spotted": 1162,
+  "placed_spot": 268,
+  "placed_neighbourhood": 371,
+  "placed_area_only": 1359,
+  "named_place_not_spotted": 1163,
   "unverified": 27,
   "ruled_out_by_ai": 1143,
   "future_times": 0,
-  "reports": 5568,
-  "cases": 2109
+  "reports": 5570,
+  "cases": 2110
  },
  "examples": {
   "split_cases": [
@@ -617,6 +617,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -652,14 +660,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -712,6 +712,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Sangvi ATM",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Pune crime branch detains Haryana suspect in ₹20 lakh Sangvi ATM theft . . Pimpri Chinchwa",
+    "d": "2026-12-03"
+   },
    {
     "place": "Chandgudewadi",
     "area": "Baramati",
@@ -794,12 +800,6 @@
     "place": "near the goddess temple, Phakte",
     "area": "Shirur",
     "t": "चेष्टा-मस्करीवरून वाद; तरुणाचा चाकूने वार करून खून, शिरूर तालुक्यातील धक्कादायक घटना",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near Shivai Park along the Karegaon-Babhulsar road",
-    "area": "Shirur",
-    "t": "Two men have been arrested within 48 hours following an incident in Shirur. A 40–45-year-o",
     "d": "2026-12-02"
    }
   ],
