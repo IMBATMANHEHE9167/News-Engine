@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T03:22:20.623Z",
+ "updated": "2026-12-03T04:23:34.957Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,7 +433,7 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 16779,
+  "pairs_judged": 16780,
   "pairs_judged_same": 12058,
   "judge_checked_by_expert": 4647,
   "judge_overturned_by_expert": 1894,
@@ -442,14 +442,14 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 321,
-  "placed_neighbourhood": 358,
-  "placed_area_only": 1313,
-  "named_place_not_spotted": 1104,
+  "placed_neighbourhood": 360,
+  "placed_area_only": 1312,
+  "named_place_not_spotted": 1105,
   "unverified": 24,
-  "ruled_out_by_ai": 1134,
+  "ruled_out_by_ai": 1137,
   "future_times": 0,
-  "reports": 5549,
-  "cases": 2104
+  "reports": 5553,
+  "cases": 2105
  },
  "examples": {
   "split_cases": [
@@ -613,6 +613,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -686,28 +705,15 @@
      "2026-10-10",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Savitribai Phule Pune University premises",
+    "area": "Aundh",
+    "t": "Pune police register case against PhD student for passing derogatory remarks about her pro",
+    "d": "2026-12-03"
+   },
    {
     "place": "Shivajinagar police headquarters",
     "area": "Shivajinagar",
@@ -790,12 +796,6 @@
     "place": "Mugawade, Ghotawade",
     "area": "Mulshi / Pirangut",
     "t": "घोटावडेमध्ये शेतातील उभ्या भातपिकावर चोरट्यांचा दरोडा",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Shivai Park area near Karegaon-Babhulsar road, agricultural land of Ramaji Appa Navale, Ba",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Shirur Crime: दारूच्या नशेत शिवीगाळ केल्याचा राग; शिरूरमध्ये दगडाने ठेचून खून, ४८ तासांत द",
     "d": "2026-12-02"
    }
   ],
