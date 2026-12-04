@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:26:02.459Z",
+ "updated": "2026-12-04T10:24:02.099Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 4,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17487,
-  "pairs_judged_same": 12652,
-  "judge_checked_by_expert": 4931,
-  "judge_overturned_by_expert": 1992,
+  "pairs_judged": 17503,
+  "pairs_judged_same": 12670,
+  "judge_checked_by_expert": 5031,
+  "judge_overturned_by_expert": 2051,
   "non_incident_wording": 9,
   "area_disagreement": 122,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 269,
   "placed_neighbourhood": 372,
-  "placed_area_only": 1367,
-  "named_place_not_spotted": 1166,
-  "unverified": 2,
-  "ruled_out_by_ai": 1165,
+  "placed_area_only": 1369,
+  "named_place_not_spotted": 1169,
+  "unverified": 1,
+  "ruled_out_by_ai": 1167,
   "future_times": 0,
-  "reports": 5626,
-  "cases": 2121
+  "reports": 5634,
+  "cases": 2123
  },
  "examples": {
   "split_cases": [
@@ -487,6 +487,14 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "Pune: Candidate Booked for Sending Recruitment Question Paper on WhatsApp from NCRA Exam Centre",
+    "NCRA Employee Booked for Leaking Work Assistant Exam Paper; Case Registered Under Official Secrets Act"
+   ],
+   [
+    "NCRA Employee Booked for Leaking Work Assistant Exam Paper; Case Registered Under Official Secrets Act",
+    "Pune: Candidate Booked for Sending Recruitment Question Paper on WhatsApp from NCRA Exam Centre"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -614,6 +622,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -626,18 +641,19 @@
     ]
    },
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -691,14 +707,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 3,
     "examples": [
@@ -709,6 +717,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near an under-construction bridge on the Ring Road, behind Wadebolhai Hill",
+    "area": "Wagholi",
+    "t": "3 Held While Planning Petrol Pump Robbery In Pune's Wagholi-Wadebolhai Area",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Sharda Niwas, Ganesh Colony near Ganjanay Society",
+    "area": "Kothrud",
+    "t": "Pune Crime: Minor Girl Rescued From Sex Trade In Kothrud; 63-Year-Old Arrested",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Adarsh Nagar, Sinhagad Road",
+    "area": "Sinhgad Road",
+    "t": "पुण्यात भर वस्तीत गोळीबार; सिंहगड रोडवरील घटनेने खळबळ, पोलीस घटनास्थळी दाखल",
+    "d": "2026-12-04"
+   },
    {
     "place": "Swapnapurti building, Market Yard",
     "area": "Market Yard",
@@ -780,24 +806,6 @@
     "area": "Aundh",
     "t": "Pune police register case against PhD student for passing derogatory remarks about her pro",
     "d": "2026-12-03"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Pune Nagar Road near Pritam Prakash Nagar, Shirur",
-    "area": "Shirur",
-    "t": "Shirur Drug Seizure : पुणे-नगर रस्त्यावर पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह पाच लाखांची ",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Darbar Bakery lane, Lakshminagar, Yerwada",
-    "area": "Yerawada",
-    "t": "Pune News : लक्ष्मीनगर पोलिसांची तिहेरी धडक कारवाई! सराईत गुन्हेगार जेरबंद, २४ तासांत जबरी",
-    "d": "2026-12-02"
    }
   ],
   "future_times": []
