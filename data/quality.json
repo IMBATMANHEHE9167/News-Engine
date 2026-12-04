@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:31:56.208Z",
+ "updated": "2026-12-04T18:28:51.113Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 17,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17666,
-  "pairs_judged_same": 12772,
-  "judge_checked_by_expert": 5273,
-  "judge_overturned_by_expert": 2237,
+  "pairs_judged": 17685,
+  "pairs_judged_same": 12775,
+  "judge_checked_by_expert": 5323,
+  "judge_overturned_by_expert": 2280,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 271,
-  "placed_neighbourhood": 375,
+  "placed_spot": 270,
+  "placed_neighbourhood": 377,
   "placed_area_only": 1373,
-  "named_place_not_spotted": 1174,
-  "unverified": 3,
+  "named_place_not_spotted": 1176,
+  "unverified": 2,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5674,
-  "cases": 2129
+  "reports": 5677,
+  "cases": 2131
  },
  "examples": {
   "split_cases": [
@@ -487,6 +487,30 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
+   ],
+   [
+    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -621,14 +645,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -638,6 +654,14 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -710,6 +734,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Nandi Chowk, Tambade Mala, Manchar-Nashik Highway",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Container Bolero Accident : मंचर जवळ मृत्यूचा थरार! कंटेनरखाली १०० फूट फरफटत गेली बोलेरो; ",
+    "d": "2026-12-04"
+   },
+   {
     "place": "near Shivai Park, Babulsar Road, Karegaon",
     "area": "Shirur",
     "t": "Karegaon Crime : कारेगावातील खून प्रकरणाचा लागला छडा! शिवीगाळीच्या रागातून डोक्यात दगड घाल",
@@ -719,6 +749,12 @@
     "place": "LDC Multistate Co-operative Credit Society, Narayangaon",
     "area": "Junnar / Ambegaon taluka",
     "t": "Narayangaon News : कर्जदाराची एक कोटी रुपयांची फसवणूक; नारायणगाव येथील एलडीसी मल्टिस्टेट क",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Charwad Vasti, Sinhagad Road",
+    "area": "Sinhgad Road",
+    "t": "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात",
     "d": "2026-12-04"
    },
    {
@@ -785,18 +821,6 @@
     "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Bus Accident : मोठा अपघात टळला, विद्यार्थी बचावले! निरगुडसर येथे अपूर्ण असलेल्या रस्त्याच्",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "near solar panel on Pimpalgaon road, Chandoli Khurd",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Crime News : चांडोली खुर्दमध्ये सव्वा लाखांचा गांजा जप्त; दोघांवर गुन्हा दाखल",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Shriram Temple, Nandur",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Nandur Shriram Temple Vandalism: नांदूरच्या प्राचीन श्रीराम मंदिरात मूर्तींची तोडफोड; चांद",
     "d": "2026-12-03"
    }
   ],
