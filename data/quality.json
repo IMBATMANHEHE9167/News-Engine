@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T13:28:38.881Z",
+ "updated": "2026-12-04T14:27:42.980Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,11 +434,11 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 3,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17602,
-  "pairs_judged_same": 12725,
+  "pairs_judged": 17622,
+  "pairs_judged_same": 12737,
   "judge_checked_by_expert": 5238,
   "judge_overturned_by_expert": 2212,
   "non_incident_wording": 9,
@@ -447,13 +447,13 @@
   "source_gap_days": 60,
   "placed_spot": 271,
   "placed_neighbourhood": 374,
-  "placed_area_only": 1371,
-  "named_place_not_spotted": 1171,
-  "unverified": 1,
-  "ruled_out_by_ai": 1174,
+  "placed_area_only": 1372,
+  "named_place_not_spotted": 1172,
+  "unverified": 2,
+  "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5657,
-  "cases": 2127
+  "reports": 5664,
+  "cases": 2128
  },
  "examples": {
   "split_cases": [
@@ -491,6 +491,10 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर तालुक्यातील राजुरी परिसरात खळबळ",
+    "Nandur Shriram Temple Vandalism: नांदूरच्या प्राचीन श्रीराम मंदिरात मूर्तींची तोडफोड; चांदीच्या दोन मूर्तींची चोरी, परिसरात संताप!"
    ]
   ],
   "date_spread": [
@@ -614,6 +618,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -635,26 +666,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -670,13 +681,6 @@
      "2026-11-01",
      "2026-11-20",
      "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
      "2026-11-29"
     ]
    },
@@ -709,6 +713,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "Pune Bribery Case: Vishrambaug PSI Arrested By ACB For Allegedly Accepting ₹4 Lakh, Seekin",
+    "d": "2026-12-04"
+   },
    {
     "place": "Adarsh Nagar",
     "area": "Sinhgad Road",
@@ -791,12 +801,6 @@
     "place": "Burunjwadi",
     "area": "Shikrapur / Ranjangaon",
     "t": "Burunjwadi Land Dispute: जमिनीच्या वादातून सासू-सुनेला मारहाण; सावत्र सासू, दोन नणंदांसह प",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Savitribai Phule Pune University premises",
-    "area": "Aundh",
-    "t": "Pune police register case against PhD student for passing derogatory remarks about her pro",
     "d": "2026-12-03"
    }
   ],
