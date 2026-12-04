@@ -1,13 +1,13 @@
 {
  "day": "2026-12-04",
  "used": {
-  "gemini-3.5-flash-lite": 42,
+  "gemini-3.5-flash-lite": 43,
   "gemini-3.1-flash-lite": 24,
   "gemini-3.6-flash": 20,
   "gemini-3.1-flash-lite-preview": 2,
   "gemini-flash-lite-latest": 3,
   "gemini-flash-latest": 3,
-  "gemini-3-flash-preview": 8,
+  "gemini-3-flash-preview": 11,
   "gemini-3.5-flash": 1
  },
  "rested": {},
@@ -51,7 +51,7 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 14805,
+ "triaged": 14806,
  "lx_reset": 1,
  "xx_day": "2026-12-04",
  "last_run": {
@@ -64,11 +64,11 @@
  "second": 1,
  "expert": 1,
  "not_incident": 1176,
- "updated": "2026-12-04T18:20:48.923Z",
+ "updated": "2026-12-04T19:19:42.016Z",
  "judged": 326,
  "waiting": 0,
- "audited": 5323,
- "overturned": 2280,
+ "audited": 5375,
+ "overturned": 2316,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -89,7 +89,8 @@
   "11abyul,11luav8,1bl6oi1,1dy18q9,1h5j87i,1rbcg9c,9sfg5,d5msuv,e4z4tj,n9lurv,r1w08h,r6ts3b",
   "19r9heb,1mxyr84,1vzgax3,53n1t9,yz42n5",
   "1481klv,1c4h63s,1megkdz,1mz8how,rox0t5",
-  "1oo4eau,1p71ckv,1ujufns,b7s1zi,obfah9"
+  "1oo4eau,1p71ckv,1ujufns,b7s1zi,obfah9",
+  "1tw9epp,5xnq1x,73dj1l"
  ],
- "clustered": 25
+ "clustered": 26
 }

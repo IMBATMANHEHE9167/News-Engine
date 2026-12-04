@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:28:51.113Z",
+ "updated": "2026-12-04T19:24:19.249Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,20 +434,20 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 17,
+  "judged_same_kept_apart": 27,
   "date_spread": 41,
   "waiting_for_judge": 0,
   "pairs_judged": 17685,
-  "pairs_judged_same": 12775,
-  "judge_checked_by_expert": 5323,
-  "judge_overturned_by_expert": 2280,
+  "pairs_judged_same": 12772,
+  "judge_checked_by_expert": 5375,
+  "judge_overturned_by_expert": 2316,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
-  "source_gap_days": 60,
-  "placed_spot": 270,
+  "source_gap_days": 61,
+  "placed_spot": 271,
   "placed_neighbourhood": 377,
-  "placed_area_only": 1373,
+  "placed_area_only": 1372,
   "named_place_not_spotted": 1176,
   "unverified": 2,
   "ruled_out_by_ai": 1176,
@@ -489,32 +489,32 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात असताना सिमेंट व्यावसायिकावर हल्ला",
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ],
    [
-    "Police arrest 61-year-old for sexual assault of two minor sisters",
-    "Protest march to condemn Wakad minor rape incident"
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Six Minors Held After Firing at Youth in Pune’s Vadgaon Budruk; Two Rounds Fired"
    ]
   ],
   "date_spread": [
@@ -666,11 +666,12 @@
    },
    {
     "source": "prb",
-    "days": 3,
+    "days": 4,
     "examples": [
      "2026-11-15",
      "2026-11-17",
-     "2026-11-21"
+     "2026-11-21",
+     "2026-12-03"
     ]
    },
    {
@@ -752,12 +753,6 @@
     "d": "2026-12-04"
    },
    {
-    "place": "Charwad Vasti, Sinhagad Road",
-    "area": "Sinhgad Road",
-    "t": "Pune News : झुंड’ दाखवून समुपदेशन; 4 दिवसातच बालगुन्हेगारांचा गोळीबार; मुख्यमंत्री पुण्यात",
-    "d": "2026-12-04"
-   },
-   {
     "place": "Rajuri",
     "area": "Junnar / Ambegaon taluka",
     "t": "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर ताल",
@@ -767,6 +762,12 @@
     "place": "Vishrambag police station",
     "area": "Old city peths",
     "t": "Cop arrested for demanding Rs 10 L bribe for helping trainee facing sexual harassment case",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Adarsh Nagar",
+    "area": "Sinhgad Road",
+    "t": "UPDATE | Pune’s Police Commissioner said police have yet to confirm whether shots were fir",
     "d": "2026-12-04"
    },
    {
