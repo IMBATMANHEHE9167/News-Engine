@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:26:12.415Z",
+ "updated": "2026-12-04T12:24:22.270Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17549,
-  "pairs_judged_same": 12708,
-  "judge_checked_by_expert": 5113,
-  "judge_overturned_by_expert": 2107,
+  "pairs_judged": 17569,
+  "pairs_judged_same": 12704,
+  "judge_checked_by_expert": 5213,
+  "judge_overturned_by_expert": 2197,
   "non_incident_wording": 9,
-  "area_disagreement": 122,
+  "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 270,
-  "placed_neighbourhood": 373,
-  "placed_area_only": 1369,
-  "named_place_not_spotted": 1168,
+  "placed_spot": 271,
+  "placed_neighbourhood": 375,
+  "placed_area_only": 1370,
+  "named_place_not_spotted": 1171,
   "unverified": 1,
-  "ruled_out_by_ai": 1168,
+  "ruled_out_by_ai": 1169,
   "future_times": 0,
-  "reports": 5644,
-  "cases": 2123
+  "reports": 5647,
+  "cases": 2127
  },
  "examples": {
   "split_cases": [
@@ -614,6 +614,35 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -660,30 +689,10 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -697,18 +706,15 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "prb",
-    "days": 3,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Hotel Kandil area, Khedshivapur",
+    "area": "Bhor",
+    "t": "Bhor News : गावठी कट्टा आणि जिवंत काडतूस बाळगणारा तरुण ताब्यात; राजगड पोलिसांची धडक कारवाई",
+    "d": "2026-12-04"
+   },
    {
     "place": "Adarsh Nagar, Sinhagad Road",
     "area": "Sinhgad Road",
@@ -791,12 +797,6 @@
     "place": "Savitribai Phule Pune University premises",
     "area": "Aundh",
     "t": "Pune police register case against PhD student for passing derogatory remarks about her pro",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-03"
    }
   ],
