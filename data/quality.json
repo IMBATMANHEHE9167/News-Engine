@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T07:21:05.863Z",
+ "updated": "2026-12-04T08:25:58.850Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -435,11 +435,11 @@
  "detectors": {
   "split_cases": 7,
   "judged_same_kept_apart": 2,
-  "date_spread": 42,
+  "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17461,
-  "pairs_judged_same": 12653,
-  "judge_checked_by_expert": 4913,
+  "pairs_judged": 17464,
+  "pairs_judged_same": 12646,
+  "judge_checked_by_expert": 4911,
   "judge_overturned_by_expert": 1990,
   "non_incident_wording": 9,
   "area_disagreement": 118,
@@ -447,13 +447,13 @@
   "source_gap_days": 60,
   "placed_spot": 269,
   "placed_neighbourhood": 373,
-  "placed_area_only": 1365,
-  "named_place_not_spotted": 1166,
-  "unverified": 24,
-  "ruled_out_by_ai": 1154,
+  "placed_area_only": 1367,
+  "named_place_not_spotted": 1168,
+  "unverified": 12,
+  "ruled_out_by_ai": 1159,
   "future_times": 0,
-  "reports": 5613,
-  "cases": 2120
+  "reports": 5619,
+  "cases": 2122
  },
  "examples": {
   "split_cases": [
@@ -618,30 +618,10 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -654,6 +634,33 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -696,13 +703,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "prb",
     "days": 3,
     "examples": [
@@ -713,6 +713,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Swapnapurti building, Market Yard",
+    "area": "Market Yard",
+    "t": "Pune: Borrowers Sell Mortgaged Properties Without Clearing Rs1.5 Crore Loans, Five Booked",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Hotel Sawai Executive Lodge, near Okarwadi Phata, Saswad Road",
+    "area": "Kondhwa",
+    "t": "Pune Extortion Case: पुण्यात ट्रॅव्हल्स व्यावसायिकाला व्हिडीओद्वारे ब्लॅकमेल; चार लाखांच्य",
+    "d": "2026-12-04"
+   },
    {
     "place": "Police Control Room",
     "area": "Dhanori",
@@ -789,18 +801,6 @@
     "place": "Darbar Bakery lane, Lakshminagar, Yerwada",
     "area": "Yerawada",
     "t": "Pune News : लक्ष्मीनगर पोलिसांची तिहेरी धडक कारवाई! सराईत गुन्हेगार जेरबंद, २४ तासांत जबरी",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "outside Suraj Enterprises, opposite Raga Hotel, Tathawade",
-    "area": "Wakad",
-    "t": "Workshop owner booked after employee dies of electric shock while removing Diwali lantern",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "near Gitai Vishnu Mangal Karyalaya, Talegaon Dhamdhere",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Shikrapur Police : शिक्रापूर पोलिस ठाण्यात अज्ञात चोरट्याविरुद्ध गुन्हा दाखल; पोलीस असल्या",
     "d": "2026-12-02"
    }
   ],
