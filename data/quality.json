@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:21:03.237Z",
+ "updated": "2026-12-04T02:23:19.166Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of Shubham Chavan in 2025; revenge murder of a young man in Katraj over land and financial dispute; revenge murder of the brother of the main acc",
+   "detail": "connected: revenge murder of a young man in Katraj over land and financial dispute; revenge murder of an eatery owner over a land dispute; revenge murder of the brother of",
    "bad": []
   },
   {
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17317,
-  "pairs_judged_same": 12529,
+  "pairs_judged": 17349,
+  "pairs_judged_same": 12561,
   "judge_checked_by_expert": 4913,
   "judge_overturned_by_expert": 1990,
   "non_incident_wording": 9,
@@ -447,13 +447,13 @@
   "source_gap_days": 60,
   "placed_spot": 268,
   "placed_neighbourhood": 373,
-  "placed_area_only": 1359,
+  "placed_area_only": 1360,
   "named_place_not_spotted": 1164,
   "unverified": 22,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5596,
-  "cases": 2113
+  "reports": 5598,
+  "cases": 2114
  },
  "examples": {
   "split_cases": [
@@ -618,6 +618,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -676,18 +688,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
