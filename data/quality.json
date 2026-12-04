@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:24:02.099Z",
+ "updated": "2026-12-04T11:26:12.415Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,25 +434,25 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 4,
+  "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17503,
-  "pairs_judged_same": 12670,
-  "judge_checked_by_expert": 5031,
-  "judge_overturned_by_expert": 2051,
+  "pairs_judged": 17549,
+  "pairs_judged_same": 12708,
+  "judge_checked_by_expert": 5113,
+  "judge_overturned_by_expert": 2107,
   "non_incident_wording": 9,
   "area_disagreement": 122,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 269,
-  "placed_neighbourhood": 372,
+  "placed_spot": 270,
+  "placed_neighbourhood": 373,
   "placed_area_only": 1369,
-  "named_place_not_spotted": 1169,
+  "named_place_not_spotted": 1168,
   "unverified": 1,
-  "ruled_out_by_ai": 1167,
+  "ruled_out_by_ai": 1168,
   "future_times": 0,
-  "reports": 5634,
+  "reports": 5644,
   "cases": 2123
  },
  "examples": {
@@ -487,14 +487,6 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
-   ],
-   [
-    "Pune: Candidate Booked for Sending Recruitment Question Paper on WhatsApp from NCRA Exam Centre",
-    "NCRA Employee Booked for Leaking Work Assistant Exam Paper; Case Registered Under Official Secrets Act"
-   ],
-   [
-    "NCRA Employee Booked for Leaking Work Assistant Exam Paper; Case Registered Under Official Secrets Act",
-    "Pune: Candidate Booked for Sending Recruitment Question Paper on WhatsApp from NCRA Exam Centre"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -622,10 +614,37 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -646,33 +665,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -718,21 +710,15 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Adarsh Nagar, Sinhagad Road",
+    "area": "Sinhgad Road",
+    "t": "Reacting to questions over recent firing incidents in Pune—including three rounds allegedl",
+    "d": "2026-12-04"
+   },
+   {
     "place": "near an under-construction bridge on the Ring Road, behind Wadebolhai Hill",
     "area": "Wagholi",
     "t": "3 Held While Planning Petrol Pump Robbery In Pune's Wagholi-Wadebolhai Area",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Sharda Niwas, Ganesh Colony near Ganjanay Society",
-    "area": "Kothrud",
-    "t": "Pune Crime: Minor Girl Rescued From Sex Trade In Kothrud; 63-Year-Old Arrested",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Adarsh Nagar, Sinhagad Road",
-    "area": "Sinhgad Road",
-    "t": "पुण्यात भर वस्तीत गोळीबार; सिंहगड रोडवरील घटनेने खळबळ, पोलीस घटनास्थळी दाखल",
     "d": "2026-12-04"
    },
    {
@@ -805,6 +791,12 @@
     "place": "Savitribai Phule Pune University premises",
     "area": "Aundh",
     "t": "Pune police register case against PhD student for passing derogatory remarks about her pro",
+    "d": "2026-12-03"
+   },
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-03"
    }
   ],
