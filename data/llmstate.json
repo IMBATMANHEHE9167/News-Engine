@@ -1,12 +1,12 @@
 {
  "day": "2026-12-04",
  "used": {
-  "gemini-3.5-flash-lite": 43,
+  "gemini-3.5-flash-lite": 44,
   "gemini-3.1-flash-lite": 24,
   "gemini-3.6-flash": 20,
   "gemini-3.1-flash-lite-preview": 2,
   "gemini-flash-lite-latest": 3,
-  "gemini-flash-latest": 4,
+  "gemini-flash-latest": 6,
   "gemini-3-flash-preview": 12,
   "gemini-3.5-flash": 1
  },
@@ -23,7 +23,9 @@
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-flash-latest: The read operation timed out",
-  "gemini-3-flash-preview: daily limit after 12 requests"
+  "gemini-3-flash-preview: daily limit after 12 requests",
+  "gemini-flash-latest: The read operation timed out",
+  "gemini-flash-latest: The read operation timed out"
  ],
  "models": {
   "readers": [
@@ -68,9 +70,9 @@
  "second": 1,
  "expert": 1,
  "not_incident": 1176,
- "updated": "2026-12-04T20:19:40.948Z",
- "judged": 326,
- "waiting": 1,
+ "updated": "2026-12-04T21:19:15.601Z",
+ "judged": 327,
+ "waiting": 0,
  "audited": 5400,
  "overturned": 2323,
  "caps_seed": 1,
