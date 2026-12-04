@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:29:34.670Z",
+ "updated": "2026-12-04T17:31:56.208Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,25 +434,25 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 3,
+  "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17656,
-  "pairs_judged_same": 12765,
-  "judge_checked_by_expert": 5238,
-  "judge_overturned_by_expert": 2212,
+  "pairs_judged": 17666,
+  "pairs_judged_same": 12772,
+  "judge_checked_by_expert": 5273,
+  "judge_overturned_by_expert": 2237,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 271,
-  "placed_neighbourhood": 374,
+  "placed_neighbourhood": 375,
   "placed_area_only": 1373,
-  "named_place_not_spotted": 1172,
-  "unverified": 2,
+  "named_place_not_spotted": 1174,
+  "unverified": 3,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5670,
+  "reports": 5674,
   "cases": 2129
  },
  "examples": {
@@ -491,10 +491,6 @@
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
-   ],
-   [
-    "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर तालुक्यातील राजुरी परिसरात खळबळ",
-    "Nandur Shriram Temple Vandalism: नांदूरच्या प्राचीन श्रीराम मंदिरात मूर्तींची तोडफोड; चांदीच्या दोन मूर्तींची चोरी, परिसरात संताप!"
    ]
   ],
   "date_spread": [
@@ -618,14 +614,9 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pkn",
-    "days": 8,
+    "source": "xpkn",
+    "days": 1,
     "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
      "2026-11-29"
     ]
    },
@@ -635,6 +626,18 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
     ]
    },
    {
@@ -678,13 +681,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -713,6 +709,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Shivai Park, Babulsar Road, Karegaon",
+    "area": "Shirur",
+    "t": "Karegaon Crime : कारेगावातील खून प्रकरणाचा लागला छडा! शिवीगाळीच्या रागातून डोक्यात दगड घाल",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "LDC Multistate Co-operative Credit Society, Narayangaon",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Narayangaon News : कर्जदाराची एक कोटी रुपयांची फसवणूक; नारायणगाव येथील एलडीसी मल्टिस्टेट क",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Rajuri",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर ताल",
+    "d": "2026-12-04"
+   },
    {
     "place": "Vishrambag police station",
     "area": "Old city peths",
@@ -768,12 +782,6 @@
     "d": "2026-12-04"
    },
    {
-    "place": "Shivai Park parisar, Babhulsar road, Karegaon",
-    "area": "Shirur",
-    "t": "Shirur Crime : कारेगाव येथे शेतात आढळलेल्या अनोळखी मृतदेहाचे गुढ उलगडले; बेदम मारहाण करून ",
-    "d": "2026-12-03"
-   },
-   {
     "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Bus Accident : मोठा अपघात टळला, विद्यार्थी बचावले! निरगुडसर येथे अपूर्ण असलेल्या रस्त्याच्",
@@ -789,18 +797,6 @@
     "place": "Shriram Temple, Nandur",
     "area": "Junnar / Ambegaon taluka",
     "t": "Nandur Shriram Temple Vandalism: नांदूरच्या प्राचीन श्रीराम मंदिरात मूर्तींची तोडफोड; चांद",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Chandgudewadi",
-    "area": "Baramati",
-    "t": "Baramati Crime: सुपेतील खुनाचा तपास वेगात; मृत तरुणाची ओळख पटली, आरोपींच्या शोधासाठी पथके ",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "Burunjwadi",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Burunjwadi Land Dispute: जमिनीच्या वादातून सासू-सुनेला मारहाण; सावत्र सासू, दोन नणंदांसह प",
     "d": "2026-12-03"
    }
   ],
