@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:27:51.043Z",
+ "updated": "2026-12-04T16:29:34.670Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,24 +436,24 @@
   "split_cases": 6,
   "judged_same_kept_apart": 3,
   "date_spread": 41,
-  "waiting_for_judge": 21,
-  "pairs_judged": 17622,
-  "pairs_judged_same": 12737,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17656,
+  "pairs_judged_same": 12765,
   "judge_checked_by_expert": 5238,
   "judge_overturned_by_expert": 2212,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 60,
-  "placed_spot": 270,
+  "placed_spot": 271,
   "placed_neighbourhood": 374,
-  "placed_area_only": 1372,
+  "placed_area_only": 1373,
   "named_place_not_spotted": 1172,
   "unverified": 2,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5668,
-  "cases": 2127
+  "reports": 5670,
+  "cases": 2129
  },
  "examples": {
   "split_cases": [
@@ -575,6 +575,26 @@
   ],
   "area_disagreement": [
    {
+    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
+   },
+   {
+    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
+   },
+   {
+    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
+    "case_area": "Lonavala / Maval",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
+   },
+   {
     "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
     "case_area": "Bhor",
     "reading": "Pimple Saudagar / Sangvi"
@@ -593,37 +613,20 @@
     "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
     "case_area": "Shivajinagar",
     "reading": "Nigdi / Akurdi"
-   },
-   {
-    "t": "70-year-old driver, expired licence, unfit truck: RTO report reveals deadly negligence",
-    "case_area": "Shivajinagar",
-    "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Jejuri Accident Video : जेजुरीतील वारी अपघाताचा थरारक व्हिडिओ समोर; पुण्याच्या जिल्हाधिकाऱ्यांनी चालकाबाबत दिली महत्त्वाची माहिती",
-    "case_area": "Shivajinagar",
-    "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Jejuri Wari Accident: 'पंढरीच्या वाटेवर होतो, अन् मागून ट्रक आला अन्..' जखमी वारकरी महिलेने सांगितला थरारक अनुभव",
-    "case_area": "Shivajinagar",
-    "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Wari Accident: जेजुरी अपघातानंतर आरोग्य विभागाची युद्धपातळीवर धाव; मृत वारकऱ्यांचे पार्थिव मूळ गावी पोहोचवण्याची शासनाची व्यवस्था",
-    "case_area": "Shivajinagar",
-    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 3,
+    "source": "pkn",
+    "days": 8,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21"
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
     ]
    },
    {
@@ -632,6 +635,15 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 3,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21"
     ]
    },
    {
@@ -673,18 +685,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -714,21 +714,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Vishrambaug Police Station",
+    "place": "Vishrambag police station",
     "area": "Old city peths",
-    "t": "Pune Bribery Case: Vishrambaug PSI Arrested By ACB For Allegedly Accepting ₹4 Lakh, Seekin",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Adarsh Nagar",
-    "area": "Sinhgad Road",
-    "t": "UPDATE | Pune’s Police Commissioner said police have yet to confirm whether shots were fir",
+    "t": "Cop arrested for demanding Rs 10 L bribe for helping trainee facing sexual harassment case",
     "d": "2026-12-04"
    },
    {
     "place": "Hotel Kandil area, Khedshivapur",
     "area": "Bhor",
     "t": "Bhor News : गावठी कट्टा आणि जिवंत काडतूस बाळगणारा तरुण ताब्यात; राजगड पोलिसांची धडक कारवाई",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "Parandwadi, Maval",
+    "area": "Lonavala / Maval",
+    "t": "He met her on an app and married her days later. Then came the police complaint",
     "d": "2026-12-04"
    },
    {
