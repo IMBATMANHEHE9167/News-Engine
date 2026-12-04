@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:25:58.850Z",
+ "updated": "2026-12-04T09:26:02.459Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,37 +433,33 @@
   }
  ],
  "detectors": {
-  "split_cases": 7,
+  "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17464,
-  "pairs_judged_same": 12646,
-  "judge_checked_by_expert": 4911,
-  "judge_overturned_by_expert": 1990,
+  "pairs_judged": 17487,
+  "pairs_judged_same": 12652,
+  "judge_checked_by_expert": 4931,
+  "judge_overturned_by_expert": 1992,
   "non_incident_wording": 9,
-  "area_disagreement": 118,
+  "area_disagreement": 122,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 269,
-  "placed_neighbourhood": 373,
+  "placed_neighbourhood": 372,
   "placed_area_only": 1367,
-  "named_place_not_spotted": 1168,
-  "unverified": 12,
-  "ruled_out_by_ai": 1159,
+  "named_place_not_spotted": 1166,
+  "unverified": 2,
+  "ruled_out_by_ai": 1165,
   "future_times": 0,
-  "reports": 5619,
-  "cases": 2122
+  "reports": 5626,
+  "cases": 2121
  },
  "examples": {
   "split_cases": [
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण"
    ],
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
@@ -618,6 +614,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -640,26 +663,6 @@
     "source": "pud",
     "days": 1,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -693,13 +696,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
