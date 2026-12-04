@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:27:26.495Z",
+ "updated": "2026-12-04T23:27:21.534Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 18,
+  "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17686,
-  "pairs_judged_same": 12773,
-  "judge_checked_by_expert": 5475,
-  "judge_overturned_by_expert": 2377,
+  "pairs_judged": 17687,
+  "pairs_judged_same": 12775,
+  "judge_checked_by_expert": 5501,
+  "judge_overturned_by_expert": 2386,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 376,
-  "placed_area_only": 1374,
-  "named_place_not_spotted": 1176,
+  "placed_neighbourhood": 377,
+  "placed_area_only": 1371,
+  "named_place_not_spotted": 1175,
   "unverified": 2,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
   "reports": 5677,
-  "cases": 2131
+  "cases": 2129
  },
  "examples": {
   "split_cases": [
@@ -489,32 +489,8 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Pune Man Dies After Being Hit by Truck While Returning Home Post Raksha Bandhan Celebration",
-    "अपघातातील जखमी तरुणाचा मृत्यू"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
-   ],
-   [
-    "Pune: Chargesheet Filed Within 15 Days in Pimpalwandi Minor Girl’s Rape-Murder Case",
-    "Pimpalvandi Protest: पिंपळवंडीतील चिमुकलीवरील अत्याचार व हत्येच्या निषेधार्थ जनसागर उसळला; नराधमाला २० दिवसांत फाशीची जोरदार मागणी"
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ]
   ],
   "date_spread": [
