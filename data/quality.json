@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T03:23:48.375Z",
+ "updated": "2026-12-04T04:21:37.580Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,7 +437,7 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17396,
+  "pairs_judged": 17399,
   "pairs_judged_same": 12594,
   "judge_checked_by_expert": 4913,
   "judge_overturned_by_expert": 1990,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 269,
-  "placed_neighbourhood": 373,
+  "placed_neighbourhood": 374,
   "placed_area_only": 1363,
   "named_place_not_spotted": 1165,
-  "unverified": 24,
+  "unverified": 23,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
   "reports": 5605,
-  "cases": 2118
+  "cases": 2119
  },
  "examples": {
   "split_cases": [
@@ -715,7 +715,7 @@
   "named_place_not_spotted": [
    {
     "place": "isolated spot",
-    "area": "Pune Station / Bund Garden",
+    "area": "Kharadi",
     "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
     "d": "2026-12-04"
    },
