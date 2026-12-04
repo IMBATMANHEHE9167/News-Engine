@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:21:37.580Z",
+ "updated": "2026-12-04T05:22:38.256Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -250,7 +250,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: revenge murder of a young man a year earlier; revenge murder of a young man in Katraj over land and financial dispute; revenge murder of an eatery owner over a ",
+   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; revenge murder of an eatery owner over a land dispute",
    "bad": []
   },
   {
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 2,
   "date_spread": 42,
   "waiting_for_judge": 0,
-  "pairs_judged": 17399,
-  "pairs_judged_same": 12594,
+  "pairs_judged": 17461,
+  "pairs_judged_same": 12653,
   "judge_checked_by_expert": 4913,
   "judge_overturned_by_expert": 1990,
   "non_incident_wording": 9,
@@ -446,13 +446,13 @@
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 269,
-  "placed_neighbourhood": 374,
-  "placed_area_only": 1363,
-  "named_place_not_spotted": 1165,
-  "unverified": 23,
-  "ruled_out_by_ai": 1150,
+  "placed_neighbourhood": 373,
+  "placed_area_only": 1364,
+  "named_place_not_spotted": 1166,
+  "unverified": 24,
+  "ruled_out_by_ai": 1151,
   "future_times": 0,
-  "reports": 5605,
+  "reports": 5609,
   "cases": 2119
  },
  "examples": {
@@ -618,6 +618,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -650,29 +670,9 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 1,
     "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
      "2026-11-29"
     ]
    },
@@ -713,6 +713,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Police Control Room",
+    "area": "Dhanori",
+    "t": "Pune: Dhanori Teen Makes Hoax Bomb Threat Call Over Aircraft Noise During Phone Conversati",
+    "d": "2026-12-04"
+   },
    {
     "place": "isolated spot",
     "area": "Kharadi",
@@ -795,12 +801,6 @@
     "place": "near Gitai Vishnu Mangal Karyalaya, Talegaon Dhamdhere",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shikrapur Police : शिक्रापूर पोलिस ठाण्यात अज्ञात चोरट्याविरुद्ध गुन्हा दाखल; पोलीस असल्या",
-    "d": "2026-12-02"
-   },
-   {
-    "place": "Kondgaon–Sangvi village road, Velvand valley",
-    "area": "Bhor",
-    "t": "Bhor Murder Case: Two Maternal Uncles Arrested for Allegedly Killing Nephew",
     "d": "2026-12-02"
    }
   ],
