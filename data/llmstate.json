@@ -1,14 +1,19 @@
 {
  "day": "2026-12-04",
  "used": {
-  "gemini-3.5-flash-lite": 20,
-  "gemini-3.1-flash-lite": 13,
-  "gemini-3.6-flash": 19,
+  "gemini-3.5-flash-lite": 26,
+  "gemini-3.1-flash-lite": 14,
+  "gemini-3.6-flash": 20,
   "gemini-3.1-flash-lite-preview": 1,
-  "gemini-flash-lite-latest": 1
+  "gemini-flash-lite-latest": 1,
+  "gemini-flash-latest": 1,
+  "gemini-3-flash-preview": 1
  },
  "rested": {},
- "errors": [],
+ "errors": [
+  "gemini-flash-latest: The read operation timed out",
+  "gemini-3-flash-preview: The read operation timed out"
+ ],
  "models": {
   "readers": [
    "gemini-3.5-flash-lite",
@@ -39,24 +44,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 14700,
+ "triaged": 14724,
  "lx_reset": 1,
  "xx_day": "2026-12-04",
  "last_run": {
   "busy": 0,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 5647,
+ "read": 5657,
  "older": 0,
  "unread": 0,
  "second": 1,
  "expert": 0,
- "not_incident": 1169,
- "updated": "2026-12-04T12:20:13.303Z",
- "judged": 316,
+ "not_incident": 1174,
+ "updated": "2026-12-04T13:20:18.763Z",
+ "judged": 318,
  "waiting": 0,
- "audited": 5213,
- "overturned": 2197,
+ "audited": 5238,
+ "overturned": 2212,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",

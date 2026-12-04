@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T12:24:22.270Z",
+ "updated": "2026-12-04T13:28:38.881Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,22 +437,22 @@
   "judged_same_kept_apart": 2,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 17569,
-  "pairs_judged_same": 12704,
-  "judge_checked_by_expert": 5213,
-  "judge_overturned_by_expert": 2197,
+  "pairs_judged": 17602,
+  "pairs_judged_same": 12725,
+  "judge_checked_by_expert": 5238,
+  "judge_overturned_by_expert": 2212,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 60,
   "placed_spot": 271,
-  "placed_neighbourhood": 375,
-  "placed_area_only": 1370,
+  "placed_neighbourhood": 374,
+  "placed_area_only": 1371,
   "named_place_not_spotted": 1171,
   "unverified": 1,
-  "ruled_out_by_ai": 1169,
+  "ruled_out_by_ai": 1174,
   "future_times": 0,
-  "reports": 5647,
+  "reports": 5657,
   "cases": 2127
  },
  "examples": {
@@ -614,6 +614,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "prb",
     "days": 3,
     "examples": [
@@ -677,18 +689,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -710,15 +710,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Hotel Kandil area, Khedshivapur",
-    "area": "Bhor",
-    "t": "Bhor News : गावठी कट्टा आणि जिवंत काडतूस बाळगणारा तरुण ताब्यात; राजगड पोलिसांची धडक कारवाई",
+    "place": "Adarsh Nagar",
+    "area": "Sinhgad Road",
+    "t": "UPDATE | Pune’s Police Commissioner said police have yet to confirm whether shots were fir",
     "d": "2026-12-04"
    },
    {
-    "place": "Adarsh Nagar, Sinhagad Road",
-    "area": "Sinhgad Road",
-    "t": "Reacting to questions over recent firing incidents in Pune—including three rounds allegedl",
+    "place": "Hotel Kandil area, Khedshivapur",
+    "area": "Bhor",
+    "t": "Bhor News : गावठी कट्टा आणि जिवंत काडतूस बाळगणारा तरुण ताब्यात; राजगड पोलिसांची धडक कारवाई",
     "d": "2026-12-04"
    },
    {
