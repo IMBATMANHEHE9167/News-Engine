@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T07:23:22.560Z",
+ "updated": "2026-12-05T08:26:50.817Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,24 +436,24 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17890,
-  "pairs_judged_same": 12937,
-  "judge_checked_by_expert": 5526,
-  "judge_overturned_by_expert": 2405,
+  "waiting_for_judge": 2,
+  "pairs_judged": 17920,
+  "pairs_judged_same": 12965,
+  "judge_checked_by_expert": 5576,
+  "judge_overturned_by_expert": 2433,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
   "placed_neighbourhood": 379,
-  "placed_area_only": 1376,
-  "named_place_not_spotted": 1181,
-  "unverified": 3,
-  "ruled_out_by_ai": 1179,
+  "placed_area_only": 1377,
+  "named_place_not_spotted": 1182,
+  "unverified": 2,
+  "ruled_out_by_ai": 1180,
   "future_times": 0,
-  "reports": 5711,
-  "cases": 2136
+  "reports": 5721,
+  "cases": 2137
  },
  "examples": {
   "split_cases": [
@@ -494,6 +494,16 @@
    ]
   ],
   "date_spread": [
+   {
+    "t": "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
+    "days": [
+     "2026-10-20",
+     "2026-10-31",
+     "2026-11-01",
+     "2026-11-09",
+     "2026-12-04"
+    ]
+   },
    {
     "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees",
     "days": [
@@ -547,15 +557,6 @@
      "2026-10-11",
      "2026-11-23"
     ]
-   },
-   {
-    "t": "Man killed over alleged molestation dispute; two held",
-    "days": [
-     "2026-07-02",
-     "2026-11-15",
-     "2026-11-16",
-     "2026-11-17"
-    ]
    }
   ],
   "non_incident_wording": [
@@ -591,6 +592,11 @@
     "reading": "Wanowrie"
    },
    {
+    "t": "Two daily wage workers killed as bike hits parked container truck near Chandni Chowk in Pune",
+    "case_area": "Junnar / Ambegaon taluka",
+    "reading": "Bavdhan"
+   },
+   {
     "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
     "case_area": "Bhor",
     "reading": "Pimple Saudagar / Sangvi"
@@ -604,11 +610,6 @@
     "t": "26-Year-Old Research Professional Killed in Tempo Collision in Nigdi",
     "case_area": "Shivajinagar",
     "reading": "Nigdi / Akurdi"
-   },
-   {
-    "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
    }
   ],
   "silent_days": [],
@@ -618,23 +619,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -650,6 +634,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -662,19 +654,28 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -711,6 +712,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "isolated spot",
+    "area": "Kharadi",
+    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "between Hagwane Ali and Shivaji Chowk, Dehugaon",
+    "area": "Ravet / Dehu Road",
+    "t": "Pune : Six Youths Held After Video of Dangerous Scooter Stunt Goes Viral, Case Registered",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Nandi Chowk, Tambade Mala area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
+    "d": "2026-12-05"
+   },
+   {
     "place": "North Main Road, near Lane Number 3, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Koregaon Park: भरधाव कारची रस्ता ओलांडणाऱ्या पादचाऱ्याला धडक; चालक पसार",
@@ -726,12 +745,6 @@
     "place": "Vishrambaug Police Station",
     "area": "Old city peths",
     "t": "Pune PSI Adarsh Bhandare Arrested in Bribery Case; Key Details Emerge",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Nandi Chowk, Manchar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "पुणे-नाशिक महामार्गावर आंबेगाव तालुक्यातील मंचरजवळच्या नंदी चौकात भरधाव कंटेनरने बोलेरोला ",
     "d": "2026-12-05"
    },
    {
@@ -786,18 +799,6 @@
     "place": "Parandwadi, Maval",
     "area": "Lonavala / Maval",
     "t": "He met her on an app and married her days later. Then came the police complaint",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "near an under-construction bridge on the Ring Road, behind Wadebolhai Hill",
-    "area": "Wagholi",
-    "t": "3 Held While Planning Petrol Pump Robbery In Pune's Wagholi-Wadebolhai Area",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Swapnapurti building, Market Yard",
-    "area": "Market Yard",
-    "t": "Pune: Borrowers Sell Mortgaged Properties Without Clearing Rs1.5 Crore Loans, Five Booked",
     "d": "2026-12-04"
    }
   ],
