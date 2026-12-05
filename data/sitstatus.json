@@ -1,12 +1,16 @@
 {
- "scanned": "2026-12-05T06:45:36.202Z",
+ "scanned": "2026-12-05T07:00:29.078Z",
  "every": 15,
- "sources_ok": 34,
+ "sources_ok": 30,
  "sources_failed": [
+  "ppl",
+  "ptm",
+  "xcp",
+  "xmet",
   "xppl",
-  "xvb"
+  "xprp"
  ],
- "reports": 578,
+ "reports": 580,
  "situations": 262,
- "new": 2
+ "new": 3
 }
