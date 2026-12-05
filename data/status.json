@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:21:10.927Z",
+ "updated": "2026-12-05T02:19:35.610Z",
  "total": 5677,
  "added": 0,
  "removed": 0,
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 6,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -224,7 +224,7 @@
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 2,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -232,7 +232,7 @@
    "id": "xprp",
    "name": "Pune Rural Police on X",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -279,10 +279,10 @@
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xskl",
@@ -303,16 +303,16 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   }
