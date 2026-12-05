@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:23:58.081Z",
+ "updated": "2026-12-05T11:25:31.886Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,24 +436,24 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 40,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17944,
-  "pairs_judged_same": 12972,
-  "judge_checked_by_expert": 5727,
-  "judge_overturned_by_expert": 2553,
+  "waiting_for_judge": 1,
+  "pairs_judged": 17960,
+  "pairs_judged_same": 12993,
+  "judge_checked_by_expert": 5802,
+  "judge_overturned_by_expert": 2599,
   "non_incident_wording": 9,
-  "area_disagreement": 120,
+  "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 272,
-  "placed_neighbourhood": 380,
+  "placed_neighbourhood": 381,
   "placed_area_only": 1378,
-  "named_place_not_spotted": 1184,
+  "named_place_not_spotted": 1185,
   "unverified": 1,
-  "ruled_out_by_ai": 1181,
+  "ruled_out_by_ai": 1183,
   "future_times": 0,
-  "reports": 5724,
-  "cases": 2140
+  "reports": 5734,
+  "cases": 2141
  },
  "examples": {
   "split_cases": [
@@ -506,7 +506,6 @@
     "t": "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…",
     "days": [
      "2026-07-10",
-     "2026-07-13",
      "2026-08-04",
      "2026-11-30"
     ]
@@ -614,6 +613,31 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -660,24 +684,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -700,16 +706,27 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Dehu Gaon",
+    "area": "Ravet / Dehu Road",
+    "t": "Pune Crime News: व्हायरल होण्यासाठी जीवघेणा स्टंट; देहूत एक्टिवावर बेंच बांधून सहा तरुणांच",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Bund Garden Police Station",
+    "area": "Pune Station / Bund Garden",
+    "t": "Pune News : मेफेड्रॉन जप्ती प्रकरणात दोघांना जामीन",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Pune International Airport",
+    "area": "Dhanori",
+    "t": "Class 11 Student Makes Bomb Threat To Pune International Airport Over Aircraft Noise",
+    "d": "2026-12-05"
+   },
    {
     "place": "near an autorickshaw stand, Lohia Nagar",
     "area": "Old city peths",
@@ -726,12 +743,6 @@
     "place": "isolated spot",
     "area": "Kharadi",
     "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "between Hagwane Ali and Shivaji Chowk, Dehugaon",
-    "area": "Ravet / Dehu Road",
-    "t": "Pune : Six Youths Held After Video of Dangerous Scooter Stunt Goes Viral, Case Registered",
     "d": "2026-12-05"
    },
    {
@@ -786,18 +797,6 @@
     "place": "Rajuri",
     "area": "Junnar / Ambegaon taluka",
     "t": "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर ताल",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Hotel Kandil area, Khedshivapur",
-    "area": "Bhor",
-    "t": "Bhor News : गावठी कट्टा आणि जिवंत काडतूस बाळगणारा तरुण ताब्यात; राजगड पोलिसांची धडक कारवाई",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Parandwadi, Maval",
-    "area": "Lonavala / Maval",
-    "t": "He met her on an app and married her days later. Then came the police complaint",
     "d": "2026-12-04"
    }
   ],
