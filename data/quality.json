@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:20:52.487Z",
+ "updated": "2026-12-05T03:22:05.651Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,9 +436,9 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17687,
-  "pairs_judged_same": 12775,
+  "waiting_for_judge": 1,
+  "pairs_judged": 17736,
+  "pairs_judged_same": 12811,
   "judge_checked_by_expert": 5526,
   "judge_overturned_by_expert": 2405,
   "non_incident_wording": 9,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 376,
+  "placed_neighbourhood": 377,
   "placed_area_only": 1372,
   "named_place_not_spotted": 1175,
   "unverified": 2,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5677,
-  "cases": 2129
+  "reports": 5683,
+  "cases": 2130
  },
  "examples": {
   "split_cases": [
@@ -614,6 +614,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -651,18 +675,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -695,21 +707,15 @@
     "examples": [
      "2026-11-22"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "ACB arrests sub-inspector in ₹10 lakh bribery case",
+    "d": "2026-12-05"
+   },
    {
     "place": "Nandi Chowk, Tambade Mala, Manchar-Nashik Highway",
     "area": "Junnar / Ambegaon taluka",
@@ -732,12 +738,6 @@
     "place": "Rajuri",
     "area": "Junnar / Ambegaon taluka",
     "t": "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर ताल",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Vishrambag police station",
-    "area": "Old city peths",
-    "t": "Cop arrested for demanding Rs 10 L bribe for helping trainee facing sexual harassment case",
     "d": "2026-12-04"
    },
    {
