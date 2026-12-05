@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T17:28:53.651Z",
+ "updated": "2026-12-05T18:24:36.910Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 6,
+  "judged_same_kept_apart": 9,
   "date_spread": 41,
   "waiting_for_judge": 1,
-  "pairs_judged": 18052,
-  "pairs_judged_same": 13083,
-  "judge_checked_by_expert": 6152,
-  "judge_overturned_by_expert": 2784,
+  "pairs_judged": 18061,
+  "pairs_judged_same": 13085,
+  "judge_checked_by_expert": 6185,
+  "judge_overturned_by_expert": 2798,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 273,
-  "placed_neighbourhood": 382,
-  "placed_area_only": 1381,
-  "named_place_not_spotted": 1190,
+  "placed_neighbourhood": 381,
+  "placed_area_only": 1384,
+  "named_place_not_spotted": 1193,
   "unverified": 1,
-  "ruled_out_by_ai": 1184,
+  "ruled_out_by_ai": 1185,
   "future_times": 0,
-  "reports": 5758,
-  "cases": 2147
+  "reports": 5761,
+  "cases": 2148
  },
  "examples": {
   "split_cases": [
@@ -485,28 +485,36 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Medical practitioner held for abortions in illegal sex determination racket",
-    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital"
-   ],
-   [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
+   ],
+   [
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
    ],
    [
-    "Medical practitioner held for abortions in illegal sex determination racket",
-    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital"
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
-    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital",
-    "Medical practitioner held for abortions in illegal sex determination racket"
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ],
    [
-    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital",
-    "Medical practitioner held for abortions in illegal sex determination racket"
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed"
    ]
   ],
   "date_spread": [
@@ -629,6 +637,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -655,14 +671,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -725,6 +733,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Ramling Road, Jadhav Mala, Shirur",
+    "area": "Shirur",
+    "t": "Shirur Fraud News : मंत्रालयात शासकीय नोकरीचे आमिष; एका कुटुंबाची तब्बल नऊ लाख रुपयांची फस",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "near ashram school, Motinala area, Shirur",
+    "area": "Shirur",
+    "t": "Shirur News : पिस्तूलाशी छेडछाड करताना गोळी उडून थेट डोळ्याखाली घुसल्याने एक तरूण गंभीर जख",
+    "d": "2026-12-05"
+   },
    {
     "place": "opposite Mercedes Benz showroom, Pune-Ahilyanagar Road and Amruttulya Gotha area, Lohegaon",
     "area": "Wagholi",
@@ -801,18 +821,6 @@
     "place": "North Main Road, near Lane Number 3, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Koregaon Park: भरधाव कारची रस्ता ओलांडणाऱ्या पादचाऱ्याला धडक; चालक पसार",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "Pune PSI Adarsh Bhandare Arrested in Bribery Case; Key Details Emerge",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Manik Chowk, Chakan",
-    "area": "Chakan",
-    "t": "Truck and car collide at Chakan’s Manik Chowk, raising concern among motorists . . A truck",
     "d": "2026-12-05"
    }
   ],
