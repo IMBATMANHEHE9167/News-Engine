@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:19:29.799Z",
+ "updated": "2026-12-05T00:20:03.654Z",
  "total": 5677,
  "added": 0,
  "removed": 0,
@@ -64,7 +64,7 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 2,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 8,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -184,7 +184,7 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 3,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -192,7 +192,7 @@
    "id": "xie",
    "name": "Express Pune on X",
    "ok": true,
-   "found": 12,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 8,
+   "found": 6,
    "added": 0,
    "note": ""
   },
@@ -224,7 +224,7 @@
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 5,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -232,7 +232,7 @@
    "id": "xprp",
    "name": "Pune Rural Police on X",
    "ok": true,
-   "found": 4,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -312,7 +312,7 @@
    "id": "xtv9",
    "name": "TV9 Marathi on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   }
