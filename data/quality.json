@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:27:00.643Z",
+ "updated": "2026-12-05T14:24:29.184Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 3,
   "date_spread": 40,
-  "waiting_for_judge": 1,
-  "pairs_judged": 18012,
-  "pairs_judged_same": 13047,
-  "judge_checked_by_expert": 5952,
-  "judge_overturned_by_expert": 2667,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18036,
+  "pairs_judged_same": 13066,
+  "judge_checked_by_expert": 6027,
+  "judge_overturned_by_expert": 2697,
   "non_incident_wording": 9,
-  "area_disagreement": 111,
+  "area_disagreement": 112,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 272,
-  "placed_neighbourhood": 381,
+  "placed_neighbourhood": 382,
   "placed_area_only": 1383,
-  "named_place_not_spotted": 1189,
+  "named_place_not_spotted": 1191,
   "unverified": 1,
   "ruled_out_by_ai": 1184,
   "future_times": 0,
-  "reports": 5749,
-  "cases": 2147
+  "reports": 5753,
+  "cases": 2148
  },
  "examples": {
   "split_cases": [
@@ -487,6 +487,10 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "State Govt Mulls Invoking MCOCA Against All Accused in Pune Hooch Tragedy, says Minister Yogesh Kadam",
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -613,6 +617,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -650,24 +669,9 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -710,6 +714,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Janata Vasahat",
+    "area": "Parvati / Sahakarnagar",
+    "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
+    "d": "2026-12-05"
+   },
+   {
     "place": "near Suvarna Samrat Hotel, Kadde village",
     "area": "Lonavala / Maval",
     "t": "Ranjangaon Ganpati News : कामशेत व रांजणगाव परिसरात पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह त",
@@ -743,12 +759,6 @@
     "place": "Pune Airport",
     "area": "Dhanori",
     "t": "16-Year-Old Student Makes False Bomb Threat to Pune Airport . . A 16-year-old Class XI stu",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Janata Vasahat",
-    "area": "Parvati / Sahakarnagar",
-    "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
     "d": "2026-12-05"
    },
    {
@@ -791,12 +801,6 @@
     "place": "Manik Chowk, Chakan",
     "area": "Chakan",
     "t": "Truck and car collide at Chakan’s Manik Chowk, raising concern among motorists . . A truck",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Pune-Solapur National Highway service road, SBI Chowk",
-    "area": "Daund",
-    "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
     "d": "2026-12-05"
    }
   ],
