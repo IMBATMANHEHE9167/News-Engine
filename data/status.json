@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-05T11:22:07.540Z",
- "total": 5734,
- "added": 10,
- "removed": 0,
+ "updated": "2026-12-05T12:23:37.579Z",
+ "total": 5744,
+ "added": 11,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -72,8 +72,8 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
@@ -104,7 +104,7 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 1,
    "note": ""
   },
@@ -128,8 +128,8 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 2,
    "note": ""
   },
   {
@@ -160,15 +160,15 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 21,
-   "added": 1,
+   "found": 23,
+   "added": 2,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 5,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -192,23 +192,23 @@
    "id": "xie",
    "name": "Express Pune on X",
    "ok": true,
-   "found": 2,
+   "found": 7,
    "added": 0,
    "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 5,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 20,
+   "found": 34,
    "added": 0,
    "note": ""
   },
@@ -223,10 +223,10 @@
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xprp",
@@ -240,41 +240,41 @@
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
+  },
+  {
+   "id": "xpmp",
+   "name": "PMPML on X",
    "ok": true,
    "found": 0,
    "added": 0,
    "note": ""
   },
   {
-   "id": "xpmp",
-   "name": "PMPML on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
-  },
-  {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -296,7 +296,7 @@
    "id": "xlks",
    "name": "Loksatta on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -304,17 +304,17 @@
    "id": "xabp",
    "name": "ABP Majha on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
-   "found": 1,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   }
  ]
 }

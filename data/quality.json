@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:25:31.886Z",
+ "updated": "2026-12-05T12:26:36.546Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,24 +436,24 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 40,
-  "waiting_for_judge": 1,
-  "pairs_judged": 17960,
-  "pairs_judged_same": 12993,
-  "judge_checked_by_expert": 5802,
-  "judge_overturned_by_expert": 2599,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18000,
+  "pairs_judged_same": 13023,
+  "judge_checked_by_expert": 5877,
+  "judge_overturned_by_expert": 2651,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 272,
   "placed_neighbourhood": 381,
-  "placed_area_only": 1378,
-  "named_place_not_spotted": 1185,
+  "placed_area_only": 1383,
+  "named_place_not_spotted": 1189,
   "unverified": 1,
   "ruled_out_by_ai": 1183,
   "future_times": 0,
-  "reports": 5734,
-  "cases": 2141
+  "reports": 5744,
+  "cases": 2146
  },
  "examples": {
   "split_cases": [
@@ -621,9 +621,14 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
+    "source": "ptm",
+    "days": 13,
     "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
      "2026-11-29"
     ]
    },
@@ -638,6 +643,13 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -649,18 +661,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
     ]
    },
    {
@@ -710,6 +710,42 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Mauli Complex near Daund Court, Daund",
+    "area": "Daund",
+    "t": "Daund News : दौंडमध्ये वकिलाला दार बंद करून मारहाण; या घटनेच्या निषेधार्थ वकील कामकाजापासू",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Nandi Chowk, Tambade Mala near Manchar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Bolero Accident : रुग्णाला भेटून परतताना काळाचा घाला; मंचर जवळ अपघातात तिघांचा दुर्दैवी मृ",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Suvarna Samrat Hotel near Pawan Road in Kadde village and Ranjangaon",
+    "area": "Lonavala / Maval",
+    "t": "Pune Rural Drug Crackdown: Three Held, 21.7 gm Mephedrone and Two Bikes Seized",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Waghalwadi",
+    "area": "Baramati",
+    "t": "Vadgaon Nimbalkar Crime : डान्स शिक्षकाकडून अल्पवयीन विद्यार्थिनीचा विनयभंग; पालकांमध्ये च",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Pune Airport",
+    "area": "Dhanori",
+    "t": "16-Year-Old Student Makes False Bomb Threat to Pune Airport . . A 16-year-old Class XI stu",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Janata Vasahat",
+    "area": "Parvati / Sahakarnagar",
+    "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
+    "d": "2026-12-05"
+   },
+   {
     "place": "Dehu Gaon",
     "area": "Ravet / Dehu Road",
     "t": "Pune Crime News: व्हायरल होण्यासाठी जीवघेणा स्टंट; देहूत एक्टिवावर बेंच बांधून सहा तरुणांच",
@@ -722,21 +758,9 @@
     "d": "2026-12-05"
    },
    {
-    "place": "Pune International Airport",
-    "area": "Dhanori",
-    "t": "Class 11 Student Makes Bomb Threat To Pune International Airport Over Aircraft Noise",
-    "d": "2026-12-05"
-   },
-   {
     "place": "near an autorickshaw stand, Lohia Nagar",
     "area": "Old city peths",
     "t": "Residents alerted police on the morning of Thursday, December 3, after a newborn was found",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Nandi Chowk, Tambade Mala area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
     "d": "2026-12-05"
    },
    {
@@ -774,30 +798,6 @@
     "area": "Market Yard",
     "t": "Cops arrest 1, search for six others over ₹1 crore fraud",
     "d": "2026-12-05"
-   },
-   {
-    "place": "Bhosari flyover, Pune-Nashik Highway",
-    "area": "Bhosari",
-    "t": "Bhosari Flyover Accident: पुणे-नाशिक महामार्गावर दुर्दैवी अपघात; बंद ट्रॅव्हल्स बसला दुचाक",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "near Shivai Park, Babulsar Road, Karegaon",
-    "area": "Shirur",
-    "t": "Karegaon Crime : कारेगावातील खून प्रकरणाचा लागला छडा! शिवीगाळीच्या रागातून डोक्यात दगड घाल",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "LDC Multistate Co-operative Credit Society, Narayangaon",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Narayangaon News : कर्जदाराची एक कोटी रुपयांची फसवणूक; नारायणगाव येथील एलडीसी मल्टिस्टेट क",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Rajuri",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Junnar News : पत्ता विचारण्याच्या बहाण्याने ७० वर्षीय महिलेचे मंगळसूत्र चोरीला, जुन्नर ताल",
-    "d": "2026-12-04"
    }
   ],
   "future_times": []
