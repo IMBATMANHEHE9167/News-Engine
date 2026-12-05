@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:24:18.225Z",
+ "updated": "2026-12-05T05:22:38.984Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -435,25 +435,25 @@
  "detectors": {
   "split_cases": 6,
   "judged_same_kept_apart": 2,
-  "date_spread": 41,
+  "date_spread": 40,
   "waiting_for_judge": 0,
-  "pairs_judged": 17758,
-  "pairs_judged_same": 12830,
+  "pairs_judged": 17798,
+  "pairs_judged_same": 12857,
   "judge_checked_by_expert": 5526,
   "judge_overturned_by_expert": 2405,
   "non_incident_wording": 9,
-  "area_disagreement": 121,
+  "area_disagreement": 115,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 376,
-  "placed_area_only": 1374,
-  "named_place_not_spotted": 1176,
+  "placed_neighbourhood": 379,
+  "placed_area_only": 1377,
+  "named_place_not_spotted": 1182,
   "unverified": 3,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5686,
-  "cases": 2131
+  "reports": 5694,
+  "cases": 2137
  },
  "examples": {
   "split_cases": [
@@ -614,6 +614,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -699,17 +707,39 @@
      "2026-10-10",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Pune-Solapur National Highway service road, SBI Chowk",
+    "area": "Daund",
+    "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Carmala",
+    "area": "Lonavala / Maval",
+    "t": "13 Labourers Rescued: कामाच्या आमिषाने १३ मजुरांचे अपहरण; महिनाभर जनावरांच्या गोठ्यात डांब",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Hit And Run Pune : कोरेगाव पार्क परिसरात मध्यरात्री पुन्हा हिट अँड रन; रस्ता ओलांडणाऱ्या व",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Market Yard",
+    "area": "Market Yard",
+    "t": "Cops arrest 1, search for six others over ₹1 crore fraud",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Koregaon Park area",
+    "area": "Koregaon Park",
+    "t": "Hit And Run Pune : कोरेगाव पार्क परिसरात मध्यरात्री पुन्हा हिट अँड रन; रस्ता ओलांडणाऱ्या व",
+    "d": "2026-12-05"
+   },
    {
     "place": "Bhosari flyover, Pune-Nashik Highway",
     "area": "Bhosari",
@@ -769,36 +799,6 @@
     "area": "Market Yard",
     "t": "Pune: Borrowers Sell Mortgaged Properties Without Clearing Rs1.5 Crore Loans, Five Booked",
     "d": "2026-12-04"
-   },
-   {
-    "place": "Hotel Sawai Executive Lodge, near Okarwadi Phata, Saswad Road",
-    "area": "Kondhwa",
-    "t": "Pune Extortion Case: पुण्यात ट्रॅव्हल्स व्यावसायिकाला व्हिडीओद्वारे ब्लॅकमेल; चार लाखांच्य",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Police Control Room",
-    "area": "Dhanori",
-    "t": "Pune: Dhanori Teen Makes Hoax Bomb Threat Call Over Aircraft Noise During Phone Conversati",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "isolated spot",
-    "area": "Kharadi",
-    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "near a public toilet at Mahatma Phule Peth",
-    "area": "Old city peths",
-    "t": "Four assault cases registered in Pune; sickles, wooden sticks allegedly used in attacks",
-    "d": "2026-12-04"
-   },
-   {
-    "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Bus Accident : मोठा अपघात टळला, विद्यार्थी बचावले! निरगुडसर येथे अपूर्ण असलेल्या रस्त्याच्",
-    "d": "2026-12-03"
    }
   ],
   "future_times": []
