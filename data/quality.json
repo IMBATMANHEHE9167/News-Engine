@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T15:26:04.657Z",
+ "updated": "2026-12-05T16:26:28.821Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 3,
-  "date_spread": 40,
-  "waiting_for_judge": 0,
-  "pairs_judged": 18040,
-  "pairs_judged_same": 13070,
-  "judge_checked_by_expert": 6052,
-  "judge_overturned_by_expert": 2718,
+  "judged_same_kept_apart": 2,
+  "date_spread": 41,
+  "waiting_for_judge": 1,
+  "pairs_judged": 18049,
+  "pairs_judged_same": 13082,
+  "judge_checked_by_expert": 6127,
+  "judge_overturned_by_expert": 2770,
   "non_incident_wording": 9,
-  "area_disagreement": 112,
+  "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 272,
+  "placed_spot": 273,
   "placed_neighbourhood": 381,
-  "placed_area_only": 1384,
-  "named_place_not_spotted": 1191,
-  "unverified": 1,
+  "placed_area_only": 1381,
+  "named_place_not_spotted": 1189,
+  "unverified": 2,
   "ruled_out_by_ai": 1184,
   "future_times": 0,
-  "reports": 5754,
-  "cases": 2148
+  "reports": 5757,
+  "cases": 2146
  },
  "examples": {
   "split_cases": [
@@ -487,10 +487,6 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
-   ],
-   [
-    "State Govt Mulls Invoking MCOCA Against All Accused in Pune Hooch Tragedy, says Minister Yogesh Kadam",
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -624,6 +620,26 @@
     ]
    },
    {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -639,14 +655,6 @@
      "2026-11-17",
      "2026-11-21",
      "2026-12-03"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -673,18 +681,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -735,12 +731,6 @@
     "place": "Baba Jewellers, Talegaon Road, Shikrapur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shikrapur News : शिक्रापुरात सराफी दुकानात हातचलाखीने चोरी; कात्रजमधील जोडगोळीला अटक, 40 ह",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Mauli Complex near Daund Court, Daund",
-    "area": "Daund",
-    "t": "Daund News : दौंडमध्ये वकिलाला दार बंद करून मारहाण; या घटनेच्या निषेधार्थ वकील कामकाजापासू",
     "d": "2026-12-05"
    },
    {
@@ -801,6 +791,12 @@
     "place": "Manik Chowk, Chakan",
     "area": "Chakan",
     "t": "Truck and car collide at Chakan’s Manik Chowk, raising concern among motorists . . A truck",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Pune-Solapur National Highway service road, SBI Chowk",
+    "area": "Daund",
+    "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
     "d": "2026-12-05"
    }
   ],
