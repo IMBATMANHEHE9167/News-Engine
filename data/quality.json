@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:26:50.817Z",
+ "updated": "2026-12-05T09:27:49.827Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,22 +434,22 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 4,
   "date_spread": 41,
-  "waiting_for_judge": 2,
-  "pairs_judged": 17920,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17922,
   "pairs_judged_same": 12965,
-  "judge_checked_by_expert": 5576,
-  "judge_overturned_by_expert": 2433,
+  "judge_checked_by_expert": 5626,
+  "judge_overturned_by_expert": 2472,
   "non_incident_wording": 9,
   "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 271,
-  "placed_neighbourhood": 379,
+  "placed_spot": 272,
+  "placed_neighbourhood": 378,
   "placed_area_only": 1377,
-  "named_place_not_spotted": 1182,
-  "unverified": 2,
+  "named_place_not_spotted": 1181,
+  "unverified": 1,
   "ruled_out_by_ai": 1180,
   "future_times": 0,
   "reports": 5721,
@@ -487,6 +487,14 @@
    [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
+   ],
+   [
+    "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
+    "पुणे-नाशिक महामार्गावर आंबेगाव तालुक्यातील मंचरजवळच्या नंदी चौकात भरधाव कंटेनरने बोलेरोला पाठीमागून धडक दिली. या भीषण अपघातात बोलेरोमधील तिघांचा जागीच मृत्यू झाला असून, मंचर पोलीस पुढील तपास करत आहेत. PuneNashikHighway…"
+   ],
+   [
+    "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
+    "पुणे-नाशिक महामार्गावर आंबेगाव तालुक्यातील मंचरजवळच्या नंदी चौकात भरधाव कंटेनरने बोलेरोला पाठीमागून धडक दिली. या भीषण अपघातात बोलेरोमधील तिघांचा जागीच मृत्यू झाला असून, मंचर पोलीस पुढील तपास करत आहेत. PuneNashikHighway…"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
@@ -593,7 +601,7 @@
    },
    {
     "t": "Two daily wage workers killed as bike hits parked container truck near Chandni Chowk in Pune",
-    "case_area": "Junnar / Ambegaon taluka",
+    "case_area": "Velhe / Rajgad",
     "reading": "Bavdhan"
    },
    {
@@ -724,12 +732,6 @@
     "d": "2026-12-05"
    },
    {
-    "place": "Nandi Chowk, Tambade Mala area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Three Killed as Container Trucks Crush Bolero on Pune-Nashik Highway Near Manchar",
-    "d": "2026-12-05"
-   },
-   {
     "place": "North Main Road, near Lane Number 3, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Koregaon Park: भरधाव कारची रस्ता ओलांडणाऱ्या पादचाऱ्याला धडक; चालक पसार",
@@ -799,6 +801,12 @@
     "place": "Parandwadi, Maval",
     "area": "Lonavala / Maval",
     "t": "He met her on an app and married her days later. Then came the police complaint",
+    "d": "2026-12-04"
+   },
+   {
+    "place": "near an under-construction bridge on the Ring Road, behind Wadebolhai Hill",
+    "area": "Wagholi",
+    "t": "3 Held While Planning Petrol Pump Robbery In Pune's Wagholi-Wadebolhai Area",
     "d": "2026-12-04"
    }
   ],
