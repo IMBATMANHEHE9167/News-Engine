@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:24:06.887Z",
+ "updated": "2026-12-05T07:23:22.560Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,9 +436,9 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 41,
-  "waiting_for_judge": 1,
-  "pairs_judged": 17870,
-  "pairs_judged_same": 12917,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17890,
+  "pairs_judged_same": 12937,
   "judge_checked_by_expert": 5526,
   "judge_overturned_by_expert": 2405,
   "non_incident_wording": 9,
@@ -446,13 +446,13 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 378,
-  "placed_area_only": 1377,
+  "placed_neighbourhood": 379,
+  "placed_area_only": 1376,
   "named_place_not_spotted": 1181,
   "unverified": 3,
-  "ruled_out_by_ai": 1176,
+  "ruled_out_by_ai": 1179,
   "future_times": 0,
-  "reports": 5705,
+  "reports": 5711,
   "cases": 2136
  },
  "examples": {
@@ -614,6 +614,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -653,13 +670,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -692,16 +702,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -711,15 +711,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near an autorickshaw stand in Lohianagar",
-    "area": "Old city peths",
-    "t": "Pune: Newborn Found Dead At Lohia Nagar In Garbage Dump, Woman Booked",
+    "place": "North Main Road, near Lane Number 3, Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Koregaon Park: भरधाव कारची रस्ता ओलांडणाऱ्या पादचाऱ्याला धडक; चालक पसार",
     "d": "2026-12-05"
    },
    {
-    "place": "Koregaon Park area",
-    "area": "Koregaon Park",
-    "t": "Pune Hit N Run: Pedestrian Killed By Speeding Maruti Swift Car In Koregaon Park, Driver Fl",
+    "place": "near an autorickshaw stand in Lohianagar",
+    "area": "Old city peths",
+    "t": "Pune: Newborn Found Dead At Lohia Nagar In Garbage Dump, Woman Booked",
     "d": "2026-12-05"
    },
    {
