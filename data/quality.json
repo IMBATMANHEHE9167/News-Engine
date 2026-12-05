@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:22:38.984Z",
+ "updated": "2026-12-05T06:24:06.887Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -435,25 +435,25 @@
  "detectors": {
   "split_cases": 6,
   "judged_same_kept_apart": 2,
-  "date_spread": 40,
-  "waiting_for_judge": 0,
-  "pairs_judged": 17798,
-  "pairs_judged_same": 12857,
+  "date_spread": 41,
+  "waiting_for_judge": 1,
+  "pairs_judged": 17870,
+  "pairs_judged_same": 12917,
   "judge_checked_by_expert": 5526,
   "judge_overturned_by_expert": 2405,
   "non_incident_wording": 9,
-  "area_disagreement": 115,
+  "area_disagreement": 121,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 379,
+  "placed_neighbourhood": 378,
   "placed_area_only": 1377,
-  "named_place_not_spotted": 1182,
+  "named_place_not_spotted": 1181,
   "unverified": 3,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5694,
-  "cases": 2137
+  "reports": 5705,
+  "cases": 2136
  },
  "examples": {
   "split_cases": [
@@ -614,17 +614,56 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
     "days": 2,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
     "source": "pud",
     "days": 1,
     "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -653,33 +692,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -695,37 +707,43 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
+    "place": "near an autorickshaw stand in Lohianagar",
+    "area": "Old city peths",
+    "t": "Pune: Newborn Found Dead At Lohia Nagar In Garbage Dump, Woman Booked",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Koregaon Park area",
+    "area": "Koregaon Park",
+    "t": "Pune Hit N Run: Pedestrian Killed By Speeding Maruti Swift Car In Koregaon Park, Driver Fl",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "Pune PSI Adarsh Bhandare Arrested in Bribery Case; Key Details Emerge",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Nandi Chowk, Manchar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "पुणे-नाशिक महामार्गावर आंबेगाव तालुक्यातील मंचरजवळच्या नंदी चौकात भरधाव कंटेनरने बोलेरोला ",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Manik Chowk, Chakan",
+    "area": "Chakan",
+    "t": "Truck and car collide at Chakan’s Manik Chowk, raising concern among motorists . . A truck",
+    "d": "2026-12-05"
+   },
+   {
     "place": "Pune-Solapur National Highway service road, SBI Chowk",
     "area": "Daund",
     "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Carmala",
-    "area": "Lonavala / Maval",
-    "t": "13 Labourers Rescued: कामाच्या आमिषाने १३ मजुरांचे अपहरण; महिनाभर जनावरांच्या गोठ्यात डांब",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Hit And Run Pune : कोरेगाव पार्क परिसरात मध्यरात्री पुन्हा हिट अँड रन; रस्ता ओलांडणाऱ्या व",
     "d": "2026-12-05"
    },
    {
@@ -735,28 +753,10 @@
     "d": "2026-12-05"
    },
    {
-    "place": "Koregaon Park area",
-    "area": "Koregaon Park",
-    "t": "Hit And Run Pune : कोरेगाव पार्क परिसरात मध्यरात्री पुन्हा हिट अँड रन; रस्ता ओलांडणाऱ्या व",
-    "d": "2026-12-05"
-   },
-   {
     "place": "Bhosari flyover, Pune-Nashik Highway",
     "area": "Bhosari",
     "t": "Bhosari Flyover Accident: पुणे-नाशिक महामार्गावर दुर्दैवी अपघात; बंद ट्रॅव्हल्स बसला दुचाक",
     "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug police station",
-    "area": "Old city peths",
-    "t": "Anti-Corruption Bureau nabs Vishrambaug police station sub-inspector in Pune for demanding",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Nandi Chowk, Tambade Mala, Manchar-Nashik Highway",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Container Bolero Accident : मंचर जवळ मृत्यूचा थरार! कंटेनरखाली १०० फूट फरफटत गेली बोलेरो; ",
-    "d": "2026-12-04"
    },
    {
     "place": "near Shivai Park, Babulsar Road, Karegaon",
