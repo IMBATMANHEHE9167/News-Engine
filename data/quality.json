@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:26:36.546Z",
+ "updated": "2026-12-05T13:27:00.643Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,11 +436,11 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 40,
-  "waiting_for_judge": 0,
-  "pairs_judged": 18000,
-  "pairs_judged_same": 13023,
-  "judge_checked_by_expert": 5877,
-  "judge_overturned_by_expert": 2651,
+  "waiting_for_judge": 1,
+  "pairs_judged": 18012,
+  "pairs_judged_same": 13047,
+  "judge_checked_by_expert": 5952,
+  "judge_overturned_by_expert": 2667,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
@@ -450,10 +450,10 @@
   "placed_area_only": 1383,
   "named_place_not_spotted": 1189,
   "unverified": 1,
-  "ruled_out_by_ai": 1183,
+  "ruled_out_by_ai": 1184,
   "future_times": 0,
-  "reports": 5744,
-  "cases": 2146
+  "reports": 5749,
+  "cases": 2147
  },
  "examples": {
   "split_cases": [
@@ -613,6 +613,16 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -630,16 +640,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
     ]
    },
    {
@@ -710,6 +710,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Suvarna Samrat Hotel, Kadde village",
+    "area": "Lonavala / Maval",
+    "t": "Ranjangaon Ganpati News : कामशेत व रांजणगाव परिसरात पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह त",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Baba Jewellers, Talegaon Road, Shikrapur",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Shikrapur News : शिक्रापुरात सराफी दुकानात हातचलाखीने चोरी; कात्रजमधील जोडगोळीला अटक, 40 ह",
+    "d": "2026-12-05"
+   },
+   {
     "place": "Mauli Complex near Daund Court, Daund",
     "area": "Daund",
     "t": "Daund News : दौंडमध्ये वकिलाला दार बंद करून मारहाण; या घटनेच्या निषेधार्थ वकील कामकाजापासू",
@@ -719,12 +731,6 @@
     "place": "Nandi Chowk, Tambade Mala near Manchar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Bolero Accident : रुग्णाला भेटून परतताना काळाचा घाला; मंचर जवळ अपघातात तिघांचा दुर्दैवी मृ",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Suvarna Samrat Hotel near Pawan Road in Kadde village and Ranjangaon",
-    "area": "Lonavala / Maval",
-    "t": "Pune Rural Drug Crackdown: Three Held, 21.7 gm Mephedrone and Two Bikes Seized",
     "d": "2026-12-05"
    },
    {
@@ -791,12 +797,6 @@
     "place": "Pune-Solapur National Highway service road, SBI Chowk",
     "area": "Daund",
     "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Market Yard",
-    "area": "Market Yard",
-    "t": "Cops arrest 1, search for six others over ₹1 crore fraud",
     "d": "2026-12-05"
    }
   ],
