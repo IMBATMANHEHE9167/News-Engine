@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:26:28.821Z",
+ "updated": "2026-12-05T17:28:53.651Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 2,
+  "judged_same_kept_apart": 6,
   "date_spread": 41,
   "waiting_for_judge": 1,
-  "pairs_judged": 18049,
-  "pairs_judged_same": 13082,
-  "judge_checked_by_expert": 6127,
-  "judge_overturned_by_expert": 2770,
+  "pairs_judged": 18052,
+  "pairs_judged_same": 13083,
+  "judge_checked_by_expert": 6152,
+  "judge_overturned_by_expert": 2784,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 273,
-  "placed_neighbourhood": 381,
+  "placed_neighbourhood": 382,
   "placed_area_only": 1381,
-  "named_place_not_spotted": 1189,
-  "unverified": 2,
+  "named_place_not_spotted": 1190,
+  "unverified": 1,
   "ruled_out_by_ai": 1184,
   "future_times": 0,
-  "reports": 5757,
-  "cases": 2146
+  "reports": 5758,
+  "cases": 2147
  },
  "examples": {
   "split_cases": [
@@ -485,12 +485,28 @@
   ],
   "judged_same_kept_apart": [
    [
+    "Medical practitioner held for abortions in illegal sex determination racket",
+    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital"
+   ],
+   [
     "Protest march to condemn Wakad minor rape incident",
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
     "Police arrest 61-year-old for sexual assault of two minor sisters",
     "Protest march to condemn Wakad minor rape incident"
+   ],
+   [
+    "Medical practitioner held for abortions in illegal sex determination racket",
+    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital"
+   ],
+   [
+    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital",
+    "Medical practitioner held for abortions in illegal sex determination racket"
+   ],
+   [
+    "Pune: Gynaecologist Held, Another Doctor Absconding as Police Probe Alleged Illegal Abortions at Daund Hospital",
+    "Medical practitioner held for abortions in illegal sex determination racket"
    ]
   ],
   "date_spread": [
@@ -613,6 +629,16 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 1,
     "examples": [
@@ -645,16 +671,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
     ]
    },
    {
@@ -709,6 +725,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "opposite Mercedes Benz showroom, Pune-Ahilyanagar Road and Amruttulya Gotha area, Lohegaon",
+    "area": "Wagholi",
+    "t": "Wagholi News : वाघोली परिसरात गांजा विक्रीचा डाव पोलिसांनी उधळला ; गांजा, रिक्षा पोलिसांनी",
+    "d": "2026-12-05"
+   },
    {
     "place": "Janata Vasahat",
     "area": "Parvati / Sahakarnagar",
@@ -791,12 +813,6 @@
     "place": "Manik Chowk, Chakan",
     "area": "Chakan",
     "t": "Truck and car collide at Chakan’s Manik Chowk, raising concern among motorists . . A truck",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Pune-Solapur National Highway service road, SBI Chowk",
-    "area": "Daund",
-    "t": "Kurkumbh Accident: भरधाव दुचाकीची पादचाऱ्याला पाठीमागून धडक; ३६ वर्षीय तरुणाचा मृत्यू",
     "d": "2026-12-05"
    }
   ],
