@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:25:27.125Z",
+ "updated": "2026-12-05T20:24:37.141Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 6,
-  "judged_same_kept_apart": 20,
+  "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
   "pairs_judged": 18062,
-  "pairs_judged_same": 13088,
-  "judge_checked_by_expert": 6260,
-  "judge_overturned_by_expert": 2840,
+  "pairs_judged_same": 13090,
+  "judge_checked_by_expert": 6360,
+  "judge_overturned_by_expert": 2884,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 273,
   "placed_neighbourhood": 381,
-  "placed_area_only": 1385,
-  "named_place_not_spotted": 1194,
+  "placed_area_only": 1384,
+  "named_place_not_spotted": 1193,
   "unverified": 1,
   "ruled_out_by_ai": 1185,
   "future_times": 0,
   "reports": 5761,
-  "cases": 2149
+  "cases": 2148
  },
  "examples": {
   "split_cases": [
@@ -490,11 +490,15 @@
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "After 9 Cops, 13 Excise Personnel Suspended in Pune Hooch Tragedy Probe; Death Toll Reaches 19"
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "After 9 Cops, 13 Excise Personnel Suspended in Pune Hooch Tragedy Probe; Death Toll Reaches 19"
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+   ],
+   [
+    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Protest march to condemn Wakad minor rape incident"
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
@@ -502,19 +506,11 @@
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "After 9 Cops, 13 Excise Personnel Suspended in Pune Hooch Tragedy Probe; Death Toll Reaches 19"
-   ],
-   [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "After 9 Cops, 13 Excise Personnel Suspended in Pune Hooch Tragedy Probe; Death Toll Reaches 19"
+    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
     "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
-   ],
-   [
-    "After 9 Cops, 13 Excise Personnel Suspended in Pune Hooch Tragedy Probe; Death Toll Reaches 19",
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune"
    ]
   ],
   "date_spread": [
