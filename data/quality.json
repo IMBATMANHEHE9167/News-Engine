@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T03:22:05.651Z",
+ "updated": "2026-12-05T04:24:18.225Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,9 +436,9 @@
   "split_cases": 6,
   "judged_same_kept_apart": 2,
   "date_spread": 41,
-  "waiting_for_judge": 1,
-  "pairs_judged": 17736,
-  "pairs_judged_same": 12811,
+  "waiting_for_judge": 0,
+  "pairs_judged": 17758,
+  "pairs_judged_same": 12830,
   "judge_checked_by_expert": 5526,
   "judge_overturned_by_expert": 2405,
   "non_incident_wording": 9,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 271,
-  "placed_neighbourhood": 377,
-  "placed_area_only": 1372,
-  "named_place_not_spotted": 1175,
-  "unverified": 2,
+  "placed_neighbourhood": 376,
+  "placed_area_only": 1374,
+  "named_place_not_spotted": 1176,
+  "unverified": 3,
   "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5683,
-  "cases": 2130
+  "reports": 5686,
+  "cases": 2131
  },
  "examples": {
   "split_cases": [
@@ -614,6 +614,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -700,20 +707,19 @@
      "2026-11-20",
      "2026-11-22"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Vishrambaug Police Station",
+    "place": "Bhosari flyover, Pune-Nashik Highway",
+    "area": "Bhosari",
+    "t": "Bhosari Flyover Accident: पुणे-नाशिक महामार्गावर दुर्दैवी अपघात; बंद ट्रॅव्हल्स बसला दुचाक",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Vishrambaug police station",
     "area": "Old city peths",
-    "t": "ACB arrests sub-inspector in ₹10 lakh bribery case",
+    "t": "Anti-Corruption Bureau nabs Vishrambaug police station sub-inspector in Pune for demanding",
     "d": "2026-12-05"
    },
    {
@@ -792,12 +798,6 @@
     "place": "Saptpadi Mangal Karyalaya, Nirgudsar-Mengdewadi Road, Nirgudsar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Bus Accident : मोठा अपघात टळला, विद्यार्थी बचावले! निरगुडसर येथे अपूर्ण असलेल्या रस्त्याच्",
-    "d": "2026-12-03"
-   },
-   {
-    "place": "near solar panel on Pimpalgaon road, Chandoli Khurd",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Crime News : चांडोली खुर्दमध्ये सव्वा लाखांचा गांजा जप्त; दोघांवर गुन्हा दाखल",
     "d": "2026-12-03"
    }
   ],
