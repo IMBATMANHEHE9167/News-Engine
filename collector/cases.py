@@ -348,9 +348,9 @@ def build(items, vec=None, verdicts=None):
             continue                              # the fast judge said "different" for this very pair
         recovery = v != 'diff' and recovery_link(x, y)
         if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev or recovery:
-            # Firm (beats the fast judge's "different"s, never the expert's): the expert's "same", a victim named in
-            # both, or the same event at the same named spot.
-            strong.append((2 if (v == 'same' or victim_link(x, y) or ev) else 1, s, i, j))
+            # An exact recovery detail can outweigh fast "different" votes on other reports in the case that omit
+            # that detail. A direct fast rejection, expert contradiction or conflicting victim evidence still applies.
+            strong.append((2 if (v == 'same' or victim_link(x, y) or ev or recovery) else 1, s, i, j))
         elif k not in verdicts and s >= PROVISIONAL and x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 3 \
                 and not E.ages_differ(x['fp'], y['fp']) and not E.sums_differ(x['fp'], y['fp']):
             weak.append((0, s, i, j))
