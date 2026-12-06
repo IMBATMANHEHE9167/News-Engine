@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T15:23:21.180Z",
+ "updated": "2026-12-06T16:25:26.775Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18226,
-  "pairs_judged_same": 13190,
-  "judge_checked_by_expert": 7160,
-  "judge_overturned_by_expert": 3050,
+  "pairs_judged": 18244,
+  "pairs_judged_same": 13203,
+  "judge_checked_by_expert": 7235,
+  "judge_overturned_by_expert": 3051,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 277,
-  "placed_neighbourhood": 381,
+  "placed_neighbourhood": 383,
   "placed_area_only": 1392,
   "named_place_not_spotted": 1198,
   "unverified": 1,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5803,
-  "cases": 2161
+  "reports": 5807,
+  "cases": 2163
  },
  "examples": {
   "split_cases": [
@@ -633,18 +633,30 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -714,21 +726,15 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "North Main Road, near Lane No. 3, Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Pune Hit-And-Run Case: 40-Year-Old Gym Trainer Arrested After Car Fatally Hits Unidentifie",
+    "d": "2026-12-06"
+   },
    {
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
@@ -751,12 +757,6 @@
     "place": "near Dimbhe dam canal area, near Malunge village",
     "area": "Junnar / Ambegaon taluka",
     "t": "Pune Crime: मंचरमध्ये खळबळ! मित्राच्या किरकोळ वादातून २१ वर्षीय तरुणाचा खून; अपहरणाच्या तक",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "North Main Road, Lane Number 3, in front of Vijay Raj Gems and Jewellery",
-    "area": "Koregaon Park",
-    "t": "Koregaon Park : कोरेगाव पार्कमध्ये मध्यरात्री रस्ता ओलांडणाऱ्या पादचारी महिलेला भरधाव मोटा",
     "d": "2026-12-06"
    },
    {
