@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:24:01.907Z",
+ "updated": "2026-12-06T10:24:06.770Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,22 +437,22 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18125,
-  "pairs_judged_same": 13127,
-  "judge_checked_by_expert": 6710,
-  "judge_overturned_by_expert": 2961,
+  "pairs_judged": 18160,
+  "pairs_judged_same": 13160,
+  "judge_checked_by_expert": 6760,
+  "judge_overturned_by_expert": 2963,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 274,
-  "placed_neighbourhood": 380,
-  "placed_area_only": 1388,
+  "placed_neighbourhood": 381,
+  "placed_area_only": 1387,
   "named_place_not_spotted": 1194,
   "unverified": 1,
-  "ruled_out_by_ai": 1192,
+  "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5781,
+  "reports": 5785,
   "cases": 2152
  },
  "examples": {
@@ -730,6 +730,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near the Ghod River Kolhapur-type weir, Motinala Ashram School area",
+    "area": "Shirur",
+    "t": "A 20-year-old youth, identified as Om Sanjay Somwanshi of Mangalmurti Nagar in Shirur, was",
+    "d": "2026-12-06"
+   },
+   {
     "place": "Audumbar Colony, Gali Number 12, Kalepadal",
     "area": "Hadapsar",
     "t": "Pune Crime : पोलिसच बनले ग्राहक, कोयत्यांची ऑर्डर देऊन लोहाराला पकडलं; पुण्यात ८ कोयते जप्",
@@ -769,12 +775,6 @@
     "place": "Ramling Road, Jadhav Mala, Shirur",
     "area": "Shirur",
     "t": "Shirur Fraud News : मंत्रालयात शासकीय नोकरीचे आमिष; एका कुटुंबाची तब्बल नऊ लाख रुपयांची फस",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "near ashram school, Motinala area, Shirur",
-    "area": "Shirur",
-    "t": "Shirur News : पिस्तूलाशी छेडछाड करताना गोळी उडून थेट डोळ्याखाली घुसल्याने एक तरूण गंभीर जख",
     "d": "2026-12-05"
    },
    {
