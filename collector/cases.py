@@ -54,6 +54,13 @@ _ROLE_STOP = set('with from that this their they were year years aged other othe
 
 
 _GOLD = re.compile(r'\bgold\b|सोन(?:े|ं|्?य)|सुवर्ण', re.I)
+_SURVIVAL = re.compile(r'\bsurviv(?:ed|es) the (?:attack|assault|shooting|stabbing|crash)\b|'
+                       r'\b(?:critically injured|in (?:a )?critical condition)\b|'
+                       r'गंभीर जखमी|(?:हल्ल्यातून|अपघातातून)\s+बचाव', re.I)
+_DEATH = re.compile(r'\b(?:killed|dead|died|succumbed|fatalit(?:y|ies))\b|मृत्यू|ठार', re.I)
+_LATER_DEATH = re.compile(r'\b(?:later died|died (?:of|from) (?:his |her |their )?injuries|'
+                          r'succumbed to (?:his |her |their )?injuries)\b|'
+                          r'उपचारादरम्यान\s+मृत्यू|जखमांमुळे\s+मृत्यू', re.I)
 _WEIGHT = re.compile(
     r'(?<![0-9.,])(?:(?P<kg>[0-9]+(?:\.[0-9]+)?)\s*(?:kilograms?|kilos?|kgs?|किलो)(?![A-Za-z])'
     r'(?:\s*(?P<extra>[0-9]+)\s*(?:grams?|g|ग्रॅम|ग्राम)(?![A-Za-z]))?'
@@ -86,6 +93,37 @@ def counts(s):
 def role_words(vr):
     """The words of a victim's description ("college students" -> {college, student})."""
     return {w[:-1] if w.endswith('s') else w for w in re.findall(r'[a-z]{4,}', (vr or '').lower()) if w not in _ROLE_STOP}
+
+
+def outcome_from_reports(category, reports):
+    """Settle conflicting outcomes while preserving an explicit later death or a separate fatality."""
+    told = [r.get('o') for r in reports if r.get('o')]
+    fatal = told.count('fatal')
+    hurt = fatal + told.count('injured')
+    third = max(1, len(reports) / 3.0)
+    outcome = 'fatal' if fatal >= third else 'injured' if hurt >= third else None
+    if category == 'murder':
+        outcome = 'fatal'
+    if outcome != 'fatal' or not (0 < fatal < len(told)):
+        return category, outcome
+
+    survival, later_death = [], []
+    for report in reports:
+        reading = E.best_reading(report) or {}
+        # Keep the headline and case summary separate. A summary can mention an earlier death in the background.
+        fields = [report.get('t') or '', reading.get('s') or '']
+        status, published = report.get('o'), report['d']
+        if len(reading.get('vn') or []) > 1 or any((counts(field)[0] or 0) > 1 for field in fields):
+            return category, outcome
+        if status == 'injured' and any(_SURVIVAL.search(field) and not _DEATH.search(field) for field in fields):
+            if any(_SURVIVAL.search(field) and _DEATH.search(field) for field in fields):
+                return category, outcome
+            survival.append(published)
+        elif status == 'fatal' and any(_LATER_DEATH.search(field) for field in fields):
+            later_death.append(published)
+    if survival and (not later_death or max(survival) > max(later_death)):
+        return ('violence' if category == 'murder' else category), 'injured'
+    return category, outcome
 
 
 def pair_key(a, b):
@@ -496,15 +534,9 @@ def _case(xs):
     c = min((k for k, v in votes.items() if v == top), key=E.SEVERITY.index)
     # Death or injury: only when at least a third of the reports that state an outcome say so (one misread report
     # cannot make a death); an attack whose victim died later becomes a murder the same way.
-    told = [x['r'].get('o') for x in xs if x['r'].get('o')]
-    fatal = sum(1 for o in told if o == 'fatal')
-    hurt = sum(1 for o in told if o in ('fatal', 'injured'))
-    third = max(1, len(xs) / 3.0)
-    o = 'fatal' if fatal >= third else 'injured' if hurt >= third else None
+    c, o = outcome_from_reports(c, reports)
     if c in ('violence', 'kidnap') and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
         c = 'murder'
-    if c == 'murder':
-        o = 'fatal'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None
     # Prefer dates from reports of the original incident. If those dates are missing, a follow-up can supply the

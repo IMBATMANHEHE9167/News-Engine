@@ -18,6 +18,7 @@ from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 import engine as E
+import cases as C
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 GOLD = json.loads(Path(__file__).with_name('golden.json').read_text('utf-8'))
@@ -159,6 +160,10 @@ def build(items, events, verdicts, ask):
             ok = seen == report_ids and len(matches) == want
             detail = '%d of %d reports in %d cases' % (len(seen), len(report_ids), len(matches))
             bad = [] if ok else sorted(report_ids)
+        elif 'outcome_conflict' in t:
+            category, reports, want = t['outcome_conflict']
+            got = C.outcome_from_reports(category, [dict(d=d, t=text, o=outcome) for d, text, outcome in reports])
+            ok, detail, bad = got == tuple(want), 'case: %s, outcome: %s' % got, []
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))
