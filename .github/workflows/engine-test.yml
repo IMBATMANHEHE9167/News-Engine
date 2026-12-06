@@ -9,8 +9,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: engine-test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    needs: v4-intake
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
