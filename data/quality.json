@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:23:32.651Z",
+ "updated": "2026-12-06T08:24:26.314Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -436,23 +436,23 @@
   "split_cases": 6,
   "judged_same_kept_apart": 7,
   "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 18115,
-  "pairs_judged_same": 13129,
-  "judge_checked_by_expert": 6535,
-  "judge_overturned_by_expert": 2926,
+  "waiting_for_judge": 2,
+  "pairs_judged": 18122,
+  "pairs_judged_same": 13126,
+  "judge_checked_by_expert": 6610,
+  "judge_overturned_by_expert": 2958,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 274,
   "placed_neighbourhood": 380,
-  "placed_area_only": 1387,
-  "named_place_not_spotted": 1193,
-  "unverified": 3,
+  "placed_area_only": 1388,
+  "named_place_not_spotted": 1194,
+  "unverified": 2,
   "ruled_out_by_ai": 1191,
   "future_times": 0,
-  "reports": 5778,
+  "reports": 5780,
   "cases": 2152
  },
  "examples": {
@@ -730,6 +730,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Audumbar Colony, Gali Number 12, Kalepadal",
+    "area": "Hadapsar",
+    "t": "Pune Crime : पोलिसच बनले ग्राहक, कोयत्यांची ऑर्डर देऊन लोहाराला पकडलं; पुण्यात ८ कोयते जप्",
+    "d": "2026-12-06"
+   },
+   {
     "place": "Parandwadi, Maval",
     "area": "Lonavala / Maval",
     "t": "He met her on an app and married her days later. Then came the police complaint",
@@ -811,12 +817,6 @@
     "place": "Bund Garden Police Station",
     "area": "Pune Station / Bund Garden",
     "t": "Pune News : मेफेड्रॉन जप्ती प्रकरणात दोघांना जामीन",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "near an autorickshaw stand, Lohia Nagar",
-    "area": "Old city peths",
-    "t": "Residents alerted police on the morning of Thursday, December 3, after a newborn was found",
     "d": "2026-12-05"
    }
   ],
