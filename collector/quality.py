@@ -133,6 +133,13 @@ def build(items, events, verdicts, ask):
             headline, reading, article, want = t['weapon_text']
             got = E.reported_weapon(headline, reading, article)
             ok, detail, bad = got == want, 'weapon: %s' % got, []
+        elif 'historical_followup' in t:
+            report_id, day = t['historical_followup']
+            hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
+            ok = len(hs) == 1 and hs[0]['stated'] and _day(hs[0]) == day and bool(hs[0].get('orphan'))
+            detail = ', '.join('%s (%s)' % (_day(e), 'follow-up only' if e.get('orphan') else 'incident')
+                               for e in hs) or 'report missing'
+            bad = [] if ok else [report_id]
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))

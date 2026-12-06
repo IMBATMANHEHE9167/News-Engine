@@ -458,10 +458,11 @@ def _case(xs):
         o = 'fatal'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None
-    # Day: the day most new-incident reports are sure of; never after the first report, never 60 days before it.
+    # Prefer dates from reports of the original incident. If those dates are missing, a follow-up can supply the
+    # original date even years later. A date later than the first report cannot be the date of this incident.
     first_pub = min(x['pub'] for x in xs)
-    ok = lambda x: x['stated'] and first_pub - 60 <= x['day'] <= first_pub
-    stated = Counter(x['day'] for x in new if ok(x)) or Counter(x['day'] for x in xs if ok(x))
+    stated_new = Counter(x['day'] for x in new if x['stated'] and first_pub - 60 <= x['day'] <= first_pub)
+    stated = stated_new or Counter(x['day'] for x in xs if x['dev'] and x['stated'] and x['day'] <= first_pub)
     if stated:
         best = max(stated.values())
         day, sure = min(d for d, k in stated.items() if k == best), True

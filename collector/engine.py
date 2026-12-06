@@ -1251,15 +1251,15 @@ def apply_llm(rec):
     rec.pop('k', None)
     if v.get('k') == 'd' or (v.get('k') is None and v.get('fu')):
         rec['k'] = 'f'                                                # a later development of a case
-    # Day it happened: only a day the reading is sure of (stated or clearly implied), not after publication, and for a
-    # new incident at most 60 days before it (a year for a development). The rules' guess of a day ("the idea came on
-    # 31 May") never stands against a reading of the whole article: without a sure day, the report counts from its
-    # publication. When the rules alone decided (the AI refused the article), their day stays.
+    # A fresh incident needs a date close to publication. A follow-up may name a much older crime. Beyond a year,
+    # require explicit certainty so legacy readings with no certainty flag keep their previous behaviour.
+    # Rules-only readings retain the rules' date. Otherwise a publication fallback is marked as unstated.
     if not v.get('ro'):
         dt, pub = valid_day(v.get('dt')), day_of(rec['d'])
         n = (date.fromisoformat(dt) - date(1970, 1, 1)).days if dt else None
-        span = 365 if rec.get('k') == 'f' else 60
-        if dt and v.get('dc') is not False and pub - span <= n <= pub + 1:
+        nearby = 365 if rec.get('k') == 'f' else 60
+        followup_date = rec.get('k') == 'f' and v.get('dc') is True
+        if n is not None and n <= pub and v.get('dc') is not False and (followup_date or pub - n <= nearby):
             rec['i'], rec['ip'] = dt, 1
         else:
             rec['i'] = day_str(pub)
