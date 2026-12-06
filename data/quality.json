@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:21:35.097Z",
+ "updated": "2026-12-06T03:21:06.812Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18081,
-  "pairs_judged_same": 13102,
+  "pairs_judged": 18101,
+  "pairs_judged_same": 13117,
   "judge_checked_by_expert": 6535,
   "judge_overturned_by_expert": 2926,
   "non_incident_wording": 9,
@@ -447,13 +447,13 @@
   "source_gap_days": 61,
   "placed_spot": 274,
   "placed_neighbourhood": 380,
-  "placed_area_only": 1386,
+  "placed_area_only": 1387,
   "named_place_not_spotted": 1193,
   "unverified": 1,
-  "ruled_out_by_ai": 1185,
+  "ruled_out_by_ai": 1186,
   "future_times": 0,
-  "reports": 5764,
-  "cases": 2150
+  "reports": 5770,
+  "cases": 2152
  },
  "examples": {
   "split_cases": [
@@ -633,6 +633,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -642,6 +649,18 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
@@ -707,28 +726,21 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Dehugaon",
+    "area": "Ravet / Dehu Road",
+    "t": "Six youths arrested for scooter stunt with iron bench in Dehu Road",
+    "d": "2026-12-06"
+   },
+   {
+    "place": "Nandi Chowk, Tambade Mala area, Pune-Nashik highway",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Three killed as container trucks crush Bolero near Manchar",
+    "d": "2026-12-06"
+   },
    {
     "place": "North Main Road, Koregaon Park",
     "area": "Koregaon Park",
@@ -778,12 +790,6 @@
     "d": "2026-12-05"
    },
    {
-    "place": "Nandi Chowk, Tambade Mala near Manchar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Bolero Accident : रुग्णाला भेटून परतताना काळाचा घाला; मंचर जवळ अपघातात तिघांचा दुर्दैवी मृ",
-    "d": "2026-12-05"
-   },
-   {
     "place": "Waghalwadi",
     "area": "Baramati",
     "t": "Vadgaon Nimbalkar Crime : डान्स शिक्षकाकडून अल्पवयीन विद्यार्थिनीचा विनयभंग; पालकांमध्ये च",
@@ -793,12 +799,6 @@
     "place": "Pune Airport",
     "area": "Dhanori",
     "t": "16-Year-Old Student Makes False Bomb Threat to Pune Airport . . A 16-year-old Class XI stu",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Dehu Gaon",
-    "area": "Ravet / Dehu Road",
-    "t": "Pune Crime News: व्हायरल होण्यासाठी जीवघेणा स्टंट; देहूत एक्टिवावर बेंच बांधून सहा तरुणांच",
     "d": "2026-12-05"
    },
    {
