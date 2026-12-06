@@ -339,7 +339,7 @@ def build(items, vec=None, verdicts=None):
         fresh_days[ri] = joined_days
         return True
 
-    strong, weak = [], []
+    strong, recovered, weak = [], [], []
     for k, (i, j, s) in cand.items():
         x, y = recs[i], recs[j]
         v = verdicts.get(k)
@@ -347,14 +347,16 @@ def build(items, vec=None, verdicts=None):
         if v is False and not victim_link(x, y) and not ev:
             continue                              # the fast judge said "different" for this very pair
         recovery = v != 'diff' and recovery_link(x, y)
-        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev or recovery:
-            # An exact recovery detail can outweigh fast "different" votes on other reports in the case that omit
-            # that detail. A direct fast rejection, expert contradiction or conflicting victim evidence still applies.
-            strong.append((2 if (v == 'same' or victim_link(x, y) or ev or recovery) else 1, s, i, j))
+        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev:
+            strong.append((2 if (v == 'same' or victim_link(x, y) or ev) else 1, s, i, j))
+        elif recovery:
+            recovered.append((2, s, i, j))
         elif k not in verdicts and s >= PROVISIONAL and x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 3 \
                 and not E.ages_differ(x['fp'], y['fp']) and not E.sums_differ(x['fp'], y['fp']):
             weak.append((0, s, i, j))
-    for f, _, i, j in sorted(strong, reverse=True) + sorted(weak, reverse=True):
+    # Form the original case from the established links before its recovery update is attached. This keeps the update's
+    # indirect fast-judge votes from blocking the original reports from joining each other.
+    for f, _, i, j in sorted(strong, reverse=True) + sorted(recovered, reverse=True) + sorted(weak, reverse=True):
         join(i, j, firm=f == 2)               # firm: the expert's "same" or a shared victim; joined first
 
     # 4. Each case checked against its centre: the report with the most firm links inside the case.
