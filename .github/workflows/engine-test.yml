@@ -90,3 +90,10 @@ jobs:
           pip install -q -r collector/requirements.txt
           V4_TEST_EVENTS="$RUNNER_TEMP/v4-events.json" python collector/selftest.py > "$RUNNER_TEMP/v4-selftest.txt"
           python collector/v4_date_check.py data/events.json "$RUNNER_TEMP/v4-events.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare headline counts on the same live data snapshot
+        env:
+          LIVE_BASELINE: 6f3767d
+        run: |
+          git restore --source="$LIVE_BASELINE" --worktree -- data
+          V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"
+          python collector/v4_date_check.py --counts-only data/events.json "$RUNNER_TEMP/live-events.json" >> "$GITHUB_STEP_SUMMARY"

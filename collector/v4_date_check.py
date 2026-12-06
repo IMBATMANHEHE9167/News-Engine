@@ -2,7 +2,7 @@
 import csv
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -38,8 +38,30 @@ def counts(expected, baseline, events):
     return totals
 
 
+def headline_counts(baseline, candidate):
+    before, after = (
+        Counter(event['c'] for event in events if not event.get('orphan') and not event.get('uv'))
+        for events in (baseline, candidate)
+    )
+    print('## Counted incidents on identical input')
+    print()
+    print('| Category | Before | After | Change |')
+    print('| --- | ---: | ---: | ---: |')
+    for category in sorted(before.keys() | after.keys()):
+        print(f'| {category} | {before[category]} | {after[category]} | {after[category] - before[category]:+d} |')
+    previous, rebuilt = before.total(), after.total()
+    print(f'| **Total** | **{previous}** | **{rebuilt}** | **{rebuilt - previous:+d}** |')
+    print(f'::notice title=Counted incidents on identical input::{previous} before, {rebuilt} after ({rebuilt - previous:+d})',
+          file=sys.stderr)
+    print()
+
+
 if __name__ == '__main__':
-    baseline, candidate = [json.loads(Path(path).read_text(encoding='utf-8')) for path in sys.argv[1:]]
+    paths = sys.argv[2:] if sys.argv[1] == '--counts-only' else sys.argv[1:]
+    baseline, candidate = [json.loads(Path(path).read_text(encoding='utf-8')) for path in paths]
+    headline_counts(baseline, candidate)
+    if sys.argv[1] == '--counts-only':
+        sys.exit(0)
     with FIXTURE.open(encoding='utf-8', newline='') as file:
         expected = list(csv.DictReader(file, delimiter='\t'))
     original = {event['id']: event for event in baseline}
