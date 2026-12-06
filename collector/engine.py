@@ -42,6 +42,7 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 
 A = re.A
 I = re.I | re.A
+KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
 WS = r'[\s﻿]'          # JavaScript's \s also covers the byte-order mark
 
 
@@ -1208,6 +1209,16 @@ def verdict(rec):
 def best_reading(rec):
     v = verdict(rec)
     return v if isinstance(v, dict) else rec.get('L')
+
+
+def reported_weapon(headline, weapon, *details):
+    """Prefer a specific koyta mention to a generic blade reading."""
+    return 'koyta' if any(KOYTA.search(text or '') for text in (headline, *details)) else weapon
+
+
+def report_weapon(rec):
+    reading = best_reading(rec) or {}
+    return reported_weapon(rec['t'], reading.get('w'), reading.get('mo'), reading.get('s'))
 
 
 def _r0(rec):

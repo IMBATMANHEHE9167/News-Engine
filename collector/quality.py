@@ -129,6 +129,10 @@ def build(items, events, verdicts, ask):
             pat, want = t['type']
             hs = [e for e in holders(pat) if e['c'] != want]
             ok, detail, bad = not hs, ', '.join(sorted({e['c'] for e in hs})) or 'right type', [e['reports'][0]['t'] for e in hs[:5]]
+        elif 'weapon_text' in t:
+            headline, reading, article, want = t['weapon_text']
+            got = E.reported_weapon(headline, reading, article)
+            ok, detail, bad = got == want, 'weapon: %s' % got, []
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))
