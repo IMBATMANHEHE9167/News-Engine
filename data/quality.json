@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:27:51.301Z",
+ "updated": "2026-12-06T15:23:21.180Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18204,
-  "pairs_judged_same": 13183,
-  "judge_checked_by_expert": 7060,
-  "judge_overturned_by_expert": 3024,
+  "pairs_judged": 18226,
+  "pairs_judged_same": 13190,
+  "judge_checked_by_expert": 7160,
+  "judge_overturned_by_expert": 3050,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 277,
-  "placed_neighbourhood": 382,
-  "placed_area_only": 1389,
-  "named_place_not_spotted": 1197,
+  "placed_neighbourhood": 381,
+  "placed_area_only": 1392,
+  "named_place_not_spotted": 1198,
   "unverified": 1,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5799,
-  "cases": 2159
+  "reports": 5803,
+  "cases": 2161
  },
  "examples": {
   "split_cases": [
@@ -633,6 +633,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -719,16 +726,21 @@
      "2026-11-22",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vedantanagari Society, Karvenagar",
+    "area": "Karve Nagar",
+    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
+    "d": "2026-12-06"
+   },
+   {
+    "place": "Pune airport",
+    "area": "Dhanori",
+    "t": "Pune Airport Bomb Threat Case: 16-Year-Old Student Taken Into Custody Over Emergency Helpl",
+    "d": "2026-12-06"
+   },
    {
     "place": "Kalepadal and Loni Kalbhor",
     "area": "Hadapsar",
@@ -778,12 +790,6 @@
     "d": "2026-12-06"
    },
    {
-    "place": "Pune Airport",
-    "area": "Dhanori",
-    "t": "Pune Crime News: 'त्या' एका कारणामुळं पठ्ठ्यानं थेट दिली पुणे विमानतळावर बॉम्बहल्ल्याची खो",
-    "d": "2026-12-06"
-   },
-   {
     "place": "Dehugaon",
     "area": "Ravet / Dehu Road",
     "t": "Six youths arrested for scooter stunt with iron bench in Dehu Road",
@@ -811,12 +817,6 @@
     "place": "Janata Vasahat",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
     "d": "2026-12-05"
    }
   ],
