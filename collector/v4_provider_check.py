@@ -1,6 +1,7 @@
 """Check metadata endpoints without starting inference or logging response bodies."""
 import os
 import re
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -29,12 +30,15 @@ if __name__ == '__main__':
     if re.fullmatch(r'[0-9a-fA-F]{32}', account):
         url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search'
         cloudflare = check(url, os.environ.get('CLOUDFARE_API_KEY'))
-    print('## Provider metadata checks')
-    print()
-    print('| Provider | Metadata response |')
-    print('| --- | --- |')
-    print(f'| Cloudflare Workers AI | {cloudflare} |')
     groq = check('https://api.groq.com/openai/v1/models', os.environ.get('GROQ_API_KEY'))
-    print(f'| Groq | {groq} |')
     router = check('https://openrouter.ai/api/v1/key', os.environ.get('OPENROUTER_API_KEY'))
-    print(f'| OpenRouter | {router} |')
+    results = {'Cloudflare Workers AI': cloudflare, 'Groq': groq, 'OpenRouter': router}
+    lines = ['## Provider metadata checks', '', '| Provider | Metadata response |', '| --- | --- |']
+    lines.extend(f'| {provider} | {status} |' for provider, status in results.items())
+    if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+        with Path(summary).open('a', encoding='utf-8') as file:
+            file.write('\n'.join(lines) + '\n')
+        for provider, status in results.items():
+            print(f'::notice title={provider} metadata check::{status}')
+    else:
+        print('\n'.join(lines))

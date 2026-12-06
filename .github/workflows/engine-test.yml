@@ -66,6 +66,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -81,11 +83,10 @@ jobs:
           CLOUDFARE_ACCOUNT_ID: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
           CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python collector/v4_provider_check.py >> "$GITHUB_STEP_SUMMARY"
+        run: python collector/v4_provider_check.py
       - name: Compare incident dates on the pinned v4 snapshot
         run: |
-          git fetch --no-tags --depth=1 origin b85908a6d7a547c05ffc04ae3b4437b1effe6
-          git restore --source=FETCH_HEAD --worktree -- data
+          git restore --source=b85908a6d7a547c05ffc04ae3b4437b1effe6 --worktree -- data
           pip install -q -r collector/requirements.txt
           V4_TEST_EVENTS="$RUNNER_TEMP/v4-events.json" python collector/selftest.py > "$RUNNER_TEMP/v4-selftest.txt"
           python collector/v4_date_check.py data/events.json "$RUNNER_TEMP/v4-events.json" >> "$GITHUB_STEP_SUMMARY"
