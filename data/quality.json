@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:27:50.351Z",
+ "updated": "2026-12-06T23:30:58.913Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -439,8 +439,8 @@
   "waiting_for_judge": 0,
   "pairs_judged": 18245,
   "pairs_judged_same": 13203,
-  "judge_checked_by_expert": 7460,
-  "judge_overturned_by_expert": 3104,
+  "judge_checked_by_expert": 7485,
+  "judge_overturned_by_expert": 3115,
   "non_incident_wording": 9,
   "area_disagreement": 107,
   "silent_days": 0,
