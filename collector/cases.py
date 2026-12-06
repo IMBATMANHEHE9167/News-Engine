@@ -472,10 +472,10 @@ def _case(xs):
     # Place: the finest any report gives, then the one most reports name. A report filed under a neighbouring area
     # counts when its place lies inside this case's area ("a lodge in Kondhwa" and "a lodge in Mohammadwadi").
     spots = [r['p'] for r in reports if r.get('p') and (r.get('a') == a or E.PL.in_area(r['p'], a))]
-    # Counted unless every report is a later development AND the crime day is unknown or before our coverage starts
-    # (a court ruling or compensation award on an old crime). A crime inside our window whose first report we never
-    # received (only follow-ups, e.g. "trek death takes a turn") is still an incident.
-    orphan = not new and not (sure and day >= COVER_FROM)
+    # A court-only case, verdict, multi-case bust or round-up does not establish a new incident. Other developments
+    # can establish one if they give a certain crime date within coverage and the original report never reached us.
+    only_followups = all(r.get('stage') in E.FOLLOWUP_ONLY for r in reports)
+    orphan = only_followups or (not new and not (sure and day >= COVER_FROM))
     e = dict(c=c, a=a, d=E.day_str(day) + 'T06:30:00.000Z', last=reports[0]['d'], stated=sure,
              orphan=orphan, h=lead['r'].get('h') if lead else None, b=lead['r'].get('b') if lead else None,
              o=o, p=E.PL.choose_p(spots), reports=reports)

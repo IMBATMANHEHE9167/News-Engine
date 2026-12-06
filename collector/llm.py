@@ -53,6 +53,10 @@ For each article:
     or accidental deaths that are not road accidents or fires, animal attacks, and ANY incident outside Pune district
     (Pune city, Pimpri-Chinchwad and Pune rural talukas only).
 - not_reason: why it is not_incident; "none" otherwise.
+- story_stage: new_incident for the original event; arrest for a report centred on one arrest; arrest_multiple when the
+  arrest or operation solves several distinct cases; court_or_bail for hearings, bail and court procedure; verdict for
+  acquittal, conviction or sentence; round_up for separate events reported together; other_development for other follow-ups.
+  A newly reported crime at a court is a new incident. Report the arrests or other action separately from when the crime happened.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment, POCSO, stalking, domestic violence against women or children; kidnap; extortion (incl. ransom, sextortion,
   protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
@@ -94,6 +98,7 @@ ITEM = {
     'properties': {
         'id': {'type': 'STRING'},
         'kind': {'type': 'STRING', 'enum': KINDS},
+        'story_stage': {'type': 'STRING', 'enum': list(E.STORY_STAGES)},
         'not_reason': {'type': 'STRING', 'enum': WHY},
         'type': {'type': 'STRING', 'enum': TYPES + ['none']},
         'incident_date': {'type': 'STRING'},
@@ -247,6 +252,8 @@ def compact(f, model):
                rel=[{k: v for k, v in dict(r=c.get('relation'), cl=(c.get('description') or '')[:120], dt=E.valid_day(c.get('date', '')),
                                           vn=E.name_keys(c.get('victims') or []), an=E.name_keys(c.get('accused') or [])).items() if v}
                     for c in (f.get('connected') or [])[:2] if ok and c.get('relation')])
+    if ok and f.get('story_stage') in E.STORY_STAGES:
+        out['stage'] = f['story_stage']
     if out['c'] not in TYPES:
         out['c'] = 'none'
     return {k: v for k, v in out.items() if v not in ('', None, [], 'unknown', 'none_or_unknown', 'none') or k in ('ok', 'c', 'v', 'm', 'k')}

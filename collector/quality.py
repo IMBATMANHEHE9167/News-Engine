@@ -140,6 +140,12 @@ def build(items, events, verdicts, ask):
             detail = ', '.join('%s (%s)' % (_day(e), 'follow-up only' if e.get('orphan') else 'incident')
                                for e in hs) or 'report missing'
             bad = [] if ok else [report_id]
+        elif 'standalone_followup' in t:
+            report_id, stage = t['standalone_followup']
+            hs = [(e, r) for e in events for r in e['reports'] if r['id'] == report_id]
+            ok = len(hs) == 1 and hs[0][1].get('stage') == stage and bool(hs[0][0].get('orphan'))
+            detail = 'follow-up only' if ok else 'missing or not held as a follow-up'
+            bad = [] if ok else [report_id]
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))

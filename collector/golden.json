@@ -4,6 +4,7 @@
   {"name": "A 2026 court story preserves the June 2018 incident date without creating a new crime", "historical_followup": ["hlzab0", "2018-06-12"]},
   {"name": "A 2026 court story preserves the August 2019 incident date without creating a new crime", "historical_followup": ["1v5dy2l", "2019-08-18"]},
   {"name": "A 2026 court story preserves the July 2020 incident date without creating a new crime", "historical_followup": ["1djlcxl", "2020-07-30"]},
+  {"name": "A standalone bail report is held as a follow-up even with a known incident date inside coverage", "standalone_followup": ["w8cqky", "court_or_bail"]},
   {"name": "An explicit Marathi koyta headline corrects a generic blade reading", "weapon_text": ["कोयत्याने हल्ला", "sword_or_knife", "", "koyta"]},
   {"name": "An explicit billhook in the article corrects a generic blade reading", "weapon_text": ["Arrest after assault", "sword_or_knife", "The report described the weapon as a billhook.", "koyta"]},
   {"name": "A sickle in an English headline is recorded as koyta", "weapon_text": ["Police report a sickle seizure", "sword_or_knife", "", "koyta"]},
