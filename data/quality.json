@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:24:35.166Z",
+ "updated": "2026-12-06T21:28:30.848Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -435,19 +435,19 @@
  "detectors": {
   "split_cases": 6,
   "judged_same_kept_apart": 7,
-  "date_spread": 41,
-  "waiting_for_judge": 0,
+  "date_spread": 40,
+  "waiting_for_judge": 1,
   "pairs_judged": 18244,
   "pairs_judged_same": 13203,
-  "judge_checked_by_expert": 7360,
-  "judge_overturned_by_expert": 3066,
+  "judge_checked_by_expert": 7460,
+  "judge_overturned_by_expert": 3104,
   "non_incident_wording": 9,
-  "area_disagreement": 111,
+  "area_disagreement": 107,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 277,
-  "placed_neighbourhood": 383,
-  "placed_area_only": 1392,
+  "placed_neighbourhood": 382,
+  "placed_area_only": 1393,
   "named_place_not_spotted": 1198,
   "unverified": 1,
   "ruled_out_by_ai": 1194,
@@ -523,14 +523,6 @@
     ]
    },
    {
-    "t": "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…",
-    "days": [
-     "2026-07-10",
-     "2026-08-04",
-     "2026-11-30"
-    ]
-   },
-   {
     "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
     "days": [
      "2026-08-22",
@@ -575,6 +567,13 @@
      "2026-11-16",
      "2026-11-17"
     ]
+   },
+   {
+    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
+    "days": [
+     "2026-10-06",
+     "2026-11-06"
+    ]
    }
   ],
   "non_incident_wording": [
@@ -615,19 +614,19 @@
     "reading": "Pimple Saudagar / Sangvi"
    },
    {
-    "t": "Research firm employee killed in Nigdi road accident",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "A 70-year-old woman, Lata Ramchandra Undre, allegedly lost a cash pouch containing ₹48,000 while travelling on a PMPML bus from Alandi to Shivajinagar. The incident raises concerns about passenger safety and thefts on…",
+    "case_area": "Dighi / Alandi",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "26-Year-Old Research Professional Killed in Tempo Collision in Nigdi",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "6-year-old girl dies after motorcycle hits tractor trolley in Pimpri",
+    "case_area": "Wagholi",
+    "reading": "Pimpri"
    },
    {
-    "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "Bhor Police Patil’s Nephew Held In Land Dispute Killing, Two Friends Also Arrested",
+    "case_area": "Pimple Saudagar / Sangvi",
+    "reading": "Bhor"
    }
   ],
   "silent_days": [],
