@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:26:41.626Z",
+ "updated": "2026-12-06T14:27:51.301Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,10 +437,10 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18198,
-  "pairs_judged_same": 13179,
-  "judge_checked_by_expert": 7010,
-  "judge_overturned_by_expert": 2996,
+  "pairs_judged": 18204,
+  "pairs_judged_same": 13183,
+  "judge_checked_by_expert": 7060,
+  "judge_overturned_by_expert": 3024,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
@@ -452,7 +452,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5798,
+  "reports": 5799,
   "cases": 2159
  },
  "examples": {
@@ -730,15 +730,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Dimbhe dam canal area, near Malunge village",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Crime: मंचरमध्ये खळबळ! मित्राच्या किरकोळ वादातून २१ वर्षीय तरुणाचा खून; अपहरणाच्या तक",
+    "place": "Kalepadal and Loni Kalbhor",
+    "area": "Hadapsar",
+    "t": "In a special operation, Pune Police arrested two people, including a blacksmith and a woma",
     "d": "2026-12-06"
    },
    {
-    "place": "Audumbar Colony, Tukaidarshan area, Kalepadal",
-    "area": "Hadapsar",
-    "t": "Pune Crime News: पुण्यात पोलिसांचे वेशांतर करून छापा! कोयते बनवणारा कारखाना पकडला; ११ दिवस",
+    "place": "near Dimbhe dam canal area, near Malunge village",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Crime: मंचरमध्ये खळबळ! मित्राच्या किरकोळ वादातून २१ वर्षीय तरुणाचा खून; अपहरणाच्या तक",
     "d": "2026-12-06"
    },
    {
