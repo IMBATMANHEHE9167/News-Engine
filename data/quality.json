@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:22:39.510Z",
+ "updated": "2026-12-06T06:22:01.887Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18101,
-  "pairs_judged_same": 13117,
+  "pairs_judged": 18112,
+  "pairs_judged_same": 13128,
   "judge_checked_by_expert": 6535,
   "judge_overturned_by_expert": 2926,
   "non_incident_wording": 9,
@@ -446,13 +446,13 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 274,
-  "placed_neighbourhood": 381,
-  "placed_area_only": 1386,
+  "placed_neighbourhood": 380,
+  "placed_area_only": 1387,
   "named_place_not_spotted": 1193,
-  "unverified": 1,
-  "ruled_out_by_ai": 1187,
+  "unverified": 3,
+  "ruled_out_by_ai": 1190,
   "future_times": 0,
-  "reports": 5771,
+  "reports": 5776,
   "cases": 2152
  },
  "examples": {
@@ -633,6 +633,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -661,14 +681,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -709,18 +721,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -729,6 +729,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Pune Airport",
+    "area": "Dhanori",
+    "t": "Pune Crime News: 'त्या' एका कारणामुळं पठ्ठ्यानं थेट दिली पुणे विमानतळावर बॉम्बहल्ल्याची खो",
+    "d": "2026-12-06"
+   },
    {
     "place": "Dehugaon",
     "area": "Ravet / Dehu Road",
@@ -793,12 +799,6 @@
     "place": "Waghalwadi",
     "area": "Baramati",
     "t": "Vadgaon Nimbalkar Crime : डान्स शिक्षकाकडून अल्पवयीन विद्यार्थिनीचा विनयभंग; पालकांमध्ये च",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Pune Airport",
-    "area": "Dhanori",
-    "t": "16-Year-Old Student Makes False Bomb Threat to Pune Airport . . A 16-year-old Class XI stu",
     "d": "2026-12-05"
    },
    {
