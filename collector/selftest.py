@@ -62,7 +62,7 @@ for c in C.CLUSTERS[:10]:
     print('  CONFLICT SET: ' + ' || '.join(next(r['t'][:60] for r in judged if r['id'] == x) for x in c[:4]))
 q = Q.build(items, ev, verdicts, ask)
 if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
-    required = ('weapon_text', 'historical_followup', 'standalone_followup')
+    required = ('weapon_text', 'historical_followup', 'standalone_followup', 'separate_reports', 'merged_reports')
     names = {t['name'] for t in Q.GOLD['tests'] if any(key in t for key in required)}
     passed = {t['name'] for t in q['tests'] if t['ok']}
     with Path(summary).open('a', encoding='utf-8') as file:

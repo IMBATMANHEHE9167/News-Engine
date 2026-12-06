@@ -146,6 +146,19 @@ def build(items, events, verdicts, ask):
             ok = len(hs) == 1 and hs[0][1].get('stage') == stage and bool(hs[0][0].get('orphan'))
             detail = 'follow-up only' if ok else 'missing or not held as a follow-up'
             bad = [] if ok else [report_id]
+        elif 'separate_reports' in t or 'merged_reports' in t:
+            separate = 'separate_reports' in t
+            report_ids = set(t['separate_reports' if separate else 'merged_reports'])
+            seen, matches = set(), []
+            for e in events:
+                in_case = report_ids.intersection(r['id'] for r in e['reports'])
+                if in_case:
+                    matches.append(e)
+                    seen.update(in_case)
+            want = len(report_ids) if separate else 1
+            ok = seen == report_ids and len(matches) == want
+            detail = '%d of %d reports in %d cases' % (len(seen), len(report_ids), len(matches))
+            bad = [] if ok else sorted(report_ids)
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))

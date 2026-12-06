@@ -21,6 +21,7 @@ never allowed to decide which reports get compared; they only describe the case 
 import re
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 
 import engine as E
 
@@ -50,6 +51,27 @@ _NUM = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven':
 _DEAD = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\W+\w+){0,4}?\W+(?:died|dead|killed|deaths)\b', re.I)
 _HURT = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\W+\w+){0,4}?\W+(?:were\s+)?(?:injured|hurt)\b', re.I)
 _ROLE_STOP = set('with from that this their they were year years aged other others people person persons'.split())
+
+
+_GOLD = re.compile(r'\bgold\b|सोन(?:े|ं|्?य)|सुवर्ण', re.I)
+_WEIGHT = re.compile(
+    r'(?<![0-9.,])(?:(?P<kg>[0-9]+(?:\.[0-9]+)?)\s*(?:kilograms?|kilos?|kgs?|किलो)(?![A-Za-z])'
+    r'(?:\s*(?P<extra>[0-9]+)\s*(?:grams?|g|ग्रॅम|ग्राम)(?![A-Za-z]))?'
+    r'|(?P<g>[0-9]+(?:,[0-9]{3})*)\s*(?:grams?|g|ग्रॅम|ग्राम)(?![A-Za-z]))', re.I)
+
+
+def gold_weights(text):
+    """Distinctive gold masses, expressed in grams regardless of how the report writes the units."""
+    text = E.to_ascii(text)
+    weights = set()
+    for match in _WEIGHT.finditer(text):
+        if not _GOLD.search(text[max(0, match.start() - 24):match.end() + 24]):
+            continue
+        grams = (Decimal(match['kg']) * 1000 + int(match['extra'] or 0) if match['kg']
+                 else Decimal(match['g'].replace(',', '')))
+        if 1000 < grams <= 1000000 and grams == grams.to_integral_value() and grams % 1000:
+            weights.add(int(grams))
+    return weights
 
 
 def counts(s):
@@ -87,11 +109,12 @@ def build(items, vec=None, verdicts=None):
         pub = E.day_of(r['d'])
         day = (E.date.fromisoformat(r['i']) - E.date(1970, 1, 1)).days if r.get('i') else pub
         fp = list(dict.fromkeys(r.get('f') if r.get('f') is not None else E.fingerprint(r['t'])))
+        weights = gold_weights(' '.join((r['t'], L.get('cl') or '', L.get('s') or ''))) if r['c'] in ('theft', 'burglary') else set()
         recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
                          dev=r.get('k') == 'f', vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
-                         cnt=counts(L.get('s'))))
+                         cnt=counts(L.get('s')), weights=weights, station=' '.join(E.norm(L.get('ps') or '').casefold().split())))
     n = len(recs)
     ids = [x['id'] for x in recs]
     tok = Counter(t for x in recs for nm in x['vn'] + x['an'] for t in set(nm))
@@ -125,6 +148,12 @@ def build(items, vec=None, verdicts=None):
 
     def figure_link(x, y):
         return x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 7 and bool(x['fig'] & y['fig'])
+
+    def recovery_link(x, y):
+        return ((x['dev'] or y['dev']) and x['station'] and x['station'] == y['station']
+                and x['a'] and x['a'] == y['a'] and bool(x['weights'] & y['weights'])
+                and abs(x['pub'] - y['pub']) <= DEV_SPAN
+                and not (x['stated'] and y['stated'] and abs(x['day'] - y['day']) > 3))
 
     def event_link(x, y):
         """The same named spot (within SPOT_KM, by the place resolver), the same sure day of the crime, the same kind of
@@ -231,6 +260,15 @@ def build(items, vec=None, verdicts=None):
                     break
                 if event_link(recs[fam_[a_]], recs[fam_[b_]]):
                     add(fam_[a_], fam_[b_])
+    recoveries = {}
+    for i, x in enumerate(recs):
+        if x['station'] and x['a']:
+            for weight in x['weights']:
+                key = x['station'], x['a'], weight
+                for j in recoveries.get(key, ()):
+                    if recovery_link(x, recs[j]):
+                        add(i, j)
+                recoveries.setdefault(key, []).append(i)
     # Every pair the judge has already decided stays a candidate, whatever today's shortlist says: its verdict must count.
     # (A verdict outside the shortlist was silently ignored; an expert's "same" on the court attack's X post was one.)
     pos = {x: i for i, x in enumerate(ids)}
@@ -253,6 +291,9 @@ def build(items, vec=None, verdicts=None):
     up = list(range(n))
     members = [[i] for i in range(n)]
     names = [list(x['vn']) for x in recs]
+    # Independent accounts of fresh events need compatible dates even when a chain of other evidence joins them.
+    fresh_days = [{x['day']} if x['stated'] and not x['dev'] and 0 <= x['pub'] - x['day'] <= 3 else set()
+                  for x in recs]
 
     def find(i):
         while up[i] != i:
@@ -266,6 +307,9 @@ def build(items, vec=None, verdicts=None):
             return True
         if len(members[ri]) < len(members[rj]):
             ri, rj = rj, ri
+        joined_days = fresh_days[ri] | fresh_days[rj]
+        if joined_days and max(joined_days) - min(joined_days) > 3:
+            return False
         inside = {ids[m] for m in members[ri]}
         diffs = sum(len(hard.get(ids[m], set()) & inside) for m in members[rj])
         if diffs:                                 # the expert said "different" for pairs across them
@@ -292,6 +336,7 @@ def build(items, vec=None, verdicts=None):
         up[rj] = ri
         members[ri] += members[rj]
         names[ri] += names[rj]
+        fresh_days[ri] = joined_days
         return True
 
     strong, weak = [], []
@@ -301,7 +346,8 @@ def build(items, vec=None, verdicts=None):
         ev = v != 'diff' and event_link(x, y)
         if v is False and not victim_link(x, y) and not ev:
             continue                              # the fast judge said "different" for this very pair
-        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev:
+        recovery = v != 'diff' and recovery_link(x, y)
+        if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev or recovery:
             # Firm (beats the fast judge's "different"s, never the expert's): the expert's "same", a victim named in
             # both, or the same event at the same named spot.
             strong.append((2 if (v == 'same' or victim_link(x, y) or ev) else 1, s, i, j))
@@ -320,7 +366,8 @@ def build(items, vec=None, verdicts=None):
     def is_firm(i, j):
         k = pair_key(ids[i], ids[j])
         return E.same(verdicts.get(k)) or victim_link(recs[i], recs[j]) or figure_link(recs[i], recs[j]) \
-            or (verdicts.get(k) != 'diff' and event_link(recs[i], recs[j]))
+            or (verdicts.get(k) != 'diff' and event_link(recs[i], recs[j])) \
+            or (verdicts.get(k) not in (False, 'diff') and recovery_link(recs[i], recs[j]))
 
     checks = []
     for g in groups.values():
