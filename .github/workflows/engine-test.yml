@@ -86,7 +86,7 @@ jobs:
         run: python collector/v4_provider_check.py
       - name: Compare incident dates on the pinned v4 snapshot
         run: |
-          git restore --source=b85908a6d7a547c05ffc04ae3b4437b1effe6 --worktree -- data
+          git restore --source=b85908a6d7a547c05ffc04ae3b4437b1bb1effe6 --worktree -- data
           pip install -q -r collector/requirements.txt
           V4_TEST_EVENTS="$RUNNER_TEMP/v4-events.json" python collector/selftest.py > "$RUNNER_TEMP/v4-selftest.txt"
           python collector/v4_date_check.py data/events.json "$RUNNER_TEMP/v4-events.json" >> "$GITHUB_STEP_SUMMARY"
