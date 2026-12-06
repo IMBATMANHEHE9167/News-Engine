@@ -56,11 +56,63 @@ def headline_counts(baseline, candidate):
     print()
 
 
+def count_changes(baseline, candidate):
+    """Attribute every change in counted cases to a group linked by shared report IDs."""
+    old, new = by_report(baseline), by_report(candidate)
+    links = {(side, i): set() for side, events in enumerate((baseline, candidate)) for i in range(len(events))}
+    for report in old.keys() & new.keys():
+        for i in old[report]:
+            for j in new[report]:
+                links[0, i].add((1, j))
+                links[1, j].add((0, i))
+
+    changes = Counter()
+    all_events = baseline, candidate
+    unseen = set(links)
+    while unseen:
+        pending = [unseen.pop()]
+        size, counted = [0, 0], [0, 0]
+        while pending:
+            side, i = node = pending.pop()
+            event = all_events[side][i]
+            size[side] += 1
+            counted[side] += not event.get('uv') and not event.get('orphan')
+            neighbours = links[node] & unseen
+            unseen.difference_update(neighbours)
+            pending.extend(neighbours)
+        delta = counted[1] - counted[0]
+        if not delta:
+            continue
+        x, y = size
+        if not x or not y:
+            reason = 'Cases present in only one version'
+        elif x == 1 and y == 1:
+            reason = 'Changed counting status'
+        elif x == 1:
+            reason = 'Cases split'
+        elif y == 1:
+            reason = 'Cases merged'
+        else:
+            reason = 'Cases regrouped'
+        changes[reason, 'added' if delta > 0 else 'removed'] += abs(delta)
+
+    print('## Reasons the count changed')
+    print()
+    print('| Change | Added | Removed | Net |')
+    print('| --- | ---: | ---: | ---: |')
+    for reason in sorted({reason for reason, _ in changes}):
+        added, removed = changes[reason, 'added'], changes[reason, 'removed']
+        print(f'| {reason} | {added} | {removed} | {added - removed:+d} |')
+        print(f'::notice title={reason}::{added} added, {removed} removed ({added - removed:+d})', file=sys.stderr)
+    print()
+
+
 if __name__ == '__main__':
     paths = sys.argv[2:] if sys.argv[1] == '--counts-only' else sys.argv[1:]
     baseline, candidate = [json.loads(Path(path).read_text(encoding='utf-8')) for path in paths]
     headline_counts(baseline, candidate)
     if sys.argv[1] == '--counts-only':
+        count_changes(baseline, candidate)
         sys.exit(0)
     with FIXTURE.open(encoding='utf-8', newline='') as file:
         expected = list(csv.DictReader(file, delimiter='\t'))
