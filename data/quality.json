@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:22:01.887Z",
+ "updated": "2026-12-06T07:23:32.651Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18112,
-  "pairs_judged_same": 13128,
+  "pairs_judged": 18115,
+  "pairs_judged_same": 13129,
   "judge_checked_by_expert": 6535,
   "judge_overturned_by_expert": 2926,
   "non_incident_wording": 9,
@@ -450,9 +450,9 @@
   "placed_area_only": 1387,
   "named_place_not_spotted": 1193,
   "unverified": 3,
-  "ruled_out_by_ai": 1190,
+  "ruled_out_by_ai": 1191,
   "future_times": 0,
-  "reports": 5776,
+  "reports": 5778,
   "cases": 2152
  },
  "examples": {
@@ -633,6 +633,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -713,14 +721,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -729,6 +729,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Parandwadi, Maval",
+    "area": "Lonavala / Maval",
+    "t": "He met her on an app and married her days later. Then came the police complaint",
+    "d": "2026-12-06"
+   },
    {
     "place": "Pune Airport",
     "area": "Dhanori",
@@ -811,12 +817,6 @@
     "place": "near an autorickshaw stand, Lohia Nagar",
     "area": "Old city peths",
     "t": "Residents alerted police on the morning of Thursday, December 3, after a newborn was found",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "isolated spot",
-    "area": "Kharadi",
-    "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
     "d": "2026-12-05"
    }
   ],
