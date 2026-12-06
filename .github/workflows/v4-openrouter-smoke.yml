@@ -1,0 +1,25 @@
+name: V4 OpenRouter free smoke test
+
+on:
+  push:
+    branches: [engine-test]
+    paths: ['collector/v4_openrouter_smoke.py']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v4-openrouter-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send one request with fictional headlines and zero price ceiling
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 collector/v4_openrouter_smoke.py
