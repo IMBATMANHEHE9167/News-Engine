@@ -61,6 +61,17 @@ for e in sorted(_merged, key=lambda e: e['last'], reverse=True)[:25]:
 for c in C.CLUSTERS[:10]:
     print('  CONFLICT SET: ' + ' || '.join(next(r['t'][:60] for r in judged if r['id'] == x) for x in c[:4]))
 q = Q.build(items, ev, verdicts, ask)
+if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
+    required = ('weapon_text', 'historical_followup', 'standalone_followup')
+    names = {t['name'] for t in Q.GOLD['tests'] if any(key in t for key in required)}
+    passed = {t['name'] for t in q['tests'] if t['ok']}
+    with Path(summary).open('a', encoding='utf-8') as file:
+        file.write('## v4 regression checks\n\n')
+        for name in sorted(names):
+            file.write(f"- {'Pass' if name in passed else 'Fail'} — {name}\n")
+        file.write('\n')
+    if names - passed:
+        sys.exit(1)
 print(json.dumps(q, ensure_ascii=False, indent=1)[:12000])
 print('sample judge pairs:')
 for k, a, b in ask[:12]:
