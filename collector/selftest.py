@@ -1,6 +1,7 @@
 """Run the case engine on the stored reports without fetching anything or asking the AI, and report what it finds.
 Used to test a change before it goes live (engine-test.yml, on the engine-test branch)."""
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -36,6 +37,8 @@ if (DATA / 'pairs4.json').exists():
 else:
     verdicts = {k: v for k, v in json.loads((DATA / 'pairs3.json').read_text('utf-8')).items() if v in ('same', 'diff')}
 ev, ask = C.build(judged, vec, verdicts)
+if output := os.environ.get('V4_TEST_EVENTS'):
+    Path(output).write_text(json.dumps(ev, ensure_ascii=False), encoding='utf-8')
 print('cases %d (counted %d, unverified %d, developments only %d); pairs for the judge %d; build %.1fs' % (
     len(ev), sum(1 for e in ev if not e.get('uv') and not e.get('orphan')), sum(1 for e in ev if e.get('uv')),
     sum(1 for e in ev if e.get('orphan')), len(ask), time.time() - t1))
@@ -66,7 +69,6 @@ print('total %.1fs' % (time.time() - t))
 
 
 # Why reports are (or are not) together: for each pattern in DIAG, every matching report and every pair among them.
-import os
 import re as _re
 from itertools import combinations
 for pat in [p for p in os.environ.get('DIAG', '').split(';;') if p]:
