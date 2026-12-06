@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:24:27.707Z",
+ "updated": "2026-12-06T13:26:41.626Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18191,
-  "pairs_judged_same": 13176,
-  "judge_checked_by_expert": 6960,
-  "judge_overturned_by_expert": 2986,
+  "pairs_judged": 18198,
+  "pairs_judged_same": 13179,
+  "judge_checked_by_expert": 7010,
+  "judge_overturned_by_expert": 2996,
   "non_incident_wording": 9,
   "area_disagreement": 111,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 277,
-  "placed_neighbourhood": 381,
+  "placed_neighbourhood": 382,
   "placed_area_only": 1389,
-  "named_place_not_spotted": 1196,
+  "named_place_not_spotted": 1197,
   "unverified": 1,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5794,
-  "cases": 2157
+  "reports": 5798,
+  "cases": 2159
  },
  "examples": {
   "split_cases": [
@@ -641,6 +641,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -650,14 +658,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -730,6 +730,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Dimbhe dam canal area, near Malunge village",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Crime: मंचरमध्ये खळबळ! मित्राच्या किरकोळ वादातून २१ वर्षीय तरुणाचा खून; अपहरणाच्या तक",
+    "d": "2026-12-06"
+   },
+   {
+    "place": "Audumbar Colony, Tukaidarshan area, Kalepadal",
+    "area": "Hadapsar",
+    "t": "Pune Crime News: पुण्यात पोलिसांचे वेशांतर करून छापा! कोयते बनवणारा कारखाना पकडला; ११ दिवस",
+    "d": "2026-12-06"
+   },
+   {
     "place": "North Main Road, Lane Number 3, in front of Vijay Raj Gems and Jewellery",
     "area": "Koregaon Park",
     "t": "Koregaon Park : कोरेगाव पार्कमध्ये मध्यरात्री रस्ता ओलांडणाऱ्या पादचारी महिलेला भरधाव मोटा",
@@ -739,12 +751,6 @@
     "place": "Suman Sudama Nagar, Dhanori",
     "area": "Dhanori",
     "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांक",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Audumbar Colony, Kale Padal",
-    "area": "Hadapsar",
-    "t": "शेतकऱ्याच्या वेशात गेले, 6 कोयते मागितले; हत्यारांची निर्मिती करणारा पुणे पोलिसांच्या जाळ्",
     "d": "2026-12-06"
    },
    {
@@ -811,12 +817,6 @@
     "place": "Vishrambaug Police Station",
     "area": "Old city peths",
     "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "near Suvarna Samrat Hotel, Kadde village",
-    "area": "Lonavala / Maval",
-    "t": "Ranjangaon Ganpati News : कामशेत व रांजणगाव परिसरात पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह त",
     "d": "2026-12-05"
    }
   ],
