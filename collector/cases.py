@@ -308,7 +308,7 @@ def build(items, vec=None, verdicts=None):
         if len(members[ri]) < len(members[rj]):
             ri, rj = rj, ri
         joined_days = fresh_days[ri] | fresh_days[rj]
-        if joined_days and max(joined_days) - min(joined_days) > 3:
+        if joined_days and max(joined_days) - min(joined_days) > 2:
             return False
         inside = {ids[m] for m in members[ri]}
         diffs = sum(len(hard.get(ids[m], set()) & inside) for m in members[rj])

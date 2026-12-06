@@ -64,13 +64,18 @@ q = Q.build(items, ev, verdicts, ask)
 if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
     required = ('weapon_text', 'historical_followup', 'standalone_followup', 'separate_reports', 'merged_reports')
     names = {t['name'] for t in Q.GOLD['tests'] if any(key in t for key in required)}
-    passed = {t['name'] for t in q['tests'] if t['ok']}
+    observed = {t['name']: t for t in q['tests'] if t['name'] in names}
+    passed = {name for name, result in observed.items() if result['ok']}
     with Path(summary).open('a', encoding='utf-8') as file:
         file.write('## v4 regression checks\n\n')
         for name in sorted(names):
             file.write(f"- {'Pass' if name in passed else 'Fail'} — {name}\n")
         file.write('\n')
-    if names - passed:
+    failed = names - passed
+    if failed:
+        for name in sorted(failed):
+            detail = observed.get(name, {}).get('detail', 'check result missing')
+            print(f'::error title=V4 regression::{name}. {detail}', file=sys.stderr)
         sys.exit(1)
 print(json.dumps(q, ensure_ascii=False, indent=1)[:12000])
 print('sample judge pairs:')
