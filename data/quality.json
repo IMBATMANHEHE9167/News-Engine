@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:20:57.217Z",
+ "updated": "2026-12-06T00:22:30.246Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,8 +437,8 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18062,
-  "pairs_judged_same": 13091,
+  "pairs_judged": 18081,
+  "pairs_judged_same": 13102,
   "judge_checked_by_expert": 6535,
   "judge_overturned_by_expert": 2926,
   "non_incident_wording": 9,
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 273,
-  "placed_neighbourhood": 381,
-  "placed_area_only": 1384,
+  "placed_neighbourhood": 380,
+  "placed_area_only": 1387,
   "named_place_not_spotted": 1193,
   "unverified": 1,
   "ruled_out_by_ai": 1185,
   "future_times": 0,
-  "reports": 5761,
-  "cases": 2148
+  "reports": 5764,
+  "cases": 2150
  },
  "examples": {
   "split_cases": [
@@ -633,6 +633,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -704,18 +716,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -729,6 +729,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "North Main Road, Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Hit-and-run claims life of waste picker",
+    "d": "2026-12-05"
+   },
    {
     "place": "Ramling Road, Jadhav Mala, Shirur",
     "area": "Shirur",
@@ -811,12 +817,6 @@
     "place": "isolated spot",
     "area": "Kharadi",
     "t": "Nayana Pujari Killed Case : नयना पुजारी सामूहिक हत्या प्रकरणात फाशीची शिक्षा निश्चित करण्य",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "North Main Road, near Lane Number 3, Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Koregaon Park: भरधाव कारची रस्ता ओलांडणाऱ्या पादचाऱ्याला धडक; चालक पसार",
     "d": "2026-12-05"
    }
   ],
