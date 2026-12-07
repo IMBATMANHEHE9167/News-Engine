@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:28:05.576Z",
+ "updated": "2026-12-07T07:22:31.136Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -600,26 +600,26 @@
  ],
  "detectors": {
   "split_cases": 8,
-  "judged_same_kept_apart": 48,
+  "judged_same_kept_apart": 41,
   "date_spread": 20,
-  "waiting_for_judge": 0,
-  "pairs_judged": 18501,
-  "pairs_judged_same": 13337,
-  "judge_checked_by_expert": 7550,
-  "judge_overturned_by_expert": 3141,
+  "waiting_for_judge": 1,
+  "pairs_judged": 18539,
+  "pairs_judged_same": 13352,
+  "judge_checked_by_expert": 7605,
+  "judge_overturned_by_expert": 3168,
   "non_incident_wording": 9,
   "area_disagreement": 89,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 282,
-  "placed_neighbourhood": 395,
-  "placed_area_only": 1410,
-  "named_place_not_spotted": 1222,
+  "placed_neighbourhood": 396,
+  "placed_area_only": 1407,
+  "named_place_not_spotted": 1221,
   "unverified": 5,
   "ruled_out_by_ai": 1195,
   "future_times": 0,
-  "reports": 5829,
-  "cases": 2199
+  "reports": 5836,
+  "cases": 2198
  },
  "examples": {
   "split_cases": [
@@ -806,6 +806,32 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -843,13 +869,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -880,38 +899,19 @@
      "2026-09-25",
      "2026-10-11"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "near new Katraj tunnel",
-    "area": "Katraj",
-    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
+    "place": "near canal beside Dimbhe Dam, Mahalunge village area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Manchar Crime: मंचरमध्ये २१ वर्षीय तरुणाचे अपहरण करून खून; सहा तासांत दोघे आरोपी जेरबंद",
     "d": "2026-12-07"
    },
    {
-    "place": "Dimbhe Dam area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Law and order concerns have resurfaced in Pune district’s rural belt after a 22-year-old y",
+    "place": "near new Katraj tunnel",
+    "area": "Katraj",
+    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
     "d": "2026-12-07"
    },
    {
