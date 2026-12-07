@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:21:57.568Z",
+ "updated": "2026-12-07T02:22:04.251Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -437,23 +437,23 @@
   "judged_same_kept_apart": 7,
   "date_spread": 41,
   "waiting_for_judge": 0,
-  "pairs_judged": 18246,
-  "pairs_judged_same": 13203,
+  "pairs_judged": 18254,
+  "pairs_judged_same": 13210,
   "judge_checked_by_expert": 7510,
   "judge_overturned_by_expert": 3118,
   "non_incident_wording": 9,
-  "area_disagreement": 107,
+  "area_disagreement": 108,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 278,
-  "placed_neighbourhood": 384,
-  "placed_area_only": 1393,
+  "placed_spot": 279,
+  "placed_neighbourhood": 383,
+  "placed_area_only": 1394,
   "named_place_not_spotted": 1199,
   "unverified": 1,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5809,
-  "cases": 2166
+  "reports": 5812,
+  "cases": 2167
  },
  "examples": {
   "split_cases": [
@@ -589,6 +589,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Minor student detained for airport bomb hoax",
+    "case_area": "Dhanori",
+    "reading": "Dighi / Alandi"
+   },
+   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -622,15 +627,22 @@
     "t": "6-year-old girl dies after motorcycle hits tractor trolley in Pimpri",
     "case_area": "Wagholi",
     "reading": "Pimpri"
-   },
-   {
-    "t": "Bhor Police Patil’s Nephew Held In Land Dispute Killing, Two Friends Also Arrested",
-    "case_area": "Pimple Saudagar / Sangvi",
-    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "toi",
     "days": 7,
@@ -698,18 +710,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -729,6 +729,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pune airport",
+    "area": "Dhanori",
+    "t": "Minor student detained for airport bomb hoax",
+    "d": "2026-12-07"
+   },
+   {
     "place": "North Main Road, near Lane No. 3, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Pune Hit-And-Run Case: 40-Year-Old Gym Trainer Arrested After Car Fatally Hits Unidentifie",
@@ -738,12 +744,6 @@
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
     "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Pune airport",
-    "area": "Dhanori",
-    "t": "Pune Airport Bomb Threat Case: 16-Year-Old Student Taken Into Custody Over Emergency Helpl",
     "d": "2026-12-06"
    },
    {
