@@ -19,6 +19,7 @@
   {"name": "A saved accidental-discharge report is recovered as a fatal accident", "recovered_fatal_report": ["1m5buag", "accident"]},
   {"name": "A fatal fall with unclear circumstances remains excluded", "excluded_death_text": ["Man dies after falling from a terrace", "accident", "suicide_or_natural_death", null]},
   {"name": "A collapse rescue does not become a fatal accident", "excluded_death_text": ["Worker rescued after a well collapses", "accident", "suicide_or_natural_death", null]},
+  {"name": "A landslide search with no recovered body remains excluded", "excluded_death_text": ["No body recovered after landslide", "accident", "suicide_or_natural_death", null]},
   {"name": "Compensation coverage does not create a fresh road death", "excluded_death_text": ["Family receives compensation after a fatal road crash", "accident", "suicide_or_natural_death", null]},
   {"name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash", "separate_reports": ["sa6o8r", "tpukkf"]},
   {"name": "Arrest coverage dates do not split the one 25 July Yerawada fireworks incident", "merged_reports": ["o1g9br", "efofbl", "88slhn"]},

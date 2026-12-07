@@ -97,7 +97,7 @@ jobs:
           python collector/v4_date_check.py data/events.json "$RUNNER_TEMP/v4-events.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Compare headline counts on the same live data snapshot
         env:
-          LIVE_BASELINE: 1177c714c63380223b17968b5c9df402966da993
+          LIVE_BASELINE: 0f75dc6d84d07c31e407fa1e7218073d6f288bab
         run: |
           git restore --source="$LIVE_BASELINE" --worktree -- data
           V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"
