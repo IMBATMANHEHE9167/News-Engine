@@ -140,6 +140,17 @@ def build(items, events, verdicts, ask):
             headline, summary, current, want = t['fraud_channel']
             got = E.fraud_category(current, headline, summary)
             ok, detail, bad = got == want, got, []
+        elif 'fraud_article' in t:
+            headline, text, reading_category, want_channel, want_category = t['fraud_article']
+            published = '2026-07-12T12:00:00Z'
+            report = E.assess(headline, 'https://example.test/pune/article', text, published, home=True)
+            if report:
+                report.update(t=headline, d=published, L={'ok': True, 'c': reading_category})
+                E.apply_llm(report)
+            report = report or {}
+            channel, category = report.get('fc'), report.get('c')
+            ok = channel == want_channel and category == want_category and not report.get('uv')
+            detail, bad = f'article channel {channel}, category {category}', []
         elif 'weapon_text' in t:
             headline, reading, article, want = t['weapon_text']
             got = E.reported_weapon(headline, reading, article)

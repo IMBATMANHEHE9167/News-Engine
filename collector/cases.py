@@ -150,8 +150,11 @@ def build(items, vec=None, verdicts=None):
         weights = gold_weights(' '.join((r['t'], L.get('cl') or '', L.get('s') or ''))) if r['c'] in ('theft', 'burglary') else set()
         restored_death = E.is_recovered_death(r, L)
         cause = E.fatal_accident_cause(r['t'], L.get('s') or '') if restored_death and r['c'] == 'accident' else None
+        fraud_channel = None
+        if r['c'] in E.FRAUD_CATEGORIES and not r.get('uv'):
+            fraud_channel = E.fraud_channel(r['t'], L.get('cl') or '', L.get('s') or '', article_channel=r.get('fc'))
         recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
-                         dev=r.get('k') == 'f', restored_death=restored_death, cause=cause,
+                         dev=r.get('k') == 'f', restored_death=restored_death, cause=cause, fraud_channel=fraud_channel,
                          vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
@@ -610,10 +613,18 @@ def _case(xs):
     base = new or xs
     # Type: the one most reports give (new-incident reports count double); ties go to the gravest.
     votes = Counter()
+    offline_votes = 0
     for x in xs:
-        votes[x['c']] += 1 if x['dev'] else 2
+        weight = 1 if x['dev'] else 2
+        votes['cyber' if x['c'] in E.FRAUD_CATEGORIES else x['c']] += weight
+        if x['c'] == 'fraud':
+            offline_votes += weight
     top = max(votes.values())
     c = min((k for k, v in votes.items() if v == top), key=E.SEVERITY.index)
+    if c == 'cyber':
+        channels = {x['fraud_channel'] for x in xs}
+        if 'cyber' not in channels and ('fraud' in channels or offline_votes * 2 > votes['cyber']):
+            c = 'fraud'
     # Death or injury: only when at least a third of the reports that state an outcome say so (one misread report
     # cannot make a death); an attack whose victim died later becomes a murder the same way.
     c, o = outcome_from_reports(c, reports)

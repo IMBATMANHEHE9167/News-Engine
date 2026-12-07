@@ -48,16 +48,19 @@ CYBER_FRAUD = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|digital arrest|phis
                          r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam|recruitment scam)|'
                          r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
                          r'whatsapp (?:group|link|scam|fraud))\b|सायबर (?:गुन्हा|फसवणूक|चोर)|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
+FRAUD_CATEGORIES = frozenset(('fraud', 'cyber'))
 FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
                                  r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
-FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा', I)
+FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा|लूट', I)
 OFFLINE_FRAUD = re.compile(r'\b(?:embezzl\w*|misappropriat\w*|(?:fake|forged|forging|falsified) '
                            r'(?:(?:government|official|educational|bank) )?(?:sale deeds?|property papers|land records|'
                            r'(?:(?:municipal|government|recruitment) )?(?:job )?appointment letters?|'
                            r'documents?|certificates?|gold|jewell?ery))\b|अपहार', I)
 OFFLINE_LENDING = re.compile(r'\b(?:cooperative bank|credit society|chit fund|gold loan)\b|पतसंस्था|चिट फंड', I)
 OFFLINE_HANDOVER = re.compile(r'\b(?:paid in cash|(?:took|collected|accepted|received) cash|handed over cash|cash and gold)\b|'
-                              r'रोख रक्कम (?:घेतली|दिली)|रोख पैसे (?:घेतले|दिले)', I)
+                              r'\b(?:met|meeting)\b[^.!?]{0,55}\b(?:at|in) (?:a |the )?(?:hotel|office)\b[^.!?]{0,55}'
+                              r'\b(?:paid|collected|handed over)\b|रोख रक्कम (?:घेतली|दिली)|रोख पैसे (?:घेतले|दिले)|'
+                              r'हॉटेलमधील भेटीत[^.!?।]{0,36}(?:रक्कम|पैसे)', I)
 DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
 DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
 ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
@@ -297,17 +300,22 @@ def filed_elsewhere(u):
     return bool(ELSEWHERE.search(section_of(u)))
 
 
-def fraud_category(category, *evidence):
-    """Split the legacy combined category when the method has clear evidence."""
-    if category not in ('cyber', 'fraud'):
-        return category
-    if any(CYBER_FRAUD.search(text) for text in evidence):
+def fraud_channel(*evidence, article_channel=None):
+    """Return an explicit fraud channel or None when the wording lacks one."""
+    if article_channel == 'cyber' or any(CYBER_FRAUD.search(text) for text in evidence):
         return 'cyber'
-    if any(OFFLINE_FRAUD.search(text) or (FRAUD_DECEPTION.search(text) and (
+    if article_channel == 'fraud' or any(OFFLINE_FRAUD.search(text) or (FRAUD_DECEPTION.search(text) and (
             FRAUD_TRANSACTIONS.search(text) or OFFLINE_LENDING.search(text) or OFFLINE_HANDOVER.search(text)))
            for text in evidence):
         return 'fraud'
-    return category
+    return None
+
+
+def fraud_category(category, *evidence, article_channel=None):
+    """Split the legacy combined category using the reported deception method."""
+    if category not in FRAUD_CATEGORIES:
+        return category
+    return fraud_channel(*evidence, article_channel=article_channel) or category
 
 
 def pick(s):
@@ -644,6 +652,11 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
         c = ai
     if not c:
         return no('no incident type')
+    article_channel = None
+    if c in FRAUD_CATEGORIES and lead.strip():
+        # Retain the method from a page the collector already reads, stopping before unrelated page text.
+        article_channel = fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]))
+        c = fraud_category(c, title, article_channel=article_channel)
     if c == 'accident' and not ai and not ROAD.search(title + ' ' + slug + ' ' + lead[:500]):
         return no('accident, but not on the road')
     # A real murder report always speaks of police, a case, an arrest, a body or a death. A feature that only uses the
@@ -675,6 +688,8 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
         if h is not None and band(h) != w['band']:
             h = None
     out = dict(c=c, a=a, h=h, b=b, i=w['day'], f=fingerprint(title + ' . ' + lead[:900]))
+    if article_channel:
+        out['fc'] = article_channel
     if o:
         out['o'] = o
     p = spot(a, title, lead, slug)
@@ -772,10 +787,10 @@ def recheck(rec, text, trace=None):
     if not v:
         return False
     rec.pop('R0', None)                      # the rules' fresh judgement becomes the base the LLM reading is applied to
-    for k in ('c', 'a', 'h', 'b', 'i', 'ip', 'k', 'f', 'o', 'p'):
+    for k in ('c', 'a', 'h', 'b', 'i', 'ip', 'k', 'f', 'o', 'p', 'fc'):
         if k in v:
             rec[k] = v[k]
-        else:
+        elif k != 'fc' or text:
             rec.pop(k, None)
     rec['r'] = RULES_VERSION
     return True
@@ -1380,7 +1395,7 @@ def apply_llm(rec):
     if not v.get('ok'):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
-    category = fraud_category(v.get('c'), rec['t'], v.get('cl') or '', v.get('s') or '')
+    category = fraud_category(v.get('c'), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
     if category in SEVERITY and category != rec['c']:
         rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method
     rec.pop('k', None)

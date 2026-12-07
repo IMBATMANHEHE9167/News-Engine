@@ -543,7 +543,7 @@ print('cases: %d from %d reports; %d pairs judged, %d waiting for the judge' % (
 
 events.sort(key=lambda e: e['last'], reverse=True)
 keep = ('id', 'c', 'a', 'd', 'last', 'stated', 'orphan', 'h', 'b', 'o', 'p', 'uv', 'rel', 'by', 'reports')
-DROP = ('R0', 'L', 'L2', 'X', 'Lx', 'Xx', 'f', 'r', 'e', 'x')    # working fields the page never needs
+DROP = ('R0', 'L', 'L2', 'X', 'Lx', 'Xx', 'f', 'r', 'e', 'x', 'fc')    # working fields the page never needs
 def slim(r):
     out = {k: v for k, v in r.items() if k not in DROP}
     reading = E.best_reading(r) or {}
