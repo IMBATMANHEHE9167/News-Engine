@@ -521,7 +521,7 @@ if C.CLUSTERS:
         llm.judge_clusters(C.CLUSTERS, verdicts, {r['id']: r for r in judged}, expert=expert_free)
     except Exception as ex:
         print('cluster judge failed: %s' % str(ex)[:200])
-if ask or any(v is True for v in verdicts.values()):
+if ask or C.CONFLICTS or any(v is True for v in verdicts.values()):
     try:
         llm.run_judges(ask, verdicts)
     except Exception as ex:
