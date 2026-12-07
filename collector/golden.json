@@ -16,6 +16,7 @@
   {"name": "A saved landslide report is recovered as a fatal accident", "recovered_fatal_report": ["y0mrxd", "accident"]},
   {"name": "A saved work-related fall report is recovered as a fatal accident", "recovered_fatal_report": ["gy3226", "accident"]},
   {"name": "A saved fall while taking a photograph is recovered as a fatal accident", "recovered_fatal_report": ["1abzmzo", "accident"]},
+  {"name": "The June drowning and fort fall both stay separately counted", "counted_reports_separately": ["17ahyp0", "1abzmzo"]},
   {"name": "A saved accidental-discharge report is recovered as a fatal accident", "recovered_fatal_report": ["1m5buag", "accident"]},
   {"name": "A fatal fall with unclear circumstances remains excluded", "excluded_death_text": ["Man dies after falling from a terrace", "accident", "suicide_or_natural_death", null]},
   {"name": "A collapse rescue does not become a fatal accident", "excluded_death_text": ["Worker rescued after a well collapses", "accident", "suicide_or_natural_death", null]},

@@ -1206,26 +1206,37 @@ def _view(f):
     return (bool(f.get('ok')), fam(f.get('c')) if f.get('ok') else None)
 
 
+def fatal_accident_cause(headline, summary):
+    """Find an explicitly reported fatal accident mechanism in the saved wording."""
+    for text in (headline, summary):
+        if NONFATAL_OR_UNCLEAR.search(text) or SUICIDE.search(text):
+            continue
+        fatal = FATAL.search(text)
+        # The affirmative drowning verb can itself report the death.
+        if DROWNS.search(text) or (fatal and DROWNING.search(text)):
+            return 'drowning'
+        if fatal and ELECTROCUTION.search(text):
+            return 'electrocution'
+        if INTENTIONAL_HARM.search(text):
+            continue
+        if LANDSLIDE.search(text) and not UNCONFIRMED_BODY.search(text) and (fatal or RECOVERED_BODY.search(text)):
+            return 'landslide'
+        if fatal and EXCAVATION.search(text) and COLLAPSE.search(text):
+            return 'excavation_collapse'
+        if fatal and FALL.search(text) and ACCIDENTAL_FALL.search(text):
+            return 'fall'
+        if fatal and ACCIDENTAL_DISCHARGE.search(text):
+            return 'accidental_discharge'
+    return None
+
+
 def recover_excluded_death(headline, reading, proposed):
     """Correct the old exclusion only when the retained report explicitly supports an in-scope death."""
     if reading.get('ok') or reading.get('why') != 'suicide_or_natural_death':
         return reading
     summary = reading.get('s') or ''
-    if proposed == 'accident':
-        # For drowning the affirmative verb itself reports a death. Other wording needs a separate death signal.
-        for text in (headline, summary):
-            if NONFATAL_OR_UNCLEAR.search(text) or SUICIDE.search(text):
-                continue
-            if DROWNS.search(text) or ((DROWNING.search(text) or ELECTROCUTION.search(text)) and FATAL.search(text)):
-                return dict(reading, ok=True, c='accident', o='fatal')
-            landslide = LANDSLIDE.search(text)
-            if landslide and UNCONFIRMED_BODY.search(text):
-                continue
-            body_confirmed = landslide and RECOVERED_BODY.search(text)
-            accidental_cause = (landslide or (EXCAVATION.search(text) and COLLAPSE.search(text))
-                                or (FALL.search(text) and ACCIDENTAL_FALL.search(text)) or ACCIDENTAL_DISCHARGE.search(text))
-            if not INTENTIONAL_HARM.search(text) and (body_confirmed or (FATAL.search(text) and accidental_cause)):
-                return dict(reading, ok=True, c='accident', o='fatal')
+    if proposed == 'accident' and fatal_accident_cause(headline, summary):
+        return dict(reading, ok=True, c='accident', o='fatal')
     if proposed == 'women' and any(SUICIDE.search(text) and not NONFATAL_OR_UNCLEAR.search(text)
                                    and (DOWRY.search(text) or (MARITAL.search(text) and HARASSMENT.search(text)))
                                    for text in (headline, summary)):
