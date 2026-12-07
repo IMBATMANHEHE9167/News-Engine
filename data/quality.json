@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:10:04.241Z",
+ "updated": "2026-12-07T14:26:24.561Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -59,6 +59,12 @@
    "name": "A known adult's accident keeps its original public headline",
    "ok": true,
    "detail": "original headline",
+   "bad": []
+  },
+  {
+   "name": "The Hadapsar harassment death and Lonavala murder both stay counted",
+   "ok": true,
+   "detail": "2 counted cases",
    "bad": []
   },
   {
@@ -654,7 +660,7 @@
   "split_cases": 7,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 324,
+  "waiting_for_judge": 315,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -663,15 +669,15 @@
   "area_disagreement": 87,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 334,
+  "placed_spot": 335,
   "placed_neighbourhood": 377,
-  "placed_area_only": 1362,
-  "named_place_not_spotted": 1158,
-  "unverified": 30,
+  "placed_area_only": 1363,
+  "named_place_not_spotted": 1159,
+  "unverified": 27,
   "ruled_out_by_ai": 1156,
   "future_times": 0,
-  "reports": 5832,
-  "cases": 2185
+  "reports": 5829,
+  "cases": 2187
  },
  "examples": {
   "split_cases": [
@@ -854,13 +860,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -946,6 +945,13 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    }
   ],
@@ -1043,5 +1049,5 @@
   ],
   "future_times": []
  },
- "passed": 108
+ "passed": 109
 }
