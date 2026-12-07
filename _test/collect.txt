@@ -1,44 +1,44 @@
-[0;93m2026-12-07 12:03:26.520549204 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-07 14:07:58.075117675 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 ie   ERR found=0 new=0 HTTP 403
 ht   ok  found=3 new=2 
 toi  ok  found=3 new=3 
 ptm  ok  found=3 new=2 
-pkn  ok  found=6 new=5 
+pkn  ok  found=5 new=5 
 ppl  ok  found=2 new=2 
 pcl  ok  found=1 new=0 
-fpj  ok  found=1 new=1 
+fpj  ok  found=2 new=2 
 tv9  ok  found=12 new=0 
 abp  ok  found=4 new=2 
-prb  ok  found=0 new=0 
+prb  ok  found=1 new=1 
 lks  ERR found=0 new=0 HTTP 403
 pud  ok  found=3 new=2 
-lkm  ok  found=2 new=1 
-skl  ok  found=10 new=1 HTTP 404
-xptm ok  found=16 new=8 
+lkm  ok  found=3 new=2 
+skl  ok  found=13 new=3 
+xptm ERR found=0 new=0 HTTP 404
 xppl ERR found=0 new=0 HTTP 500
-xpkn ok  found=4 new=2 
-xie  ok  found=2 new=0 
-xvb  ok  found=13 new=0 
-xpcp ok  found=11 new=0 
-xcp  ok  found=2 new=0 
-xpcc ok  found=1 new=0 
+xpkn ok  found=3 new=3 
+xie  ok  found=12 new=0 
+xvb  ok  found=12 new=0 
+xpcp ok  found=34 new=0 
+xcp  ok  found=6 new=0 
+xpcc ok  found=5 new=0 
 xprp ok  found=1 new=0 
-xtrf ok  found=0 new=0 
+xtrf ok  found=1 new=0 
 xmet ok  found=0 new=0 
-xmt3 ERR found=0 new=0 HTTP 404
+xmt3 ok  found=0 new=0 
 xpmp ok  found=0 new=0 
-xpmc ok  found=1 new=0 
-xlkm ok  found=2 new=2 
+xpmc ok  found=0 new=0 
+xlkm ok  found=0 new=0 
 xskl ok  found=0 new=0 
 xlks ok  found=0 new=0 
 xabp ok  found=0 new=0 
 xtv9 ok  found=0 new=0 
-ai gate: 184 turned away by the words today, 0 asked; history 0 waiting, 0 asked; 0 let in as incidents
-llm: {"used": {}, "read": 5803, "older": 0, "unread": 33, "second": 1, "expert": 0, "not_incident": 1194, "note": "no GEMINI_API_KEY secret: the LLM layer is off"}
+ai gate: 211 turned away by the words today, 0 asked; history 0 waiting, 0 asked; 0 let in as incidents
+llm: {"used": {}, "read": 5803, "older": 0, "unread": 29, "second": 1, "expert": 0, "not_incident": 1194, "note": "no GEMINI_API_KEY secret: the LLM layer is off"}
 meaning fingerprints: on
-cases: 2221 from 4642 reports; 18226 pairs judged, 247 waiting for the judge
-total=5836 new=33 removed=0 incidents=2221
-organised crime: 881 tagged reports, andekar 243, bishnoi 95, ghaywal 76, mohol 61, marne 51, other 47, pathan 26, thombre 11, koyta 299
+cases: 2248 from 4676 reports; 18226 pairs judged, 324 waiting for the judge
+total=5832 new=29 removed=0 incidents=2248
+organised crime: 881 tagged reports, andekar 243, bishnoi 94, ghaywal 76, mohol 61, marne 51, other 47, pathan 26, thombre 11, koyta 300
 analytics: city 7 problems, 3 surges, 1 series, 1 timing, 5 places
-quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 247, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 375, "placed_area_only": 1355, "named_place_not_spotted": 1154, "unverified": 34, "ruled_out_by_ai": 1194, "future_times": 0, "reports": 5836, "cases": 2175}
+quality: 108/108 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 324, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 377, "placed_area_only": 1362, "named_place_not_spotted": 1158, "unverified": 30, "ruled_out_by_ai": 1156, "future_times": 0, "reports": 5832, "cases": 2185}
 exit 0

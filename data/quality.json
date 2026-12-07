@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-07T12:05:30.241Z",
+ "updated": "2026-12-07T14:10:04.241Z",
  "tests": [
+  {
+   "name": "A saved drowning report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved electrocution report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A reported dowry-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A reported marital-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A rescue report does not become a fatal drowning",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An unrelated suicide stays outside the incident tally",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An out-of-district drowning remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A restored drowning involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A restored report flagged as involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A known adult's accident keeps its original public headline",
+   "ok": true,
+   "detail": "original headline",
+   "bad": []
+  },
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
    "ok": true,
@@ -594,7 +654,7 @@
   "split_cases": 7,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 247,
+  "waiting_for_judge": 324,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -604,14 +664,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 334,
-  "placed_neighbourhood": 375,
-  "placed_area_only": 1355,
-  "named_place_not_spotted": 1154,
-  "unverified": 34,
-  "ruled_out_by_ai": 1194,
+  "placed_neighbourhood": 377,
+  "placed_area_only": 1362,
+  "named_place_not_spotted": 1158,
+  "unverified": 30,
+  "ruled_out_by_ai": 1156,
   "future_times": 0,
-  "reports": 5836,
-  "cases": 2175
+  "reports": 5832,
+  "cases": 2185
  },
  "examples": {
   "split_cases": [
@@ -794,14 +854,34 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 13,
+    "source": "xpkn",
+    "days": 1,
     "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
      "2026-11-29"
     ]
    },
@@ -814,6 +894,18 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -822,20 +914,6 @@
      "2026-11-01",
      "2026-11-20",
      "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
      "2026-11-29"
     ]
    },
@@ -869,27 +947,15 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vedantanagari Society, Karvenagar",
+    "area": "Karve Nagar",
+    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
+    "d": "2026-12-06"
+   },
    {
     "place": "Pune airport",
     "area": "Dhanori",
@@ -973,15 +1039,9 @@
     "area": "Old city peths",
     "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
     "d": "2026-12-05"
-   },
-   {
-    "place": "near Suvarna Samrat Hotel, Kadde village",
-    "area": "Lonavala / Maval",
-    "t": "Ranjangaon Ganpati News : कामशेत व रांजणगाव परिसरात पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह त",
-    "d": "2026-12-05"
    }
   ],
   "future_times": []
  },
- "passed": 98
+ "passed": 108
 }

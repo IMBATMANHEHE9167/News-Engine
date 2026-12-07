@@ -1,15 +1,75 @@
 compile ok
-[0;93m2026-12-07 11:58:06.650088802 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-reports 5803, judged 4609, ruled out by AI 1194, unverified 1 (second 1, expert 0, unread 0)
-cases 2191 (counted 1981, unverified 14, developments only 196); pairs for the judge 190; build 3.6s
-before: 2217 incidents (2021 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'n': 375, 'a': 1355, 'x': 334}  after {'a': 1357, 'n': 375, 'x': 334}
+[0;93m2026-12-07 14:03:01.280465760 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+reports 5803, judged 4647, ruled out by AI 1156, unverified 1 (second 1, expert 0, unread 0)
+cases 2223 (counted 1990, unverified 37, developments only 196); pairs for the judge 269; build 4.0s
+before: 2221 incidents (2025 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'n': 375, 'a': 1355, 'x': 334}  after {'a': 1362, 'n': 378, 'x': 334}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 190, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 375, "placed_area_only": 1357, "named_place_not_spotted": 1155, "unverified": 1, "ruled_out_by_ai": 1194, "future_times": 0, "reports": 5803, "cases": 2177}
+quality: 108/108 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 269, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 378, "placed_area_only": 1362, "named_place_not_spotted": 1158, "unverified": 1, "ruled_out_by_ai": 1156, "future_times": 0, "reports": 5803, "cases": 2186}
 {
- "updated": "2026-12-07T11:59:42.370Z",
+ "updated": "2026-12-07T14:04:33.529Z",
  "tests": [
+  {
+   "name": "A saved drowning report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved electrocution report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A reported dowry-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A reported marital-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A rescue report does not become a fatal drowning",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An unrelated suicide stays outside the incident tally",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An out-of-district drowning remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A restored drowning involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A restored report flagged as involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A known adult's accident keeps its original public headline",
+   "ok": true,
+   "detail": "original headline",
+   "bad": []
+  },
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
    "ok": true,
@@ -395,55 +455,7 @@ quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "dat
    "bad": []
   },
   {
-   "name": "Narayangaon tamasha centre firing and the arrest of its main suspect are one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Ketan Agarwal murder (Lohagad Fort) is counted as an incident, though every report is a later development",
-   "ok": true,
-   "detail": "counted",
-   "bad": []
-  },
-  {
-   "name": "Pune court attack on Mandar Kivale (Nov 2026): every report, on X or in print, is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Court attack: the Shubham Chavan revenge story, the lawyers' account (ABP) and the Shivajinagar court firing report are one case (founder, 25 Nov 2026)",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
-   "ok": true,
-   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; revenge murder of an eatery owner over a land dispute",
-   "bad": []
-  },
-  {
-   "name": "Jejuri couple killed by an MSRTC bus (Nov 2026): the X post and the paper are one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Katraj LPG cylinder fire (Nov 2026): the X post and the paper are one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Worker assaulted with a wooden tool over fruit-cart waste: an outlet's X post and its article are one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), not at the centre of the old-city pe
+   "name": "Narayangaon tamasha centre firing and the arrest of its main suspect are one cas
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -451,25 +463,25 @@ sample judge pairs:
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
   Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injured . . A tragic late-night acci
     Elderly man killed in Akurdi hit-and-run accident
-  Jejuri Accident : चुकीच्या ओव्हरटेकमुळे दोघांचा बळी; जेजुरीतील माऊलीनगर येथे बसची दुचाकीला धडक, पती-पत्नीचा मृ
-    44-Year-Old Housekeeping Worker Dies After Falling from 9th Floor of Pune’s Nucleus Mall
-  एसटी बसची दुचाकीला जोरदार धडक; दाम्पत्याचा जागीच मृत्यू, जेजुरी - मोरगाव रोडवरवरील घटना
-    44-Year-Old Housekeeping Worker Dies After Falling from 9th Floor of Pune’s Nucleus Mall
-  Man killed over alleged molestation dispute; two held
-    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
-  Man killed over alleged molestation dispute; two held
-    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
-  आईचा विनयभंग केला, दिनेशने अरूणला रस्त्यात गाठलं आणि जीवच घेतला; दौंड तालुक्यातील घटना
-    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
-  आईचा विनयभंग केला, दिनेशने अरूणला रस्त्यात गाठलं आणि जीवच घेतला; दौंड तालुक्यातील घटना
-    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
-  Daund Crime : दौंडमध्ये मध्यरात्री तरुणाचा खून; सोनवडीतील अरुण पवार यांच्या हत्या प्रकरणी दोघांविरुद्ध गुन्हा
-    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
-  Daund Crime : दौंडमध्ये मध्यरात्री तरुणाचा खून; सोनवडीतील अरुण पवार यांच्या हत्या प्रकरणी दोघांविरुद्ध गुन्हा
-    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
-  Pune Crime Daund: आईचा विनयभंग केल्याच्या रागातून तरुणाला संपवलं, दोघांना अटक, दौंड हादरलं!
-    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
-total 103.3s
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    Pimpri drowning news: मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    Man, 12-year-old nephew drown in farm pond at Moshi
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    In a heart-wrenching incident in Pimpri-Chinchwad, a 21-year-old youth and his 12-year-old nephew tragically d
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    Man, 12-year-old nephew drown while swimming in farm pond in Moshi
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
+    बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
+    Man, 12-year-old nephew drown in farm pond at Moshi
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
+    Man, 12-year-old nephew drown while swimming in farm pond in Moshi
+  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
+    बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
+total 100.0s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
