@@ -67,15 +67,16 @@ def count_changes(baseline, candidate):
                 links[1, j].add((0, i))
 
     changes = Counter()
+    details = []
     all_events = baseline, candidate
     unseen = set(links)
     while unseen:
         pending = [unseen.pop()]
-        size, counted = [0, 0], [0, 0]
+        members, counted = [[], []], [0, 0]
         while pending:
             side, i = node = pending.pop()
             event = all_events[side][i]
-            size[side] += 1
+            members[side].append(event)
             counted[side] += not event.get('uv') and not event.get('orphan')
             neighbours = links[node] & unseen
             unseen.difference_update(neighbours)
@@ -83,7 +84,7 @@ def count_changes(baseline, candidate):
         delta = counted[1] - counted[0]
         if not delta:
             continue
-        x, y = size
+        x, y = map(len, members)
         if not x or not y:
             reason = 'Cases present in only one version'
         elif x == 1 and y == 1:
@@ -95,9 +96,29 @@ def count_changes(baseline, candidate):
         else:
             reason = 'Cases regrouped'
         changes[reason, 'added' if delta > 0 else 'removed'] += abs(delta)
+        details.append((reason, delta, *(' '.join(case_audit_id(e) for e in sorted(es, key=lambda e: e['id']))
+                                         or 'none' for es in members)))
 
     print('## Reasons the count changed')
     print()
+    print('## Cases behind the count change')
+    print()
+    print('| Change | Net | Before | After |')
+    print('| --- | ---: | --- | --- |')
+    rows = sorted(details)
+    for reason, delta, before, after in rows:
+        print(f'| {reason} | {delta:+d} | {before} | {after} |')
+    for start in range(0, len(rows), 6):
+        chunk = ' / '.join(f'{reason} {delta:+d} {before} => {after}'
+                           for reason, delta, before, after in rows[start:start + 6])
+        print(f'::notice title=Release case audit {start // 6 + 1}::{chunk}', file=sys.stderr)
+    print()
+
+
+def case_audit_id(event):
+    state = 'held' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
+    day = event['d'][:10] if event.get('stated') else 'unstated'
+    return f"{event['id']} [{event['c']}, {day}, {state}, {len(event['reports'])} reports]"
     print('| Change | Added | Removed | Net |')
     print('| --- | ---: | ---: | ---: |')
     for reason in sorted({reason for reason, _ in changes}):
