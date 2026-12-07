@@ -318,6 +318,10 @@ def fraud_category(category, *evidence, article_channel=None):
     return fraud_channel(*evidence, article_channel=article_channel) or category
 
 
+def article_fraud_channel(lead):
+    return fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]))
+
+
 def pick(s):
     for cid, pat, guard in RULES:
         if pat.search(s) and not (guard and guard.search(s)):
@@ -655,7 +659,7 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
     article_channel = None
     if c in FRAUD_CATEGORIES and lead.strip():
         # Retain the method from a page the collector already reads, stopping before unrelated page text.
-        article_channel = fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]))
+        article_channel = article_fraud_channel(lead)
         c = fraud_category(c, title, article_channel=article_channel)
     if c == 'accident' and not ai and not ROAD.search(title + ' ' + slug + ' ' + lead[:500]):
         return no('accident, but not on the road')

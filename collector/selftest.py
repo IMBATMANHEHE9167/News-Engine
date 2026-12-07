@@ -15,7 +15,12 @@ from ml import embed
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))
 t = time.time()
+fraud_channels = {}
+if channel_file := os.environ.get('V4_ARTICLE_FRAUD_CHANNELS'):
+    fraud_channels = json.loads(Path(channel_file).read_text(encoding='utf-8'))
 for r in items:
+    if fraud_channels.get(r['id']) in E.FRAUD_CATEGORIES:
+        r['fc'] = fraud_channels[r['id']]
     E.apply_llm(r)
 cats = {c['id'] for c in E.CATS}
 judged = [r for r in items if r.get('c') in cats and not r.get('nx')]
