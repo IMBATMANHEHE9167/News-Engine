@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:26:50.425Z",
+ "updated": "2026-12-07T10:24:38.692Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -600,26 +600,26 @@
  ],
  "detectors": {
   "split_cases": 8,
-  "judged_same_kept_apart": 46,
+  "judged_same_kept_apart": 40,
   "date_spread": 20,
   "waiting_for_judge": 0,
-  "pairs_judged": 18580,
+  "pairs_judged": 18584,
   "pairs_judged_same": 13374,
-  "judge_checked_by_expert": 7780,
-  "judge_overturned_by_expert": 3234,
+  "judge_checked_by_expert": 7811,
+  "judge_overturned_by_expert": 3237,
   "non_incident_wording": 9,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 283,
-  "placed_neighbourhood": 398,
-  "placed_area_only": 1413,
+  "placed_neighbourhood": 397,
+  "placed_area_only": 1415,
   "named_place_not_spotted": 1228,
-  "unverified": 1,
+  "unverified": 2,
   "ruled_out_by_ai": 1199,
   "future_times": 0,
-  "reports": 5857,
-  "cases": 2207
+  "reports": 5861,
+  "cases": 2208
  },
  "examples": {
   "split_cases": [
@@ -818,6 +818,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -841,14 +849,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -903,6 +903,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near a canal in the Dimbhe dam area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Youth Abducted in Manchar, Allegedly Murdered Near Dimbhe Dam; Two Arrested",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Pirangut Ghat, Lavale Phata",
+    "area": "Mulshi / Pirangut",
+    "t": "ब्रेक फेल झालेल्या सिमेंट टँकरची पिकअप व पीएमपीएल बसला धडक, दोघे जखमी, मुळशी तालुक्यातील घ",
+    "d": "2026-12-07"
+   },
+   {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Dating App Blackmail: Pune Man Posed as Pakistani Army Officer, Threatened Woman Using RAW",
@@ -912,12 +924,6 @@
     "place": "Audumbar Colony No. 12, Tukai Darshan, Kalepadal",
     "area": "Hadapsar",
     "t": "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Pirangut Ghat, Lavale Phata",
-    "area": "Mulshi / Pirangut",
-    "t": "ब्रेक फेल झालेल्या सिमेंट टँकरची पिकअप व पीएमपीएल बसला धडक, दोघे जखमी, मुळशी तालुक्यातील घ",
     "d": "2026-12-07"
    },
    {
@@ -942,12 +948,6 @@
     "place": "kaccha road leading to Phursungi village from Mantarwadi",
     "area": "Hinjewadi",
     "t": "Three men beat up software engineer in Pune, rob him of his phone, laptop",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Dimbhe dam canal, Malunge village",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune: Bishnoi Gang Link Under Scanner After Youth's Abduction & Murder In Manchar",
     "d": "2026-12-07"
    },
    {
