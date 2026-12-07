@@ -1,6 +1,72 @@
 {
- "updated": "2026-12-07T14:32:30.449Z",
+ "updated": "2026-12-07T15:14:33.986Z",
  "tests": [
+  {
+   "name": "A saved drowning report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved electrocution report counts as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A reported dowry-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A reported marital-harassment suicide is recovered",
+   "ok": true,
+   "detail": "report women/fatal, case women/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A rescue report does not become a fatal drowning",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An unrelated suicide stays outside the incident tally",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "An out-of-district drowning remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A restored drowning involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A restored report flagged as involving a minor gets a generic public headline",
+   "ok": true,
+   "detail": "Fatal accident involving a minor",
+   "bad": []
+  },
+  {
+   "name": "A known adult's accident keeps its original public headline",
+   "ok": true,
+   "detail": "original headline",
+   "bad": []
+  },
+  {
+   "name": "The Hadapsar harassment death and Lonavala murder both stay counted",
+   "ok": true,
+   "detail": "2 counted cases",
+   "bad": []
+  },
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
    "ok": true,
@@ -598,7 +664,7 @@
   "split_cases": 8,
   "judged_same_kept_apart": 40,
   "date_spread": 20,
-  "waiting_for_judge": 6,
+  "waiting_for_judge": 91,
   "pairs_judged": 18595,
   "pairs_judged_same": 13380,
   "judge_checked_by_expert": 8111,
@@ -607,15 +673,15 @@
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 283,
-  "placed_neighbourhood": 399,
-  "placed_area_only": 1414,
-  "named_place_not_spotted": 1230,
-  "unverified": 5,
-  "ruled_out_by_ai": 1202,
+  "placed_spot": 284,
+  "placed_neighbourhood": 400,
+  "placed_area_only": 1423,
+  "named_place_not_spotted": 1234,
+  "unverified": 6,
+  "ruled_out_by_ai": 1164,
   "future_times": 0,
-  "reports": 5873,
-  "cases": 2210
+  "reports": 5875,
+  "cases": 2222
  },
  "examples": {
   "split_cases": [
@@ -802,18 +868,18 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -991,5 +1057,5 @@
   ],
   "future_times": []
  },
- "passed": 96
+ "passed": 107
 }
