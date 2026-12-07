@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:24:07.998Z",
+ "updated": "2026-12-07T09:26:50.425Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -600,26 +600,26 @@
  ],
  "detectors": {
   "split_cases": 8,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 46,
   "date_spread": 20,
   "waiting_for_judge": 0,
-  "pairs_judged": 18554,
-  "pairs_judged_same": 13359,
-  "judge_checked_by_expert": 7680,
-  "judge_overturned_by_expert": 3199,
+  "pairs_judged": 18580,
+  "pairs_judged_same": 13374,
+  "judge_checked_by_expert": 7780,
+  "judge_overturned_by_expert": 3234,
   "non_incident_wording": 9,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 282,
+  "placed_spot": 283,
   "placed_neighbourhood": 398,
-  "placed_area_only": 1408,
-  "named_place_not_spotted": 1224,
-  "unverified": 2,
-  "ruled_out_by_ai": 1196,
+  "placed_area_only": 1413,
+  "named_place_not_spotted": 1228,
+  "unverified": 1,
+  "ruled_out_by_ai": 1199,
   "future_times": 0,
-  "reports": 5845,
-  "cases": 2203
+  "reports": 5857,
+  "cases": 2207
  },
  "examples": {
   "split_cases": [
@@ -806,11 +806,34 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "ptm",
+    "days": 13,
     "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
      "2026-11-20",
-     "2026-11-22"
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -818,6 +841,14 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -837,37 +868,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -903,6 +903,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "Dating App Blackmail: Pune Man Posed as Pakistani Army Officer, Threatened Woman Using RAW",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Audumbar Colony No. 12, Tukai Darshan, Kalepadal",
+    "area": "Hadapsar",
+    "t": "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Pirangut Ghat, Lavale Phata",
+    "area": "Mulshi / Pirangut",
+    "t": "ब्रेक फेल झालेल्या सिमेंट टँकरची पिकअप व पीएमपीएल बसला धडक, दोघे जखमी, मुळशी तालुक्यातील घ",
+    "d": "2026-12-07"
+   },
+   {
     "place": "Indrayani Nagar, Bhosari",
     "area": "Bhosari",
     "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
@@ -918,6 +936,12 @@
     "place": "Parvati Darshan",
     "area": "Parvati / Sahakarnagar",
     "t": "इथला भाई कोण? पुण्यात दोन गटात मोठा राडा! थेट तरुणींवर हत्यारे उगारली, नेमकं काय घडलं? Pun",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "kaccha road leading to Phursungi village from Mantarwadi",
+    "area": "Hinjewadi",
+    "t": "Three men beat up software engineer in Pune, rob him of his phone, laptop",
     "d": "2026-12-07"
    },
    {
@@ -967,30 +991,6 @@
     "area": "Kondhwa",
     "t": "Pune: Kondhwa police arrest alleged Irani gang member in senior citizen’s gold-chain theft",
     "d": "2026-12-07"
-   },
-   {
-    "place": "North Main Road, near Lane No. 3, Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Pune Hit-And-Run Case: 40-Year-Old Gym Trainer Arrested After Car Fatally Hits Unidentifie",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Kalepadal and Loni Kalbhor",
-    "area": "Hadapsar",
-    "t": "In a special operation, Pune Police arrested two people, including a blacksmith and a woma",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Saket Saraswati Society Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "Pune House Burglary : शिवाजीनगरपासून देवाची उरुळीपर्यंत घरफोड्यांचे सत्र; चार घटनांमध्ये स",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Waghalwadi",
-    "area": "Baramati",
-    "t": "Vadgaon Nimbalkar Police in Baramati taluka have booked a dance teacher, identified as Yog",
-    "d": "2026-12-06"
    }
   ],
   "future_times": []
