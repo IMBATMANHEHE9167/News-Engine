@@ -3,10 +3,13 @@
  "tests": [
   {"name": "Saved bank embezzlement moves to offline fraud", "report_category": ["ud4rko", "fraud"]},
   {"name": "A saved forged land transaction moves to offline fraud", "report_category": ["cs2tw6", "fraud"]},
+  {"name": "A saved fake gold collateral report moves to offline fraud", "report_category": ["10ok8ly", "fraud"]},
+  {"name": "A saved face-to-face fake documents report moves to offline fraud", "report_category": ["6eok6f", "fraud"]},
   {"name": "A saved digital arrest remains cybercrime", "report_category": ["4vg8dz", "cyber"]},
   {"name": "A saved fake APK report remains cybercrime", "report_category": ["1r0qk2r", "cyber"]},
   {"name": "A cyber scam targeting a builder remains cybercrime", "report_category": ["1cvvprx", "cyber"]},
   {"name": "Bank transfer alone does not turn forged land papers into cybercrime", "fraud_channel": ["Land fraud used forged sale deeds", "Bank transfer recorded", "cyber", "fraud"]},
+  {"name": "A spoofed website takes precedence over the forged documents it supplied", "fraud_channel": ["Fraud used forged documents", "Documents supplied through a spoofed website", "fraud", "cyber"]},
   {"name": "A fake trading app remains cybercrime when property is mentioned", "fraud_channel": ["Property broker cheated", "Fake trading app used to solicit payments", "fraud", "cyber"]},
   {"name": "A channel-free fraud report retains its existing category", "fraud_channel": ["Residents report a fraud", "The payment method was not reported", "cyber", "cyber"]},
   {"name": "A saved drowning report counts as a fatal accident", "recovered_fatal_report": ["1h7l75w", "accident"]},

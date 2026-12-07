@@ -62,7 +62,7 @@ jobs:
       - run: |
           git config user.name "vidraksh-collector"
           git config user.email "actions@users.noreply.github.com"
-          git add -f _test/result.txt _test/collect.txt _test/situations.txt data/events.json data/situations.json data/quality.json
+          git add -f _test/result.txt _test/collect.txt _test/situations.txt data/events.json data/meta.json data/situations.json data/quality.json
           git commit -q -m "engine test result" && (git push -q || echo "a newer test was pushed meanwhile; this result is not saved")
   v4-intake:
     runs-on: ubuntu-latest
@@ -97,7 +97,7 @@ jobs:
           python collector/v4_date_check.py data/events.json "$RUNNER_TEMP/v4-events.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Compare headline counts on the same live data snapshot
         env:
-          LIVE_BASELINE: 0f75dc6d84d07c31e407fa1e7218073d6f288bab
+          LIVE_BASELINE: 0c9847a217587007889acd0e115e39c94c4db844
         run: |
           git restore --source="$LIVE_BASELINE" --worktree -- data
           V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"
