@@ -1,3 +1,3 @@
-[0;93m2026-12-07 11:42:02.948060962 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-situations: 14 new reports, 626 reports, 288 situations; sources ok 29, failed ['gn', 'ie', 'lks', 'tv9', 'xlkm', 'xmt3', 'xppl']
+[0;93m2026-12-07 11:57:46.306972212 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+situations: 15 new reports, 627 reports, 289 situations; sources ok 32, failed ['ie', 'lks', 'xppl', 'xprp']
 exit 0
