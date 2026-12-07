@@ -164,6 +164,13 @@ def build(items, events, verdicts, ask):
             category, reports, want = t['outcome_conflict']
             got = C.outcome_from_reports(category, [dict(d=d, t=text, o=outcome) for d, text, outcome in reports])
             ok, detail, bad = got == tuple(want), 'case: %s, outcome: %s' % got, []
+        elif 'case_date_context' in t:
+            reports, want = t['case_date_context']
+            xs = [dict(pub=E.day_of(pub + 'T12:00:00Z'), day=E.day_of(day + 'T12:00:00Z'), stated=sure, dev=dev)
+                  for pub, day, sure, dev in reports]
+            day, sure = C.case_day(xs, [x for x in xs if not x['dev']])
+            got = E.day_str(day), sure
+            ok, detail, bad = got == tuple(want), 'day: %s, stated: %s' % got, []
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))

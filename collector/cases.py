@@ -528,6 +528,21 @@ def build(items, vec=None, verdicts=None):
     return events, urgent + rest + [(k, a, b) for _, k, a, b in open_ if k not in seen]
 
 
+def case_day(xs, new):
+    """Prefer original reporting, then compatible follow-up evidence, then a publication fallback."""
+    first_pub = min(x['pub'] for x in xs)
+    stated = Counter(x['day'] for x in new if x['stated'] and first_pub - 60 <= x['day'] <= first_pub)
+    if not stated:
+        # A follow-up-only case may reach back years. In a mixed case, a distant background date must not
+        # replace the original event's date just because its initial reports do not give an exact day.
+        stated = Counter(x['day'] for x in xs if x['dev'] and x['stated'] and x['day'] <= first_pub
+                         and (not new or x['day'] >= first_pub - 60))
+    if stated:
+        best = max(stated.values())
+        return min(day for day, votes in stated.items() if votes == best), True
+    return min(x['pub'] for x in (new or xs)), False
+
+
 def _case(xs):
     reports = sorted((x['r'] for x in xs), key=lambda r: r['d'], reverse=True)
     new = [x for x in xs if not x['dev']]
@@ -545,16 +560,7 @@ def _case(xs):
         c = 'murder'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None
-    # Prefer dates from reports of the original incident. If those dates are missing, a follow-up can supply the
-    # original date even years later. A date later than the first report cannot be the date of this incident.
-    first_pub = min(x['pub'] for x in xs)
-    stated_new = Counter(x['day'] for x in new if x['stated'] and first_pub - 60 <= x['day'] <= first_pub)
-    stated = stated_new or Counter(x['day'] for x in xs if x['dev'] and x['stated'] and x['day'] <= first_pub)
-    if stated:
-        best = max(stated.values())
-        day, sure = min(d for d, k in stated.items() if k == best), True
-    else:
-        day, sure = min(x['pub'] for x in base), False
+    day, sure = case_day(xs, new)
     lead = next((x for x in sorted(new, key=lambda x: x['r']['d']) if x['r'].get('b')), None)
     # Place: the finest any report gives, then the one most reports name. A report filed under a neighbouring area
     # counts when its place lies inside this case's area ("a lodge in Kondhwa" and "a lodge in Mohammadwadi").
@@ -562,8 +568,7 @@ def _case(xs):
     # A court-only case, verdict, multi-case bust or round-up does not establish a new incident. Other developments
     # can establish one if they give a certain crime date within coverage and the original report never reached us.
     only_followups = all(r.get('stage') in E.FOLLOWUP_ONLY for r in reports)
-    historical_followup = sure and day < COVER_FROM <= first_pub
-    orphan = only_followups or historical_followup or (not new and not (sure and day >= COVER_FROM))
+    orphan = only_followups or (not new and not (sure and day >= COVER_FROM))
     e = dict(c=c, a=a, d=E.day_str(day) + 'T06:30:00.000Z', last=reports[0]['d'], stated=sure,
              orphan=orphan, h=lead['r'].get('h') if lead else None, b=lead['r'].get('b') if lead else None,
              o=o, p=E.PL.choose_p(spots), reports=reports)

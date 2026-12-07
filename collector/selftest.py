@@ -63,7 +63,7 @@ for c in C.CLUSTERS[:10]:
 q = Q.build(items, ev, verdicts, ask)
 if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
     required = ('weapon_text', 'historical_followup', 'standalone_followup', 'separate_reports', 'merged_reports',
-                'outcome_conflict')
+                'outcome_conflict', 'case_date_context')
     names = {t['name'] for t in Q.GOLD['tests'] if any(key in t for key in required)}
     observed = {t['name']: t for t in q['tests'] if t['name'] in names}
     passed = {name for name, result in observed.items() if result['ok']}
