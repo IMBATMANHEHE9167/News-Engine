@@ -408,7 +408,7 @@ STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
   2026-12-05 | Pune-Solapur National Highway service road, SBI Chowk | lo=Kurkumbh | Daund | n
   2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | n
   2026-12-05 | Market Yard | lo=Market Yard | Market Yard | a
-  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n[0;93m2026-12-07 17:44:31.883266489 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n[0;93m2026-12-07 18:04:23.284106786 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 
   2026-12-05 | Bhosari flyover, Pune-Nashik Highway | lo=Bhosari | Bhosari | a
   2026-12-05 | Vishrambaug police station | lo=Vishrambaug | Old city peths | a
