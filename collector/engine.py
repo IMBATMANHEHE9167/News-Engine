@@ -45,7 +45,7 @@ I = re.I | re.A
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
 CYBER_FRAUD = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|digital arrest|phish\w*|apk|otp|'
                          r'remote access|screen[- ]sharing|(?:malicious|fraudulent|fake) link|fake (?:trading )?app|'
-                         r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam)|'
+                         r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam|recruitment scam)|'
                          r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
                          r'whatsapp (?:group|link|scam|fraud))\b|सायबर (?:गुन्हा|फसवणूक|चोर)|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
 FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
@@ -53,8 +53,11 @@ FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real es
 FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा', I)
 OFFLINE_FRAUD = re.compile(r'\b(?:embezzl\w*|misappropriat\w*|(?:fake|forged|forging|falsified) '
                            r'(?:(?:government|official|educational|bank) )?(?:sale deeds?|property papers|land records|'
-                           r'appointment letters?|documents?|certificates?|gold|jewell?ery))\b|अपहार', I)
+                           r'(?:(?:municipal|government|recruitment) )?(?:job )?appointment letters?|'
+                           r'documents?|certificates?|gold|jewell?ery))\b|अपहार', I)
 OFFLINE_LENDING = re.compile(r'\b(?:cooperative bank|credit society|chit fund|gold loan)\b|पतसंस्था|चिट फंड', I)
+OFFLINE_HANDOVER = re.compile(r'\b(?:paid in cash|(?:took|collected|accepted|received) cash|handed over cash|cash and gold)\b|'
+                              r'रोख रक्कम (?:घेतली|दिली)|रोख पैसे (?:घेतले|दिले)', I)
 DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
 DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
 ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
@@ -300,8 +303,8 @@ def fraud_category(category, *evidence):
         return category
     if any(CYBER_FRAUD.search(text) for text in evidence):
         return 'cyber'
-    if any(OFFLINE_FRAUD.search(text) or ((FRAUD_TRANSACTIONS.search(text) or OFFLINE_LENDING.search(text))
-                                         and FRAUD_DECEPTION.search(text))
+    if any(OFFLINE_FRAUD.search(text) or (FRAUD_DECEPTION.search(text) and (
+            FRAUD_TRANSACTIONS.search(text) or OFFLINE_LENDING.search(text) or OFFLINE_HANDOVER.search(text)))
            for text in evidence):
         return 'fraud'
     return category
