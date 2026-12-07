@@ -362,7 +362,8 @@ def build(items, vec=None, verdicts=None):
             ri, rj = rj, ri
         joined_days = fresh_days[ri] | fresh_days[rj]
         span = max(joined_days) - min(joined_days) if joined_days else 0
-        if span > 2:
+        previous_span = max((max(days) - min(days) for days in (fresh_days[ri], fresh_days[rj]) if days), default=0)
+        if span > max(2, previous_span):
             x, y = recs[i], recs[j]
             same_people = (x['a'] and x['a'] == y['a'] and victim_link(x, y)
                            and E.names_meet(x['an'], y['an'], rare))

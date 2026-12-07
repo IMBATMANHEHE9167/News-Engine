@@ -7,7 +7,7 @@
   {"name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked", "standalone_followup": ["125clb8", "arrest"]},
   {"name": "A June gold theft arrest update stays out of the tally while its probable original is being linked", "standalone_followup": ["1j97hd0", "arrest"]},
   {"name": "Reports of one Alandi crash stay together when their dates differ by three days", "merged_reports": ["11wd1fe", "7wybl6"]},
-  {"name": "The expert-confirmed Kesanand reports are one incident across conflicting dates", "merged_reports": ["1qls05k", "nrcilh"]},
+  {"name": "The expert-confirmed Kesanand incident keeps its undated supporting report", "merged_reports": ["1qls05k", "nrcilh", "1upzhv5"]},
   {"name": "Only an expert-confirmed Pimpri match overrides conflicting incident dates", "merge_after_expert": ["4b0jki", "14na46i"]},
   {"name": "Sadashiv Peth van crash and later viral footage are a single incident", "merged_reports": ["13o7f7x", "1qhhvg0", "1jjliy7", "kpm71u"]},
   {"name": "An old background date cannot replace the missing date of a freshly reported crash", "case_date_context": [[["2026-11-09", "2026-11-09", false, false], ["2026-11-10", "2017-04-29", true, true]], ["2026-11-09", false]]},
