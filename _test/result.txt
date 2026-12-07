@@ -1,0 +1,582 @@
+compile ok
+[0;93m2026-12-07 06:04:18.272159872 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+reports 5803, judged 4609, ruled out by AI 1194, unverified 1 (second 1, expert 0, unread 0)
+cases 2191 (counted 1981, unverified 14, developments only 196); pairs for the judge 190; build 2.4s
+before: 2162 incidents (1966 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1392, 'n': 381, 'x': 277}  after {'a': 1357, 'n': 375, 'x': 334}
+CASES joined from several stored cases: 3; stored cases now split: 25; conflict sets for the cluster judge: 1 (10 reports)
+  JOINED 2025-02-25 women swargate:
+     [17e3pdx] स्वारगेट अत्याचार प्रकरणातील पीडितेने आरोपीला ओळखले | Pune District Court
+     [17e3pdx] Swargate Crime : स्वारगेट बस स्थानकातील अत्याचार प्रकरणातील तरुणीने आरोपीला ओळखले | Swargate
+     [17e3pdx] Pune Crime: स्वारगेट अत्याचार खटल्याच्या सुनावणीस सुरूवात, पीडितेने न्यायालयासमोर आरोपीला  | -
+     [17e3pdx] Pune Crime: स्वारगेट अत्याचार खटल्याच्या सुनावणीस सुरूवात, पीडितेने न्यायालयासमोर आरोपीला  | Swargate
+     [17e3pdx] Swarget Crime News: स्वारगेट अत्याचार प्रकरणातील पीडितेचा न्यायालयात मुख्य जबाब पूर्ण; 'वि | Swargate
+     [17e3pdx] Swargate Rape Case Trial Begins After 21 Months; Survivor Breaks Down in Witness Box | Swargate
+  JOINED 2026-10-10 burglary peth:
+     [1e4bupu] रविवार पेठ परिसरातील घरातून २ किलो २०० ग्रॅम वजनाचे सोन्याचे दागिने व सोन्याची बिस्किटे चो | -
+     [1vmuwzp] Khadak Police Crack Gold Jewellery Burglary in 12 Hours; Recover ₹2.24 Crore in Property | -
+     [1vmuwzp] Two held in theft in Raviwar Peth; gold worth ₹2.24 cr recovered | -
+     [1vmuwzp] Pune Crime : सव्वादोन कोटींचे सोने लंपास करणाऱ्या काका-पुतण्याला अटक | -
+     [1vmuwzp] Pune: Khadak Police Crack Rs 2.20 Crore Gold Theft Case in 12 Hours, Recover Gold Worth Rs | -
+     [1vmuwzp] A 2.2 kg gold heist, a 12-hour manhunt, and Khadak Police on the case. From reviewing area | -
+  JOINED 2024-10-22 robbery deccan:
+     [trfnr4] Two wanted in armed robbery case held after nearly two years | -
+     [18wgk0a] Two arrested for sandalwood dacoity bid, attack on cop in Pune | -
+  CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
+quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 190, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 375, "placed_area_only": 1357, "named_place_not_spotted": 1155, "unverified": 1, "ruled_out_by_ai": 1194, "future_times": 0, "reports": 5803, "cases": 2177}
+{
+ "updated": "2026-12-07T06:05:07.922Z",
+ "tests": [
+  {
+   "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "Arrest coverage dates do not split the one 25 July Yerawada fireworks incident",
+   "ok": true,
+   "detail": "3 of 3 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "A report that the court sought a reply remains a follow-up",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "The Lohagad murder and an unrelated college incident stay in separate cases",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "A June gold theft arrest update stays out of the tally while its probable original is being linked",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "Reports of one Alandi crash stay together when their dates differ by three days",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "The expert-confirmed Kesanand incident keeps its undated supporting report",
+   "ok": true,
+   "detail": "3 of 3 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "Only an expert-confirmed Pimpri match overrides conflicting incident dates",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "Sadashiv Peth van crash and later viral footage are a single incident",
+   "ok": true,
+   "detail": "4 of 4 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "An old background date cannot replace the missing date of a freshly reported crash",
+   "ok": true,
+   "detail": "day: 2026-11-09, stated: False",
+   "bad": []
+  },
+  {
+   "name": "A confirmed 2017 crash stays separate from a new October 2026 crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "A confirmed 2023 crash stays separate from a new November 2026 crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "The 2017 crash remains a historical follow-up outside the live coverage window",
+   "ok": true,
+   "detail": "2017-04-29 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "An explicit survival report corrects a false murder outcome",
+   "ok": true,
+   "detail": "case: violence, outcome: injured",
+   "bad": []
+  },
+  {
+   "name": "An explicit later death takes precedence over an earlier critical injury",
+   "ok": true,
+   "detail": "case: murder, outcome: fatal",
+   "bad": []
+  },
+  {
+   "name": "A separate death in a multi-victim report remains fatal",
+   "ok": true,
+   "detail": "case: accident, outcome: fatal",
+   "bad": []
+  },
+  {
+   "name": "Four crashes reported from July to November remain separate incidents",
+   "ok": true,
+   "detail": "4 of 4 reports in 4 cases",
+   "bad": []
+  },
+  {
+   "name": "A July crash stays separate from the November Saswad crashes",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "Gold recovery and the earlier report of the same theft form one case across categories",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the June 2018 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2018-06-12 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the August 2019 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2019-08-18 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the July 2020 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2020-07-30 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A standalone bail report is held as a follow-up even with a known incident date inside coverage",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "An explicit Marathi koyta headline corrects a generic blade reading",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "An explicit billhook in the article corrects a generic blade reading",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "A sickle in an English headline is recorded as koyta",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "An unspecified blade remains a generic blade",
+   "ok": true,
+   "detail": "weapon: sword_or_knife",
+   "bad": []
+  },
+  {
+   "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Jambhulwadi multi-vehicle crash (near Katraj) is placed in the city, not Ambegaon taluka",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Talegaon Dhamdhere (Shirur taluka) is Pune Rural, not Talegaon Dabhade",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Drunk policeman molesting a woman (Chaturshringi, Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Talegaon woman booked under POCSO (Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "DIAT student who chose DRDO over a Rs 32 lakh job is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ketan Agarwal murder (Lohagad Fort) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Kusgaon Budruk wife murder is not part of the Ketan Agarwal case",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "NDA: each shooting is one case (the expert judged the 11 Sep injury and the death reported on 17 Sep to be two incidents: \"second incident involving personnel in 10 days\")",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Trainee PSI dowry harassment is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Mandar Kiwale attacked outside Shivajinagar court (25 Nov 2026), heavily covered for days, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Bopdev Ghat tempo crash into students at a bus stop (25 Nov 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Woman gang-raped at a Kondhwa lodge, two arrested (22 Nov 2026), reported under Kondhwa, NIBM and Yerawada, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Indian Express 'Three engineering students killed' (page blocked, read from the headline) is counted, not ruled out",
+   "ok": true,
+   "detail": "counted",
+   "bad": []
+  },
+  {
+   "name": "Trainee PSI dowry harassment is a crime against women",
+   "ok": true,
+   "detail": "right type",
+   "bad": []
+  },
+  {
+   "name": "Kasba Ganpati temple donation-box theft is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Karegaon water-filter plant worker shot in place of his employer (29 Sep 2026) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ranjangaon koyta attack over a stare (18 Sep 2026) is not the Karegaon shooting",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "Ranjangaon koyta attack whose victim died later is a murder",
+   "ok": true,
+   "detail": "right type",
+   "bad": []
+  },
+  {
+   "name": "PMRDA notice on the POCSO court building is not an incident",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "Kho-kho player's suicide is not a crime against women",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "ITI student stabbed at Gonwadi (Ambegaon taluka, Ghodegaon police; corrected 19 Nov 2026) is in Pune Rural",
+   "ok": true,
+   "detail": "right part of the district",
+   "bad": []
+  },
+  {
+   "name": "Special NDPS court set up is not an incident",
+   "ok": true,
+   "detail": "not counted",
+   "bad": []
+  },
+  {
+   "name": "Digital-arrest victim made to show his bedridden wife is one case (Indian Express, TOI)",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Digital-arrest victim threatened with murder: no one died",
+   "ok": true,
+   "detail": "no death marked",
+   "bad": []
+  },
+  {
+   "name": "Shiv Sena (UBT) leader Rekha Konde assault is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Rekha Konde assault is kept apart from the Bharati Vidyapeeth pistol arrest and a murder accused (TOI's \"two women assault each other on Tilak Road\" is the same scuffle, judged twice by the expert)",
+   "ok": true,
+   "detail": "kept apart",
+   "bad": []
+  },
+  {
+   "name": "Rekha Konde assault: no one died",
+   "ok": true,
+   "detail": "no death marked",
+   "bad": []
+  },
+  {
+   "name": "Shots fired at a businessman's SUV in Baramati is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "21-year-old posing as an IAS officer (Rs 35 lakh society fraud) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "MLC Prajakt Tanpure's Vimannagar flat burglary is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Rs 10 lakh extortion bid on a coaching institute official is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Wanowrie Rs 1.38 crore investment fraud by three people is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "MCOCA on the gang that fired at a dahi handi is under Organised crime",
+   "ok": true,
+   "detail": "listed",
+   "bad": []
+  },
+  {
+   "name": "Pune auto-rickshaw strike from 23 Nov (sit-in outside Pune RTO) is placed on the map",
+   "ok": true,
+   "detail": "placed",
+   "bad": []
+  },
+  {
+   "name": "GRP constable attacked at Pune railway station (knife or sickle, per paper) is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Narayangaon tamasha centre firing and the arrest of its main suspect are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Ketan Agarwal murder (Lohagad Fort) is counted as an incident, though every report is a later development",
+   "ok": true,
+   "detail": "counted",
+   "bad": []
+  },
+  {
+   "name": "Pune court attack on Mandar Kivale (Nov 2026): every report, on X or in print, is one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Court attack: the Shubham Chavan revenge story, the lawyers' account (ABP) and the Shivajinagar court firing report are one case (founder, 25 Nov 2026)",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
+   "ok": true,
+   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; revenge murder of an eatery owner over a land dispute",
+   "bad": []
+  },
+  {
+   "name": "Jejuri couple killed by an MSRTC bus (Nov 2026): the X post and the paper are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Katraj LPG cylinder fire (Nov 2026): the X post and the paper are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Worker assaulted with a wooden tool over fruit-cart waste: an outlet's X post and its article are one case",
+   "ok": true,
+   "detail": "one case",
+   "bad": []
+  },
+  {
+   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), 
+sample judge pairs:
+  Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
+    Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
+  Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू
+    Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
+  Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injured . . A tragic late-night acci
+    Elderly man killed in Akurdi hit-and-run accident
+  Jejuri Accident : चुकीच्या ओव्हरटेकमुळे दोघांचा बळी; जेजुरीतील माऊलीनगर येथे बसची दुचाकीला धडक, पती-पत्नीचा मृ
+    44-Year-Old Housekeeping Worker Dies After Falling from 9th Floor of Pune’s Nucleus Mall
+  एसटी बसची दुचाकीला जोरदार धडक; दाम्पत्याचा जागीच मृत्यू, जेजुरी - मोरगाव रोडवरवरील घटना
+    44-Year-Old Housekeeping Worker Dies After Falling from 9th Floor of Pune’s Nucleus Mall
+  Man killed over alleged molestation dispute; two held
+    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
+  Man killed over alleged molestation dispute; two held
+    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
+  आईचा विनयभंग केला, दिनेशने अरूणला रस्त्यात गाठलं आणि जीवच घेतला; दौंड तालुक्यातील घटना
+    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
+  आईचा विनयभंग केला, दिनेशने अरूणला रस्त्यात गाठलं आणि जीवच घेतला; दौंड तालुक्यातील घटना
+    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
+  Daund Crime : दौंडमध्ये मध्यरात्री तरुणाचा खून; सोनवडीतील अरुण पवार यांच्या हत्या प्रकरणी दोघांविरुद्ध गुन्हा
+    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
+  Daund Crime : दौंडमध्ये मध्यरात्री तरुणाचा खून; सोनवडीतील अरुण पवार यांच्या हत्या प्रकरणी दोघांविरुद्ध गुन्हा
+    Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
+  Pune Crime Daund: आईचा विनयभंग केल्याच्या रागातून तरुणाला संपवलं, दोघांना अटक, दौंड हादरलं!
+    Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
+total 55.3s
+
+DIAG Accident Outside PMC Building: 3 reports
+  ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
+      with 1ineiyw 2026-12-01 accident | Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed 
+      with kwbr98 2026-12-01 accident | CCTV footage has emerged of the midnight road accident near the Pune Municipal C
+      with ncrlg6 2026-12-01 accident | Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाव
+      with 14oqykd 2026-12-01 accident | 2 engineering students killed, 3 injured as bike hits e-scooter in Pune
+      with 12qjfe2 2026-12-01 accident | Two students killed, three injured as two motorcycles collide in Shivajinagar
+      with 1nvkqkp 2026-11-30 accident | Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू
+      with fgimvr 2026-11-30 accident | Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे
+      with 1y3ebxn 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+  1y3ebxn case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=5 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
+      with 1ineiyw 2026-12-01 accident | Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed 
+      with kwbr98 2026-12-01 accident | CCTV footage has emerged of the midnight road accident near the Pune Municipal C
+      with ncrlg6 2026-12-01 accident | Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाव
+      with 14oqykd 2026-12-01 accident | 2 engineering students killed, 3 injured as bike hits e-scooter in Pune
+      with 12qjfe2 2026-12-01 accident | Two students killed, three injured as two motorcycles collide in Shivajinagar
+      with 1nvkqkp 2026-11-30 accident | Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू
+      with fgimvr 2026-11-30 accident | Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे
+      with ef77g1 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+  dbvy94 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Two College Students D*ad, Three Injured in Late-Night Accident Outsid
+      with 1ineiyw 2026-12-01 accident | Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed 
+      with kwbr98 2026-12-01 accident | CCTV footage has emerged of the midnight road accident near the Pune Municipal C
+      with ncrlg6 2026-12-01 accident | Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाव
+      with 14oqykd 2026-12-01 accident | 2 engineering students killed, 3 injured as bike hits e-scooter in Pune
+      with 12qjfe2 2026-12-01 accident | Two students killed, three injured as two motorcycles collide in Shivajinagar
+      with 1nvkqkp 2026-11-30 accident | Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू
+      with fgimvr 2026-11-30 accident | Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे
+      with ef77g1 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with 1y3ebxn 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+   ef77g1~1y3ebxn sim=0.95 verdict=True victims_meet=False
+   ef77g1~dbvy94 sim=0.80 verdict=True victims_meet=False
+   1y3ebxn~dbvy94 sim=0.81 verdict=True victims_meet=False
+
+DIAG Royal Enfield Bullet Coll: 2 reports
+  5jirfj case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=2 an=0 Lo=fatal | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Int
+      with 1ineiyw 2026-12-01 accident | Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed 
+      with kwbr98 2026-12-01 accident | CCTV footage has emerged of the midnight road accident near the Pune Municipal C
+      with ncrlg6 2026-12-01 accident | Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाव
+      with 14oqykd 2026-12-01 accident | 2 engineering students killed, 3 injured as bike hits e-scooter in Pune
+      with 12qjfe2 2026-12-01 accident | Two students killed, three injured as two motorcycles collide in Shivajinagar
+      with 1nvkqkp 2026-11-30 accident | Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू
+      with fgimvr 2026-11-30 accident | Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे
+      with ef77g1 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with 1y3ebxn 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with esahnu 2026-11-30 accident | Pune: 2 19-year-old college students killed after their Royal Enfield Bullet col
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+  esahnu case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: 2 19-year-old college students killed after their Royal Enfield 
+      with 1ineiyw 2026-12-01 accident | Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed 
+      with kwbr98 2026-12-01 accident | CCTV footage has emerged of the midnight road accident near the Pune Municipal C
+      with ncrlg6 2026-12-01 accident | Pune Bike Accident: पुण्यात भीषण अपघात! दोन दुचाकींच्या समोरासमोर धडकेत दोन महाव
+      with 14oqykd 2026-12-01 accident | 2 engineering students killed, 3 injured as bike hits e-scooter in Pune
+      with 12qjfe2 2026-12-01 accident | Two students killed, three injured as two motorcycles collide in Shivajinagar
+      with 1nvkqkp 2026-11-30 accident | Pune News : महापालिकेसमोर दुचाकींची धडक; दोन विद्यार्थ्यांचा मृत्यू
+      with fgimvr 2026-11-30 accident | Pune Accident : महापालिकेसमोर दुचाकींच्या धडकेत दोन विद्यार्थ्यांचा मृत्यू, तिघे
+      with ef77g1 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with 1y3ebxn 2026-11-30 accident | Pune: Two College Students Dead, Three Injured in Late-Night Accident Outside PM
+      with gsvo9 2026-11-30 accident | Two 19-Year-Old Students Killed in Head-On Collision Near PMC Area, Third Injure
+      with 1o5b3eq 2026-11-30 accident | Two 19-Year-Old College Students Killed in Tilak Bridge Accident
+      with dbvy94 2026-11-30 accident | Two College Students D*ad, Three Injured in Late-Night Accident Outside PMC Buil
+      with ep7d3v 2026-11-30 accident | Accident News: मेट्रो स्टेशन पुलाखाली दोन दुचाकींची भीषण धडक; दोघांचा मृत्यू, ति
+      with 5jirfj 2026-11-30 accident | Pune Accident: Royal Enfield Bullet Collides With Scooter, Crashes Into Pillar; 
+      with cxaogw 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+      with 1e3h3j5 2026-11-30 accident | पुणे महानगरपालिका मेट्रो स्टेशनखाली २ दुचाकींची भीषण धडक; २ विद्यार्थ्यांचा जागी
+   5jirfj~esahnu sim=0.86 verdict=same victims_meet=False

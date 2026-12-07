@@ -1,6 +1,174 @@
 {
- "updated": "2026-12-06T15:23:21.180Z",
+ "updated": "2026-12-07T06:10:34.010Z",
  "tests": [
+  {
+   "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "Arrest coverage dates do not split the one 25 July Yerawada fireworks incident",
+   "ok": true,
+   "detail": "3 of 3 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "A report that the court sought a reply remains a follow-up",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "The Lohagad murder and an unrelated college incident stay in separate cases",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "A June gold theft arrest update stays out of the tally while its probable original is being linked",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "Reports of one Alandi crash stay together when their dates differ by three days",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "The expert-confirmed Kesanand incident keeps its undated supporting report",
+   "ok": true,
+   "detail": "3 of 3 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "Only an expert-confirmed Pimpri match overrides conflicting incident dates",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "Sadashiv Peth van crash and later viral footage are a single incident",
+   "ok": true,
+   "detail": "4 of 4 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "An old background date cannot replace the missing date of a freshly reported crash",
+   "ok": true,
+   "detail": "day: 2026-11-09, stated: False",
+   "bad": []
+  },
+  {
+   "name": "A confirmed 2017 crash stays separate from a new October 2026 crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "A confirmed 2023 crash stays separate from a new November 2026 crash",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "The 2017 crash remains a historical follow-up outside the live coverage window",
+   "ok": true,
+   "detail": "2017-04-29 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "An explicit survival report corrects a false murder outcome",
+   "ok": true,
+   "detail": "case: violence, outcome: injured",
+   "bad": []
+  },
+  {
+   "name": "An explicit later death takes precedence over an earlier critical injury",
+   "ok": true,
+   "detail": "case: murder, outcome: fatal",
+   "bad": []
+  },
+  {
+   "name": "A separate death in a multi-victim report remains fatal",
+   "ok": true,
+   "detail": "case: accident, outcome: fatal",
+   "bad": []
+  },
+  {
+   "name": "Four crashes reported from July to November remain separate incidents",
+   "ok": true,
+   "detail": "4 of 4 reports in 4 cases",
+   "bad": []
+  },
+  {
+   "name": "A July crash stays separate from the November Saswad crashes",
+   "ok": true,
+   "detail": "2 of 2 reports in 2 cases",
+   "bad": []
+  },
+  {
+   "name": "Gold recovery and the earlier report of the same theft form one case across categories",
+   "ok": true,
+   "detail": "2 of 2 reports in 1 cases",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the June 2018 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2018-06-12 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the August 2019 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2019-08-18 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A 2026 court story preserves the July 2020 incident date without creating a new crime",
+   "ok": true,
+   "detail": "2020-07-30 (follow-up only)",
+   "bad": []
+  },
+  {
+   "name": "A standalone bail report is held as a follow-up even with a known incident date inside coverage",
+   "ok": true,
+   "detail": "follow-up only",
+   "bad": []
+  },
+  {
+   "name": "An explicit Marathi koyta headline corrects a generic blade reading",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "An explicit billhook in the article corrects a generic blade reading",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "A sickle in an English headline is recorded as koyta",
+   "ok": true,
+   "detail": "weapon: koyta",
+   "bad": []
+  },
+  {
+   "name": "An unspecified blade remains a generic blade",
+   "ok": true,
+   "detail": "weapon: sword_or_knife",
+   "bad": []
+  },
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
    "ok": true,
@@ -39,15 +207,9 @@
   },
   {
    "name": "Ketan Agarwal murder (Lohagad Fort) is one case",
-   "ok": false,
-   "detail": "2 cases",
-   "bad": [
-    [
-     "Pune Police Arrest Two MNS Workers After Case Filed Against Amit Thackeray, 20-25 Others",
-     "FIR against Amit Thackeray over removal of PM Modi’s photo in Pune college",
-     "'I will be happy': Amit Thackeray on FIR filed over removing PM Modi's photo at Pune college"
-    ]
-   ]
+   "ok": true,
+   "detail": "one case",
+   "bad": []
   },
   {
    "name": "Kusgaon Budruk wife murder is not part of the Ketan Agarwal case",
@@ -339,19 +501,15 @@
   },
   {
    "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
-   "ok": false,
-   "detail": "area only",
-   "bad": [
-    "Mahatma Phule Wada in Ganj Peth"
-   ]
+   "ok": true,
+   "detail": "Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530), 0 m off",
+   "bad": []
   },
   {
    "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
-   "ok": false,
-   "detail": "area only",
-   "bad": [
-    "Harneshwar Multispeciality Hospital, Talegaon Dabhade"
-   ]
+   "ok": true,
+   "detail": "Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f), 0 m off",
+   "bad": []
   },
   {
    "name": "Place: 'Pune railway station' is the station itself, though it is also an area's name",
@@ -433,33 +591,37 @@
   }
  ],
  "detectors": {
-  "split_cases": 6,
-  "judged_same_kept_apart": 7,
-  "date_spread": 41,
-  "waiting_for_judge": 0,
+  "split_cases": 7,
+  "judged_same_kept_apart": 42,
+  "date_spread": 20,
+  "waiting_for_judge": 227,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
   "judge_overturned_by_expert": 3050,
   "non_incident_wording": 9,
-  "area_disagreement": 111,
+  "area_disagreement": 87,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 277,
-  "placed_neighbourhood": 381,
-  "placed_area_only": 1392,
-  "named_place_not_spotted": 1198,
-  "unverified": 1,
+  "placed_spot": 334,
+  "placed_neighbourhood": 376,
+  "placed_area_only": 1354,
+  "named_place_not_spotted": 1154,
+  "unverified": 17,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5803,
-  "cases": 2161
+  "reports": 5819,
+  "cases": 2175
  },
  "examples": {
   "split_cases": [
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+   ],
+   [
+    "Scooterist dies in hit-and-run",
+    "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
    ],
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
@@ -489,59 +651,40 @@
     "Police arrest 61-year-old for sexual assault of two minor sisters"
    ],
    [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Police arrest 61-year-old for sexual assault of two minor sisters",
-    "Protest march to condemn Wakad minor rape incident"
+    "चाकणजवळ अपघात दोन तरुणांचा मृत्यू",
+    "Pune: PMC Standing Committee Chief Bhimale Seeks Rs 6 Lakh Compensation for 10-Year-Old Killed in Sus-Mhalunge Road Accident"
    ],
    [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "चाकणजवळ अपघात दोन तरुणांचा मृत्यू",
+    "Pune: PMC Standing Committee Chief Bhimale Seeks Rs 6 Lakh Compensation for 10-Year-Old Killed in Sus-Mhalunge Road Accident"
    ],
    [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
-    "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ]
   ],
   "date_spread": [
-   {
-    "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees",
-    "days": [
-     "2026-07-27",
-     "2026-11-29",
-     "2026-11-30"
-    ]
-   },
-   {
-    "t": "Pune: Tragic CCTV footage captures the horrific Tilak Bridge crash that claimed the lives of 2 19-year-old college students, Saksham Uike & Raj Ramteke. The two-wheelers collided with devastating impact near the PMC…",
-    "days": [
-     "2026-07-10",
-     "2026-08-04",
-     "2026-11-30"
-    ]
-   },
    {
     "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
     "days": [
      "2026-08-22",
      "2026-10-13"
-    ]
-   },
-   {
-    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
-    "days": [
-     "2026-09-24",
-     "2026-11-02"
     ]
    },
    {
@@ -552,28 +695,46 @@
     ]
    },
    {
-    "t": "Farmer, wife killed as MSRTC electric bus hits motorcycle near Jejuri",
+    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "days": [
-     "2026-07-30",
-     "2026-11-22",
-     "2026-11-23"
+     "2026-10-06",
+     "2026-11-06"
     ]
    },
    {
-    "t": "Three killed as car crosses divider, rams stationary truck in Wagholi",
+    "t": "Pune Drug Racket Busted In Lonikand, Seven Arrested With MD And Country-Made Pistols",
     "days": [
-     "2026-09-05",
-     "2026-10-11",
-     "2026-11-23"
+     "2026-10-29",
+     "2026-11-07"
     ]
    },
    {
-    "t": "Man killed over alleged molestation dispute; two held",
+    "t": "Pune: NCP Corporators Booked for Vandalism at PMC-Run Study Centre",
     "days": [
-     "2026-07-02",
-     "2026-11-15",
-     "2026-11-16",
-     "2026-11-17"
+     "2026-09-17",
+     "2026-10-17",
+     "2026-10-19"
+    ]
+   },
+   {
+    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
+    "days": [
+     "2026-10-01",
+     "2026-10-11"
+    ]
+   },
+   {
+    "t": "हडपसरमध्ये रुग्णालयात एकाला मारहाण",
+    "days": [
+     "2026-08-25",
+     "2026-10-03"
+    ]
+   },
+   {
+    "t": "Pune: ‘Bigg Boss’ Fame Divya Shinde’s Police Custody Extended Till October 2 in Extortion, Attack Case",
+    "days": [
+     "2026-09-17",
+     "2026-09-24"
     ]
    }
   ],
@@ -582,8 +743,8 @@
    "A 71-year-old man was allegedly assaulted over a land ownership dispute in Pimple Gurav on the afternoon of November 22. According to the complaint, the accused laid claim to around five acres of land in Survey No.…",
    "A 42-year-old worker, Sanjay Dhotre, died after allegedly losing his balance and falling from a fourth-floor balcony while retrieving a wooden plank at an under-construction building in Gulab Hari Vasti, Wadgaon Shinde,…",
    "Anita Raju Kota (45) alleged that she, her son Vignesh, and her daughter-in-law Priya were called to the parking area of a new SRA building at Inamke Mala in Lohiyanagar on the pretext of settling a dispute, where an…",
-   "16 feared trapped after building collapses in Pune amid heavy rain",
    "A 2.2 kg gold heist, a 12-hour manhunt, and Khadak Police on the case. From reviewing area CCTV footage to tracking suspects hiding within the very same building, the trail led to a swift resolution, with over 100% of…",
+   "16 feared trapped after building collapses in Pune amid heavy rain",
    "Three engineers assault building contractor in road rage, booked",
    "Elderly man assaulted in upscale building in Gahunje",
    "Power Infrastructure Theft: भराडीतील घोडनदीकाठी दोन रोहित्र फोडून ४५० लिटर ऑइल चोरी; महावितरणचे दीड लाखांचे नुकसान"
@@ -615,28 +776,81 @@
     "reading": "Pimple Saudagar / Sangvi"
    },
    {
-    "t": "Research firm employee killed in Nigdi road accident",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "A 70-year-old woman, Lata Ramchandra Undre, allegedly lost a cash pouch containing ₹48,000 while travelling on a PMPML bus from Alandi to Shivajinagar. The incident raises concerns about passenger safety and thefts on…",
+    "case_area": "Dighi / Alandi",
+    "reading": "Shivajinagar"
    },
    {
-    "t": "26-Year-Old Research Professional Killed in Tempo Collision in Nigdi",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "Bhor Police Patil’s Nephew Held In Land Dispute Killing, Two Friends Also Arrested",
+    "case_area": "Pimple Saudagar / Sangvi",
+    "reading": "Bhor"
    },
    {
-    "t": "Pune Accident: पुण्यात दुचाकीला टेंपोची धडक; खुबीच्या २६ वर्षीय संशोधक युवतीचा जागीच मृत्यू, एका अपघाताने संपले स्वप्न!",
-    "case_area": "Shivajinagar",
-    "reading": "Nigdi / Akurdi"
+    "t": "Pune Crime: पुण्यातील पोलीस पाटलाच्या हत्याप्रकरणाला धक्कादायक वळण, भाच्यानेच जमिनीसाठी मामाचा काटा काढला, भोरच्या मौजे सांगवी बुद्रुक गावात नेमकं काय घडलं?",
+    "case_area": "Pimple Saudagar / Sangvi",
+    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "fpj",
+    "source": "xpkn",
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
     ]
    },
    {
@@ -645,6 +859,13 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -666,85 +887,13 @@
      "2026-10-10",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Vedantanagari Society, Karvenagar",
-    "area": "Karve Nagar",
-    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
-    "d": "2026-12-06"
-   },
-   {
     "place": "Pune airport",
     "area": "Dhanori",
     "t": "Pune Airport Bomb Threat Case: 16-Year-Old Student Taken Into Custody Over Emergency Helpl",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Kalepadal and Loni Kalbhor",
-    "area": "Hadapsar",
-    "t": "In a special operation, Pune Police arrested two people, including a blacksmith and a woma",
     "d": "2026-12-06"
    },
    {
@@ -818,9 +967,21 @@
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
     "d": "2026-12-05"
+   },
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "near Suvarna Samrat Hotel, Kadde village",
+    "area": "Lonavala / Maval",
+    "t": "Ranjangaon Ganpati News : कामशेत व रांजणगाव परिसरात पोलिसांची मोठी कारवाई; एमडी ड्रग्जसह त",
+    "d": "2026-12-05"
    }
   ],
   "future_times": []
  },
- "passed": 67
+ "passed": 98
 }
