@@ -50,6 +50,7 @@ COURT_LEAD = r'(?:(?:\w+\s+){0,2}court\s+)'
 COURT_STAGE = re.compile(LEGAL_LEAD + r'(?:' + COURT_LEAD +
                          r'(?:grants?|rejects?|denies?|refuses?)\b.{0,50}\b(?:bail|plea)\b|'
                          r'bail\s+(?:granted|denied|rejected)\b|trial\s+(?:begins|starts)\b)', I)
+COURT_REPLY = re.compile(r'\b(?:hc|high court|court)\s+(?:seeks?|orders?|calls for)\b.{0,60}\b(?:reply|response)\b', I)
 VERDICT_STAGE = re.compile(LEGAL_LEAD + COURT_LEAD + r'(?:convicts?|acquits?|sentences?)\b', I)
 FOOTAGE_UPDATE = re.compile(r'(?:\bCCTV\b|सीसीटीव्ही)\s+(?:footage|video|व्हिडिओ|फुटेज)[^.!?]{0,35}'
                             r'(?:\b(?:viral|surfaced?|emerged?)\b|व्हायरल)', I)
@@ -1236,7 +1237,7 @@ def story_stage(headline, reading):
     stage = reading.get('stage')
     if stage in STORY_STAGES:
         return stage
-    if COURT_STAGE.search(headline):
+    if COURT_STAGE.search(headline) or (reading.get('k') == 'd' and COURT_REPLY.search(headline)):
         return 'court_or_bail'
     if VERDICT_STAGE.search(headline):
         return 'verdict'
