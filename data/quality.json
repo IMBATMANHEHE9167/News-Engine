@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:32:05.294Z",
+ "updated": "2026-12-07T18:14:59.719Z",
  "tests": [
   {
    "name": "Saved bank embezzlement moves to offline fraud",
@@ -834,7 +834,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 358,
+  "waiting_for_judge": 325,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -845,13 +845,13 @@
   "source_gap_days": 61,
   "placed_spot": 336,
   "placed_neighbourhood": 379,
-  "placed_area_only": 1363,
+  "placed_area_only": 1364,
   "named_place_not_spotted": 1161,
-  "unverified": 42,
+  "unverified": 29,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5844,
-  "cases": 2190
+  "reports": 5831,
+  "cases": 2191
  },
  "examples": {
   "split_cases": [
@@ -1083,18 +1083,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1129,6 +1117,18 @@
     "source": "fpj",
     "days": 1,
     "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
      "2026-11-29"
     ]
    }
