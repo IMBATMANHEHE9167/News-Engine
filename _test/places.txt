@@ -1,0 +1,523 @@
+PLACE LIST: 60904 rows; osm:bank 721, osm:bridge 1436, osm:building 6557, osm:civic 398, osm:crem 29, osm:edu 1208, osm:food 2391, osm:fuel 312, osm:health 2369, osm:hill 135, osm:industry 502, osm:junction 372, osm:landmark 479, osm:locality 2187, osm:lodging 505, osm:market 381, osm:park 999, osm:police 135, osm:shop 1397, osm:society 4346, osm:station 363, osm:stop 386, osm:water 331, osm:worship 1318, overture:bank 6923, overture:civic 307, overture:edu 3807, overture:food 5744, overture:fuel 780, overture:health 3629, overture:industry 1049, overture:landmark 1160, overture:lodging 4765, overture:market 32, overture:police 35, overture:shop 2244, overture:society 104, overture:station 227, overture:worship 841
+file places.json.gz: 2.1 MB
+
+PROBES (name, marathi, kind, lat, lon, size km, id)
+  /vaikunth|vaikunt|वैकुंठ/ 5
+    Vaikuntha Smashanbhoomi | वैकुंठ स्मशानभूमी | crem | 18.50793,73.84028 | 0.31 | osm:w218422373
+    Vaikunth Mehta National Institute of Cooperative Management |  | edu | 18.54359,73.83131 | 0.13 | osm:w365076281
+    वैकुंठधाम |  | crem | 18.58867,73.77630 | 0.10 | osm:w1089830131
+    Narayangaon Vaikunthdham Smashanbhumi |  | crem | 19.11751,73.96925 | 0.07 | osm:w1462802502
+    Narayangaon Vaikunthdham Smashanbhumi |  | crem | 19.11747,73.96926 | 0.07 | osm:w1462802502
+  /mohamm?[ae]dwadi|mohammed ?wadi|महंमदवाडी|मोहम्मदवाडी/ 8
+    eLobby - Pune - Mohammadwadi |  | bank | 18.52040,73.85670 | 0.00 | ovt:fc0c38ff-d46e-4212-8149-1a72bca7979a
+    Toddlers Nursery | Preschool | Mohammadwadi |  | edu | 18.45972,73.92605 | 0.00 | ovt:9369764e-80a1-411a-99d4-af83db9a427c
+    Bank of Maharashtra - Pune-Mohamadwadi |  | bank | 18.46170,73.92479 | 0.00 | ovt:4c5e4945-2538-419e-bf3c-b73ff43a962e
+    Agilus Diagnostics - Mohamadwadi |  | health | 18.46210,73.92278 | 0.00 | ovt:f6dc6062-221d-40f7-a2d8-c38b9034e0ee
+    Courier Nyati Mohammadwadi |  | station | 18.46365,73.91864 | 0.00 | ovt:ddac0b10-25c8-46cb-8cea-7b51aca56c40
+    Samsung Experience Store - Mehta Telecom - Mohammadwadi |  | shop | 18.47646,73.90859 | 0.00 | ovt:5e662f45-4538-4edb-b626-9ee8700a1803
+    Eurokids Pre-School in NIBM, Mohamadwadi |  | edu | 18.47480,73.91340 | 0.00 | ovt:5152bfd1-9c91-46f9-9185-48c88f72201d
+    Pune- Mohammadwadi offsite ATM |  | bank | 18.47775,73.92538 | 0.00 | ovt:61da067a-c6e0-4b6a-a0ee-8b9276f07d3e
+  /^navi peth|नवी पेठ/ 2
+    Navi Peth | नवी पेठ | locality | 18.50927,73.84415 | 0.00 | osm:n245646635
+    Navi Peth Vitthal Mandir |  | worship | 18.50993,73.84587 | 0.00 | osm:n2296727258
+  /kalyani ?nagar/ 29
+    Kalyani Nagar | कल्याणी नगर | locality | 18.54814,73.90255 | 0.00 | osm:n2263008472
+    Reddys Restaurant Kalyani Nagar |  | food | 18.54364,73.89901 | 0.00 | osm:n7603463230
+    Kalyani Nagar Station |  | station | 18.54924,73.90587 | 0.00 | osm:n7944597693
+    Kalyani Nagar | कल्याणी नगर | station | 18.54448,73.90570 | 0.00 | osm:n11699340655
+    Lexicon International school Kalyani Nagar |  | edu | 18.54635,73.90112 | 0.00 | osm:n12533862708
+    Kalyani Nagar Joggers Park |  | park | 18.55012,73.90267 | 0.22 | osm:w218691432
+    Lexicon International school kalyani nagar |  | building | 18.54641,73.90112 | 0.06 | osm:w359724715
+    Kalyani nagar |  | health | 18.76597,73.39995 | 0.00 | ovt:6b29a843-8a0a-472a-9372-195ccf1e7652
+  /savitribai|pune university|sppu/ 54
+    Pune University Teachers Quarters | पुणे विद्यापीठाचे शिक्षक क्वार्टर | locality | 18.55251,73.82166 | 0.00 | osm:n343302811
+    Pune University | पुणे विद्यापीठ | stop | 18.54185,73.82773 | 0.00 | osm:n2086912327
+    Pune University Chowk | पुणे विद्यापीठ चौक | locality | 18.54223,73.82864 | 0.00 | osm:n6046074154
+    Savitribai Phule Meternity Home |  | health | 18.50486,73.86120 | 0.00 | osm:n8813476678
+    SPPU main finance |  | building | 18.55537,73.82271 | 0.00 | osm:n9546632256
+    ISRO-SPPU Cell |  | building | 18.55174,73.82323 | 0.00 | osm:n10751371088
+    SPPU Main Building |  | building | 18.55326,73.82465 | 0.00 | osm:n10751399845
+    Pune University MBA(PUMBA) |  | edu | 18.54717,73.82992 | 0.00 | osm:n11375798472
+  /phule wada|फुले वाडा/ 1
+    Mahatma Phule Wada |  | landmark | 18.50676,73.86394 | 0.00 | ovt:defdc909-7da9-4f2f-8412-cdb2a3203530
+  /^ramwadi|रामवाडी/ 10
+    Ramwadi |  | locality | 18.49636,73.57041 | 0.00 | osm:n8946295311
+    Ramwadi | रामवाडी | station | 18.55703,73.90856 | 0.00 | osm:n11699340657
+    Gangaramwadi Circle | गंगारामवाडी सर्कल | junction | 18.58321,73.69384 | 0.00 | osm:n13607210238
+    Gangaramwadi Circle | गंगारामवाडी सर्कल | junction | 18.58388,73.69427 | 0.00 | osm:n13608215938
+    Ramwadi Police Station |  | police | 18.55456,73.90564 | 0.00 | osm:n13629443264
+    Ramwadi Jakat Naka | रामवाडी जकात नाका | junction | 18.55469,73.90531 | 0.00 | osm:n13755228771
+    Ramwadi | रामवाडी | locality | 18.55801,73.91116 | 0.00 | osm:n13755228776
+    Ramwadi Metro Snacks | रामवाडी मेट्रो स्नॅक्स | food | 18.55760,73.90886 | 0.00 | osm:n13755240905
+  /ksb chowk/ 6
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.65063,73.80952 | 0.16 | osm:w615946544
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.64966,73.81097 | 0.21 | osm:w615946546
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.65046,73.80941 | 0.17 | osm:w615946547
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.65122,73.80827 | 0.13 | osm:w615946549
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.65165,73.80761 | 0.04 | osm:w615946567
+    KSB Chowk Underpass | केएसबी चौक भुयारी मार्ग | bridge | 18.64906,73.81188 | 0.02 | osm:w615946574
+  /triveni/ 4
+    Triveni |  | building | 18.51939,73.84102 | 0.00 | osm:n12347471729
+    Indrayani Bhima Bhama Triveni Sangam Tulapur |  | worship | 18.67002,73.99700 | 0.00 | osm:n13637554133
+    Triveni Electronics |  | shop | 18.49782,73.95012 | 0.00 | ovt:b90cf89f-f8d2-4285-91c9-a7994439cb11
+    Triveni Hospital |  | health | 18.63359,73.76707 | 0.00 | ovt:24f9d670-1848-4c8a-834e-a4e71f54d7dd
+  /budhwar chowk/ 0
+  /collector/ 5
+    Collector Kacheri | कलेक्टर कचेरी | stop | 18.52446,73.87214 | 0.00 | osm:n672219354
+    Office of the District Collector |  | civic | 18.52369,73.87117 | 0.16 | osm:w1120288611
+    Collector Office |  | civic | 18.52383,73.87101 | 0.21 | osm:w1410867468
+    Collector Office Pune |  | civic | 18.52354,73.87090 | 0.00 | ovt:10f5c481-adb1-4b58-8c1d-642acc07427d
+    Collector Office |  | civic | 19.09373,74.74419 | 0.00 | ovt:8dcf1373-7a0e-4acf-8ffb-b0c31a7fe7b1
+  /sessions court|district court|shivajinagar court/ 9
+    District Court (Aqua Line) | जिल्हा न्यायालय | station | 18.52672,73.85775 | 0.00 | osm:n7944597685
+    District Court | जिल्हा न्यायालय | station | 18.52679,73.85690 | 0.00 | osm:n11097510274
+    District Court Bus Stop |  | stop | 18.52711,73.85769 | 0.00 | osm:n13271104284
+    District Court (Pink Line) | जिल्हा न्यायालय (गुलाबी लाईन) | station | 18.52840,73.85601 | 0.00 | osm:n13570390374
+    Shivajinagar District Sessions Court |  | civic | 18.52776,73.85632 | 0.15 | osm:w170934917
+    Pune District Court | पुणे जिल्हा न्यायालय | civic | 18.52787,73.85546 | 0.47 | osm:w280784412
+    District Court Line 2 Platform |  | building | 18.52704,73.85788 | 0.18 | osm:w1462817106
+    District & Sessions Court Baramati |  | civic | 18.15999,74.58458 | 0.00 | ovt:ee2ad7cd-addf-495f-a180-c75daf76585f
+  /pune junction|pune railway/ 27
+    Pune Junction | पुणे जंक्शन | station | 18.52888,73.87441 | 0.00 | osm:n343304315
+    Pune Railway Station Bus Depot |  | station | 18.52653,73.87714 | 0.00 | osm:n811249554
+    Pune Railway Station | पुणे रेल्वे स्टेशन | stop | 18.52855,73.87497 | 0.00 | osm:n7813253122
+    Mumbai–Pune Railway |  | bridge | 18.52876,73.86334 | 0.02 | osm:w22973189
+    Mumbai–Pune Railway |  | bridge | 18.52861,73.86042 | 0.23 | osm:w22973191
+    Mumbai–Pune Railway |  | bridge | 18.57463,73.83535 | 0.25 | osm:w22981555
+    Mumbai–Pune Railway |  | bridge | 18.55537,73.84508 | 0.02 | osm:w106619172
+    Mumbai–Pune Railway |  | bridge | 18.54685,73.84742 | 0.01 | osm:w106619311
+  /durga ?(devi )?(tekdi|hill)/ 1
+    Durga Tekdi |  | hill | 18.67003,73.75785 | 0.00 | osm:n1067982461
+  /kach[a]?ra depot|garbage depot/ 1
+    Kachra Depot | कचरा डेपो | stop | 18.50746,73.79933 | 0.00 | osm:n2870389534
+  /bhusari/ 10
+    Right Bhusari Colony |  | society | 18.51066,73.79347 | 1.07 | osm:w95806124
+    Left Bhusari Colony |  | society | 18.50689,73.79227 | 0.76 | osm:w142800031
+    Right Bhusari Colony |  | society | 18.51013,73.79440 | 1.07 | osm:w95806124
+    Left Bhusari Colony |  | society | 18.50653,73.79287 | 0.76 | osm:w142800031
+    Bhusari House |  | building | 19.37229,74.79694 | 0.03 | osm:w1571341120
+    Bhusari cowshed |  | building | 19.37260,74.79713 | 0.02 | osm:w1571643092
+    Avdhoot Apartment, Right Bhusari Colony, Kothrud, Pune |  | landmark | 18.50963,73.79476 | 0.00 | ovt:de6ec0ee-3c96-446f-9970-cf1af5231c0b
+    Kidzee Bhusari Colony |  | edu | 18.50958,73.79068 | 0.00 | ovt:a6c9d165-cc3e-49bd-9f14-b3cc670bb7bf
+  /maharaj ?(vasti|wasti)/ 0
+  /mental corner/ 1
+    Mental Corner |  | junction | 18.56636,73.87867 | 0.00 | osm:n13650180484
+  /maul[iy] ?nagar/ 1
+    Mauli Nagar |  | stop | 18.63694,73.87476 | 0.00 | osm:n13392333096
+  /municipal corporation|pmc (bhavan|bhawan|building|head)|महापालिका/ 13
+    PMC Bhavan | पुणे मनपा स्थानक | station | 18.52274,73.85335 | 0.00 | osm:n7944584980
+    Pimpri Chinchwad Municipal Corporation (PCMC) | पिंपरी-चिंचवड मनपा भवन | station | 18.62932,73.80329 | 0.00 | osm:n10214268972
+    Pimpri-Chinchwad Municipal Corporation | पिंपरी-चिंचवड महानगरपालिका | civic | 18.62847,73.80461 | 0.12 | osm:w240596976
+    Pimpri-Chinchwad Municipal Corporation | पिंपरी-चिंचवड महानगरपालिका | civic | 18.62850,73.80472 | 0.12 | osm:w240596976
+    Ahmednagar Municipal Corporation |  | civic | 19.11133,74.74630 | 0.29 | osm:w435250949
+    Pimpri Chinchwad Municipal Corporation (PCMC) Station | पिंपरी-चिंचवड मनपा भवन | building | 18.62944,73.80323 | 0.16 | osm:w1039598126
+    Pune Municipal Corporation Kshetriya Karyalaya |  | civic | 18.51537,73.80762 | 0.03 | osm:w1120012137
+    Pune Municipal Corporation Fire Station Wagholi |  | civic | 18.58879,73.96919 | 0.04 | osm:w1275546893
+  /kadethan|कडेठाण/ 3
+    Kadethan | कडेथाण | station | 18.47794,74.42242 | 0.00 | osm:n6161092133
+    Primary Health Sub Center, Kadethan |  | health | 18.49421,74.43272 | 0.00 | osm:n7139016078
+    Kadethan |  | locality | 18.49607,74.43455 | 0.00 | osm:n8204936807
+  /dorle?wadi|dorlevadi/ 1
+    Primary Health Centre, Dorlewadi |  | health | 18.09243,74.61552 | 0.00 | osm:n8816177872
+  /^jambhul/ 7
+    Jambhulkar Chowk |  | junction | 18.49521,73.90000 | 0.00 | osm:n2036701176
+    Jambhulzara |  | locality | 18.36823,75.12885 | 0.00 | osm:n10101830804
+    Jambhulwadi |  | locality | 19.00005,73.49072 | 0.00 | osm:n10720491850
+    Jambhulshi |  | locality | 19.34630,73.89441 | 0.00 | osm:n13649044727
+    Jambhulwadi Lake | जांभुळवाडी तलाव | water | 18.43575,73.84137 | 1.08 | osm:w54938001
+    Jambhulwadi Lake | जांभुळवाडी तलाव | water | 18.43670,73.84200 | 1.08 | osm:w54938001
+    Jambhulwadi Lake Road |  | bridge | 18.43995,73.84588 | 0.04 | osm:w695974984
+  /jakmatha/ 0
+  /santosh ?nagar/ 1
+    Santosh Nagar | संतोष नगर | stop | 18.60772,73.77202 | 0.00 | osm:n10269917157
+  /indrayani ?nagar/ 7
+    Indrayani Nagar Road |  | bridge | 18.67803,73.89052 | 0.12 | osm:w815488997
+    EuroKids Preschool Indrayani Nagar, Best Kindergarten |  | edu | 18.55120,73.83894 | 0.00 | ovt:fee8dbd4-0f34-4162-956f-63db05f70f0d
+    The Learning Curve , Indrayani Nagar - Pune |  | edu | 18.62283,73.84813 | 0.00 | ovt:c451cf79-f94b-4444-87e9-b891e91ec957
+    Axis Bank - Indrayani Nagar |  | bank | 18.63659,73.84450 | 0.00 | ovt:12258506-5db5-4f8f-ac4c-0b074b52ceae
+    The Learning Curve , Indrayani Nagar - Pune |  | edu | 18.63390,73.84040 | 0.00 | ovt:f9bccdde-d869-4fb6-a26b-5fa720cee421
+    Kidzee Preschool & Daycare, Indrayaninagar |  | edu | 18.63355,73.84242 | 0.00 | ovt:470f7f41-481c-41c1-b85e-6c1361bb04e0
+    Clove Dental Clinic - Indrayani Nagar Moshi |  | health | 18.64988,73.83984 | 0.00 | ovt:27157b62-d34e-4dfa-8d64-4d30f84a0afd
+  /city vista/ 1
+    City Vista,Downtown |  | landmark | 18.56259,73.94686 | 0.00 | ovt:81f1ebb2-75b2-4ee2-a584-9d5c4fae91b2
+  /chinchwad ?gaon/ 3
+    Chinchwad Gaon Bhaji Mandai | चिंचवड गाव भाजी मंडई | market | 18.62937,73.78037 | 0.00 | osm:n10304968553
+    Hedgewar Pul | हेडगेवार पूल | bridge | 18.61695,73.78481 | 0.09 | osm:w54514167
+    s/o;shanthappa mulage servey no.62,guratara niwas shivnagari nalawade wasti bijalinagar,chinchwad pune city chinchwadgaon pune city pune 411033 |  | building | 18.64221,73.77029 | 0.02 | osm:w1485943037
+  /walhekarwadi/ 3
+    PCMC-Walhekarwadi Dispensary |  | health | 18.63421,73.75870 | 0.00 | osm:n7226727300
+    Ravet - Walhekarwadi Road |  | bridge | 18.63944,73.75715 | 0.18 | osm:w994019932
+    Zolo Flash - PG in Walhekarwadi |  | lodging | 18.63852,73.76437 | 0.00 | ovt:4c1428f0-17f1-445d-a79d-59dd551ca56a
+  /tilak (bridge|pul)|टिळक पूल/ 1
+    Jayantarao Tilak Bridge | जयंतराव टिळक पूल | bridge | 18.52180,73.85329 | 0.15 | osm:w53759316
+  /congress bha/ 1
+    Congress Bhavan |  | building | 18.52268,73.85132 | 0.05 | osm:w219798477
+  /ghorpade/ 10
+    Ghorpade Hospital |  | health | 17.95343,73.89187 | 0.00 | osm:n7637889971
+    Dr. Ghorpade |  | health | 19.09780,74.73139 | 0.00 | osm:n7649143762
+    Ghorpade Peth | घोरपडे पेठ | stop | 18.49977,73.86410 | 0.00 | osm:n13965425545
+    Veer Santaji Ghorpade Marg | वीर संताजी घोरपडे मार्ग | bridge | 18.52563,73.86031 | 0.07 | osm:w218681354
+    Shrimant Bhairavsingh Ghorpade Udyan | श्रीमंत भैरवसिंह घोरपडे उद्यान | park | 18.50188,73.86250 | 0.23 | osm:w218881240
+    Dr. Ghorpade accident Hospital |  | health | 19.39174,74.64631 | 0.03 | osm:w602509409
+    Ghorpade Nivas |  | building | 18.50828,73.94579 | 0.01 | osm:w1271902392
+    Major Ghorpade House |  | building | 18.27150,74.21397 | 0.01 | osm:w1271917908
+  /[vw]adgaon b/ 20
+    Vadgaon BK Bridge |  | bridge | 18.46715,73.81833 | 0.00 | osm:n4846861222
+    Vadgaon Budruk | वडगाव बुद्रुक | locality | 18.46750,73.82537 | 0.00 | osm:n5697466015
+    Vadgaon BK Bridge |  | bridge | 18.46664,73.81739 | 0.00 | osm:n10172945813
+    Vadgaon Budruk Police Chowki |  | police | 18.46898,73.83279 | 0.00 | osm:n11330878781
+    Vadgaon BK Highway Bridge |  | bridge | 18.46383,73.81885 | 0.00 | osm:n12064374627
+    Vadgaon BK Highway Bridge |  | bridge | 18.46339,73.81957 | 0.00 | osm:n12064374628
+    Vadgaon Budruk Bus Stand |  | stop | 18.46748,73.82180 | 0.00 | osm:n13577556370
+    Vadgaon Budruk |  | stop | 18.46743,73.82211 | 0.00 | osm:n13577556371
+  /bhaji mandai/ 4
+    Bhaji Mandai Chowk | भाजी मंडई चौक | locality | 18.66726,73.79621 | 0.00 | osm:n4624928644
+    Bhaji Mandai Kamshet |  | stop | 18.75715,73.55475 | 0.00 | osm:n7116579908
+    Chinchwad Gaon Bhaji Mandai | चिंचवड गाव भाजी मंडई | market | 18.62937,73.78037 | 0.00 | osm:n10304968553
+    Bhaji Mandai |  | building | 18.66786,73.77592 | 0.08 | osm:w1488491808
+  /trinity/ 16
+    Trinity |  | building | 18.60199,73.78982 | 0.02 | osm:w359743181
+    Sai Trinity |  | building | 18.53716,73.79305 | 0.13 | osm:w359957516
+    Icon Trinity Phase 1 |  | building | 18.58603,73.99937 | 0.06 | osm:w1275520630
+    icon trinity Clubhouse |  | building | 18.58622,74.00017 | 0.02 | osm:w1275523652
+    Aster Trinity |  | society | 18.46895,73.88273 | 0.11 | osm:w1409986955
+    Trinity Greens |  | society | 18.60870,73.74314 | 0.15 | osm:w1411374244
+    Ravinanda Trinity |  | society | 18.58626,73.99960 | 0.16 | osm:w1412105534
+    KJEI's Trinity Polytechnic Pune - TPP |  | edu | 18.32637,73.77758 | 0.00 | ovt:1fa7d0ee-6bc5-47c1-8948-4d74c9b01930
+  /deulgaon/ 6
+    Deulgaon Siddhi |  | locality | 18.91037,74.74636 | 0.00 | osm:n2828262058
+    Government Hospital Deulgaon Gat |  | health | 19.09353,74.98304 | 0.00 | osm:n7225067262
+    SubCentre, Deulgaon Siddhi |  | health | 18.91160,74.74539 | 0.00 | osm:n7634682424
+    Government Hospital, Deulgaon |  | health | 18.68506,74.74482 | 0.00 | osm:n7634732670
+    Deulgaon |  | locality | 18.68844,74.74612 | 0.00 | osm:n7861173476
+    Deulgaon Ghat |  | locality | 19.09406,74.98547 | 0.00 | osm:n10087091163
+  /sardawadi/ 0
+  /pal[a]?sdev/ 1
+    PHC, Palasdev |  | health | 18.21877,74.88489 | 0.00 | osm:n7226627732
+  /irrigation/ 4
+    Durgaon Irrigation Tank |  | water | 18.55710,74.91561 | 1.85 | osm:w503981173
+    Durgaon Irrigation Tank |  | water | 18.55553,74.91571 | 1.85 | osm:w503981173
+    Sonali Fertilizers & Jayraj Irrigation System |  | industry | 18.06239,74.70907 | 0.00 | ovt:03c58c07-ee22-4a31-a69b-476af1fd4777
+    Sonali Fertilizers & Jayraj Irrigation System |  | industry | 18.06945,74.70240 | 0.00 | ovt:7d548c85-60a9-4f90-9a5c-8a2cc27ce008
+  /grade separator/ 1
+    Sanjay Kale Grade Separator | संजय काळे ग्रेड सेपरेटर | bridge | 18.64536,73.76980 | 0.44 | osm:w342875894
+  /mundhwa.*(bridge|flyover|rob)/ 13
+    Mundhwa Bridge |  | bridge | 18.53625,73.93385 | 0.30 | osm:w116839303
+    Mundhwa Road Railway Flyover |  | bridge | 18.52669,73.93227 | 0.62 | osm:w116841840
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50229,73.92790 | 0.13 | osm:w158227825
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50438,73.92760 | 0.15 | osm:w159292038
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50245,73.92707 | 0.11 | osm:w159292043
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50280,73.92563 | 0.02 | osm:w214062159
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50177,73.92979 | 0.06 | osm:w214062161
+    Magarpatta Road Flyover | मगरपट्टा रोड उड्डाणपूल | bridge | 18.50510,73.92772 | 0.01 | osm:w214062163
+  /kailas|कैलास/ 37
+    Kailash Parbat |  | food | 18.71174,73.65253 | 0.00 | osm:n3375864485
+    Kailas Bhel | कैलास भेळ | food | 18.35506,73.85241 | 0.00 | osm:n3494918054
+    Kailash Cold Drink House |  | food | 18.51147,73.87812 | 0.00 | osm:n4084794551
+    Kailas | कैलास | food | 18.53095,73.87561 | 0.00 | osm:n6116290219
+    Kailasgad Fort |  | landmark | 18.51871,73.47907 | 0.00 | osm:n9197028053
+    Kailash supermarket |  | market | 18.52153,73.76553 | 0.00 | osm:n9595172506
+    Kailas Misal |  | food | 18.58078,73.88207 | 0.00 | osm:n10722688720
+    Shiv Kailas Misal & Bhel |  | food | 18.66145,73.73139 | 0.00 | osm:n12595577206
+
+TRACES (part -> nearest candidates: name [kind id tier conf] km from area centre)
+  Ramwadi Chowk | yerawada | lo=Ramwadi => Ramwadi Jakat Naka (x, 0.78, osm:n13755228771)
+      Ramwadi Chowk -> Ramwadi Jakat Naka [junction osm:n13755228771 x 0.78] 2.7km
+      Ramwadi -> Ramwadi [station osm:n11699340657 n 0.95] 3.1km; Ramwadi [locality osm:n13755228776 n 0.95] 3.4km; Ramwadi [locality osm:n8946295311 n 0.95] 33.2km; Ranwadi [locality osm:n10713536328 n 0.85] 52.3km
+  Bhusari Colony, Kothrud | kothrud | lo=Kothrud => Right Bhusari Colony (n, 0.78, osm:w95806124)
+      Bhusari Colony -> Right Bhusari Colony [society osm:w95806124 n 0.78] 1.4km; Right Bhusari Colony [society osm:w95806124 n 0.78] 1.5km; Left Bhusari Colony [society osm:w142800031 x 0.78] 1.6km; Left Bhusari Colony [society osm:w142800031 x 0.78] 1.6km
+      Kothrud -> Katrad [locality osm:n3223325247 n 0.85] 133.9km
+      Kothrud -> Katrad [locality osm:n3223325247 n 0.85] 133.9km
+  Shivajinagar Court premises | shivajinagar | lo=Shivajinagar => Pune District Court (x, 0.95, osm:w280784412)
+      Shivajinagar Court premises -> Pune District Court [civic osm:w280784412 x 0.95] 0.9km; Shivaji Nagar Court GATE NO. 4 [civic ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e x 0.83] 1.0km; Shivajinagar District Sessions Court [civic osm:w170934917 x 0.78] 1.0km
+      Shivajinagar -> Shivajinagar [locality osm:n1229128806 n 0.95] 0.2km
+  PMC headquarters | shivajinagar | lo= => PMC Bhavan (x, 0.95, osm:n7944584980)
+      PMC headquarters -> PMC Bhavan [station osm:n7944584980 x 0.95] 1.1km
+  Tilak Bridge near Congress Bhawan, Shivajinagar | shivajinagar | lo= => Jayantarao Tilak Bridge (x, 0.78, osm:w53759316)
+      Tilak Bridge -> Jayantarao Tilak Bridge [bridge osm:w53759316 x 0.78] 1.2km
+      Congress Bhawan -> Congress Bhavan [building osm:w219798477 x 0.88] 1.0km
+      Shivajinagar -> Shivajinagar [locality osm:n1229128806 n 0.95] 0.2km
+  Junnar Tehsil Office | junnar | lo= => area only
+      Junnar Tehsil Office -> -
+  Borhade Mala | shirur | lo=Shirur => area only
+      Borhade Mala -> -
+      Shirur -> Shirur [locality osm:n245652090 n 0.95] 0.1km
+  lodge in Mohammadwadi | nibm | lo=Mohammadwadi => area only
+      lodge -> -
+      Mohammadwadi -> Madwaadi [locality osm:n12464877416 n 0.85] 91.2km
+      Mohammadwadi -> Madwaadi [locality osm:n12464877416 n 0.85] 91.2km
+  Durgadevi Hill, Nigdi | nigdi | lo= => area only
+      Durgadevi Hill -> -
+      Nigdi -> Nigdi [locality osm:n681316519 n 0.95] 1.3km
+  Swargate grade separator | swargate | lo= => area only
+      Swargate grade separator -> -
+  near Budhwar Chowk, Budhwar Peth | peth | lo=Budhwar Peth => Budhwar Peth (n, 0.95, osm:n678801313)
+      Budhwar Chowk -> -
+      Budhwar Peth -> Budhwar Peth [locality osm:n678801313 n 0.95] 0.4km
+      Budhwar Peth -> Budhwar Peth [locality osm:n678801313 n 0.95] 0.4km
+  Bhaji Mandai Chowk, Wadgaon Budruk | peth | lo=Wadgaon Budruk => area only
+      Bhaji Mandai Chowk -> Bhaji Mandai Chowk [locality osm:n4624928644 n 0.95] 18.1km
+      Wadgaon Budruk -> Vadgaon Budruk [locality osm:n5697466015 n 0.85] 6.2km; Vadgaon Budruk [stop osm:n13577556371 n 0.85] 6.4km
+      Wadgaon Budruk -> Vadgaon Budruk [locality osm:n5697466015 n 0.85] 6.2km; Vadgaon Budruk [stop osm:n13577556371 n 0.85] 6.4km
+  Mahatma Phule Wada in Ganj Peth | peth | lo= => Mahatma Phule Wada (x, 0.9, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530)
+      Mahatma Phule Wada -> Mahatma Phule Wada [landmark ovt:defdc909-7da9-4f2f-8412-cdb2a3203530 x 0.90] 1.2km
+      Ganj Peth -> -
+  Harneshwar Multispeciality Hospital, Talegaon Dabhade | talegaon | lo= => Harneshwar Multispeciality Hospital (x, 0.9, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f)
+      Harneshwar Multispeciality Hospital -> Harneshwar Multispeciality Hospital [health ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f x 0.90] 1.2km
+      Talegaon Dabhade -> Talegaon Dabhade [locality osm:n245650826 n 0.95] 0.4km
+  near Mundhwa railway flyover, Kharadi | kharadi | lo= => Mundhwa Road Railway Flyover (x, 0.88, osm:w1309286687)
+      Mundhwa railway flyover -> Mundhwa Road Railway Flyover [bridge osm:w1309286687 x 0.88] 2.6km; Mundhwa Road Railway Flyover [bridge osm:w116841840 x 0.88] 2.9km; Mundhwa Road Railway Flyover [bridge osm:w1309286685 x 0.88] 3.2km
+      Kharadi -> Kharadi [locality osm:n1796628053 n 0.95] 0.1km
+  HP petrol pump, Sardawadi | shirur | lo=Sardawadi => area only
+      HP petrol pump -> HP Petrol Pump [fuel osm:n13546509418 x 0.95 common] 24.0km; HP Petrol Pump [fuel osm:n5151418985 x 0.95 common] 45.6km; HP Petrol Pump [fuel osm:n11809104007 x 0.95 common] 51.3km; HP Petrol Pump [fuel osm:n10678061028 x 0.95 common] 57.4km; HP Petrol Pump [fuel ovt:1258b07c-32f6-
+      Sardawadi -> -
+      Sardawadi -> -
+  Torna Fort | velhe | lo= => Torna (x, 0.82, osm:n1065083094)
+      Torna Fort -> Torna [hill osm:n1065083094 x 0.82] 2.8km
+  Khushbu Hotel near Sai Chowk, Pimpri | pimpri | lo= => area only
+      Khushbu Hotel -> Khooshabu [food osm:n1709944517 x 0.82] 19.5km
+      Sai Chowk -> Sai Chowk [landmark ovt:bb3aa8a0-629a-43c5-b4ed-16f5b71f53cb x 0.90 common] 1.2km; Sai Chowk [junction osm:n10650812100 x 0.95 common] 4.7km; Sai Chowk [junction osm:n10285662730 x 0.95 common] 6.8km; Sai Chowk [junction osm:n1011184954 x 0.95 common] 9.7km; Sai Chowk [junction osm:w123
+      Pimpri -> -
+
+REPORTS with an area: before {'a': 2734, 'n': 745, 'x': 861}  after {'a': 2672, 'n': 720, 'x': 948}
+
+NEWLY PLACED / CHANGED (newest 70): reading place | area | before -> after (conf, id, km from area centre)
+  2026-12-06 | Audumbar Colony, Tukaidarshan area, Kalepadal | Hadapsar | area -> Tukai Darshan(x, 0.8, ovt:5c175bbf-8d13-477a-a509-6c96eda68a1c, 3.3 km)
+  2026-12-06 | from Kaka Halwai shop to Ram Mandir, Tulshibaug | Old city peths | Tulshibaug Mandir(x) -> Ram Mandir(x, 0.9, ovt:9454602e-0a70-47f3-bb56-a41e189ad29d, 0.3 km)
+  2026-12-05 | Pune International Airport | Dhanori | Pune International Airport(n) -> area
+  2026-12-05 | Bund Garden Police Station | Pune Station / Bund Garden | area -> Bund Garden Police Station(x, 0.9, ovt:15dc5512-6bce-4f91-9d57-25431b8e8d30, 0.7 km)
+  2026-12-05 | Pune International Airport | Dhanori | Pune International Airport(n) -> area
+  2026-12-03 | Shivaji Nagar Court | Shivajinagar | area -> Shivaji Nagar Court GATE NO. 4(x, 0.9, ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e, 1.0 km)
+  2026-12-02 | Shivaji Nagar Court premises | Shivajinagar | area -> Shivaji Nagar Court GATE NO. 4(x, 0.9, ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e, 1.0 km)
+  2026-12-02 | Shivaji Nagar Court premises | Shivajinagar | area -> Shivaji Nagar Court GATE NO. 4(x, 0.9, ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e, 1.0 km)
+  2026-12-01 | a residential society in Pimple Saudagar | Pimple Saudagar / Sangvi | area -> Swiss County Residential Society(x, 0.73, ovt:0d591c46-ee8a-47e8-a367-0cdc4dbb292b, 3.0 km)
+  2026-11-30 | Harneshwar Multispeciality Hospital, Talegaon Dabhade | Talegaon Dabhade | area -> Harneshwar Multispeciality Hospital(x, 0.9, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f, 1.2 km)
+  2026-11-29 | Harneshwar Multispeciality hospital, Talegaon Dabhade | Talegaon Dabhade | area -> Harneshwar Multispeciality Hospital(x, 0.9, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f, 1.2 km)
+  2026-11-29 | near Sassoon General Hospital | Pune Station / Bund Garden | area -> Sassoon General Hospital(x, 0.9, ovt:140361fd-05e4-49d5-9899-f28ff5fdd9f2, 2.3 km)
+  2026-11-28 | near Dagdusheth Ganpati, Budhwar Chowk | Old city peths | Budhwar Peth(n) -> Dagdushet Ganpati Temple(x, 0.7, ovt:d3e54106-748d-4dbb-80b4-c3deb1d868b9, 1.2 km)
+  2026-11-27 | Khushbu Hotel near Sai Chowk, Pimpri | Pimpri | Sai Chowk(x) -> area
+  2026-11-26 | near a bus stop opposite Trinity College, Yewalewadi-Bopdev  | Kondhwa | Yewalewadi(n) -> Trinity College of Engineering and Research(x, 0.73, ovt:4193b68f-c1ad-4519-b69e-c2f649b71b40, 4.9 km)
+  2026-11-26 | near Trinity College of Engineering and Research, Yewalewadi | Kondhwa | Yewalewadi(n) -> Trinity College of Engineering and Research(x, 0.9, ovt:4193b68f-c1ad-4519-b69e-c2f649b71b40, 4.9 km)
+  2026-11-26 | Shivaji Nagar Court | Shivajinagar | area -> Shivaji Nagar Court GATE NO. 4(x, 0.9, ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e, 1.0 km)
+  2026-11-26 | Shivaji Nagar Court | Shivajinagar | area -> Shivaji Nagar Court GATE NO. 4(x, 0.9, ovt:d3c2cff1-56b0-4568-b6f4-8cd7952f2e0e, 1.0 km)
+  2026-11-25 | near JSPM College, at Dagad Chawl near Dream Estate, Handewa | Hadapsar | Dreams Estate(x) -> area
+  2026-11-25 | near Garwa Hotel, Bopdev Ghat | Kondhwa | Yewalewadi(n) -> Hotel Garva(x, 0.83, ovt:fc9daf1c-617e-4bc0-8d16-71cc5308e410, 4.4 km)
+  2026-11-25 | near Garwa Hotel, Bopdev Ghat | Kondhwa | Yewalewadi(n) -> Hotel Garva(x, 0.83, ovt:fc9daf1c-617e-4bc0-8d16-71cc5308e410, 4.4 km)
+  2026-11-25 | near an engineering college in Yewalewadi | Kondhwa | sinhgad academy of engineering(x) -> Yewalewadi(n, 0.95, osm:n6926239057, 3.1 km)
+  2026-11-25 | near Gate No 4, opposite the Family Court, Shivajinagar Dist | Shivajinagar | Pune District Court(x) -> Family Court(x, 0.9, ovt:31d3c174-7b15-4e78-8162-bb5d91aeefe0, 1.0 km)
+  2026-11-24 | Ajit Apartment, Hare Krishna Mandir Road | Shivajinagar | Model Colony(n) -> Shri Krishna Dhyan Mandir(x, 0.73, ovt:97440fae-6be3-42a2-b856-46d1791f84fd, 3.0 km)
+  2026-11-24 | Ajit Apartment, Hare Krishna Mandir Road, Model Colony | Shivajinagar | Model Colony(n) -> Shri Krishna Dhyan Mandir(x, 0.73, ovt:97440fae-6be3-42a2-b856-46d1791f84fd, 3.0 km)
+  2026-11-23 | paying guest accommodation, Hinjewadi IT Park | Hinjewadi | area -> Hinjawadi IT Park(x, 0.83, ovt:514ff05f-0f87-4ffe-b79d-2d95f270d3b1, 2.2 km)
+  2026-11-23 | Hinjewadi IT Park | Hinjewadi | area -> Hinjawadi IT Park(x, 0.83, ovt:514ff05f-0f87-4ffe-b79d-2d95f270d3b1, 2.2 km)
+  2026-11-23 | near Indian Oil petrol pump, Maulinagar, Jejuri Morgaon road | Saswad / Jejuri | Indian Oil Pump (CNG Available)(x) -> area
+  2026-11-22 | Bharat Dhaba, Vishrantwadi | Vishrantwadi | area -> Bharat Bakery(x, 0.83, ovt:05faa4bf-8423-48fc-89d5-b13b34d61a20, 2.9 km)
+  2026-11-19 | open space opposite Ayush Hospital, near Aundh District Hosp | Pimple Saudagar / Sangvi | Old Sangvi(n) -> District Hospital, Pune(x, 0.73, ovt:aaa66984-5925-4e8c-8fc8-a7f2b0353873, 2.0 km)
+  2026-11-19 | Hinjewadi IT Park | Hinjewadi | area -> Hinjawadi IT Park(x, 0.83, ovt:514ff05f-0f87-4ffe-b79d-2d95f270d3b1, 2.2 km)
+  2026-11-19 | road connecting Saswad Railway Station to Sanket Vihar, Bhek | Saswad / Jejuri | Bhekrainagar Depot(n) -> Bhekarai Nagar(x, 0.8, ovt:47775b80-c4bf-4357-bd86-02879a51122a, 17.6 km)
+  2026-11-18 | near railway tracks, road going towards Sanket Vihar from Sa | Manjri / Fursungi | Bhekrainagar Depot(n) -> Bhekarai Nagar(x, 0.8, ovt:47775b80-c4bf-4357-bd86-02879a51122a, 1.5 km)
+  2026-11-18 | Bank of Maharashtra ATM, Pimple Gurav | Pimple Saudagar / Sangvi | Pimple Gurav(n) -> Bank of Maharashtra ATM(x, 0.8, ovt:bb940432-55f3-4ce7-b5c7-17b8ffbd2f83, 2.6 km)
+  2026-11-17 | near Hotel Satkar Grand Lodge, Kunjirwadi, Pune-Solapur high | Loni Kalbhor | area -> OYO 81280 Satkar Grand Lodge(x, 0.73, ovt:791f5946-b6fe-45a6-926b-d73b5d941486, 4.1 km)
+  2026-11-17 | near Hotel Satkar Grand Lodge, Kunjirwadi, Pune-Solapur High | Loni Kalbhor | area -> OYO 81280 Satkar Grand Lodge(x, 0.73, ovt:791f5946-b6fe-45a6-926b-d73b5d941486, 4.1 km)
+  2026-11-16 | NIBM Chowk, Kondhwa | Kondhwa | area -> Pune - NIBM Chowk(x, 0.73, ovt:53807670-7a18-4cf3-b3bf-f5321acb7a57, 1.6 km)
+  2026-11-15 | Gangadham Chowk, Bibvewadi | Bibwewadi | area -> Gangadham Chowk(x, 0.9, ovt:a8f7f137-a059-421e-b82e-6b39f34208c7, 1.7 km)
+  2026-11-13 | Narayangaon bus stand | Junnar / Ambegaon taluka | Narayangaon ST Stand(x) -> Narayangaon(n, 0.95, osm:n517527813, 13.6 km)
+  2026-11-13 | Gujar Vasti, Kavadipat, Kadamwakvasti | Loni Kalbhor | area -> Kavdipat(x, 0.8, ovt:36cfd00b-48aa-48c0-a6dc-3d0c9f7cdad2, 3.6 km)
+  2026-11-12 | Narayangaon bus stand | Junnar / Ambegaon taluka | Narayangaon ST Stand(x) -> Narayangaon(n, 0.95, osm:n517527813, 13.6 km)
+  2026-11-11 | Jagdamba Hotel, near Angel High School, Kadamwakvasti | Loni Kalbhor | area -> Angel High School(x, 0.9, ovt:0c209d5f-a13e-48bf-a202-4e4dd4f0d43b, 1.6 km)
+  2026-11-07 | near Phoenix Market City, Nagar Road | Viman Nagar | area -> Chai Point - Phoenix Market City(x, 0.73, ovt:f8260043-7b03-42a2-9be2-9dd6ed9cef5e, 0.7 km)
+  2026-11-06 | Pune International Airport, Viman Nagar | Viman Nagar | Pune International Airport(n) -> area
+  2026-11-06 | Pune International Airport | Lohegaon | Pune International Airport(n) -> area
+  2026-11-05 | Pune International Airport | Lohegaon | Pune International Airport(n) -> area
+  2026-11-01 | Kasewadi, Bhawani Peth | Old city peths | area -> Akashvedh(x, 0.8, ovt:c5068463-6ea4-4df3-b19c-c1f4fe72ff63, 0.6 km)
+  2026-11-01 | Outside Shirur Police Station, Shirur | Shirur | area -> Shirur Police Station(x, 0.9, ovt:bd673e4c-7007-4635-9bf8-d4484316aa40, 0.8 km)
+  2026-10-30 | Rajwadi, Indapur taluka | Indapur | area -> Indapur taluka(x, 0.9, ovt:0fea9fde-cd98-4e8a-aaa2-223947bdc8e4, 0.9 km)
+  2026-10-30 | near Nehru Stadium, Sarasbaug | Swargate | area -> Nehru Stadium(x, 0.9, ovt:47392ef7-f3b3-4909-b595-d61c73ec00d7, 0.3 km)
+  2026-10-30 | Bijwadi, Indapur taluka | Indapur | area -> Indapur taluka(x, 0.9, ovt:0fea9fde-cd98-4e8a-aaa2-223947bdc8e4, 0.9 km)
+  2026-10-29 | Khandale Matha area near Vaikunth Park, Ranjangaon Ganpati | Shikrapur / Ranjangaon | area -> Ranjangaon Mahaganpati(x, 0.8, ovt:1f3a0cce-0471-43f5-aaab-35e1d563f26d, 29.6 km)
+  2026-10-29 | Pune International Airport, Lohegaon | Lohegaon | Pune International Airport(n) -> area
+  2026-10-27 | Narayangaon bus stand | Junnar / Ambegaon taluka | Narayangaon ST Stand(x) -> Narayangaon(n, 0.95, osm:n517527813, 13.6 km)
+  2026-10-27 | National Centre for Radio Astrophysics, Pune | Aundh | area -> National Centre for Radio Astrophysics(x, 0.9, ovt:1132df59-f196-4f82-ad26-f2bab0957278, 1.9 km)
+  2026-10-25 | near Sassoon General Hospital | Pune Station / Bund Garden | area -> Sassoon General Hospital(x, 0.9, ovt:140361fd-05e4-49d5-9899-f28ff5fdd9f2, 2.3 km)
+  2026-10-24 | YCM Hospital, Pimpri | Pimpri | area -> YCM Hospital(x, 0.9, ovt:cdeebc24-4563-41c6-86ef-a38f16a57f45, 2.4 km)
+  2026-10-24 | near Venkatesh Heights Society, Sambhajinagar, Kadamwakvasti | Loni Kalbhor | area -> Sambhajinagar(x, 0.9, ovt:5ae4fdfa-a853-4926-8ca7-ba7e01be0a12, 1.1 km)
+  2026-10-23 | in front of the Golf Club, Yerawada | Yerawada | area -> Poona Club Golf Course(n, 0.78, osm:w31046226, 0.8 km)
+  2026-10-22 | a lodge near Baramati Club | Baramati | area -> Baramati Club(x, 0.8, ovt:71ad4d29-7e29-4ea6-b006-00dc90e91939, 0.9 km)
+  2026-10-21 | Pune International Airport, Lohegaon | Lohegaon | Pune International Airport(n) -> area
+  2026-10-20 | Pune International Airport, Viman Nagar | Viman Nagar | Pune International Airport(n) -> area
+  2026-10-18 | Chintamani Heights Society, Bhapkar Plotting, Kavdipat, Kada | Loni Kalbhor | area -> Kavdipat(x, 0.9, ovt:36cfd00b-48aa-48c0-a6dc-3d0c9f7cdad2, 3.6 km)
+  2026-10-14 | residential flat in Sahakarnagar | Parvati / Sahakarnagar | area -> Ori-Ease Dental Clinic(x, 0.7, ovt:6b9600f5-ca84-4a29-96a8-37e608877444, 2.6 km)
+  2026-10-11 | outside YCM Hospital, Pimpri | Pimpri | area -> YCM Hospital(x, 0.9, ovt:cdeebc24-4563-41c6-86ef-a38f16a57f45, 2.4 km)
+  2026-10-07 | Kharadi IT Park | Kharadi | area -> EON IT Park - Kharadi(x, 0.73, ovt:8d4b702c-3249-4742-ab2c-28f3e42e80b5, 0.5 km)
+  2026-10-07 | Sejal Residency behind Vaibhav Theater | Hadapsar | area -> Vaibhav Theatre(x, 0.8, ovt:84bc2615-1f0c-483e-b098-8e9365286670, 0.9 km)
+  2026-10-06 | near Gajanan Maharaj Temple, Tukai Darshan, Kale Borate Naga | Hadapsar | area -> Tukai Darshan(x, 0.9, ovt:5c175bbf-8d13-477a-a509-6c96eda68a1c, 3.3 km)
+  2026-10-04 | Gangadham Chowk | Bibwewadi | area -> Gangadham Chowk(x, 0.9, ovt:a8f7f137-a059-421e-b82e-6b39f34208c7, 1.7 km)
+  2026-10-03 | Kashewadi, Bhavani Peth | Old city peths | area -> Akashvedh(x, 0.8, ovt:c5068463-6ea4-4df3-b19c-c1f4fe72ff63, 0.6 km)
+
+STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
+  2026-12-06 | Vedantanagari Society, Karvenagar | lo=Karvenagar | Karve Nagar | a
+  2026-12-06 | Kalepadal and Loni Kalbhor | lo=Kalepadal | Hadapsar | a
+  2026-12-06 | near Dimbhe dam canal area, near Malunge village | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-06 | North Main Road, Lane Number 3, in front of Vijay Raj Gems and Jewelle | lo=Koregaon Park | Koregaon Park | n
+  2026-12-06 | Suman Sudama Nagar, Dhanori | lo=Dhanori | Dhanori | a
+  2026-12-06 | Audumbar Colony, Kale Padal | lo=Kale Padal | Hadapsar | a
+  2026-12-06 | Saket Saraswati Society Shivajinagar | lo=Shivajinagar | Shivajinagar | a
+  2026-12-06 | Waghalwadi | lo=Waghalwadi | Baramati | a
+  2026-12-06 | near the Ghod River Kolhapur-type weir, Motinala Ashram School area | lo=Shirur | Shirur | a
+  2026-12-06 | Audumbar Colony, Gali Number 12, Kalepadal | lo=Kalepadal | Hadapsar | a
+  2026-12-06 | Pune Airport | lo=Dhanori | Dhanori | n
+  2026-12-06 | Pune Airport | lo=Dhanori | Dhanori | n
+  2026-12-06 | Dehugaon | lo=Dehugaon | Ravet / Dehu Road | a
+  2026-12-06 | Nandi Chowk, Tambade Mala area, Pune-Nashik highway | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-05 | North Main Road, Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Ramling Road, Jadhav Mala, Shirur | lo=Shirur | Shirur | a
+  2026-12-05 | near ashram school, Motinala area, Shirur | lo=Shirur | Shirur | a
+  2026-12-05 | opposite Mercedes Benz showroom, Pune-Ahilyanagar Road and Amruttulya  | lo=Wagholi | Wagholi | a
+  2026-12-05 | Vishrambaug Police Station | lo= | Old city peths | a
+  2026-12-05 | near Suvarna Samrat Hotel, Kadde village | lo=Kamshet and Ranjangaon | Lonavala / Maval | a
+  2026-12-05 | Baba Jewellers, Talegaon Road, Shikrapur | lo=Shikrapur | Shikrapur / Ranjangaon | a
+  2026-12-05 | Kadde village | lo=Kamshet and Ranjangaon | Lonavala / Maval | a
+  2026-12-05 | Mauli Complex near Daund Court, Daund | lo=Daund | Daund | a
+  2026-12-05 | Nandi Chowk, Tambade Mala near Manchar | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-05 | Suvarna Samrat Hotel near Pawan Road in Kadde village and Ranjangaon | lo=Kamshet | Lonavala / Maval | n
+  2026-12-05 | Waghalwadi | lo=Waghalwadi | Baramati | a
+  2026-12-05 | near Azad Mitra Mandal Chowk, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-05 | Pune Airport | lo=Dhanori | Dhanori | n
+  2026-12-05 | Pune International Airport | lo=Dhanori | Dhanori | a
+  2026-12-05 | Janata Vasahat | lo=Janata Vasahat | Parvati / Sahakarnagar | a
+  2026-12-05 | Dehu Gaon | lo=Dehu | Ravet / Dehu Road | a
+  2026-12-05 | Dehu Gaon | lo=Dehu | Ravet / Dehu Road | a
+  2026-12-05 | Dehu Gaon | lo=Dehu | Ravet / Dehu Road | a
+  2026-12-05 | Pune International Airport | lo=Dhanori | Dhanori | a
+  2026-12-05 | near an autorickshaw stand, Lohia Nagar | lo=Lohia Nagar | Old city peths | a
+  2026-12-05 | between Hagwane Ali and Shivaji Chowk, Dehugaon | lo=Dehugaon | Ravet / Dehu Road | a
+  2026-12-05 | Nandi Chowk, Tambade Mala area | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-05 | North Main Road, near Lane Number 3, Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | near an autorickshaw stand in Lohianagar | lo=Lohianagar | Old city peths | a
+  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Vishrambaug Police Station | lo= | Old city peths | a
+  2026-12-05 | North Main Road near Lane 3, Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Nandi Chowk, Manchar | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Manik Chowk, Chakan | lo=Chakan | Chakan | a
+  2026-12-05 | Azad Nagar, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | a
+  2026-12-05 | Azad Mitra Mandal Chowk, Nivruttinagar, Charwad Vasti, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-05 | Azad Mitra Mandal Chowk, Nivruttinagar, Charwad Vasti, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-05 | Pune-Solapur National Highway service road, SBI Chowk | lo=Kurkumbh | Daund | n
+  2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | n
+  2026-12-05 | Market Yard | lo=Market Yard | Market Yard | a
+  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n[0;93m2026-12-07 06:00:38.641720222 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+  2026-12-05 | Bhosari flyover, Pune-Nashik Highway | lo=Bhosari | Bhosari | a
+  2026-12-05 | Vishrambaug police station | lo=Vishrambaug | Old city peths | a
+  2026-12-05 | Azadnagar, Wadgaon Budruk | lo=Wadgaon Budruk | Sinhgad Road | n
+  2026-12-05 | Vishrambaug Police Station | lo= | Old city peths | a
+  2026-12-04 | Nandi Chowk, Tambade Mala, Manchar-Nashik Highway | lo=Manchar | Junnar / Ambegaon taluka | n
+  2026-12-04 | Sharda Niwas, Survey No. 49/A, Ganesh Colony, near Ganjanjay Society,  | lo=Kothrud | Kothrud | a
+  2026-12-04 | near Shivai Park, Babulsar Road, Karegaon | lo=Karegaon | Shirur | n
+  2026-12-04 | LDC Multistate Co-operative Credit Society, Narayangaon | lo=Narayangaon | Junnar / Ambegaon taluka | n
+  2026-12-04 | Charwad Vasti, Sinhagad Road | lo=Sinhagad Road | Sinhgad Road | a
+  2026-12-04 | Rajuri | lo=Rajuri | Junnar / Ambegaon taluka | a
+  2026-12-04 | Vishrambaug Police Station | lo= | Old city peths | a
+  2026-12-04 | Hotel Kandil area, Khedshivapur | lo=Khedshivapur | Bhor | n
+  2026-12-04 | Parandwadi, Maval | lo=Parandwadi | Lonavala / Maval | n
+  2026-12-04 | Adarsh Nagar | lo=Adarsh Nagar | Sinhgad Road | a
+  2026-12-04 | Adarsh Nagar | lo=Adarsh Nagar | Sinhgad Road | a
+  2026-12-04 | Adarsh Nagar, Sinhagad Road | lo=Adarsh Nagar | Sinhgad Road | a
+  2026-12-04 | Adarsh Nagar, Sinhagad Road | lo=Adarsh Nagar | Sinhgad Road | a
+  2026-12-04 | Adarsh Nagar, Sinhagad Road | lo=Adarsh Nagar | Sinhgad Road | a
+  2026-12-04 | Azad Mitra Mandal Chowk, near Chalwal Vasti, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-04 | Azad Mitra Mandal Chowk, near Chalwal Vasti, Vadgaon Budruk | lo=Vadgaon Budruk | Sinhgad Road | n
+  2026-12-04 | near an under-construction bridge on the Ring Road, behind Wadebolhai  | lo=Wagholi-Wadebolhai | Wagholi | a
+  2026-12-04 | Adarsh Nagar, Sinhagad Road | lo=Sinhagad Road | Sinhgad Road | a
+  2026-12-04 | Swapnapurti building, Market Yard | lo=Market Yard | Market Yard | a
+  2026-12-04 | Swapnapurti building, Market Yard | lo=Market Yard | Market Yard | a
+  2026-12-04 | Hotel Sawai Executive Lodge, near Okarwadi Phata, Saswad Road | lo=Okarwadi Phata | Kondhwa | a
+
+SITUATIONS with an area: before {'x': 42, 'a': 203, 'n': 16}  after {'a': 198, 'n': 16, 'x': 47}
+  2026-12-06 emergency | Pune Airport | Lohegaon | Pune Airport (n, osm:n13640070190)
+  2026-12-06 protest | Adavali | Velhe / Rajgad | area only
+  2026-12-06 disruption | Anant Kanhere Path, Navi Peth | Old city peths | Navi Peth (n, osm:n245646635)
+  2026-12-06 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-06 disruption | between Deccan Gymkhana and Chhatrapati Sambhaji G | Deccan / FC Road | Sambhaji Udyan (x, osm:w199261924)
+  2026-12-06 emergency | between Deccan Gymkhana and Chhatrapati Sambhaji G | Deccan / FC Road | area only
+  2026-12-06 emergency | Pune Airport | Lohegaon | Pune Airport (n, osm:n13640070190)
+  2026-12-06 protest | Moshi Garbage Depot | Chikhali / Moshi | area only
+  2026-12-06 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-06 protest | Purandar Tehsil Office Saswad | Saswad / Jejuri | area only
+  2026-12-05 disruption | Deccan Gymkhana Metro station | Deccan / FC Road | Deccan Gymkhana (x, osm:n11097527725)
+  2026-12-05 fast | Pune | - | area only
+  2026-12-05 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-05 unrest | Kamla Nehru Hospital | Shivajinagar | KAMLA NEHRU HOSPITAL (x, osm:n10172986712)
+  2026-12-05 disruption | Anant Kanhere Path | Erandwane | area only
+  2026-12-05 protest | Shegaon | - | area only
+  2026-12-05 strike | Daund court | Daund | area only
+  2026-12-05 protest | Pune | - | area only
+  2026-12-05 emergency | Pune Airport | Lohegaon | Pune Airport (n, osm:n13640070190)
+  2026-12-05 protest | Moshi Garbage Depot | Chikhali / Moshi | area only
+  2026-12-05 disruption | Thergaon bus stop near Padamji Paper Mills | Kalewadi / Thergaon | area only
+  2026-12-05 disruption | Pune Metro | Shivajinagar | area only
+  2026-12-05 disruption | Deccan area | Deccan / FC Road | area only
+  2026-12-05 disruption | Pune Metro tracks | Shivajinagar | area only
+  2026-12-05 disruption | Warje | Warje | area only
+  2026-12-05 disruption | Pune Metro tracks | Shivajinagar | area only
+  2026-12-05 emergency | Deccan Metro Station | Deccan / FC Road | area only
+  2026-12-05 disruption | Warje | Warje | area only
+  2026-12-04 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-04 protest | Cloud 9, NIBM Annexe, Undri | NIBM / Undri | area only
+  2026-12-04 block | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-04 disruption | Shetkari Putala to Tiger Point | Lonavala / Maval | Tiger Point (x, osm:n7251607939)
+  2026-12-04 protest | Pune | Pune Station / Bund Garden | Pune Junction (x, osm:n343304315)
+  2026-12-04 strike | Market Yard | Market Yard | area only
+  2026-12-04 strike | Pune APMC Market Yard | Market Yard | area only
+  2026-12-04 disruption | Pune-Nashik Highway and Talegaon-Chakan-Shikrapur  | Chakan | area only
+  2026-12-04 emergency | Pune police control room | Dhanori | area only
+  2026-12-04 disruption | Shivane-Warje Road | Uttamnagar / Shivane | area only
+  2026-12-04 block | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-03 protest | NCP (SP) office in Pune | Shivajinagar | area only
+  2026-12-03 protest | outside NCP SP office in Pune | Shivajinagar | area only
+  2026-12-03 protest | Vadgaon Maval | Lonavala / Maval | area only
+  2026-12-03 protest | Moshi landfill | Chikhali / Moshi | area only
+  2026-12-03 emergency | Pune highway | - | area only
+  2026-12-03 emergency | Moshi Garbage Processing Plant | Chikhali / Moshi | area only
+  2026-12-03 emergency | Moshi depot | Chikhali / Moshi | area only
+  2026-12-03 disruption | Sadhu Vaswani Bridge | Pune Station / Bund Garden | area only
+  2026-12-03 protest | Taluka Sports Complex, Rajgurunagar | Rajgurunagar / Khed | area only
+  2026-12-03 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-03 disruption | Yerawada signal on Nagar Road | Yerawada | area only
+  2026-12-03 protest | Alka Talkies chowk | Old city peths | area only
+  2026-12-03 protest | Moshi garbage depot | Chikhali / Moshi | area only
+  2026-12-03 disruption | Sasoon Hospital | Pune Station / Bund Garden | Sasoon Hospital (x, osm:n7226727441)
+  2026-12-03 unrest | Pune Municipal Corporation | Shivajinagar | PMC Bhavan (x, osm:n7944584980)
+  2026-12-03 protest | Vadgaon Maval | Lonavala / Maval | area only
+  2026-12-02 block | Pune-Nashik Highway, Moshi | Chikhali / Moshi | area only
+  2026-12-02 block | Moshi Dumping Ground | Chikhali / Moshi | area only
+  2026-12-02 protest | NCP-SP office | Shivajinagar | area only
+  2026-12-02 strike | Market Yard | Market Yard | area only
+  2026-12-02 strike | Pune Market Yard | Market Yard | area only
+
+PLACE TESTS (golden.json "place")
+  PASS Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), not at the centre of the old-city peths 1.4 km away -> Navi Peth (n, osm:n245646635, conf 0.95), 0 m off
+  PASS Place: 'Somwar Peth' is drawn at Somwar Peth, not at the peths' centre -> Somwar Peth (n, osm:n1232209872, conf 0.95), 0 m off
+  PASS Place: 'Kalyani Nagar' (in the Yerawada area) is drawn at Kalyani Nagar -> Kalyani Nagar (n, osm:n2263008472, conf 0.95), 0 m off
+  PASS Place: 'SPPU Campus' is the university (a campus: neighbourhood-sized, not a dot) -> Savitribai Phule Pune University (n, osm:w995138926, conf 0.95), 78 m off
+  PASS Place: 'a lodge in Kondhwa' names no spot: the Kondhwa area only, never a dot at its centre -> area only
+  PASS Place: 'Vaikunth Smashanbhumi, Navi Peth' is Vaikunth crematorium (OSM way 218422373), not the peths' centre -> Vaikuntha Smashanbhoomi (x, osm:w218422373, conf 0.88), 0 m off
+  PASS Place: 'Vaikunth Crematorium' filed under Shivajinagar is still Vaikunth crematorium -> Vaikuntha Smashanbhoomi (x, osm:w218422373, conf 0.88), 0 m off
+  PASS Place: the Marathi name 'वैकुंठ स्मशानभूमी' is Vaikunth crematorium -> Vaikuntha Smashanbhoomi (x, osm:w218422373, conf 0.95), 0 m off
+  PASS Place: 'Shivajinagar Court premises' is the district court, not a building that shares the word Shivajinagar -> Pune District Court (x, osm:w280784412, conf 0.95), 47 m off
+  PASS Place: 'Gate No. 4, Shivajinagar District and Sessions Court' is the district court -> Pune District Court (x, osm:w280784412, conf 0.95), 47 m off
+  PASS Place: 'Collector Office' in the Pune Station area is the Collector's office -> Collector Office (x, osm:w1410867468, conf 0.95), 14 m off
+  PASS Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada -> Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530, conf 0.9), 0 m off
+  PASS Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital -> Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f, conf 0.9), 0 m off
+  PASS Place: 'Pune railway station' is the station itself, though it is also an area's name -> Pune Junction (x, osm:n343304315, conf 0.95), 0 m off
+  PASS Place: 'Sai Chowk' near Baner names several chowks: no guess, the area only -> area only
+  PASS Place: 'near Mundhwa railway flyover, Kharadi' is that flyover (not Mundhwa bridge 1 km away) -> Mundhwa Road Railway Flyover (x, osm:w1309286687, conf 0.88), 336 m off
+  PASS Place: 'Junnar Tehsil Office' is not Junnar Post Office (a shortened name may not change the kind of place) -> area only
+  PASS Place: 'SPPU Chowk' is the University chowk, drawn as a spot -> Pune University Chowk (x, osm:n6046074154, conf 0.95), 0 m off
+  PASS Place: 'PMC headquarters' is the PMC building in Shivajinagar -> PMC Bhavan (x, osm:n7944584980, conf 0.95), 6 m off
+  PASS Place: 'Kadethan' (a village of Daund taluka) is drawn at Kadethan, not Daund -> Kadethan (n, osm:n8204936807, conf 0.95), 0 m off
+place tests: 20/20 pass
+exit 0
