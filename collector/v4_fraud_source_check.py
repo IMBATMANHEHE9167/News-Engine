@@ -48,7 +48,7 @@ def source_channel(report, opener):
 def probe(sample, output):
     records = {r['id']: r for r in read_json(DATA / 'incidents.json')}
     opener = build_opener(NoRedirect())
-    labels, outcomes = {}, Counter()
+    labels, outcomes, diagnostics = {}, Counter(), []
     print('## Original article pilot\n')
     print('| Report ID | Expected | Article result |')
     print('| --- | --- | --- |')
@@ -56,12 +56,14 @@ def probe(sample, output):
         report_id, expected = row['report_id'], row['expected']
         channel, status = source_channel(records[report_id], opener)
         print(f'| {report_id} | {expected} | {status} |')
+        diagnostics.append(f'{report_id} ({expected}): {status}')
         outcomes['matching' if channel == expected else 'different' if channel else 'unassigned'] += 1
         if channel:
             labels[report_id] = channel
     Path(output).write_text(json.dumps(labels), encoding='utf-8')
     print(f'::notice title=Original fraud article check::{outcomes["matching"]} matching, '
           f'{outcomes["different"]} different, {outcomes["unassigned"]} unassigned', file=sys.stderr)
+    print(f'::notice title=Original fraud article results::{"; ".join(diagnostics)}', file=sys.stderr)
 
 
 def compare(sample, baseline_path, candidate_path):
