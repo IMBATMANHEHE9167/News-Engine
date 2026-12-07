@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:10:34.010Z",
+ "updated": "2026-12-07T11:49:17.819Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -26,15 +26,15 @@
    "bad": []
   },
   {
-   "name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked",
+   "name": "A Talegaon industrial crash update is counted only with its original incident",
    "ok": true,
-   "detail": "follow-up only",
+   "detail": "waiting to be linked",
    "bad": []
   },
   {
-   "name": "A June gold theft arrest update stays out of the tally while its probable original is being linked",
+   "name": "A June gold theft arrest update is counted only with its original incident",
    "ok": true,
-   "detail": "follow-up only",
+   "detail": "waiting to be linked",
    "bad": []
   },
   {
@@ -594,7 +594,7 @@
   "split_cases": 7,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 227,
+  "waiting_for_judge": 236,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -604,13 +604,13 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 334,
-  "placed_neighbourhood": 376,
-  "placed_area_only": 1354,
+  "placed_neighbourhood": 375,
+  "placed_area_only": 1355,
   "named_place_not_spotted": 1154,
-  "unverified": 17,
+  "unverified": 29,
   "ruled_out_by_ai": 1194,
   "future_times": 0,
-  "reports": 5819,
+  "reports": 5831,
   "cases": 2175
  },
  "examples": {
@@ -794,10 +794,23 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 1,
+    "source": "ptm",
+    "days": 13,
     "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -813,13 +826,17 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 4,
+    "source": "xpkn",
+    "days": 1,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -862,30 +879,13 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
+    "source": "prb",
+    "days": 4,
     "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
     ]
    }
   ],

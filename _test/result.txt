@@ -1,31 +1,14 @@
 compile ok
-[0;93m2026-12-07 06:04:18.272159872 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-07 11:42:21.436582999 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 reports 5803, judged 4609, ruled out by AI 1194, unverified 1 (second 1, expert 0, unread 0)
-cases 2191 (counted 1981, unverified 14, developments only 196); pairs for the judge 190; build 2.4s
-before: 2162 incidents (1966 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1392, 'n': 381, 'x': 277}  after {'a': 1357, 'n': 375, 'x': 334}
-CASES joined from several stored cases: 3; stored cases now split: 25; conflict sets for the cluster judge: 1 (10 reports)
-  JOINED 2025-02-25 women swargate:
-     [17e3pdx] स्वारगेट अत्याचार प्रकरणातील पीडितेने आरोपीला ओळखले | Pune District Court
-     [17e3pdx] Swargate Crime : स्वारगेट बस स्थानकातील अत्याचार प्रकरणातील तरुणीने आरोपीला ओळखले | Swargate
-     [17e3pdx] Pune Crime: स्वारगेट अत्याचार खटल्याच्या सुनावणीस सुरूवात, पीडितेने न्यायालयासमोर आरोपीला  | -
-     [17e3pdx] Pune Crime: स्वारगेट अत्याचार खटल्याच्या सुनावणीस सुरूवात, पीडितेने न्यायालयासमोर आरोपीला  | Swargate
-     [17e3pdx] Swarget Crime News: स्वारगेट अत्याचार प्रकरणातील पीडितेचा न्यायालयात मुख्य जबाब पूर्ण; 'वि | Swargate
-     [17e3pdx] Swargate Rape Case Trial Begins After 21 Months; Survivor Breaks Down in Witness Box | Swargate
-  JOINED 2026-10-10 burglary peth:
-     [1e4bupu] रविवार पेठ परिसरातील घरातून २ किलो २०० ग्रॅम वजनाचे सोन्याचे दागिने व सोन्याची बिस्किटे चो | -
-     [1vmuwzp] Khadak Police Crack Gold Jewellery Burglary in 12 Hours; Recover ₹2.24 Crore in Property | -
-     [1vmuwzp] Two held in theft in Raviwar Peth; gold worth ₹2.24 cr recovered | -
-     [1vmuwzp] Pune Crime : सव्वादोन कोटींचे सोने लंपास करणाऱ्या काका-पुतण्याला अटक | -
-     [1vmuwzp] Pune: Khadak Police Crack Rs 2.20 Crore Gold Theft Case in 12 Hours, Recover Gold Worth Rs | -
-     [1vmuwzp] A 2.2 kg gold heist, a 12-hour manhunt, and Khadak Police on the case. From reviewing area | -
-  JOINED 2024-10-22 robbery deccan:
-     [trfnr4] Two wanted in armed robbery case held after nearly two years | -
-     [18wgk0a] Two arrested for sandalwood dacoity bid, attack on cop in Pune | -
+cases 2191 (counted 1981, unverified 14, developments only 196); pairs for the judge 190; build 3.3s
+before: 2205 incidents (2009 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'n': 376, 'a': 1354, 'x': 334}  after {'a': 1357, 'n': 375, 'x': 334}
+CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
 quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 190, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 334, "placed_neighbourhood": 375, "placed_area_only": 1357, "named_place_not_spotted": 1155, "unverified": 1, "ruled_out_by_ai": 1194, "future_times": 0, "reports": 5803, "cases": 2177}
 {
- "updated": "2026-12-07T06:05:07.922Z",
+ "updated": "2026-12-07T11:43:37.020Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -52,15 +35,15 @@ quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "dat
    "bad": []
   },
   {
-   "name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked",
+   "name": "A Talegaon industrial crash update is counted only with its original incident",
    "ok": true,
-   "detail": "follow-up only",
+   "detail": "waiting to be linked",
    "bad": []
   },
   {
-   "name": "A June gold theft arrest update stays out of the tally while its probable original is being linked",
+   "name": "A June gold theft arrest update is counted only with its original incident",
    "ok": true,
-   "detail": "follow-up only",
+   "detail": "waiting to be linked",
    "bad": []
   },
   {
@@ -460,7 +443,7 @@ quality: 98/98 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "dat
    "bad": []
   },
   {
-   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), 
+   "name": "Place: 'Navi Peth' is drawn at Navi Peth (a neighbourhood), not at the centre of the old-city pe
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -486,7 +469,7 @@ sample judge pairs:
     Pune Crime: इंदापूरमध्ये भरदिवसा थरार! नगरपरिषदेसमोर विरोधी पक्षनेते अनिल पवार यांच्यावर कोयत्याने जीवघेणा हल्
   Pune Crime Daund: आईचा विनयभंग केल्याच्या रागातून तरुणाला संपवलं, दोघांना अटक, दौंड हादरलं!
     Pune: Indapur Civic Opposition Leader Injured in Daylight Attack Outside Municipal Council
-total 55.3s
+total 83.1s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
