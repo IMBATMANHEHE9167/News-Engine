@@ -134,6 +134,17 @@ def build(items, events, verdicts, ask):
             headline, reading, article, want = t['weapon_text']
             got = E.reported_weapon(headline, reading, article)
             ok, detail, bad = got == want, 'weapon: %s' % got, []
+        elif 'excluded_death_text' in t:
+            headline, proposed, reason, want = t['excluded_death_text']
+            reading = E.recover_excluded_death(headline, {'ok': False, 'why': reason}, proposed)
+            got = reading.get('c') if reading['ok'] else None
+            ok, detail, bad = got == want, got or 'excluded', []
+        elif 'recovered_fatal_report' in t:
+            report_id, category = t['recovered_fatal_report']
+            cases = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
+            ok = len(cases) == 1 and cases[0]['c'] == category and cases[0].get('o') == 'fatal' and not (
+                cases[0].get('uv') or cases[0].get('orphan'))
+            detail, bad = ('counted as fatal', []) if ok else ('missing or not counted as fatal', [report_id])
         elif 'historical_followup' in t:
             report_id, day = t['historical_followup']
             hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
