@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:26:43.864Z",
+ "updated": "2026-12-07T20:21:39.578Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,26 +722,26 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 42,
+  "judged_same_kept_apart": 41,
   "date_spread": 20,
   "waiting_for_judge": 0,
   "pairs_judged": 18700,
-  "pairs_judged_same": 13418,
-  "judge_checked_by_expert": 8111,
-  "judge_overturned_by_expert": 3276,
+  "pairs_judged_same": 13417,
+  "judge_checked_by_expert": 8114,
+  "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
-  "source_gap_days": 61,
-  "placed_spot": 288,
-  "placed_neighbourhood": 404,
-  "placed_area_only": 1434,
+  "source_gap_days": 63,
+  "placed_spot": 289,
+  "placed_neighbourhood": 403,
+  "placed_area_only": 1435,
   "named_place_not_spotted": 1241,
   "unverified": 1,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5880,
-  "cases": 2245
+  "reports": 5881,
+  "cases": 2246
  },
  "examples": {
   "split_cases": [
@@ -929,13 +929,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "prb",
-    "days": 4,
+    "days": 5,
     "examples": [
      "2026-11-15",
      "2026-11-17",
      "2026-11-21",
-     "2026-12-03"
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -951,13 +960,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
