@@ -349,8 +349,16 @@ def build(items, vec=None, verdicts=None):
         if len(members[ri]) < len(members[rj]):
             ri, rj = rj, ri
         joined_days = fresh_days[ri] | fresh_days[rj]
-        if joined_days and max(joined_days) - min(joined_days) > 2:
-            return False
+        span = max(joined_days) - min(joined_days) if joined_days else 0
+        if span > 2:
+            x, y = recs[i], recs[j]
+            same_people = (x['a'] and x['a'] == y['a'] and victim_link(x, y)
+                           and E.names_meet(x['an'], y['an'], rare))
+            confirmed = verdicts.get(pair_key(ids[i], ids[j])) == 'same'
+            # Close date errors also occur in separate write-ups of the same incident. Require the expert's direct
+            # agreement or the same locality and names on both sides of the incident, with a cap on the cluster span.
+            if span > 7 or not (confirmed or same_people):
+                return False
         # Keep confirmed old crashes apart from newly dated crashes. In other categories, a follow-up often describes
         # several incidents in a feud and its stored old date can describe background rather than the current case.
         joined_crashes = fresh_crash_days[ri] | fresh_crash_days[rj]
