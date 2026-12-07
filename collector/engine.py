@@ -51,6 +51,8 @@ COURT_STAGE = re.compile(LEGAL_LEAD + r'(?:' + COURT_LEAD +
                          r'(?:grants?|rejects?|denies?|refuses?)\b.{0,50}\b(?:bail|plea)\b|'
                          r'bail\s+(?:granted|denied|rejected)\b|trial\s+(?:begins|starts)\b)', I)
 VERDICT_STAGE = re.compile(LEGAL_LEAD + COURT_LEAD + r'(?:convicts?|acquits?|sentences?)\b', I)
+FOOTAGE_UPDATE = re.compile(r'(?:\bCCTV\b|सीसीटीव्ही)\s+(?:footage|video|व्हिडिओ|फुटेज)[^.!?]{0,35}'
+                            r'(?:\b(?:viral|surfaced?|emerged?)\b|व्हायरल)', I)
 WS = r'[\s﻿]'          # JavaScript's \s also covers the byte-order mark
 
 
@@ -1284,7 +1286,10 @@ def apply_llm(rec):
         n = (date.fromisoformat(dt) - date(1970, 1, 1)).days if dt else None
         nearby = 365 if rec.get('k') == 'f' else 60
         followup_date = rec.get('k') == 'f' and v.get('dc') is True
-        if n is not None and n <= pub and v.get('dc') is not False and (followup_date or pub - n <= nearby):
+        # The day footage goes viral is often the publication day. Without a separate time clue, do not use
+        # that day as firm evidence to split this report away from other coverage of the same incident.
+        footage_day = n == pub and not v.get('tm') and FOOTAGE_UPDATE.search(rec['t'])
+        if n is not None and n <= pub and not footage_day and v.get('dc') is not False and (followup_date or pub - n <= nearby):
             rec['i'], rec['ip'] = dt, 1
         else:
             rec['i'] = day_str(pub)
