@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T22:20:26.103Z",
+ "updated": "2026-12-07T23:20:25.219Z",
  "total": 5881,
  "added": 0,
  "removed": 0,
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 13,
+   "found": 8,
    "added": 0,
    "note": ""
   },
@@ -178,29 +178,29 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 9,
+   "found": 4,
    "added": 0,
    "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": true,
-   "found": 2,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
    "ok": true,
-   "found": 12,
+   "found": 8,
    "added": 0,
    "note": ""
   },
@@ -208,7 +208,7 @@
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 34,
+   "found": 11,
    "added": 0,
    "note": ""
   },
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 8,
+   "found": 3,
    "added": 0,
    "note": ""
   },
