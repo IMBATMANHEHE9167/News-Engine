@@ -345,6 +345,7 @@ def build(items, vec=None, verdicts=None):
                   and 0 <= x['pub'] - x['day'] <= 3 else set()
                   for x in recs]
     fresh_crash_days = [days if x['c'] == 'accident' else set() for x, days in zip(recs, fresh_days)]
+    first_crash_pub = [x['pub'] if x['c'] == 'accident' and not x['dev'] else None for x in recs]
     old_crash_days = [{x['day']} if x['c'] == 'accident' and x['dev'] and x['stated']
                       and x['pub'] - x['day'] > 30 else set() for x in recs]
 
@@ -378,6 +379,9 @@ def build(items, vec=None, verdicts=None):
         joined_old = old_crash_days[ri] | old_crash_days[rj]
         if joined_crashes and joined_old and max(joined_crashes) - min(joined_old) > 30:
             return False
+        first_crash = min((day for day in (first_crash_pub[ri], first_crash_pub[rj]) if day is not None), default=None)
+        if joined_crashes and first_crash is not None and min(joined_crashes) > first_crash + 7:
+            return False                         # an earlier original report cannot describe a much later crash
         inside = {ids[m] for m in members[ri]}
         diffs = sum(len(hard.get(ids[m], set()) & inside) for m in members[rj])
         if diffs:                                 # the expert said "different" for pairs across them
@@ -406,6 +410,7 @@ def build(items, vec=None, verdicts=None):
         names[ri] += names[rj]
         fresh_days[ri] = joined_days
         fresh_crash_days[ri] = joined_crashes
+        first_crash_pub[ri] = first_crash
         old_crash_days[ri] = joined_old
         return True
 
