@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T16:47:40.259Z",
+ "updated": "2026-12-07T17:25:32.593Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -70,13 +70,13 @@
   {
    "name": "A saved well collapse report is recovered as a fatal accident",
    "ok": true,
-   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "detail": "report accident/fatal, case accident/fatal (counted)",
    "bad": []
   },
   {
    "name": "A saved landslide report is recovered as a fatal accident",
    "ok": true,
-   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "detail": "report accident/fatal, case accident/fatal (counted)",
    "bad": []
   },
   {
@@ -724,9 +724,9 @@
   "split_cases": 10,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 9,
-  "pairs_judged": 18683,
-  "pairs_judged_same": 13417,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18696,
+  "pairs_judged_same": 13418,
   "judge_checked_by_expert": 8111,
   "judge_overturned_by_expert": 3276,
   "non_incident_wording": 10,
@@ -734,14 +734,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 288,
-  "placed_neighbourhood": 401,
+  "placed_neighbourhood": 403,
   "placed_area_only": 1434,
-  "named_place_not_spotted": 1239,
+  "named_place_not_spotted": 1240,
   "unverified": 1,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5877,
-  "cases": 2242
+  "reports": 5879,
+  "cases": 2244
  },
  "examples": {
   "split_cases": [
@@ -1026,6 +1026,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Samarthnagar, Bibvewadi",
+    "area": "Bibwewadi",
+    "t": "Pune News : धक्कादायक! कौटुंबिक वादातून महिलेची निर्घृणपणे हत्या",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Indrayani Nagar, Bhosari",
+    "area": "Bhosari",
+    "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
+    "d": "2026-12-07"
+   },
+   {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Pune Crime News : तरुणीची बदनामी करण्यासाठी १४ बनावट इन्स्टाग्राम अकाउंट तयार; पाकिस्तानी ",
@@ -1035,12 +1047,6 @@
     "place": "Pawar Estate area, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Police Patrol Leads To Drug Bust In Thergaon, Two Held With MD Worth ₹5.19 Lakh",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Samarthnagar, Bibvewadi",
-    "area": "Bibwewadi",
-    "t": "कौटुंबिक वादातून पत्नीचे डोके फरशीवर आपटून डोक्यात हातोडी मारून केला खून; पतीला अटक, पुण्य",
     "d": "2026-12-07"
    },
    {
@@ -1065,12 +1071,6 @@
     "place": "Audumbar Colony No. 12, Tukai Darshan, Kalepadal",
     "area": "Hadapsar",
     "t": "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Indrayani Nagar, Bhosari",
-    "area": "Bhosari",
-    "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
     "d": "2026-12-07"
    },
    {
