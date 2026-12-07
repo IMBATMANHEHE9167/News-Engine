@@ -1,15 +1,63 @@
 compile ok
-[0;93m2026-12-07 16:05:00.438911122 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-07 16:45:19.786838097 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 reports 5803, judged 4653, ruled out by AI 1150, unverified 1 (second 1, expert 0, unread 0)
-cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 3.3s
+cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 4.2s
 before: 2254 incidents (2058 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1363, 'n': 378, 'x': 336}  after {'a': 1364, 'n': 379, 'x': 336}
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1364, 'n': 378, 'x': 336}  after {'a': 1364, 'n': 379, 'x': 336}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 119/119 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
+quality: 127/127 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
 {
- "updated": "2026-12-07T16:06:22.308Z",
+ "updated": "2026-12-07T16:46:54.607Z",
  "tests": [
+  {
+   "name": "Saved bank embezzlement moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved forged land transaction moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved digital arrest remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A saved fake APK report remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A cyber scam targeting a builder remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "Bank transfer alone does not turn forged land papers into cybercrime",
+   "ok": true,
+   "detail": "fraud",
+   "bad": []
+  },
+  {
+   "name": "A fake trading app remains cybercrime when property is mentioned",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "A channel-free fraud report retains its existing category",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
   {
    "name": "A saved drowning report counts as a fatal accident",
    "ok": true,
@@ -413,49 +461,7 @@ quality: 119/119 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
    "bad": []
   },
   {
-   "name": "Ranjangaon koyta attack whose victim died later is a murder",
-   "ok": true,
-   "detail": "right type",
-   "bad": []
-  },
-  {
-   "name": "PMRDA notice on the POCSO court building is not an incident",
-   "ok": true,
-   "detail": "not counted",
-   "bad": []
-  },
-  {
-   "name": "Kho-kho player's suicide is not a crime against women",
-   "ok": true,
-   "detail": "not counted",
-   "bad": []
-  },
-  {
-   "name": "ITI student stabbed at Gonwadi (Ambegaon taluka, Ghodegaon police; corrected 19 Nov 2026) is in Pune Rural",
-   "ok": true,
-   "detail": "right part of the district",
-   "bad": []
-  },
-  {
-   "name": "Special NDPS court set up is not an incident",
-   "ok": true,
-   "detail": "not counted",
-   "bad": []
-  },
-  {
-   "name": "Digital-arrest victim made to show his bedridden wife is one case (Indian Express, TOI)",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Digital-arrest victim threatened with murder: no one died",
-   "ok": true,
-   "detail": "no death marked",
-   "bad": []
-  },
-  {
-   "name": "
+   "nam
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -481,7 +487,7 @@ sample judge pairs:
     Man, 12-year-old nephew drown while swimming in farm pond in Moshi
   धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
     बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-total 89.2s
+total 104.1s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 

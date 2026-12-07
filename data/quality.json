@@ -1,6 +1,54 @@
 {
- "updated": "2026-12-07T16:12:41.934Z",
+ "updated": "2026-12-07T16:52:42.262Z",
  "tests": [
+  {
+   "name": "Saved bank embezzlement moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved forged land transaction moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved digital arrest remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A saved fake APK report remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A cyber scam targeting a builder remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "Bank transfer alone does not turn forged land papers into cybercrime",
+   "ok": true,
+   "detail": "fraud",
+   "bad": []
+  },
+  {
+   "name": "A fake trading app remains cybercrime when property is mentioned",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "A channel-free fraud report retains its existing category",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
   {
    "name": "A saved drowning report counts as a fatal accident",
    "ok": true,
@@ -720,7 +768,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 334,
+  "waiting_for_judge": 336,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -733,10 +781,10 @@
   "placed_neighbourhood": 378,
   "placed_area_only": 1364,
   "named_place_not_spotted": 1161,
-  "unverified": 31,
+  "unverified": 34,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5833,
+  "reports": 5836,
   "cases": 2190
  },
  "examples": {
@@ -924,6 +972,16 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -936,16 +994,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
     ]
    },
    {
@@ -1113,5 +1161,5 @@
   ],
   "future_times": []
  },
- "passed": 119
+ "passed": 127
 }
