@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:21:26.654Z",
+ "updated": "2026-12-07T04:22:44.732Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -446,14 +446,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 279,
-  "placed_neighbourhood": 384,
-  "placed_area_only": 1393,
-  "named_place_not_spotted": 1199,
+  "placed_neighbourhood": 383,
+  "placed_area_only": 1395,
+  "named_place_not_spotted": 1200,
   "unverified": 1,
-  "ruled_out_by_ai": 1194,
+  "ruled_out_by_ai": 1195,
   "future_times": 0,
-  "reports": 5813,
-  "cases": 2168
+  "reports": 5815,
+  "cases": 2169
  },
  "examples": {
   "split_cases": [
@@ -632,6 +632,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -703,13 +710,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -728,6 +728,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near a residential society in Shivneri Nagar",
+    "area": "Kondhwa",
+    "t": "Pune: Kondhwa police arrest alleged Irani gang member in senior citizen’s gold-chain theft",
+    "d": "2026-12-07"
+   },
    {
     "place": "Pune airport",
     "area": "Dhanori",
@@ -810,12 +816,6 @@
     "place": "opposite Mercedes Benz showroom, Pune-Ahilyanagar Road and Amruttulya Gotha area, Lohegaon",
     "area": "Wagholi",
     "t": "Wagholi News : वाघोली परिसरात गांजा विक्रीचा डाव पोलिसांनी उधळला ; गांजा, रिक्षा पोलिसांनी",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Janata Vasahat",
-    "area": "Parvati / Sahakarnagar",
-    "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
     "d": "2026-12-05"
    }
   ],
