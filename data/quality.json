@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:28:18.318Z",
+ "updated": "2026-12-07T12:19:25.120Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -26,20 +26,16 @@
    "bad": []
   },
   {
-   "name": "A Talegaon industrial crash update stays out of the tally while its probable original is being linked",
-   "ok": false,
-   "detail": "missing or not held as a follow-up",
-   "bad": [
-    "125clb8"
-   ]
+   "name": "A Talegaon industrial crash update is counted only with its original incident",
+   "ok": true,
+   "detail": "linked to the original",
+   "bad": []
   },
   {
-   "name": "A June gold theft arrest update stays out of the tally while its probable original is being linked",
-   "ok": false,
-   "detail": "missing or not held as a follow-up",
-   "bad": [
-    "1j97hd0"
-   ]
+   "name": "A June gold theft arrest update is counted only with its original incident",
+   "ok": true,
+   "detail": "linked to the original",
+   "bad": []
   },
   {
    "name": "Reports of one Alandi crash stay together when their dates differ by three days",
@@ -605,20 +601,20 @@
   "waiting_for_judge": 2,
   "pairs_judged": 18584,
   "pairs_judged_same": 13373,
-  "judge_checked_by_expert": 7886,
+  "judge_checked_by_expert": 7961,
   "judge_overturned_by_expert": 3259,
   "non_incident_wording": 9,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 283,
-  "placed_neighbourhood": 397,
-  "placed_area_only": 1415,
+  "placed_neighbourhood": 398,
+  "placed_area_only": 1414,
   "named_place_not_spotted": 1228,
   "unverified": 1,
-  "ruled_out_by_ai": 1200,
+  "ruled_out_by_ai": 1201,
   "future_times": 0,
-  "reports": 5862,
+  "reports": 5863,
   "cases": 2209
  },
  "examples": {
@@ -995,5 +991,5 @@
   ],
   "future_times": []
  },
- "passed": 94
+ "passed": 96
 }
