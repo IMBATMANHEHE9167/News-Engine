@@ -1,13 +1,13 @@
 {
- "scanned": "2026-12-07T06:45:24.534Z",
+ "scanned": "2026-12-07T07:00:31.980Z",
  "every": 15,
  "sources_ok": 31,
  "sources_failed": [
-  "ie",
-  "lks",
-  "xlkm",
+  "gn",
+  "xpkn",
+  "xpmp",
   "xppl",
-  "xskl"
+  "xprp"
  ],
  "reports": 623,
  "situations": 286,
