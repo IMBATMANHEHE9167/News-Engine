@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T16:27:16.972Z",
+ "updated": "2026-12-07T16:47:40.259Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -65,6 +65,66 @@
    "name": "The Hadapsar harassment death and Lonavala murder both stay counted",
    "ok": true,
    "detail": "2 counted cases",
+   "bad": []
+  },
+  {
+   "name": "A saved well collapse report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved landslide report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved work-related fall report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A saved fall while taking a photograph is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "The June drowning and fort fall both stay separately counted",
+   "ok": true,
+   "detail": "2 counted cases",
+   "bad": []
+  },
+  {
+   "name": "A saved accidental-discharge report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A fatal fall with unclear circumstances remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A collapse rescue does not become a fatal accident",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A landslide search with no recovered body remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "Compensation coverage does not create a fresh road death",
+   "ok": true,
+   "detail": "excluded",
    "bad": []
   },
   {
@@ -661,10 +721,10 @@
   }
  ],
  "detectors": {
-  "split_cases": 8,
+  "split_cases": 10,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 0,
+  "waiting_for_judge": 9,
   "pairs_judged": 18683,
   "pairs_judged_same": 13417,
   "judge_checked_by_expert": 8111,
@@ -673,15 +733,15 @@
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 285,
-  "placed_neighbourhood": 400,
-  "placed_area_only": 1435,
+  "placed_spot": 288,
+  "placed_neighbourhood": 401,
+  "placed_area_only": 1434,
   "named_place_not_spotted": 1239,
   "unverified": 1,
-  "ruled_out_by_ai": 1165,
+  "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5876,
-  "cases": 2239
+  "reports": 5877,
+  "cases": 2242
  },
  "examples": {
   "split_cases": [
@@ -690,12 +750,20 @@
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
    [
+    "Ketan Agarwal Murder Case: Bail Plea Filed, Video Evidence Dispute in Court . . Fresh developments in the Ketan Agarwal murder case as accused Chetan Chaudhary files a bail application, while the defence raises concerns…",
+    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
+   ],
+   [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
    [
     "Scooterist dies in hit-and-run",
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
+   ],
+   [
+    "Property dispute: Man held for grandson’s murder in Lonavla",
+    "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
@@ -709,14 +777,6 @@
     "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
     "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage",
     "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
-   ],
-   [
-    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage"
-   ],
-   [
-    "Delivery partner held after fatal accident in Pune turns out to be murder",
-    "Pedestrian dies in hit-and-run accident in Baner"
    ]
   ],
   "judged_same_kept_apart": [
@@ -869,6 +929,16 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -888,16 +958,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
     ]
    },
    {
@@ -965,12 +1025,6 @@
    }
   ],
   "named_place_not_spotted": [
-   {
-    "place": "behind Hotel Maharaja in Khatik Galli",
-    "area": "Daund",
-    "t": "Pune Police Seize 400 Kg Of Suspected Beef, Rescue Live Calf During Raid In Daund; Case Re",
-    "d": "2026-12-07"
-   },
    {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
@@ -1054,9 +1108,15 @@
     "area": "Wakad",
     "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "d": "2026-12-07"
+   },
+   {
+    "place": "Vedantanagari Society, Karvenagar",
+    "area": "Karve Nagar",
+    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
+    "d": "2026-12-07"
    }
   ],
   "future_times": []
  },
- "passed": 107
+ "passed": 117
 }
