@@ -44,13 +44,14 @@ the text may be empty or not the article (a sign-in or cookie notice): then deci
 is never a reason for not_incident; a headline that reports a specific in-scope incident is enough.
 For each article:
 - kind:
-  new_incident = the article reports a specific crime, road accident, fire, accidental drowning or electrocution that
-    happened (including the first report of an arrest for a recent specific crime).
+  new_incident = the article reports a specific crime, fire or accident that happened, including the first report of
+    an arrest for a recent specific crime. Accident types are listed below.
   development = the article is mainly about a later stage of one specific earlier case: arrest days or weeks later,
     custody, chargesheet, court hearing, probe details, new twist, victim's family speaking, protest over that case.
   not_incident = anything else: policy, infrastructure, buildings, statistics, crime trends, features, opinion,
     advisories, awareness drives, festivals, political statements, court rulings on general matters, natural deaths,
-    suicides with no reported link to dowry or marital harassment, other accidental deaths, animal attacks, and ANY incident outside Pune district
+    suicides with no reported link to dowry or marital harassment, deaths with no clearly reported in-scope cause,
+    animal attacks, and ANY incident outside Pune district
     (Pune city, Pimpri-Chinchwad and Pune rural talukas only).
 - not_reason: why it is not_incident; "none" otherwise.
 - story_stage: new_incident for the original event; arrest for a report centred on one arrest; arrest_multiple when the
@@ -63,8 +64,9 @@ For each article:
   protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
   break-in); drugs; cyber (online or any fraud, cheating, scams); violence (assault, attack with weapons, attempt to
   murder, gang clash, firing without death, illegal weapons seized); theft; accident (road crashes, including a
-  vehicle hitting a person, and accidental drowning or electrocution); fire (fire or explosion). For a development,
-  the type of the original crime. "none" only
+  vehicle hitting a person, accidental drowning or electrocution, well or excavation collapse, landslide, explicitly
+  accidental fall or accidental firearm discharge). A fall with unclear cause is not an accident. Fire = fire or
+  explosion. For a development, use the type of the original incident. "none" only
   if not_incident.
 - incident_date: the day the crime itself happened (YYYY-MM-DD), for developments too (the day of the original crime,
   e.g. "the June 22 murder"). The article's publication date is given: resolve "yesterday", "on Monday", "last week",
@@ -857,11 +859,12 @@ def read_situations(rows, get, limit=4, size=6):
 # the rules said no, a second reader of another model must agree before it is counted (engine.verdict, 'tg').
 TRIAGE = """You sort news items (Marathi or English, from Pune news sources and their accounts on X) for a crime and
 public-safety desk covering Pune district (Pune city, Pimpri-Chinchwad, Pune rural talukas). For each item:
-- incident: true if it reports a specific crime, road crash, fire, accidental drowning or electrocution in Pune district,
+- incident: true if it reports a specific crime, road crash, fire or another supported accident in Pune district,
   or a later development of one (arrest, raid, seizure, charge sheet, court step in a Pune case). False for policy, civic
   works, schedules, awareness drives, statistics and trends, features, politics, sports, and anything outside Pune district.
 - A reported suicide linked to dowry or marital harassment is a crime report (type women). An unrelated suicide or a
-  natural death is not an incident. Use accident for accidental drowning or electrocution.
+  natural death is not an incident. Use accident for accidental drowning or electrocution, well or excavation collapse,
+  landslide, explicitly accidental fall, or accidental firearm discharge. Leave falls with unclear cause out.
 - type: the incident's type (none if not an incident).
 - situation: true if it reports a live or announced public situation in Pune district: a protest, bandh, strike, road
   blockade, unrest or prohibitory order; a disruption of transport or services (metro, train or bus breakdown, stranded

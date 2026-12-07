@@ -46,6 +46,14 @@ KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons']
 DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
 DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
 ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
+LANDSLIDE = re.compile(r'\bland(?:slide|slip)s?\b|भूस्खलन|दरड कोसळ', I)
+EXCAVATION = re.compile(r'\b(?:well|excavat\w*|trench)\b|विहीर|विहिरी|खोदकाम', I)
+COLLAPSE = re.compile(r'\b(?:collaps\w*|cav(?:e|ed|es|ing)[ -]in)\b|कोसळ|ढासळ', I)
+FALL = re.compile(r'\b(?:fall(?:s|ing)?|fell|fallen)\b|पडून|कोसळून', I)
+ACCIDENTAL_FALL = re.compile(r'\b(?:accidental(?:ly)?|slipped|lost (?:his|her|their) (?:balance|footing))\b|'
+                             r'\bwhile\b[^.!?]{0,45}\b(?:removing|repairing|painting|cleaning|(?:photo|photograph|selfie)s?)\b|घसरून', I)
+ACCIDENTAL_DISCHARGE = re.compile(r'\b(?:accidental discharge|accidentally discharged)\b|चुकून गोळी सुट', I)
+INTENTIONAL_HARM = re.compile(r'\b(?:pushed|thrown|shoved|deliberately|intentional(?:ly)?|jumped)\b|ढकल|उडी मार', I)
 SUICIDE = re.compile(r'\b(?:suicide|(?:took|ended) (?:her|his|their) (?:own )?life)\b|आत्महत्या|गळफास|जीव (?:दिला|संपव)', I)
 DOWRY = re.compile(r'\bdowry\b|हुंड', I)
 MARITAL = re.compile(r'\b(?:marital|domestic|husband|in[- ]laws)\b|पती|नवऱ|सासर', I)
@@ -1205,6 +1213,10 @@ def recover_excluded_death(headline, reading, proposed):
             if NONFATAL_OR_UNCLEAR.search(text) or SUICIDE.search(text):
                 continue
             if DROWNS.search(text) or ((DROWNING.search(text) or ELECTROCUTION.search(text)) and FATAL.search(text)):
+                return dict(reading, ok=True, c='accident', o='fatal')
+            if FATAL.search(text) and not INTENTIONAL_HARM.search(text) and (
+                    LANDSLIDE.search(text) or (EXCAVATION.search(text) and COLLAPSE.search(text))
+                    or (FALL.search(text) and ACCIDENTAL_FALL.search(text)) or ACCIDENTAL_DISCHARGE.search(text)):
                 return dict(reading, ok=True, c='accident', o='fatal')
     if proposed == 'women' and any(SUICIDE.search(text) and not NONFATAL_OR_UNCLEAR.search(text)
                                    and (DOWRY.search(text) or (MARITAL.search(text) and HARASSMENT.search(text)))
