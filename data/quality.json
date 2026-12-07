@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T16:52:42.262Z",
+ "updated": "2026-12-07T17:07:09.851Z",
  "tests": [
   {
    "name": "Saved bank embezzlement moves to offline fraud",
@@ -9,6 +9,18 @@
   },
   {
    "name": "A saved forged land transaction moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved fake gold collateral report moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved face-to-face fake documents report moves to offline fraud",
    "ok": true,
    "detail": "fraud/fraud",
    "bad": []
@@ -35,6 +47,12 @@
    "name": "Bank transfer alone does not turn forged land papers into cybercrime",
    "ok": true,
    "detail": "fraud",
+   "bad": []
+  },
+  {
+   "name": "A spoofed website takes precedence over the forged documents it supplied",
+   "ok": true,
+   "detail": "cyber",
    "bad": []
   },
   {
@@ -768,7 +786,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 336,
+  "waiting_for_judge": 356,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -778,13 +796,13 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 336,
-  "placed_neighbourhood": 378,
-  "placed_area_only": 1364,
+  "placed_neighbourhood": 379,
+  "placed_area_only": 1363,
   "named_place_not_spotted": 1161,
-  "unverified": 34,
+  "unverified": 41,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5836,
+  "reports": 5843,
   "cases": 2190
  },
  "examples": {
@@ -1161,5 +1179,5 @@
   ],
   "future_times": []
  },
- "passed": 127
+ "passed": 130
 }

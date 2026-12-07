@@ -1,14 +1,14 @@
 compile ok
-[0;93m2026-12-07 16:45:19.786838097 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-07 17:02:27.462277466 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 reports 5803, judged 4653, ruled out by AI 1150, unverified 1 (second 1, expert 0, unread 0)
-cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 4.2s
-before: 2254 incidents (2058 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1364, 'n': 378, 'x': 336}  after {'a': 1364, 'n': 379, 'x': 336}
+cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 2.5s
+before: 2258 incidents (2062 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1364, 'n': 378, 'x': 336}  after {'a': 1365, 'n': 378, 'x': 336}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 127/127 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
+quality: 130/130 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 378, "placed_area_only": 1365, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
 {
- "updated": "2026-12-07T16:46:54.607Z",
+ "updated": "2026-12-07T17:03:17.912Z",
  "tests": [
   {
    "name": "Saved bank embezzlement moves to offline fraud",
@@ -18,6 +18,18 @@ quality: 127/127 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
   },
   {
    "name": "A saved forged land transaction moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved fake gold collateral report moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved face-to-face fake documents report moves to offline fraud",
    "ok": true,
    "detail": "fraud/fraud",
    "bad": []
@@ -44,6 +56,12 @@ quality: 127/127 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
    "name": "Bank transfer alone does not turn forged land papers into cybercrime",
    "ok": true,
    "detail": "fraud",
+   "bad": []
+  },
+  {
+   "name": "A spoofed website takes precedence over the forged documents it supplied",
+   "ok": true,
+   "detail": "cyber",
    "bad": []
   },
   {
@@ -443,25 +461,7 @@ quality: 127/127 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
    "bad": []
   },
   {
-   "name": "Kasba Ganpati temple donation-box theft is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Karegaon water-filter plant worker shot in place of his employer (29 Sep 2026) is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Ranjangaon koyta attack over a stare (18 Sep 2026) is not the Karegaon shooting",
-   "ok": true,
-   "detail": "kept apart",
-   "bad": []
-  },
-  {
-   "nam
+   "name": "Kasba Ganpati templ
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -487,7 +487,7 @@ sample judge pairs:
     Man, 12-year-old nephew drown while swimming in farm pond in Moshi
   धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
     बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-total 104.1s
+total 56.0s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
