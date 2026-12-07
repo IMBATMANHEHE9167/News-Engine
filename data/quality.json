@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:24:38.692Z",
+ "updated": "2026-12-07T11:28:18.318Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -602,11 +602,11 @@
   "split_cases": 8,
   "judged_same_kept_apart": 40,
   "date_spread": 20,
-  "waiting_for_judge": 0,
+  "waiting_for_judge": 2,
   "pairs_judged": 18584,
-  "pairs_judged_same": 13374,
-  "judge_checked_by_expert": 7811,
-  "judge_overturned_by_expert": 3237,
+  "pairs_judged_same": 13373,
+  "judge_checked_by_expert": 7886,
+  "judge_overturned_by_expert": 3259,
   "non_incident_wording": 9,
   "area_disagreement": 90,
   "silent_days": 0,
@@ -615,11 +615,11 @@
   "placed_neighbourhood": 397,
   "placed_area_only": 1415,
   "named_place_not_spotted": 1228,
-  "unverified": 2,
-  "ruled_out_by_ai": 1199,
+  "unverified": 1,
+  "ruled_out_by_ai": 1200,
   "future_times": 0,
-  "reports": 5861,
-  "cases": 2208
+  "reports": 5862,
+  "cases": 2209
  },
  "examples": {
   "split_cases": [
