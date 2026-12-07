@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:22:52.929Z",
+ "updated": "2026-12-07T06:21:14.292Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -434,26 +434,26 @@
  ],
  "detectors": {
   "split_cases": 7,
-  "judged_same_kept_apart": 7,
-  "date_spread": 42,
-  "waiting_for_judge": 1,
-  "pairs_judged": 18288,
-  "pairs_judged_same": 13229,
+  "judged_same_kept_apart": 8,
+  "date_spread": 41,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18300,
+  "pairs_judged_same": 13238,
   "judge_checked_by_expert": 7510,
   "judge_overturned_by_expert": 3118,
   "non_incident_wording": 9,
-  "area_disagreement": 110,
+  "area_disagreement": 109,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 280,
   "placed_neighbourhood": 385,
-  "placed_area_only": 1393,
-  "named_place_not_spotted": 1200,
-  "unverified": 4,
+  "placed_area_only": 1394,
+  "named_place_not_spotted": 1201,
+  "unverified": 5,
   "ruled_out_by_ai": 1195,
   "future_times": 0,
-  "reports": 5824,
-  "cases": 2170
+  "reports": 5827,
+  "cases": 2171
  },
  "examples": {
   "split_cases": [
@@ -493,6 +493,10 @@
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute"
    ],
    [
+    "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
+    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute"
+   ],
+   [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
     "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
    ],
@@ -518,13 +522,6 @@
    ]
   ],
   "date_spread": [
-   {
-    "t": "Pune: Six held over dangerous scooter over iron bench stunt in Dehu Road",
-    "days": [
-     "2026-12-01",
-     "2026-12-07"
-    ]
-   },
    {
     "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees",
     "days": [
@@ -578,6 +575,13 @@
      "2026-11-16",
      "2026-11-17"
     ]
+   },
+   {
+    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
+    "days": [
+     "2026-10-06",
+     "2026-11-06"
+    ]
    }
   ],
   "non_incident_wording": [
@@ -593,12 +597,12 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "case_area": "Wakad",
-    "reading": "Dhanori"
+    "t": "Minor student detained for airport bomb hoax",
+    "case_area": "Dhanori",
+    "reading": "Dighi / Alandi"
    },
    {
-    "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
+    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "case_area": "Wakad",
     "reading": "Dhanori"
    },
@@ -733,15 +737,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Suman Sudama Nagar, Dhanori",
-    "area": "Wakad",
-    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
+    "place": "near new Katraj tunnel",
+    "area": "Katraj",
+    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
     "d": "2026-12-07"
    },
    {
     "place": "Dimbhe Dam area",
     "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Crime News: पुण्याच्या ग्रामीण भागात पुन्हा गँगवॉरचा भडका! मंचरमध्ये 22 वर्षीय तरुणाच",
+    "t": "Law and order concerns have resurfaced in Pune district’s rural belt after a 22-year-old y",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Pune airport",
+    "area": "Dhanori",
+    "t": "Pune Airport Bomb Threat: 16-Year-Old Student Taken Into Custody; Police Reveal Diwali Fir",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Suman Sudama Nagar, Dhanori",
+    "area": "Wakad",
+    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "d": "2026-12-07"
    },
    {
@@ -754,12 +770,6 @@
     "place": "Dehugaon",
     "area": "Ravet / Dehu Road",
     "t": "Pune: Six held over dangerous scooter over iron bench stunt in Dehu Road",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Pune airport",
-    "area": "Dhanori",
-    "t": "Pune: Minor detained over airport bomb hoax",
     "d": "2026-12-07"
    },
    {
@@ -815,12 +825,6 @@
     "area": "Junnar / Ambegaon taluka",
     "t": "Three killed as container trucks crush Bolero near Manchar",
     "d": "2026-12-06"
-   },
-   {
-    "place": "Ramling Road, Jadhav Mala, Shirur",
-    "area": "Shirur",
-    "t": "Shirur Fraud News : मंत्रालयात शासकीय नोकरीचे आमिष; एका कुटुंबाची तब्बल नऊ लाख रुपयांची फस",
-    "d": "2026-12-05"
    }
   ],
   "future_times": []
