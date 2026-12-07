@@ -139,6 +139,11 @@ def build(items, events, verdicts, ask):
             reading = E.recover_excluded_death(headline, {'ok': False, 'why': reason}, proposed)
             got = reading.get('c') if reading['ok'] else None
             ok, detail, bad = got == want, got or 'excluded', []
+        elif 'restored_death_privacy' in t:
+            headline, age, minor, want = t['restored_death_privacy']
+            got = E.public_recovered_death_title({'t': headline, 'c': 'accident', 'o': 'fatal'},
+                                                 {'ok': False, 'why': 'suicide_or_natural_death', 'va': age, 'j': minor})
+            ok, detail, bad = got == want, got or 'original headline', []
         elif 'recovered_fatal_report' in t:
             report_id, category = t['recovered_fatal_report']
             matches = [(e, r) for e in events for r in e['reports'] if r['id'] == report_id]

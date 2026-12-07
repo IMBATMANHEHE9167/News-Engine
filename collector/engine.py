@@ -51,6 +51,8 @@ DOWRY = re.compile(r'\bdowry\b|हुंड', I)
 MARITAL = re.compile(r'\b(?:marital|domestic|husband|in[- ]laws)\b|पती|नवऱ|सासर', I)
 HARASSMENT = re.compile(r'\b(?:harass\w*|cruelty|abus\w*)\b|छळ|त्रास', I)
 NONFATAL_OR_UNCLEAR = re.compile(r'\b(?:near[- ]drowning|almost drowned|rescued|survived|attempt\w*|suspected|missing)\b|वाचवल|बचावल|बेपत्ता|प्रयत्न', I)
+MINOR_WORDING = re.compile(r'\b(?:boy|girl|child|toddler|minor|juvenile|schoolboy|schoolgirl)\b|अल्पवयीन|चिमुकल|बालक|बालिक', I)
+MINOR_AGE = re.compile(r'(?<![0-9०-९])(?:1[0-7]|१[०-७]|[0-9०-९])(?:[- ]year[- ]old|\s*(?:वर्षीय|वर्षांचा|वर्षांची))', I)
 STORY_STAGES = ('new_incident', 'arrest', 'arrest_multiple', 'court_or_bail', 'verdict', 'round_up', 'other_development')
 FOLLOWUP_ONLY = frozenset(('arrest_multiple', 'court_or_bail', 'verdict', 'round_up'))
 LEGAL_LEAD = r'^(?:(?:Pune|PCMC)\s*:\s*)?'
@@ -1209,6 +1211,23 @@ def recover_excluded_death(headline, reading, proposed):
                                    for text in (headline, summary)):
         return dict(reading, ok=True, c='women', o='fatal')
     return reading
+
+
+def is_recovered_death(report, reading):
+    return (report.get('o') == 'fatal' and not report.get('uv') and not reading.get('ok')
+            and reading.get('why') == 'suicide_or_natural_death')
+
+
+def public_recovered_death_title(report, reading):
+    """Mask the headline and summary when a restored report may identify a minor."""
+    if not is_recovered_death(report, reading):
+        return None
+    age = reading.get('va')
+    wording = report['t'] + ' ' + (reading.get('s') or '')
+    if reading.get('j') or MINOR_AGE.search(wording) or (isinstance(age, int) and age < 18) \
+            or (age is None and MINOR_WORDING.search(wording)):
+        return 'Fatal accident involving a minor' if report['c'] == 'accident' else 'Fatal incident involving a minor'
+    return None
 
 
 def verdict(rec):

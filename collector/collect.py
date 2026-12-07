@@ -546,7 +546,13 @@ keep = ('id', 'c', 'a', 'd', 'last', 'stated', 'orphan', 'h', 'b', 'o', 'p', 'uv
 DROP = ('R0', 'L', 'L2', 'X', 'Lx', 'Xx', 'f', 'r', 'e', 'x')    # working fields the page never needs
 def slim(r):
     out = {k: v for k, v in r.items() if k not in DROP}
-    s = (E.best_reading(r) or {}).get('s')
+    reading = E.best_reading(r) or {}
+    title = E.public_recovered_death_title(r, reading)
+    if title:
+        out['t'] = title
+        out.pop('en', None)
+        return out
+    s = reading.get('s')
     if s:
         out['L'] = {'s': s}                                     # the AI's one-line English summary (shown for Marathi headlines)
     return out

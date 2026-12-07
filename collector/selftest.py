@@ -64,7 +64,7 @@ q = Q.build(items, ev, verdicts, ask)
 if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
     required = ('weapon_text', 'historical_followup', 'standalone_followup', 'followup_link', 'separate_reports',
                 'merged_reports', 'merge_after_expert', 'outcome_conflict', 'case_date_context', 'excluded_death_text',
-                'recovered_fatal_report')
+                'recovered_fatal_report', 'restored_death_privacy')
     names = {t['name'] for t in Q.GOLD['tests'] if t.get('v4_required') or any(key in t for key in required)}
     observed = {t['name']: t for t in q['tests'] if t['name'] in names}
     passed = {name for name, result in observed.items() if result['ok']}

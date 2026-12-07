@@ -148,8 +148,9 @@ def build(items, vec=None, verdicts=None):
         day = (E.date.fromisoformat(r['i']) - E.date(1970, 1, 1)).days if r.get('i') else pub
         fp = list(dict.fromkeys(r.get('f') if r.get('f') is not None else E.fingerprint(r['t'])))
         weights = gold_weights(' '.join((r['t'], L.get('cl') or '', L.get('s') or ''))) if r['c'] in ('theft', 'burglary') else set()
+        restored_death = E.is_recovered_death(r, L)
         recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
-                         dev=r.get('k') == 'f', vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
+                         dev=r.get('k') == 'f', restored_death=restored_death, vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
                          cnt=counts(L.get('s')), weights=weights, station=' '.join(E.norm(L.get('ps') or '').casefold().split())))
@@ -248,6 +249,11 @@ def build(items, vec=None, verdicts=None):
 
     def add(i, j):
         k = pair_key(ids[i], ids[j])
+        x, y = recs[i], recs[j]
+        # Original coverage of a restored death and a different kind of incident weeks apart need expert confirmation.
+        if ((x['restored_death'] or y['restored_death']) and x['f'] != y['f'] and not (x['dev'] or y['dev'])
+                and abs(x['pub'] - y['pub']) > 14 and verdicts.get(k) != 'same'):
+            return
         if k not in cand:
             cand[k] = (i, j, sim(i, j))
 
@@ -470,6 +476,7 @@ def build(items, vec=None, verdicts=None):
         r = find(x)
         start[r] = min(start.get(r, 10 ** 9), recs[x]['pub'])
         size[r] += 1
+    restored_groups = {root for root, group in groups.items() if all(recs[i]['restored_death'] for i in group)}
     held = set()
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
@@ -481,7 +488,7 @@ def build(items, vec=None, verdicts=None):
                 # The smaller side is held (on equal size, the later one). An established story (5 reports or more) is
                 # never held by an undecided pair: on 26 Nov 2026 the 137-report Kiwale court attack went to "being
                 # checked" because it began after an older court story it had an open pair with.
-                side = ri if (size[ri], -start[ri]) < (size[rj], -start[rj]) else rj
+                side = min((ri, rj), key=lambda root: (root not in restored_groups, size[root], -start[root]))
                 if size[side] < 5:
                     held.add(side)
     # Judged "same" by the fast judge, yet left in two cases (another pair across them was judged "different"): the verdicts
