@@ -307,6 +307,17 @@ def build(items, vec=None, verdicts=None):
                     if recovery_link(x, recs[j]):
                         add(i, j)
                 recoveries.setdefault(key, []).append(i)
+    originals = {}
+    for i, x in enumerate(recs):
+        if x['stated'] and x['station'] and not x['dev'] and not x['r'].get('uv'):
+            originals.setdefault((x['day'], x['station'], x['f']), []).append(i)
+    followup_candidates = {}
+    for i, x in enumerate(recs):
+        if x['dev'] and x['stated'] and x['station']:
+            for j in originals.get((x['day'], x['station'], x['f']), ()):
+                if recs[j]['pub'] <= x['pub']:
+                    add(i, j)
+                    followup_candidates[pair_key(ids[i], ids[j])] = i, j
     # Every pair the judge has already decided stays a candidate, whatever today's shortlist says: its verdict must count.
     # (A verdict outside the shortlist was silently ignored; an expert's "same" on the court attack's X post was one.)
     pos = {x: i for i, x in enumerate(ids)}
@@ -455,6 +466,8 @@ def build(items, vec=None, verdicts=None):
     held = set()
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
+        if k in followup_candidates:
+            continue                             # never hold a known original just because a follow-up might match it
         if k not in verdicts and ri != rj:
             gated = recs[i]['r'].get('tg') or recs[j]['r'].get('tg')   # let in by the AI gate (also months back)
             if gated or max(recs[i]['pub'], recs[j]['pub']) >= newest - 7:
@@ -500,9 +513,13 @@ def build(items, vec=None, verdicts=None):
         if len(members_) <= CLUSTER_MAX:
             CLUSTERS.append(sorted(members_))
     CLUSTERS.sort(key=lambda c: max(recs[pos[x]]['pub'] for x in c), reverse=True)
+    pending_followups = {find(i) for key, (i, j) in followup_candidates.items()
+                         if key not in verdicts and find(i) != find(j)}
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
+        if root in pending_followups and all(recs[i]['dev'] for i in g):
+            e['orphan'] = True                    # a dated follow-up with a plausible original is not a second count
         if root in held:
             e['uv'] = 1
         events.append(e)
