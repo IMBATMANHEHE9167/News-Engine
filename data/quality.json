@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:26:24.561Z",
+ "updated": "2026-12-07T15:56:34.901Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -65,6 +65,60 @@
    "name": "The Hadapsar harassment death and Lonavala murder both stay counted",
    "ok": true,
    "detail": "2 counted cases",
+   "bad": []
+  },
+  {
+   "name": "A saved well collapse report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved landslide report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved work-related fall report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A saved fall while taking a photograph is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A saved accidental-discharge report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A fatal fall with unclear circumstances remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A collapse rescue does not become a fatal accident",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A landslide search with no recovered body remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "Compensation coverage does not create a fresh road death",
+   "ok": true,
+   "detail": "excluded",
    "bad": []
   },
   {
@@ -657,10 +711,10 @@
   }
  ],
  "detectors": {
-  "split_cases": 7,
+  "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 315,
+  "waiting_for_judge": 326,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -669,18 +723,22 @@
   "area_disagreement": 87,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 335,
-  "placed_neighbourhood": 377,
+  "placed_spot": 336,
+  "placed_neighbourhood": 378,
   "placed_area_only": 1363,
-  "named_place_not_spotted": 1159,
-  "unverified": 27,
-  "ruled_out_by_ai": 1156,
+  "named_place_not_spotted": 1160,
+  "unverified": 28,
+  "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5829,
-  "cases": 2187
+  "reports": 5830,
+  "cases": 2189
  },
  "examples": {
   "split_cases": [
+   [
+    "Ketan Agarwal Murder Case: Bail Plea Filed, Video Evidence Dispute in Court . . Fresh developments in the Ketan Agarwal murder case as accused Chetan Chaudhary files a bail application, while the defence raises concerns…",
+    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
+   ],
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
@@ -688,6 +746,10 @@
    [
     "Scooterist dies in hit-and-run",
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
+   ],
+   [
+    "Property dispute: Man held for grandson’s murder in Lonavla",
+    "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
@@ -705,10 +767,6 @@
    [
     "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
     "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage"
-   ],
-   [
-    "Delivery partner held after fatal accident in Pune turns out to be murder",
-    "Pedestrian dies in hit-and-run accident in Baner"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1049,5 +1107,5 @@
   ],
   "future_times": []
  },
- "passed": 109
+ "passed": 118
 }

@@ -1,14 +1,14 @@
 compile ok
-[0;93m2026-12-07 14:18:33.573047946 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-reports 5803, judged 4647, ruled out by AI 1156, unverified 1 (second 1, expert 0, unread 0)
-cases 2223 (counted 1992, unverified 35, developments only 196); pairs for the judge 269; build 4.1s
+[0;93m2026-12-07 15:48:11.390395803 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+reports 5803, judged 4653, ruled out by AI 1150, unverified 1 (second 1, expert 0, unread 0)
+cases 2228 (counted 1994, unverified 38, developments only 196); pairs for the judge 279; build 4.1s
 before: 2248 incidents (2052 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1362, 'n': 377, 'x': 334}  after {'a': 1363, 'n': 378, 'x': 335}
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1363, 'n': 377, 'x': 335}  after {'a': 1364, 'n': 378, 'x': 336}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 109/109 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 269, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 335, "placed_neighbourhood": 378, "placed_area_only": 1363, "named_place_not_spotted": 1159, "unverified": 1, "ruled_out_by_ai": 1156, "future_times": 0, "reports": 5803, "cases": 2188}
+quality: 118/118 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 279, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 378, "placed_area_only": 1364, "named_place_not_spotted": 1160, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2190}
 {
- "updated": "2026-12-07T14:20:12.702Z",
+ "updated": "2026-12-07T15:49:46.299Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -74,6 +74,60 @@ quality: 109/109 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "d
    "name": "The Hadapsar harassment death and Lonavala murder both stay counted",
    "ok": true,
    "detail": "2 counted cases",
+   "bad": []
+  },
+  {
+   "name": "A saved well collapse report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved landslide report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (awaiting case comparison)",
+   "bad": []
+  },
+  {
+   "name": "A saved work-related fall report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A saved fall while taking a photograph is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A saved accidental-discharge report is recovered as a fatal accident",
+   "ok": true,
+   "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "A fatal fall with unclear circumstances remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A collapse rescue does not become a fatal accident",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "A landslide search with no recovered body remains excluded",
+   "ok": true,
+   "detail": "excluded",
+   "bad": []
+  },
+  {
+   "name": "Compensation coverage does not create a fresh road death",
+   "ok": true,
+   "detail": "excluded",
    "bad": []
   },
   {
@@ -401,62 +455,7 @@ quality: 109/109 tests pass; {"split_cases": 7, "judged_same_kept_apart": 42, "d
    "bad": []
   },
   {
-   "name": "Rekha Konde assault is kept apart from the Bharati Vidyapeeth pistol arrest and a murder accused (TOI's \"two women assault each other on Tilak Road\" is the same scuffle, judged twice by the expert)",
-   "ok": true,
-   "detail": "kept apart",
-   "bad": []
-  },
-  {
-   "name": "Rekha Konde assault: no one died",
-   "ok": true,
-   "detail": "no death marked",
-   "bad": []
-  },
-  {
-   "name": "Shots fired at a businessman's SUV in Baramati is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "21-year-old posing as an IAS officer (Rs 35 lakh society fraud) is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "MLC Prajakt Tanpure's Vimannagar flat burglary is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Rs 10 lakh extortion bid on a coaching institute official is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "Wanowrie Rs 1.38 crore investment fraud by three people is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
-  },
-  {
-   "name": "MCOCA on the gang that fired at a dahi handi is under Organised crime",
-   "ok": true,
-   "detail": "listed",
-   "bad": []
-  },
-  {
-   "name": "Pune auto-rickshaw strike from 23 Nov (sit-in outside Pune RTO) is placed on the map",
-   "ok": true,
-   "detail": "placed",
-   "bad": []
-  },
-  {
-   "name": "GRP constable attacked at Pune railway station (knife or sickle, per paper) is one case",
-   
+   "name": "Rekha Konde a
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -482,7 +481,7 @@ sample judge pairs:
     Man, 12-year-old nephew drown while swimming in farm pond in Moshi
   धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
     बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-total 107.9s
+total 104.1s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
