@@ -1,11 +1,11 @@
 {
  "day": "2026-12-07",
  "used": {
-  "gemini-3.5-flash-lite": 36,
+  "gemini-3.5-flash-lite": 40,
   "gemini-3.1-flash-lite": 7,
   "gemini-3.6-flash": 20,
   "gemini-3-flash-preview": 6,
-  "gemini-flash-lite-latest": 10,
+  "gemini-flash-lite-latest": 11,
   "gemini-3.1-flash-lite-preview": 1,
   "gemini-3.5-flash": 4
  },
@@ -13,10 +13,10 @@
   "gemini-3.5-flash": true,
   "gemini-flash-latest": true,
   "gemini-3.7-flash": true,
-  "gemini-3.8-flash": true
+  "gemini-3.8-flash": true,
+  "gemini-3-flash-preview": true
  },
  "errors": [
-  "gemini-3.5-flash-lite: no usable answer (PROHIBITED_CONTENT)",
   "gemini-3.6-flash: The read operation timed out",
   "gemini-3.5-flash-lite: no usable answer (PROHIBITED_CONTENT)",
   "gemini-3.1-flash-lite: The read operation timed out",
@@ -27,7 +27,8 @@
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-flash-latest: daily limit after 0 requests",
   "gemini-3.7-flash: daily limit after 0 requests",
-  "gemini-3.8-flash: daily limit after 0 requests"
+  "gemini-3.8-flash: daily limit after 0 requests",
+  "gemini-3-flash-preview: daily limit after 6 requests"
  ],
  "models": {
   "readers": [
@@ -54,26 +55,26 @@
   "gemini-3.7-flash": 0,
   "gemini-3.8-flash": 0,
   "gemini-3.6-flash": 19,
-  "gemini-3-flash-preview": 19,
+  "gemini-3-flash-preview": 6,
   "gemini-flash-latest": 0
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 15521,
+ "triaged": 15539,
  "lx_reset": 1,
  "xx_day": "2026-12-07",
  "last_run": {
-  "busy": 6,
+  "busy": 5,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 5879,
+ "read": 5880,
  "older": 0,
  "unread": 0,
  "second": 1,
  "expert": 0,
  "not_incident": 1204,
- "updated": "2026-12-07T17:21:13.700Z",
- "judged": 403,
+ "updated": "2026-12-07T18:23:05.054Z",
+ "judged": 404,
  "waiting": 0,
  "audited": 8111,
  "overturned": 3276,
@@ -109,5 +110,5 @@
   "1bx0kgx,4w6jg5,d43glc,miu5av",
   "177eyvq,1c2ckv5,1hsh5r5,423jor,gaga3b,srv9b6"
  ],
- "clustered": 41
+ "clustered": 43
 }

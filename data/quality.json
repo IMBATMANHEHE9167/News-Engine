@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:25:32.593Z",
+ "updated": "2026-12-07T18:26:43.864Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,7 +725,7 @@
   "judged_same_kept_apart": 42,
   "date_spread": 20,
   "waiting_for_judge": 0,
-  "pairs_judged": 18696,
+  "pairs_judged": 18700,
   "pairs_judged_same": 13418,
   "judge_checked_by_expert": 8111,
   "judge_overturned_by_expert": 3276,
@@ -734,14 +734,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 288,
-  "placed_neighbourhood": 403,
+  "placed_neighbourhood": 404,
   "placed_area_only": 1434,
-  "named_place_not_spotted": 1240,
+  "named_place_not_spotted": 1241,
   "unverified": 1,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5879,
-  "cases": 2244
+  "reports": 5880,
+  "cases": 2245
  },
  "examples": {
   "split_cases": [
@@ -1032,6 +1032,12 @@
     "d": "2026-12-07"
    },
    {
+    "place": "kar akarani va kar sankalan vibhagatya sampark karyalayasamor, Vadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Pune News : करपावतीसाठी दोन लाखांची लाच स्वीकारणारे दोन कर निरीक्षक अटकेत; सिंहगड रस्त्याव",
+    "d": "2026-12-07"
+   },
+   {
     "place": "Indrayani Nagar, Bhosari",
     "area": "Bhosari",
     "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
@@ -1107,12 +1113,6 @@
     "place": "Suman Sudama Nagar, Dhanori",
     "area": "Wakad",
     "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Vedantanagari Society, Karvenagar",
-    "area": "Karve Nagar",
-    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
     "d": "2026-12-07"
    }
   ],
