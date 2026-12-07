@@ -43,11 +43,12 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 A = re.A
 I = re.I | re.A
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
-CYBER_FRAUD = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|digital arrest|phish\w*|apk|otp|'
+CYBER_CATEGORY = re.compile(r'\bcyber\s*(?:crime|fraud|scam)\b|सायबर (?:गुन्हा|फसवणूक|चोर)', I)
+CYBER_METHOD = re.compile(r'\b(?:digital arrest|phish\w*|apk|otp|'
                          r'remote access|screen[- ]sharing|(?:malicious|fraudulent|fake) link|fake (?:trading )?app|'
                          r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam|recruitment scam)|'
                          r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
-                         r'whatsapp (?:group|link|scam|fraud))\b|सायबर (?:गुन्हा|फसवणूक|चोर)|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
+                         r'whatsapp (?:group|link|scam|fraud))\b|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
 FRAUD_CATEGORIES = frozenset(('fraud', 'cyber'))
 FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
                                  r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
@@ -55,7 +56,8 @@ FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake
 OFFLINE_FRAUD = re.compile(r'\b(?:embezzl\w*|misappropriat\w*|(?:fake|forged|forging|falsified) '
                            r'(?:(?:government|official|educational|bank) )?(?:sale deeds?|property papers|land records|'
                            r'(?:(?:municipal|government|recruitment) )?(?:job )?appointment letters?|'
-                           r'documents?|certificates?|gold|jewell?ery))\b|अपहार', I)
+                           r'documents?|certificates?|gold|jewell?ery)|(?:appointment|joining) letters? '
+                           r'(?:was|were) (?:fake|forged|falsified))\b|अपहार|बनावट नियुक्त[ीि]पत्र', I)
 OFFLINE_LENDING = re.compile(r'\b(?:cooperative bank|credit society|chit fund|gold loan)\b|पतसंस्था|चिट फंड', I)
 OFFLINE_HANDOVER = re.compile(r'\b(?:paid in cash|(?:took|collected|accepted|received) cash|handed over cash|cash and gold)\b|'
                               r'\b(?:met|meeting)\b[^.!?]{0,55}\b(?:at|in) (?:a |the )?(?:hotel|office)\b[^.!?]{0,55}'
@@ -300,9 +302,10 @@ def filed_elsewhere(u):
     return bool(ELSEWHERE.search(section_of(u)))
 
 
-def fraud_channel(*evidence, article_channel=None):
+def fraud_channel(*evidence, article_channel=None, include_category_labels=True):
     """Return an explicit fraud channel or None when the wording lacks one."""
-    if article_channel == 'cyber' or any(CYBER_FRAUD.search(text) for text in evidence):
+    if (article_channel == 'cyber' or any(CYBER_METHOD.search(text) for text in evidence)
+            or (include_category_labels and any(CYBER_CATEGORY.search(text) for text in evidence))):
         return 'cyber'
     if article_channel == 'fraud' or any(OFFLINE_FRAUD.search(text) or (FRAUD_DECEPTION.search(text) and (
             FRAUD_TRANSACTIONS.search(text) or OFFLINE_LENDING.search(text) or OFFLINE_HANDOVER.search(text)))
@@ -319,7 +322,8 @@ def fraud_category(category, *evidence, article_channel=None):
 
 
 def article_fraud_channel(lead):
-    return fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]))
+    # News pages can append generic topic tags to their readable text. Require a deception method in the article.
+    return fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]), include_category_labels=False)
 
 
 def pick(s):

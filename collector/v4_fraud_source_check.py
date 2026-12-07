@@ -6,15 +6,24 @@ from collections import Counter
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine as E
-from v4_provider_check import NoRedirect
 
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SAMPLE = Path(__file__).with_name('v4_fraud_source_sample.tsv')
 NEWS_HOSTS = frozenset(('www.esakal.com', 'timesofindia.indiatimes.com'))
+
+
+class SamePublicationRedirect(HTTPRedirectHandler):
+    max_redirections = 2
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        destination = urlsplit(newurl)
+        if destination.scheme == 'https' and destination.netloc == urlsplit(req.full_url).netloc:
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return None
 
 
 def read_json(path):
@@ -47,7 +56,7 @@ def source_channel(report, opener):
 
 def probe(sample, output):
     records = {r['id']: r for r in read_json(DATA / 'incidents.json')}
-    opener = build_opener(NoRedirect())
+    opener = build_opener(SamePublicationRedirect())
     labels, outcomes, diagnostics = {}, Counter(), []
     print('## Original article pilot\n')
     print('| Report ID | Expected | Article result |')
