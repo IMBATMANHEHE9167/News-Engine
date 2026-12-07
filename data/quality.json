@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T21:21:43.549Z",
+ "updated": "2026-12-07T22:22:35.913Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -734,8 +734,8 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 289,
-  "placed_neighbourhood": 403,
-  "placed_area_only": 1435,
+  "placed_neighbourhood": 404,
+  "placed_area_only": 1434,
   "named_place_not_spotted": 1241,
   "unverified": 1,
   "ruled_out_by_ai": 1160,
