@@ -332,7 +332,9 @@ def build(items, vec=None, verdicts=None):
     # Independent accounts of fresh events need compatible dates even when a chain of other evidence joins them.
     fresh_days = [{x['day']} if x['stated'] and not x['dev'] and 0 <= x['pub'] - x['day'] <= 3 else set()
                   for x in recs]
-    old_days = [{x['day']} if x['dev'] and x['stated'] and x['pub'] - x['day'] > 30 else set() for x in recs]
+    fresh_crash_days = [days if x['c'] == 'accident' else set() for x, days in zip(recs, fresh_days)]
+    old_crash_days = [{x['day']} if x['c'] == 'accident' and x['dev'] and x['stated']
+                      and x['pub'] - x['day'] > 30 else set() for x in recs]
 
     def find(i):
         while up[i] != i:
@@ -349,9 +351,11 @@ def build(items, vec=None, verdicts=None):
         joined_days = fresh_days[ri] | fresh_days[rj]
         if joined_days and max(joined_days) - min(joined_days) > 2:
             return False
-        # A later report with a certain old crime date must not be absorbed into a new event with its own certain date.
-        joined_old = old_days[ri] | old_days[rj]
-        if joined_days and joined_old and max(joined_days) - min(joined_old) > 30:
+        # Keep confirmed old crashes apart from newly dated crashes. In other categories, a follow-up often describes
+        # several incidents in a feud and its stored old date can describe background rather than the current case.
+        joined_crashes = fresh_crash_days[ri] | fresh_crash_days[rj]
+        joined_old = old_crash_days[ri] | old_crash_days[rj]
+        if joined_crashes and joined_old and max(joined_crashes) - min(joined_old) > 30:
             return False
         inside = {ids[m] for m in members[ri]}
         diffs = sum(len(hard.get(ids[m], set()) & inside) for m in members[rj])
@@ -380,7 +384,8 @@ def build(items, vec=None, verdicts=None):
         members[ri] += members[rj]
         names[ri] += names[rj]
         fresh_days[ri] = joined_days
-        old_days[ri] = joined_old
+        fresh_crash_days[ri] = joined_crashes
+        old_crash_days[ri] = joined_old
         return True
 
     strong, recovered, weak = [], [], []
