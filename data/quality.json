@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:31:34.862Z",
+ "updated": "2026-12-07T14:32:30.449Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -598,7 +598,7 @@
   "split_cases": 8,
   "judged_same_kept_apart": 40,
   "date_spread": 20,
-  "waiting_for_judge": 0,
+  "waiting_for_judge": 6,
   "pairs_judged": 18595,
   "pairs_judged_same": 13380,
   "judge_checked_by_expert": 8111,
@@ -608,14 +608,14 @@
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 283,
-  "placed_neighbourhood": 398,
-  "placed_area_only": 1416,
+  "placed_neighbourhood": 399,
+  "placed_area_only": 1414,
   "named_place_not_spotted": 1230,
-  "unverified": 1,
+  "unverified": 5,
   "ruled_out_by_ai": 1202,
   "future_times": 0,
-  "reports": 5869,
-  "cases": 2211
+  "reports": 5873,
+  "cases": 2210
  },
  "examples": {
   "split_cases": [
@@ -802,6 +802,31 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -814,14 +839,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -849,13 +866,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -872,16 +882,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
     ]
    },
    {
