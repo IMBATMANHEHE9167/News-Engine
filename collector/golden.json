@@ -1,6 +1,14 @@
 {
  "note": "Permanent error tests. Every error found by hand becomes a test here, so the same kind of mistake is caught every hour, for ever. one_case: every counted report matching the pattern is in exactly one case. apart: no case holds reports matching both patterns. not_incident: no counted case holds a report matching the pattern. type: every counted case holding a matching report has this type. not_fatal: no such case is marked as a death. counted: a case holding a matching report is counted as an incident. connected: such a case records a connected, separate incident. organised: a matching report is listed under Organised crime. situation_placed: the live situation holding a matching report has an area. placed / situation_at: [pattern, lat, lon, metres, precision]: the case (or situation) holding a matching report is drawn within that many metres of the true point at that precision (x a named spot, n a neighbourhood). place: [phrase, area, lat, lon, metres, precision]: the place resolver puts that phrase there (precision a: area only, no point). region: such cases lie in this part of the district (city, pcmc, rural). Patterns are case-insensitive regular expressions on headlines.",
  "tests": [
+  {"name": "Saved bank embezzlement moves to offline fraud", "report_category": ["ud4rko", "fraud"]},
+  {"name": "A saved forged land transaction moves to offline fraud", "report_category": ["cs2tw6", "fraud"]},
+  {"name": "A saved digital arrest remains cybercrime", "report_category": ["4vg8dz", "cyber"]},
+  {"name": "A saved fake APK report remains cybercrime", "report_category": ["1r0qk2r", "cyber"]},
+  {"name": "A cyber scam targeting a builder remains cybercrime", "report_category": ["1cvvprx", "cyber"]},
+  {"name": "Bank transfer alone does not turn forged land papers into cybercrime", "fraud_channel": ["Land fraud used forged sale deeds", "Bank transfer recorded", "cyber", "fraud"]},
+  {"name": "A fake trading app remains cybercrime when property is mentioned", "fraud_channel": ["Property broker cheated", "Fake trading app used to solicit payments", "fraud", "cyber"]},
+  {"name": "A channel-free fraud report retains its existing category", "fraud_channel": ["Residents report a fraud", "The payment method was not reported", "cyber", "cyber"]},
   {"name": "A saved drowning report counts as a fatal accident", "recovered_fatal_report": ["1h7l75w", "accident"]},
   {"name": "A saved electrocution report counts as a fatal accident", "recovered_fatal_report": ["1cqq932", "accident"]},
   {"name": "A reported dowry-harassment suicide is recovered", "recovered_fatal_report": ["19gn078", "women"]},

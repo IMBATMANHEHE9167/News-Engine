@@ -43,6 +43,15 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 A = re.A
 I = re.I | re.A
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
+CYBER_FRAUD = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|digital arrest|phish\w*|apk|otp|'
+                         r'remote access|screen[- ]sharing|(?:malicious|fraudulent|fake) link|fake (?:trading )?app|'
+                         r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam)|'
+                         r'(?:trading|investment) (?:app|portal)|'
+                         r'whatsapp (?:group|link|scam|fraud))\b|सायबर (?:गुन्हा|फसवणूक|चोर)|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
+FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
+                                 r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
+FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा', I)
+OFFLINE_FRAUD = re.compile(r'\b(?:embezzl\w*|misappropriat\w*|forged (?:sale deeds?|property papers|land records))\b|अपहार', I)
 DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
 DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
 ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
@@ -282,10 +291,22 @@ def filed_elsewhere(u):
     return bool(ELSEWHERE.search(section_of(u)))
 
 
+def fraud_category(category, *evidence):
+    """Split the legacy combined category when the method has clear evidence."""
+    if category not in ('cyber', 'fraud'):
+        return category
+    if any(CYBER_FRAUD.search(text) for text in evidence):
+        return 'cyber'
+    if any(OFFLINE_FRAUD.search(text) or (FRAUD_TRANSACTIONS.search(text) and FRAUD_DECEPTION.search(text))
+           for text in evidence):
+        return 'fraud'
+    return category
+
+
 def pick(s):
     for cid, pat, guard in RULES:
         if pat.search(s) and not (guard and guard.search(s)):
-            return cid
+            return fraud_category(cid, s)
     return None
 
 
@@ -1352,8 +1373,9 @@ def apply_llm(rec):
     if not v.get('ok'):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
-    if v.get('c') in SEVERITY and v['c'] != rec['c']:
-        rec['c'], rec['cr'] = v['c'], rec['c']                        # the type the reading gives
+    category = fraud_category(v.get('c'), rec['t'], v.get('cl') or '', v.get('s') or '')
+    if category in SEVERITY and category != rec['c']:
+        rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method
     rec.pop('k', None)
     stage = story_stage(rec['t'], v)
     if stage:

@@ -62,7 +62,10 @@ For each article:
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
   against women or children; kidnap; extortion (incl. ransom, sextortion,
   protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
-  break-in); drugs; cyber (online or any fraud, cheating, scams); violence (assault, attack with weapons, attempt to
+  break-in); drugs; cyber (a digital method is central to the deception, such as phishing, digital arrest or a fake
+  trading app); fraud (offline cheating, document or property fraud and embezzlement). A phone call, bank transfer or
+  online ad alone does not make a fraud cybercrime. Use the deception method, even if a different channel was used to
+  transfer money; violence (assault, attack with weapons, attempt to
   murder, gang clash, firing without death, illegal weapons seized); theft; accident (road crashes, including a
   vehicle hitting a person, accidental drowning or electrocution, well or excavation collapse, landslide, explicitly
   accidental fall or accidental firearm discharge). A fall with unclear cause is not an accident. Fire = fire or
@@ -865,7 +868,8 @@ public-safety desk covering Pune district (Pune city, Pimpri-Chinchwad, Pune rur
 - A reported suicide linked to dowry or marital harassment is a crime report (type women). An unrelated suicide or a
   natural death is not an incident. Use accident for accidental drowning or electrocution, well or excavation collapse,
   landslide, explicitly accidental fall, or accidental firearm discharge. Leave falls with unclear cause out.
-- type: the incident's type (none if not an incident).
+- type: the incident's type (none if not an incident). Use cyber when a digital method is central to the deception.
+  Use fraud for offline cheating, property or document fraud and embezzlement. A bank transfer alone does not decide.
 - situation: true if it reports a live or announced public situation in Pune district: a protest, bandh, strike, road
   blockade, unrest or prohibitory order; a disruption of transport or services (metro, train or bus breakdown, stranded
   commuters, road closure or diversion, long traffic jam, water or power cut); or an emergency (bomb threat, evacuation,

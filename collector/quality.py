@@ -130,6 +130,16 @@ def build(items, events, verdicts, ask):
             pat, want = t['type']
             hs = [e for e in holders(pat) if e['c'] != want]
             ok, detail, bad = not hs, ', '.join(sorted({e['c'] for e in hs})) or 'right type', [e['reports'][0]['t'] for e in hs[:5]]
+        elif 'report_category' in t:
+            report_id, want = t['report_category']
+            matches = [(e['c'], r['c']) for e in events for r in e['reports'] if r['id'] == report_id]
+            ok = matches == [(want, want)]
+            detail = ', '.join(f'{case_category}/{report_category}' for case_category, report_category in matches) or 'missing report'
+            bad = [] if ok else [report_id]
+        elif 'fraud_channel' in t:
+            headline, summary, current, want = t['fraud_channel']
+            got = E.fraud_category(current, headline, summary)
+            ok, detail, bad = got == want, got, []
         elif 'weapon_text' in t:
             headline, reading, article, want = t['weapon_text']
             got = E.reported_weapon(headline, reading, article)

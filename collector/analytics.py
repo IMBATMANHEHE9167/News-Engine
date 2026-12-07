@@ -21,7 +21,8 @@ import engine as E
 DATA = Path(__file__).resolve().parent.parent / 'data'
 WINDOW = 90                 # days looked at for problems, timing, places
 RECENT = 14                 # days that count as "now" for surges and trends
-HARM = dict(murder=10, women=6, kidnap=6, extortion=5, robbery=4, violence=4, burglary=3, drugs=2, cyber=2, theft=1, accident=2, fire=2)
+HARM = dict(murder=10, women=6, kidnap=6, extortion=5, robbery=4, violence=4, burglary=3,
+            drugs=2, cyber=2, fraud=2, theft=1, accident=2, fire=2)
 FAMILY_NAME = dict(person='violence against people', property='property crime')
 SERIES_KINDS = {'robbery', 'burglary', 'theft', 'violence'}
 BANDS = ['morning', 'afternoon', 'evening', 'night']

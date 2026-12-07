@@ -190,6 +190,7 @@
    "burglary",
    "drugs",
    "cyber",
+   "fraud",
    "violence",
    "theft",
    "accident",
@@ -362,7 +363,8 @@
    "murder": "person",
    "violence": "person",
    "kidnap": "person",
-   "extortion": "person"
+   "extortion": "person",
+   "fraud": "cyber"
   },
   "DEV": "\\u0900-\\u097F"
  },
@@ -1696,7 +1698,11 @@
   },
   {
    "id": "cyber",
-   "name": "Cyber & fraud"
+   "name": "Cybercrime"
+  },
+  {
+   "id": "fraud",
+   "name": "Offline fraud"
   },
   {
    "id": "violence",

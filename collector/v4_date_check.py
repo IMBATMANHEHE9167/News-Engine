@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 FIXTURE = Path(__file__).with_name('v4_incident_dates.tsv')
+FRAUD_FIXTURE = Path(__file__).with_name('v4_fraud_channels.tsv')
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -53,6 +54,34 @@ def headline_counts(baseline, candidate):
     print(f'| **Total** | **{previous}** | **{rebuilt}** | **{rebuilt - previous:+d}** |')
     print(f'::notice title=Counted incidents on identical input::{previous} before, {rebuilt} after ({rebuilt - previous:+d})',
           file=sys.stderr)
+    print(f'::notice title=Fraud counts on identical input::Cybercrime {before["cyber"]} to {after["cyber"]}; '
+          f'offline fraud {before["fraud"]} to {after["fraud"]}', file=sys.stderr)
+    print()
+
+
+def fraud_channels(baseline, candidate):
+    """Measure the two channels against unambiguous, hand-coded case IDs with no personal information."""
+    before = {event['id']: event for event in baseline}
+    index = by_report(candidate)
+    scores = defaultdict(Counter)
+    with FRAUD_FIXTURE.open(encoding='utf-8', newline='') as file:
+        for row in csv.DictReader(file, delimiter='\t'):
+            original = before[row['case_id']]
+            want = row['expected']
+            matches = set().union(*(index.get(report['id'], set()) for report in original['reports']))
+            scores[want]['total'] += 1
+            scores[want]['before'] += original['c'] == want
+            if len(matches) == 1:
+                scores[want]['after'] += candidate[matches.pop()]['c'] == want
+            else:
+                scores[want]['unresolved'] += 1
+    print('## Fraud classification against the hand-coded cases')
+    print()
+    for category, score in sorted(scores.items()):
+        result = f'{score["before"]}/{score["total"]} before, {score["after"]}/{score["total"]} after; '
+        result += f'{score["unresolved"]} without a single matching case'
+        print(f'- {category}: {result}')
+        print(f'::notice title=Hand-coded {category} checks::{result}', file=sys.stderr)
     print()
 
 
@@ -135,6 +164,7 @@ if __name__ == '__main__':
     if sys.argv[1] == '--counts-only':
         count_changes(baseline, candidate)
         sys.exit(0)
+    fraud_channels(baseline, candidate)
     with FIXTURE.open(encoding='utf-8', newline='') as file:
         expected = list(csv.DictReader(file, delimiter='\t'))
     original = {event['id']: event for event in baseline}
