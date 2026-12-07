@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:28:31.971Z",
+ "updated": "2026-12-07T16:27:16.972Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -675,13 +675,13 @@
   "source_gap_days": 61,
   "placed_spot": 285,
   "placed_neighbourhood": 400,
-  "placed_area_only": 1434,
-  "named_place_not_spotted": 1238,
+  "placed_area_only": 1435,
+  "named_place_not_spotted": 1239,
   "unverified": 1,
   "ruled_out_by_ai": 1165,
   "future_times": 0,
-  "reports": 5875,
-  "cases": 2238
+  "reports": 5876,
+  "cases": 2239
  },
  "examples": {
   "split_cases": [
@@ -745,8 +745,8 @@
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Pune IT Engineer Dies by Suicide, Husband and In-Laws Named in Dowry Harassment Case",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -869,6 +869,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -891,13 +898,6 @@
      "2026-11-17",
      "2026-11-21",
      "2026-12-03"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -965,6 +965,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "behind Hotel Maharaja in Khatik Galli",
+    "area": "Daund",
+    "t": "Pune Police Seize 400 Kg Of Suspected Beef, Rescue Live Calf During Raid In Daund; Case Re",
+    "d": "2026-12-07"
+   },
    {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
@@ -1047,12 +1053,6 @@
     "place": "Suman Sudama Nagar, Dhanori",
     "area": "Wakad",
     "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Vedantanagari Society, Karvenagar",
-    "area": "Karve Nagar",
-    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
     "d": "2026-12-07"
    }
   ],
