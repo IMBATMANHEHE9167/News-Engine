@@ -1,6 +1,17 @@
 {
  "note": "Permanent error tests. Every error found by hand becomes a test here, so the same kind of mistake is caught every hour, for ever. one_case: every counted report matching the pattern is in exactly one case. apart: no case holds reports matching both patterns. not_incident: no counted case holds a report matching the pattern. type: every counted case holding a matching report has this type. not_fatal: no such case is marked as a death. counted: a case holding a matching report is counted as an incident. connected: such a case records a connected, separate incident. organised: a matching report is listed under Organised crime. situation_placed: the live situation holding a matching report has an area. placed / situation_at: [pattern, lat, lon, metres, precision]: the case (or situation) holding a matching report is drawn within that many metres of the true point at that precision (x a named spot, n a neighbourhood). place: [phrase, area, lat, lon, metres, precision]: the place resolver puts that phrase there (precision a: area only, no point). region: such cases lie in this part of the district (city, pcmc, rural). Patterns are case-insensitive regular expressions on headlines.",
  "tests": [
+  {"name": "A saved drowning report counts as a fatal accident", "recovered_fatal_report": ["1h7l75w", "accident"]},
+  {"name": "A saved electrocution report counts as a fatal accident", "recovered_fatal_report": ["1cqq932", "accident"]},
+  {"name": "A reported dowry-harassment suicide is recovered", "recovered_fatal_report": ["19gn078", "women"]},
+  {"name": "A reported marital-harassment suicide is recovered", "recovered_fatal_report": ["13cl4cj", "women"]},
+  {"name": "A rescue report does not become a fatal drowning", "excluded_death_text": ["Swimmer rescued after near-drowning", "accident", "suicide_or_natural_death", null]},
+  {"name": "An unrelated suicide stays outside the incident tally", "excluded_death_text": ["Police report a suicide at home", "women", "suicide_or_natural_death", null]},
+  {"name": "An out-of-district drowning remains excluded", "excluded_death_text": ["Man drowns in a farm pond", "accident", "outside_pune_district", null]},
+  {"name": "A restored drowning involving a minor gets a generic public headline", "restored_death_privacy": ["15-year-old drowns in a pond", null, false, "Fatal accident involving a minor"]},
+  {"name": "A restored report flagged as involving a minor gets a generic public headline", "restored_death_privacy": ["Student dies in a pond", null, true, "Fatal accident involving a minor"]},
+  {"name": "A known adult's accident keeps its original public headline", "restored_death_privacy": ["College girl drowns in a pond", 20, false, null]},
+  {"name": "The Hadapsar harassment death and Lonavala murder both stay counted", "counted_reports_separately": ["18kcct9", "5hy82b"]},
   {"name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash", "separate_reports": ["sa6o8r", "tpukkf"]},
   {"name": "Arrest coverage dates do not split the one 25 July Yerawada fireworks incident", "merged_reports": ["o1g9br", "efofbl", "88slhn"]},
   {"name": "A report that the court sought a reply remains a follow-up", "standalone_followup": ["8x1is0", "court_or_bail"]},

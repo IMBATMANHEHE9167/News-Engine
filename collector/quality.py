@@ -134,6 +134,34 @@ def build(items, events, verdicts, ask):
             headline, reading, article, want = t['weapon_text']
             got = E.reported_weapon(headline, reading, article)
             ok, detail, bad = got == want, 'weapon: %s' % got, []
+        elif 'excluded_death_text' in t:
+            headline, proposed, reason, want = t['excluded_death_text']
+            reading = E.recover_excluded_death(headline, {'ok': False, 'why': reason}, proposed)
+            got = reading.get('c') if reading['ok'] else None
+            ok, detail, bad = got == want, got or 'excluded', []
+        elif 'restored_death_privacy' in t:
+            headline, age, minor, want = t['restored_death_privacy']
+            got = E.public_recovered_death_title({'t': headline, 'c': 'accident', 'o': 'fatal'},
+                                                 {'ok': False, 'why': 'suicide_or_natural_death', 'va': age, 'j': minor})
+            ok, detail, bad = got == want, got or 'original headline', []
+        elif 'recovered_fatal_report' in t:
+            report_id, category = t['recovered_fatal_report']
+            matches = [(e, r) for e in events for r in e['reports'] if r['id'] == report_id]
+            if len(matches) == 1:
+                event, report = matches[0]
+                ok = report['c'] == category and report.get('o') == 'fatal' and not report.get('uv')
+                state = 'awaiting case comparison' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
+                detail = f"report {report['c']}/{report.get('o')}, case {event['c']}/{event.get('o')} ({state})"
+            else:
+                ok, detail = False, f'{len(matches)} case reports found'
+            bad = [] if ok else [report_id]
+        elif 'counted_reports_separately' in t:
+            report_ids = set(t['counted_reports_separately'])
+            matches = [report_ids.intersection(r['id'] for r in e['reports']) for e in counted if not e.get('orphan')]
+            matches = [ids for ids in matches if ids]
+            ok = len(matches) == len(report_ids) and set().union(*matches) == report_ids
+            detail = f'{len(matches)} counted cases'
+            bad = [] if ok else sorted(report_ids)
         elif 'historical_followup' in t:
             report_id, day = t['historical_followup']
             hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]

@@ -43,6 +43,16 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 A = re.A
 I = re.I | re.A
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
+DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
+DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
+ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
+SUICIDE = re.compile(r'\b(?:suicide|(?:took|ended) (?:her|his|their) (?:own )?life)\b|आत्महत्या|गळफास|जीव (?:दिला|संपव)', I)
+DOWRY = re.compile(r'\bdowry\b|हुंड', I)
+MARITAL = re.compile(r'\b(?:marital|domestic|husband|in[- ]laws)\b|पती|नवऱ|सासर', I)
+HARASSMENT = re.compile(r'\b(?:harass\w*|cruelty|abus\w*)\b|छळ|त्रास', I)
+NONFATAL_OR_UNCLEAR = re.compile(r'\b(?:near[- ]drowning|almost drowned|rescued|survived|attempt\w*|suspected|missing)\b|वाचवल|बचावल|बेपत्ता|प्रयत्न', I)
+MINOR_WORDING = re.compile(r'\b(?:boy|girl|child|toddler|minor|juvenile|schoolboy|schoolgirl)\b|अल्पवयीन|चिमुकल|बालक|बालिक', I)
+MINOR_AGE = re.compile(r'(?<![0-9०-९])(?:1[0-7]|१[०-७]|[0-9०-९])(?:[- ]year[- ]old|\s*(?:वर्षीय|वर्षांचा|वर्षांची))', I)
 STORY_STAGES = ('new_incident', 'arrest', 'arrest_multiple', 'court_or_bail', 'verdict', 'round_up', 'other_development')
 FOLLOWUP_ONLY = frozenset(('arrest_multiple', 'court_or_bail', 'verdict', 'round_up'))
 LEGAL_LEAD = r'^(?:(?:Pune|PCMC)\s*:\s*)?'
@@ -1184,6 +1194,42 @@ def _view(f):
     return (bool(f.get('ok')), fam(f.get('c')) if f.get('ok') else None)
 
 
+def recover_excluded_death(headline, reading, proposed):
+    """Correct the old exclusion only when the retained report explicitly supports an in-scope death."""
+    if reading.get('ok') or reading.get('why') != 'suicide_or_natural_death':
+        return reading
+    summary = reading.get('s') or ''
+    if proposed == 'accident':
+        # For drowning the affirmative verb itself reports a death. Other wording needs a separate death signal.
+        for text in (headline, summary):
+            if NONFATAL_OR_UNCLEAR.search(text) or SUICIDE.search(text):
+                continue
+            if DROWNS.search(text) or ((DROWNING.search(text) or ELECTROCUTION.search(text)) and FATAL.search(text)):
+                return dict(reading, ok=True, c='accident', o='fatal')
+    if proposed == 'women' and any(SUICIDE.search(text) and not NONFATAL_OR_UNCLEAR.search(text)
+                                   and (DOWRY.search(text) or (MARITAL.search(text) and HARASSMENT.search(text)))
+                                   for text in (headline, summary)):
+        return dict(reading, ok=True, c='women', o='fatal')
+    return reading
+
+
+def is_recovered_death(report, reading):
+    return (report.get('o') == 'fatal' and not report.get('uv') and not reading.get('ok')
+            and reading.get('why') == 'suicide_or_natural_death')
+
+
+def public_recovered_death_title(report, reading):
+    """Mask the headline and summary when a restored report may identify a minor."""
+    if not is_recovered_death(report, reading):
+        return None
+    age = reading.get('va')
+    wording = report['t'] + ' ' + (reading.get('s') or '')
+    if reading.get('j') or MINOR_AGE.search(wording) or (isinstance(age, int) and age < 18) \
+            or (age is None and MINOR_WORDING.search(wording)):
+        return 'Fatal accident involving a minor' if report['c'] == 'accident' else 'Fatal incident involving a minor'
+    return None
+
+
 def verdict(rec):
     """The deciding reading (a form), or 'second' / 'expert' when another reading is needed, or None when unread."""
     L = rec.get('L')
@@ -1271,6 +1317,7 @@ def apply_llm(rec):
     if not isinstance(v, dict):
         rec['uv'] = 1                                                 # unread, or waiting for a second reading
         return
+    v = recover_excluded_death(rec['t'], v, rec['c'])
     if not v.get('ok'):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
