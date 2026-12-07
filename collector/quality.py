@@ -141,10 +141,15 @@ def build(items, events, verdicts, ask):
             ok, detail, bad = got == want, got or 'excluded', []
         elif 'recovered_fatal_report' in t:
             report_id, category = t['recovered_fatal_report']
-            cases = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
-            ok = len(cases) == 1 and cases[0]['c'] == category and cases[0].get('o') == 'fatal' and not (
-                cases[0].get('uv') or cases[0].get('orphan'))
-            detail, bad = ('counted as fatal', []) if ok else ('missing or not counted as fatal', [report_id])
+            matches = [(e, r) for e in events for r in e['reports'] if r['id'] == report_id]
+            if len(matches) == 1:
+                event, report = matches[0]
+                ok = report['c'] == category and report.get('o') == 'fatal' and not report.get('uv')
+                state = 'awaiting case comparison' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
+                detail = f"report {report['c']}/{report.get('o')}, case {event['c']}/{event.get('o')} ({state})"
+            else:
+                ok, detail = False, f'{len(matches)} case reports found'
+            bad = [] if ok else [report_id]
         elif 'historical_followup' in t:
             report_id, day = t['historical_followup']
             hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
