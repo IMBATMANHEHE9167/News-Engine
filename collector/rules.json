@@ -46,7 +46,7 @@
    ["property", "Property action", "\\b(demolish\\w*|bulldoz\\w*|attach\\w* (property|assets)|seiz\\w* (property|assets))\\b|पाडकाम|बुलडोझर|मालमत्ता जप्त|अतिक्रमण हटव"]
   ],
   "weapons": [
-   ["koyta", "Koyta (sickle)", "\\bkoyta\\b|\\bsickles?\\b|कोयता|कोयत्या"],
+   ["koyta", "Koyta (sickle)", "\\b(?:koytas?|sickles?|billhooks?)\\b|कोयता|कोयत्या|कोयते"],
    ["firearm", "Firearm", "\\b(pistols?|guns?|firearms?|revolver|country[- ]made|firing|shot)\\b|पिस्तूल|पिस्तुल|गावठी कट्ट|गोळीबार|बंदूक"],
    ["blade", "Sword or knife", "\\b(swords?|knife|knives|chopper|machete)\\b|तलवार|चाकू|चॉपर|सुरा"]
   ],

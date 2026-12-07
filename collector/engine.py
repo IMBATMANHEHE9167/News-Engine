@@ -42,6 +42,19 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 
 A = re.A
 I = re.I | re.A
+KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
+STORY_STAGES = ('new_incident', 'arrest', 'arrest_multiple', 'court_or_bail', 'verdict', 'round_up', 'other_development')
+FOLLOWUP_ONLY = frozenset(('arrest_multiple', 'court_or_bail', 'verdict', 'round_up'))
+LEGAL_LEAD = r'^(?:(?:Pune|PCMC)\s*:\s*)?'
+COURT_LEAD = r'(?:(?:\w+\s+){0,2}court\s+)'
+COURT_STAGE = re.compile(LEGAL_LEAD + r'(?:' + COURT_LEAD +
+                         r'(?:grants?|rejects?|denies?|refuses?)\b.{0,50}\b(?:bail|plea)\b|'
+                         r'bail\s+(?:granted|denied|rejected)\b|trial\s+(?:begins|starts)\b)', I)
+COURT_REPLY = re.compile(r'\b(?:hc|high court|court)\s+(?:seeks?|orders?|calls for)\b.{0,60}\b(?:reply|response)\b', I)
+VERDICT_STAGE = re.compile(LEGAL_LEAD + COURT_LEAD + r'(?:convicts?|acquits?|sentences?)\b', I)
+ARREST_LEAD = re.compile(r'\b(?:arrested|held|detained|nabbed)\s+for\b', I)
+FOOTAGE_UPDATE = re.compile(r'(?:\bCCTV\b|सीसीटीव्ही)\s+(?:footage|video|व्हिडिओ|फुटेज)[^.!?]{0,35}'
+                            r'(?:\b(?:viral|surfaced?|emerged?)\b|व्हायरल)', I)
 WS = r'[\s﻿]'          # JavaScript's \s also covers the byte-order mark
 
 
@@ -1210,6 +1223,32 @@ def best_reading(rec):
     return v if isinstance(v, dict) else rec.get('L')
 
 
+def reported_weapon(headline, weapon, *details):
+    """Prefer a specific koyta mention to a generic blade reading."""
+    return 'koyta' if any(KOYTA.search(text or '') for text in (headline, *details)) else weapon
+
+
+def report_weapon(rec):
+    reading = best_reading(rec) or {}
+    return reported_weapon(rec['t'], reading.get('w'), reading.get('mo'), reading.get('s'))
+
+
+def story_stage(headline, reading):
+    """Use an explicit legal action in older headlines when no stage was collected."""
+    stage = reading.get('stage')
+    if stage in STORY_STAGES:
+        return stage
+    if COURT_STAGE.search(headline) or (reading.get('k') == 'd' and COURT_REPLY.search(headline)):
+        return 'court_or_bail'
+    if VERDICT_STAGE.search(headline):
+        return 'verdict'
+    if reading.get('k') == 'd' or (reading.get('k') is None and reading.get('fu')):
+        return 'arrest' if 'arrest' in (reading.get('act') or []) else 'other_development'
+    if reading.get('k') == 'n' and ARREST_LEAD.search(headline):
+        return 'arrest'
+    return 'new_incident' if reading.get('k') == 'n' else None
+
+
 def _r0(rec):
     if 'R0' not in rec:
         rec['R0'] = {k: rec[k] for k in ('c', 'a', 'o', 'p', 'h', 'b', 'i', 'ip', 'k') if k in rec}
@@ -1221,7 +1260,7 @@ def _r0(rec):
             rec[k] = rec['R0'][k]
         else:
             rec.pop(k, None)
-    for k in ('nx', 'cr', 'q2', 'uv', 'why'):
+    for k in ('nx', 'cr', 'q2', 'uv', 'why', 'stage'):
         rec.pop(k, None)
 
 
@@ -1238,17 +1277,23 @@ def apply_llm(rec):
     if v.get('c') in SEVERITY and v['c'] != rec['c']:
         rec['c'], rec['cr'] = v['c'], rec['c']                        # the type the reading gives
     rec.pop('k', None)
-    if v.get('k') == 'd' or (v.get('k') is None and v.get('fu')):
+    stage = story_stage(rec['t'], v)
+    if stage:
+        rec['stage'] = stage
+    if stage in FOLLOWUP_ONLY or stage == 'other_development' or v.get('k') == 'd' or (v.get('k') is None and v.get('fu')):
         rec['k'] = 'f'                                                # a later development of a case
-    # Day it happened: only a day the reading is sure of (stated or clearly implied), not after publication, and for a
-    # new incident at most 60 days before it (a year for a development). The rules' guess of a day ("the idea came on
-    # 31 May") never stands against a reading of the whole article: without a sure day, the report counts from its
-    # publication. When the rules alone decided (the AI refused the article), their day stays.
+    # A fresh incident needs a date close to publication. A follow-up may name a much older crime. Beyond a year,
+    # require explicit certainty so legacy readings with no certainty flag keep their previous behaviour.
+    # Rules-only readings retain the rules' date. Otherwise a publication fallback is marked as unstated.
     if not v.get('ro'):
         dt, pub = valid_day(v.get('dt')), day_of(rec['d'])
         n = (date.fromisoformat(dt) - date(1970, 1, 1)).days if dt else None
-        span = 365 if rec.get('k') == 'f' else 60
-        if dt and v.get('dc') is not False and pub - span <= n <= pub + 1:
+        nearby = 365 if rec.get('k') == 'f' else 60
+        followup_date = rec.get('k') == 'f' and v.get('dc') is True
+        # The day footage goes viral is often the publication day. Without a separate time clue, do not use
+        # that day as firm evidence to split this report away from other coverage of the same incident.
+        footage_day = n == pub and not v.get('tm') and FOOTAGE_UPDATE.search(rec['t'])
+        if n is not None and n <= pub and not footage_day and v.get('dc') is not False and (followup_date or pub - n <= nearby):
             rec['i'], rec['ip'] = dt, 1
         else:
             rec['i'] = day_str(pub)

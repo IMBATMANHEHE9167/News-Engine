@@ -21,6 +21,7 @@ never allowed to decide which reports get compared; they only describe the case 
 import re
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 
 import engine as E
 
@@ -52,6 +53,34 @@ _HURT = re.compile(r'\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(
 _ROLE_STOP = set('with from that this their they were year years aged other others people person persons'.split())
 
 
+_GOLD = re.compile(r'\bgold\b|सोन(?:े|ं|्?य)|सुवर्ण', re.I)
+_SURVIVAL = re.compile(r'\bsurviv(?:ed|es) the (?:attack|assault|shooting|stabbing|crash)\b|'
+                       r'\b(?:critically injured|in (?:a )?critical condition)\b|'
+                       r'गंभीर जखमी|(?:हल्ल्यातून|अपघातातून)\s+बचाव', re.I)
+_DEATH = re.compile(r'\b(?:killed|dead|died|succumbed|fatalit(?:y|ies))\b|मृत्यू|ठार', re.I)
+_LATER_DEATH = re.compile(r'\b(?:later died|died (?:of|from) (?:his |her |their )?injuries|'
+                          r'succumbed to (?:his |her |their )?injuries)\b|'
+                          r'उपचारादरम्यान\s+मृत्यू|जखमांमुळे\s+मृत्यू', re.I)
+_WEIGHT = re.compile(
+    r'(?<![0-9.,])(?:(?P<kg>[0-9]+(?:\.[0-9]+)?)\s*(?:kilograms?|kilos?|kgs?|किलो)(?![A-Za-z])'
+    r'(?:\s*(?P<extra>[0-9]+)\s*(?:grams?|g|ग्रॅम|ग्राम)(?![A-Za-z]))?'
+    r'|(?P<g>[0-9]+(?:,[0-9]{3})*)\s*(?:grams?|g|ग्रॅम|ग्राम)(?![A-Za-z]))', re.I)
+
+
+def gold_weights(text):
+    """Distinctive gold masses, expressed in grams regardless of how the report writes the units."""
+    text = E.to_ascii(text)
+    weights = set()
+    for match in _WEIGHT.finditer(text):
+        if not _GOLD.search(text[max(0, match.start() - 24):match.end() + 24]):
+            continue
+        grams = (Decimal(match['kg']) * 1000 + int(match['extra'] or 0) if match['kg']
+                 else Decimal(match['g'].replace(',', '')))
+        if 1000 < grams <= 1000000 and grams == grams.to_integral_value() and grams % 1000:
+            weights.add(int(grams))
+    return weights
+
+
 def counts(s):
     """(dead, injured) as a report's English summary states them ("Two students died and three were injured")."""
     out = []
@@ -64,6 +93,37 @@ def counts(s):
 def role_words(vr):
     """The words of a victim's description ("college students" -> {college, student})."""
     return {w[:-1] if w.endswith('s') else w for w in re.findall(r'[a-z]{4,}', (vr or '').lower()) if w not in _ROLE_STOP}
+
+
+def outcome_from_reports(category, reports):
+    """Settle conflicting outcomes while preserving an explicit later death or a separate fatality."""
+    told = [r.get('o') for r in reports if r.get('o')]
+    fatal = told.count('fatal')
+    hurt = fatal + told.count('injured')
+    third = max(1, len(reports) / 3.0)
+    outcome = 'fatal' if fatal >= third else 'injured' if hurt >= third else None
+    if category == 'murder':
+        outcome = 'fatal'
+    if outcome != 'fatal' or not (0 < fatal < len(told)):
+        return category, outcome
+
+    survival, later_death = [], []
+    for report in reports:
+        reading = E.best_reading(report) or {}
+        # Keep the headline and case summary separate. A summary can mention an earlier death in the background.
+        fields = [report.get('t') or '', reading.get('s') or '']
+        status, published = report.get('o'), report['d']
+        if len(reading.get('vn') or []) > 1 or any((counts(field)[0] or 0) > 1 for field in fields):
+            return category, outcome
+        if status == 'injured' and any(_SURVIVAL.search(field) and not _DEATH.search(field) for field in fields):
+            if any(_SURVIVAL.search(field) and _DEATH.search(field) for field in fields):
+                return category, outcome
+            survival.append(published)
+        elif status == 'fatal' and any(_LATER_DEATH.search(field) for field in fields):
+            later_death.append(published)
+    if survival and (not later_death or max(survival) > max(later_death)):
+        return ('violence' if category == 'murder' else category), 'injured'
+    return category, outcome
 
 
 def pair_key(a, b):
@@ -87,11 +147,12 @@ def build(items, vec=None, verdicts=None):
         pub = E.day_of(r['d'])
         day = (E.date.fromisoformat(r['i']) - E.date(1970, 1, 1)).days if r.get('i') else pub
         fp = list(dict.fromkeys(r.get('f') if r.get('f') is not None else E.fingerprint(r['t'])))
+        weights = gold_weights(' '.join((r['t'], L.get('cl') or '', L.get('s') or ''))) if r['c'] in ('theft', 'burglary') else set()
         recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
                          dev=r.get('k') == 'f', vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
-                         cnt=counts(L.get('s'))))
+                         cnt=counts(L.get('s')), weights=weights, station=' '.join(E.norm(L.get('ps') or '').casefold().split())))
     n = len(recs)
     ids = [x['id'] for x in recs]
     tok = Counter(t for x in recs for nm in x['vn'] + x['an'] for t in set(nm))
@@ -125,6 +186,12 @@ def build(items, vec=None, verdicts=None):
 
     def figure_link(x, y):
         return x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 7 and bool(x['fig'] & y['fig'])
+
+    def recovery_link(x, y):
+        return ((x['dev'] or y['dev']) and x['station'] and x['station'] == y['station']
+                and x['a'] and x['a'] == y['a'] and bool(x['weights'] & y['weights'])
+                and abs(x['pub'] - y['pub']) <= DEV_SPAN
+                and not (x['stated'] and y['stated'] and abs(x['day'] - y['day']) > 3))
 
     def event_link(x, y):
         """The same named spot (within SPOT_KM, by the place resolver), the same sure day of the crime, the same kind of
@@ -231,6 +298,26 @@ def build(items, vec=None, verdicts=None):
                     break
                 if event_link(recs[fam_[a_]], recs[fam_[b_]]):
                     add(fam_[a_], fam_[b_])
+    recoveries = {}
+    for i, x in enumerate(recs):
+        if x['station'] and x['a']:
+            for weight in x['weights']:
+                key = x['station'], x['a'], weight
+                for j in recoveries.get(key, ()):
+                    if recovery_link(x, recs[j]):
+                        add(i, j)
+                recoveries.setdefault(key, []).append(i)
+    originals = {}
+    for i, x in enumerate(recs):
+        if x['stated'] and x['station'] and not x['dev'] and not x['r'].get('uv'):
+            originals.setdefault((x['day'], x['station'], x['f']), []).append(i)
+    followup_candidates = {}
+    for i, x in enumerate(recs):
+        if x['dev'] and x['stated'] and x['station']:
+            for j in originals.get((x['day'], x['station'], x['f']), ()):
+                if recs[j]['pub'] <= x['pub']:
+                    add(i, j)
+                    followup_candidates[pair_key(ids[i], ids[j])] = i, j
     # Every pair the judge has already decided stays a candidate, whatever today's shortlist says: its verdict must count.
     # (A verdict outside the shortlist was silently ignored; an expert's "same" on the court attack's X post was one.)
     pos = {x: i for i, x in enumerate(ids)}
@@ -253,6 +340,14 @@ def build(items, vec=None, verdicts=None):
     up = list(range(n))
     members = [[i] for i in range(n)]
     names = [list(x['vn']) for x in recs]
+    # Independent accounts of fresh events need compatible dates even when a chain of other evidence joins them.
+    fresh_days = [{x['day']} if x['stated'] and not x['dev'] and x['r'].get('stage') != 'arrest'
+                  and 0 <= x['pub'] - x['day'] <= 3 else set()
+                  for x in recs]
+    fresh_crash_days = [days if x['c'] == 'accident' else set() for x, days in zip(recs, fresh_days)]
+    first_crash_pub = [x['pub'] if x['c'] == 'accident' and not x['dev'] else None for x in recs]
+    old_crash_days = [{x['day']} if x['c'] == 'accident' and x['dev'] and x['stated']
+                      and x['pub'] - x['day'] > 30 else set() for x in recs]
 
     def find(i):
         while up[i] != i:
@@ -266,6 +361,27 @@ def build(items, vec=None, verdicts=None):
             return True
         if len(members[ri]) < len(members[rj]):
             ri, rj = rj, ri
+        joined_days = fresh_days[ri] | fresh_days[rj]
+        span = max(joined_days) - min(joined_days) if joined_days else 0
+        previous_span = max((max(days) - min(days) for days in (fresh_days[ri], fresh_days[rj]) if days), default=0)
+        if span > max(2, previous_span):
+            x, y = recs[i], recs[j]
+            same_people = (x['a'] and x['a'] == y['a'] and victim_link(x, y)
+                           and E.names_meet(x['an'], y['an'], rare))
+            confirmed = verdicts.get(pair_key(ids[i], ids[j])) == 'same'
+            # Close date errors also occur in separate write-ups of the same incident. Require the expert's direct
+            # agreement or the same locality and names on both sides of the incident, with a cap on the cluster span.
+            if span > 7 or not (confirmed or same_people):
+                return False
+        # Keep confirmed old crashes apart from newly dated crashes. In other categories, a follow-up often describes
+        # several incidents in a feud and its stored old date can describe background rather than the current case.
+        joined_crashes = fresh_crash_days[ri] | fresh_crash_days[rj]
+        joined_old = old_crash_days[ri] | old_crash_days[rj]
+        if joined_crashes and joined_old and max(joined_crashes) - min(joined_old) > 30:
+            return False
+        first_crash = min((day for day in (first_crash_pub[ri], first_crash_pub[rj]) if day is not None), default=None)
+        if joined_crashes and first_crash is not None and min(joined_crashes) > first_crash + 7:
+            return False                         # an earlier original report cannot describe a much later crash
         inside = {ids[m] for m in members[ri]}
         diffs = sum(len(hard.get(ids[m], set()) & inside) for m in members[rj])
         if diffs:                                 # the expert said "different" for pairs across them
@@ -292,23 +408,30 @@ def build(items, vec=None, verdicts=None):
         up[rj] = ri
         members[ri] += members[rj]
         names[ri] += names[rj]
+        fresh_days[ri] = joined_days
+        fresh_crash_days[ri] = joined_crashes
+        first_crash_pub[ri] = first_crash
+        old_crash_days[ri] = joined_old
         return True
 
-    strong, weak = [], []
+    strong, recovered, weak = [], [], []
     for k, (i, j, s) in cand.items():
         x, y = recs[i], recs[j]
         v = verdicts.get(k)
         ev = v != 'diff' and event_link(x, y)
         if v is False and not victim_link(x, y) and not ev:
             continue                              # the fast judge said "different" for this very pair
+        recovery = v != 'diff' and recovery_link(x, y)
         if E.same(v) or victim_link(x, y) or accused_link(x, y) or figure_link(x, y) or ev:
-            # Firm (beats the fast judge's "different"s, never the expert's): the expert's "same", a victim named in
-            # both, or the same event at the same named spot.
             strong.append((2 if (v == 'same' or victim_link(x, y) or ev) else 1, s, i, j))
+        elif recovery:
+            recovered.append((2, s, i, j))
         elif k not in verdicts and s >= PROVISIONAL and x['f'] == y['f'] and abs(x['pub'] - y['pub']) <= 3 \
                 and not E.ages_differ(x['fp'], y['fp']) and not E.sums_differ(x['fp'], y['fp']):
             weak.append((0, s, i, j))
-    for f, _, i, j in sorted(strong, reverse=True) + sorted(weak, reverse=True):
+    # Form the original case from the established links before its recovery update is attached. This keeps the update's
+    # indirect fast-judge votes from blocking the original reports from joining each other.
+    for f, _, i, j in sorted(strong, reverse=True) + sorted(recovered, reverse=True) + sorted(weak, reverse=True):
         join(i, j, firm=f == 2)               # firm: the expert's "same" or a shared victim; joined first
 
     # 4. Each case checked against its centre: the report with the most firm links inside the case.
@@ -320,7 +443,8 @@ def build(items, vec=None, verdicts=None):
     def is_firm(i, j):
         k = pair_key(ids[i], ids[j])
         return E.same(verdicts.get(k)) or victim_link(recs[i], recs[j]) or figure_link(recs[i], recs[j]) \
-            or (verdicts.get(k) != 'diff' and event_link(recs[i], recs[j]))
+            or (verdicts.get(k) != 'diff' and event_link(recs[i], recs[j])) \
+            or (verdicts.get(k) not in (False, 'diff') and recovery_link(recs[i], recs[j]))
 
     checks = []
     for g in groups.values():
@@ -349,6 +473,8 @@ def build(items, vec=None, verdicts=None):
     held = set()
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
+        if k in followup_candidates:
+            continue                             # never hold a known original just because a follow-up might match it
         if k not in verdicts and ri != rj:
             gated = recs[i]['r'].get('tg') or recs[j]['r'].get('tg')   # let in by the AI gate (also months back)
             if gated or max(recs[i]['pub'], recs[j]['pub']) >= newest - 7:
@@ -394,9 +520,13 @@ def build(items, vec=None, verdicts=None):
         if len(members_) <= CLUSTER_MAX:
             CLUSTERS.append(sorted(members_))
     CLUSTERS.sort(key=lambda c: max(recs[pos[x]]['pub'] for x in c), reverse=True)
+    pending_followups = {find(i) for key, (i, j) in followup_candidates.items()
+                         if key not in verdicts and find(i) != find(j)}
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
+        if root in pending_followups and all(recs[i]['dev'] for i in g):
+            e['orphan'] = True                    # a dated follow-up with a plausible original is not a second count
         if root in held:
             e['uv'] = 1
         events.append(e)
@@ -435,6 +565,21 @@ def build(items, vec=None, verdicts=None):
     return events, urgent + rest + [(k, a, b) for _, k, a, b in open_ if k not in seen]
 
 
+def case_day(xs, new):
+    """Prefer original reporting, then compatible follow-up evidence, then a publication fallback."""
+    first_pub = min(x['pub'] for x in xs)
+    stated = Counter(x['day'] for x in new if x['stated'] and first_pub - 60 <= x['day'] <= first_pub)
+    if not stated:
+        # A follow-up-only case may reach back years. In a mixed case, a distant background date must not
+        # replace the original event's date just because its initial reports do not give an exact day.
+        stated = Counter(x['day'] for x in xs if x['dev'] and x['stated'] and x['day'] <= first_pub
+                         and (not new or x['day'] >= first_pub - 60))
+    if stated:
+        best = max(stated.values())
+        return min(day for day, votes in stated.items() if votes == best), True
+    return min(x['pub'] for x in (new or xs)), False
+
+
 def _case(xs):
     reports = sorted((x['r'] for x in xs), key=lambda r: r['d'], reverse=True)
     new = [x for x in xs if not x['dev']]
@@ -447,34 +592,20 @@ def _case(xs):
     c = min((k for k, v in votes.items() if v == top), key=E.SEVERITY.index)
     # Death or injury: only when at least a third of the reports that state an outcome say so (one misread report
     # cannot make a death); an attack whose victim died later becomes a murder the same way.
-    told = [x['r'].get('o') for x in xs if x['r'].get('o')]
-    fatal = sum(1 for o in told if o == 'fatal')
-    hurt = sum(1 for o in told if o in ('fatal', 'injured'))
-    third = max(1, len(xs) / 3.0)
-    o = 'fatal' if fatal >= third else 'injured' if hurt >= third else None
+    c, o = outcome_from_reports(c, reports)
     if c in ('violence', 'kidnap') and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
         c = 'murder'
-    if c == 'murder':
-        o = 'fatal'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None
-    # Day: the day most new-incident reports are sure of; never after the first report, never 60 days before it.
-    first_pub = min(x['pub'] for x in xs)
-    ok = lambda x: x['stated'] and first_pub - 60 <= x['day'] <= first_pub
-    stated = Counter(x['day'] for x in new if ok(x)) or Counter(x['day'] for x in xs if ok(x))
-    if stated:
-        best = max(stated.values())
-        day, sure = min(d for d, k in stated.items() if k == best), True
-    else:
-        day, sure = min(x['pub'] for x in base), False
+    day, sure = case_day(xs, new)
     lead = next((x for x in sorted(new, key=lambda x: x['r']['d']) if x['r'].get('b')), None)
     # Place: the finest any report gives, then the one most reports name. A report filed under a neighbouring area
     # counts when its place lies inside this case's area ("a lodge in Kondhwa" and "a lodge in Mohammadwadi").
     spots = [r['p'] for r in reports if r.get('p') and (r.get('a') == a or E.PL.in_area(r['p'], a))]
-    # Counted unless every report is a later development AND the crime day is unknown or before our coverage starts
-    # (a court ruling or compensation award on an old crime). A crime inside our window whose first report we never
-    # received (only follow-ups, e.g. "trek death takes a turn") is still an incident.
-    orphan = not new and not (sure and day >= COVER_FROM)
+    # A court-only case, verdict, multi-case bust or round-up does not establish a new incident. Other developments
+    # can establish one if they give a certain crime date within coverage and the original report never reached us.
+    only_followups = all(r.get('stage') in E.FOLLOWUP_ONLY for r in reports)
+    orphan = only_followups or (not new and not (sure and day >= COVER_FROM))
     e = dict(c=c, a=a, d=E.day_str(day) + 'T06:30:00.000Z', last=reports[0]['d'], stated=sure,
              orphan=orphan, h=lead['r'].get('h') if lead else None, b=lead['r'].get('b') if lead else None,
              o=o, p=E.PL.choose_p(spots), reports=reports)

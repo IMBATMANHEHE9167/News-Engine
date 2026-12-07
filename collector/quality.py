@@ -18,6 +18,7 @@ from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
 import engine as E
+import cases as C
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 GOLD = json.loads(Path(__file__).with_name('golden.json').read_text('utf-8'))
@@ -129,6 +130,49 @@ def build(items, events, verdicts, ask):
             pat, want = t['type']
             hs = [e for e in holders(pat) if e['c'] != want]
             ok, detail, bad = not hs, ', '.join(sorted({e['c'] for e in hs})) or 'right type', [e['reports'][0]['t'] for e in hs[:5]]
+        elif 'weapon_text' in t:
+            headline, reading, article, want = t['weapon_text']
+            got = E.reported_weapon(headline, reading, article)
+            ok, detail, bad = got == want, 'weapon: %s' % got, []
+        elif 'historical_followup' in t:
+            report_id, day = t['historical_followup']
+            hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]
+            ok = len(hs) == 1 and hs[0]['stated'] and _day(hs[0]) == day and bool(hs[0].get('orphan'))
+            detail = ', '.join('%s (%s)' % (_day(e), 'follow-up only' if e.get('orphan') else 'incident')
+                               for e in hs) or 'report missing'
+            bad = [] if ok else [report_id]
+        elif 'standalone_followup' in t:
+            report_id, stage = t['standalone_followup']
+            hs = [(e, r) for e in events for r in e['reports'] if r['id'] == report_id]
+            ok = len(hs) == 1 and hs[0][1].get('stage') == stage and bool(hs[0][0].get('orphan'))
+            detail = 'follow-up only' if ok else 'missing or not held as a follow-up'
+            bad = [] if ok else [report_id]
+        elif 'separate_reports' in t or 'merged_reports' in t or 'merge_after_expert' in t:
+            key = next(k for k in ('separate_reports', 'merged_reports', 'merge_after_expert') if k in t)
+            report_ids = set(t[key])
+            separate = key == 'separate_reports' or (key == 'merge_after_expert'
+                                                     and verdicts.get(C.pair_key(*t[key])) != 'same')
+            seen, matches = set(), []
+            for e in events:
+                in_case = report_ids.intersection(r['id'] for r in e['reports'])
+                if in_case:
+                    matches.append(e)
+                    seen.update(in_case)
+            want = len(report_ids) if separate else 1
+            ok = seen == report_ids and len(matches) == want
+            detail = '%d of %d reports in %d cases' % (len(seen), len(report_ids), len(matches))
+            bad = [] if ok else sorted(report_ids)
+        elif 'outcome_conflict' in t:
+            category, reports, want = t['outcome_conflict']
+            got = C.outcome_from_reports(category, [dict(d=d, t=text, o=outcome) for d, text, outcome in reports])
+            ok, detail, bad = got == tuple(want), 'case: %s, outcome: %s' % got, []
+        elif 'case_date_context' in t:
+            reports, want = t['case_date_context']
+            xs = [dict(pub=E.day_of(pub + 'T12:00:00Z'), day=E.day_of(day + 'T12:00:00Z'), stated=sure, dev=dev)
+                  for pub, day, sure, dev in reports]
+            day, sure = C.case_day(xs, [x for x in xs if not x['dev']])
+            got = E.day_str(day), sure
+            ok, detail, bad = got == tuple(want), 'day: %s, stated: %s' % got, []
         else:
             continue
         out['tests'].append(dict(name=t['name'], ok=ok, detail=detail, bad=bad))

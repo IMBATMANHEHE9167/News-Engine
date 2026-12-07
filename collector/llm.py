@@ -53,6 +53,10 @@ For each article:
     or accidental deaths that are not road accidents or fires, animal attacks, and ANY incident outside Pune district
     (Pune city, Pimpri-Chinchwad and Pune rural talukas only).
 - not_reason: why it is not_incident; "none" otherwise.
+- story_stage: new_incident for the original event; arrest for a report centred on one arrest; arrest_multiple when the
+  arrest or operation solves several distinct cases; court_or_bail for hearings, bail and court procedure; verdict for
+  acquittal, conviction or sentence; round_up for separate events reported together; other_development for other follow-ups.
+  A newly reported crime at a court is a new incident. Report the arrests or other action separately from when the crime happened.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment, POCSO, stalking, domestic violence against women or children; kidnap; extortion (incl. ransom, sextortion,
   protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
@@ -76,6 +80,7 @@ For each article:
 - locality: the neighbourhood, village or town where it happened, in English letters. Empty if not stated.
 - police_station: the police station that registered the case, in English letters, without the words "police station".
 - time: 24-hour HH:MM if stated, else empty. part_of_day from the article.
+- weapon: use koyta for a koyta, कोयता, sickle or billhook.
 - method: how it was done, at most 12 words, no names.
 - victim_role: e.g. delivery worker, woman pedestrian, jeweller, senior citizen; empty if not stated.
 - gang: the name of a criminal gang as the article names it (e.g. "Andekar gang"); empty if none.
@@ -93,6 +98,7 @@ ITEM = {
     'properties': {
         'id': {'type': 'STRING'},
         'kind': {'type': 'STRING', 'enum': KINDS},
+        'story_stage': {'type': 'STRING', 'enum': list(E.STORY_STAGES)},
         'not_reason': {'type': 'STRING', 'enum': WHY},
         'type': {'type': 'STRING', 'enum': TYPES + ['none']},
         'incident_date': {'type': 'STRING'},
@@ -212,16 +218,23 @@ def resolve_models(key):
 
 def read(key, model, batch):
     """One request: several articles -> {id: filled form}."""
-    parts = ['ARTICLE id=%s\nPublished: %s\nHeadline: %s\nText: %s' % (rec['id'], E.day_str(E.day_of(rec['d'])), rec['t'],
-             text[:CFG['chars']] if len((text or '').strip()) >= 200 else '(not available: the page could not be read; decide from the headline)')
-             for rec, text in batch]
+    bodies = {rec['id']: text[:CFG['chars']] if len((text or '').strip()) >= 200 else ''
+              for rec, text in batch}
+    missing = '(not available: the page could not be read; decide from the headline)'
+    parts = ['ARTICLE id=%s\nPublished: %s\nHeadline: %s\nText: %s' %
+             (rec['id'], E.day_str(E.day_of(rec['d'])), rec['t'], bodies[rec['id']] or missing)
+             for rec, _ in batch]
     payload = {
         'systemInstruction': {'parts': [{'text': SYSTEM}]},
         'contents': [{'role': 'user', 'parts': [{'text': '\n\n-----\n\n'.join(parts)}]}],
         'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': SCHEMA, 'temperature': 0},
     }
-    forms = answer(call(key, model, payload))
-    return {f.get('id'): f for f in forms if isinstance(f, dict)}
+    forms = {f.get('id'): f for f in answer(call(key, model, payload)) if isinstance(f, dict)}
+    for rec, _ in batch:
+        form = forms.get(rec['id'])
+        if form and form.get('kind') in ('new_incident', 'development'):
+            form['weapon'] = E.reported_weapon(rec['t'], form.get('weapon'), bodies[rec['id']])
+    return forms
 
 
 def compact(f, model):
@@ -239,6 +252,8 @@ def compact(f, model):
                rel=[{k: v for k, v in dict(r=c.get('relation'), cl=(c.get('description') or '')[:120], dt=E.valid_day(c.get('date', '')),
                                           vn=E.name_keys(c.get('victims') or []), an=E.name_keys(c.get('accused') or [])).items() if v}
                     for c in (f.get('connected') or [])[:2] if ok and c.get('relation')])
+    if ok and f.get('story_stage') in E.STORY_STAGES:
+        out['stage'] = f['story_stage']
     if out['c'] not in TYPES:
         out['c'] = 'none'
     return {k: v for k, v in out.items() if v not in ('', None, [], 'unknown', 'none_or_unknown', 'none') or k in ('ok', 'c', 'v', 'm', 'k')}

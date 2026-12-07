@@ -69,8 +69,9 @@ def build(events, get):
             t = tag(r['t'] + ' ' + L.get('g', ''))
             if L:
                 t['act'] = sorted(set(t['act']) | {LLM_ACT[a] for a in L.get('act', []) if a in LLM_ACT})
-                if L.get('w') in LLM_WPN:
-                    t['wpn'] = sorted(set(t['wpn']) | {LLM_WPN[L['w']]})
+                weapon = E.report_weapon(r)
+                if weapon in LLM_WPN:
+                    t['wpn'] = sorted(set(t['wpn']) | {LLM_WPN[weapon]})
                 if L.get('j'):
                     t['j'] = 1
                 if L.get('g') and not tag(L['g'])['g']:
