@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:22:31.136Z",
+ "updated": "2026-12-07T08:24:07.998Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -600,26 +600,26 @@
  ],
  "detectors": {
   "split_cases": 8,
-  "judged_same_kept_apart": 41,
+  "judged_same_kept_apart": 40,
   "date_spread": 20,
-  "waiting_for_judge": 1,
-  "pairs_judged": 18539,
-  "pairs_judged_same": 13352,
-  "judge_checked_by_expert": 7605,
-  "judge_overturned_by_expert": 3168,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18554,
+  "pairs_judged_same": 13359,
+  "judge_checked_by_expert": 7680,
+  "judge_overturned_by_expert": 3199,
   "non_incident_wording": 9,
-  "area_disagreement": 89,
+  "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 282,
-  "placed_neighbourhood": 396,
-  "placed_area_only": 1407,
-  "named_place_not_spotted": 1221,
-  "unverified": 5,
-  "ruled_out_by_ai": 1195,
+  "placed_neighbourhood": 398,
+  "placed_area_only": 1408,
+  "named_place_not_spotted": 1224,
+  "unverified": 2,
+  "ruled_out_by_ai": 1196,
   "future_times": 0,
-  "reports": 5836,
-  "cases": 2198
+  "reports": 5845,
+  "cases": 2203
  },
  "examples": {
   "split_cases": [
@@ -671,10 +671,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
-    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute"
-   ],
-   [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
@@ -685,6 +681,10 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -773,6 +773,11 @@
     "reading": "Dhanori"
    },
    {
+    "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
+    "case_area": "Wakad",
+    "reading": "Dhanori"
+   },
+   {
     "t": "Nasrapur Crime Case : अवघ्या दोन महिन्यांत निकाल; आरोपीला फाशीची शिक्षा",
     "case_area": "Wakad",
     "reading": "Bhor"
@@ -796,19 +801,15 @@
     "t": "Pune Nasrapur Crime: नसरापूर प्रकरणाचा ऐतिहासिक निकाल! उन्हाळी सुटी रद्द करून झाली सुनावणी, १६ दिवसांत ५५ साक्षींची नोंद",
     "case_area": "Wakad",
     "reading": "Bhor"
-   },
-   {
-    "t": "Pune Court Sentences Nasrapur Rape-Murder Accused Bhimrao Kamble to Death by Hanging",
-    "case_area": "Wakad",
-    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "lkm",
+    "days": 2,
     "examples": [
+     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -817,6 +818,25 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -829,14 +849,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -881,18 +893,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -903,9 +903,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near canal beside Dimbhe Dam, Mahalunge village area",
+    "place": "Indrayani Nagar, Bhosari",
+    "area": "Bhosari",
+    "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "near Khed Shivapur toll plaza and Bhilarwadi Katraj Ghat",
+    "area": "Saswad / Jejuri",
+    "t": "Fake Liquor Racket Busted In Pune; 5 Arrested, Stock Worth ₹34.10 Lakh Seized",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Parvati Darshan",
+    "area": "Parvati / Sahakarnagar",
+    "t": "इथला भाई कोण? पुण्यात दोन गटात मोठा राडा! थेट तरुणींवर हत्यारे उगारली, नेमकं काय घडलं? Pun",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Dimbhe dam canal, Malunge village",
     "area": "Junnar / Ambegaon taluka",
-    "t": "Manchar Crime: मंचरमध्ये २१ वर्षीय तरुणाचे अपहरण करून खून; सहा तासांत दोघे आरोपी जेरबंद",
+    "t": "Pune: Bishnoi Gang Link Under Scanner After Youth's Abduction & Murder In Manchar",
     "d": "2026-12-07"
    },
    {
@@ -972,24 +990,6 @@
     "place": "Waghalwadi",
     "area": "Baramati",
     "t": "Vadgaon Nimbalkar Police in Baramati taluka have booked a dance teacher, identified as Yog",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "near the Ghod River Kolhapur-type weir, Motinala Ashram School area",
-    "area": "Shirur",
-    "t": "A 20-year-old youth, identified as Om Sanjay Somwanshi of Mangalmurti Nagar in Shirur, was",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Parandwadi, Maval",
-    "area": "Lonavala / Maval",
-    "t": "He met her on an app and married her days later. Then came the police complaint",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Nandi Chowk, Tambade Mala area, Pune-Nashik highway",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Three killed as container trucks crush Bolero near Manchar",
     "d": "2026-12-06"
    }
   ],
