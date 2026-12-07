@@ -52,6 +52,7 @@ COURT_STAGE = re.compile(LEGAL_LEAD + r'(?:' + COURT_LEAD +
                          r'bail\s+(?:granted|denied|rejected)\b|trial\s+(?:begins|starts)\b)', I)
 COURT_REPLY = re.compile(r'\b(?:hc|high court|court)\s+(?:seeks?|orders?|calls for)\b.{0,60}\b(?:reply|response)\b', I)
 VERDICT_STAGE = re.compile(LEGAL_LEAD + COURT_LEAD + r'(?:convicts?|acquits?|sentences?)\b', I)
+ARREST_LEAD = re.compile(r'\b(?:arrested|held|detained|nabbed)\s+for\b', I)
 FOOTAGE_UPDATE = re.compile(r'(?:\bCCTV\b|सीसीटीव्ही)\s+(?:footage|video|व्हिडिओ|फुटेज)[^.!?]{0,35}'
                             r'(?:\b(?:viral|surfaced?|emerged?)\b|व्हायरल)', I)
 WS = r'[\s﻿]'          # JavaScript's \s also covers the byte-order mark
@@ -1243,6 +1244,8 @@ def story_stage(headline, reading):
         return 'verdict'
     if reading.get('k') == 'd' or (reading.get('k') is None and reading.get('fu')):
         return 'arrest' if 'arrest' in (reading.get('act') or []) else 'other_development'
+    if reading.get('k') == 'n' and ARREST_LEAD.search(headline):
+        return 'arrest'
     return 'new_incident' if reading.get('k') == 'n' else None
 
 

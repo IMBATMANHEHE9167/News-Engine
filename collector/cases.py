@@ -341,7 +341,8 @@ def build(items, vec=None, verdicts=None):
     members = [[i] for i in range(n)]
     names = [list(x['vn']) for x in recs]
     # Independent accounts of fresh events need compatible dates even when a chain of other evidence joins them.
-    fresh_days = [{x['day']} if x['stated'] and not x['dev'] and 0 <= x['pub'] - x['day'] <= 3 else set()
+    fresh_days = [{x['day']} if x['stated'] and not x['dev'] and x['r'].get('stage') != 'arrest'
+                  and 0 <= x['pub'] - x['day'] <= 3 else set()
                   for x in recs]
     fresh_crash_days = [days if x['c'] == 'accident' else set() for x, days in zip(recs, fresh_days)]
     old_crash_days = [{x['day']} if x['c'] == 'accident' and x['dev'] and x['stated']
