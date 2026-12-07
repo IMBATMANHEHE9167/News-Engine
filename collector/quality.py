@@ -147,6 +147,14 @@ def build(items, events, verdicts, ask):
             ok = len(hs) == 1 and hs[0][1].get('stage') == stage and bool(hs[0][0].get('orphan'))
             detail = 'follow-up only' if ok else 'missing or not held as a follow-up'
             bad = [] if ok else [report_id]
+        elif 'followup_link' in t:
+            update_id, original_id = t['followup_link']
+            update = next((e for e in events if any(r['id'] == update_id for r in e['reports'])), None)
+            original = next((e for e in events if any(r['id'] == original_id for r in e['reports'])), None)
+            ok = bool(update and original and not original.get('orphan') and not original.get('uv')
+                      and (update is original or update.get('orphan')))
+            detail = ('linked to the original' if update is original else 'waiting to be linked') if ok else 'missing or counted twice'
+            bad = [] if ok else [update_id, original_id]
         elif 'separate_reports' in t or 'merged_reports' in t or 'merge_after_expert' in t:
             key = next(k for k in ('separate_reports', 'merged_reports', 'merge_after_expert') if k in t)
             report_ids = set(t[key])

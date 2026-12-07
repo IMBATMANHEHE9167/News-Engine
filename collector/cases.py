@@ -495,6 +495,10 @@ def build(items, vec=None, verdicts=None):
             A, B = groups[find(pos[a])], {ids[m] for m in groups[find(pos[b])]}
             CONFLICTS.append(k)
             CONFLICTS.extend(pair_key(ids[m], o) for m in A for o in soft.get(ids[m], set()) & B)
+    # A fast rejection of a specific possible follow-up duplicate goes to the existing expert audit.
+    CONFLICTS.extend(k for k, (i, j) in followup_candidates.items()
+                     if verdicts.get(k) is False and find(i) != find(j)
+                     and all(recs[m]['dev'] for m in groups[find(i)]))
     CONFLICTS = list(dict.fromkeys(CONFLICTS))
     # Contradicting verdicts (A=B, B=C, A!=C) leave one incident in several cases. Until it is settled, the newer, smaller
     # side is held as "being checked" (as for an open pair), so the same crash is not counted and listed twice; and the
@@ -521,7 +525,7 @@ def build(items, vec=None, verdicts=None):
             CLUSTERS.append(sorted(members_))
     CLUSTERS.sort(key=lambda c: max(recs[pos[x]]['pub'] for x in c), reverse=True)
     pending_followups = {find(i) for key, (i, j) in followup_candidates.items()
-                         if key not in verdicts and find(i) != find(j)}
+                         if verdicts.get(key) != 'diff' and find(i) != find(j)}
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
