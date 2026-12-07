@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T04:22:44.732Z",
+ "updated": "2026-12-07T05:22:52.929Z",
  "tests": [
   {
    "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
@@ -433,30 +433,34 @@
   }
  ],
  "detectors": {
-  "split_cases": 6,
+  "split_cases": 7,
   "judged_same_kept_apart": 7,
-  "date_spread": 41,
-  "waiting_for_judge": 0,
-  "pairs_judged": 18254,
-  "pairs_judged_same": 13210,
+  "date_spread": 42,
+  "waiting_for_judge": 1,
+  "pairs_judged": 18288,
+  "pairs_judged_same": 13229,
   "judge_checked_by_expert": 7510,
   "judge_overturned_by_expert": 3118,
   "non_incident_wording": 9,
-  "area_disagreement": 108,
+  "area_disagreement": 110,
   "silent_days": 0,
   "source_gap_days": 61,
-  "placed_spot": 279,
-  "placed_neighbourhood": 383,
-  "placed_area_only": 1395,
+  "placed_spot": 280,
+  "placed_neighbourhood": 385,
+  "placed_area_only": 1393,
   "named_place_not_spotted": 1200,
-  "unverified": 1,
+  "unverified": 4,
   "ruled_out_by_ai": 1195,
   "future_times": 0,
-  "reports": 5815,
-  "cases": 2169
+  "reports": 5824,
+  "cases": 2170
  },
  "examples": {
   "split_cases": [
+   [
+    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
+    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+   ],
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
@@ -486,7 +490,7 @@
   "judged_same_kept_apart": [
    [
     "Protest march to condemn Wakad minor rape incident",
-    "Police arrest 61-year-old for sexual assault of two minor sisters"
+    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute"
    ],
    [
     "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
@@ -497,7 +501,7 @@
     "Illicit Liquor Crackdown: विषारी दारू प्रकरणानंतरही पुण्यात भेसळयुक्त गावठी दारूची गुप्त विक्री; येवलेवाडी, शिरूरमध्ये पोलिसांचे छापे"
    ],
    [
-    "Police arrest 61-year-old for sexual assault of two minor sisters",
+    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "Protest march to condemn Wakad minor rape incident"
    ],
    [
@@ -514,6 +518,13 @@
    ]
   ],
   "date_spread": [
+   {
+    "t": "Pune: Six held over dangerous scooter over iron bench stunt in Dehu Road",
+    "days": [
+     "2026-12-01",
+     "2026-12-07"
+    ]
+   },
    {
     "t": "Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees",
     "days": [
@@ -567,13 +578,6 @@
      "2026-11-16",
      "2026-11-17"
     ]
-   },
-   {
-    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
-    "days": [
-     "2026-10-06",
-     "2026-11-06"
-    ]
    }
   ],
   "non_incident_wording": [
@@ -589,48 +593,77 @@
   ],
   "area_disagreement": [
    {
-    "t": "Minor student detained for airport bomb hoax",
-    "case_area": "Dhanori",
-    "reading": "Dighi / Alandi"
+    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
+    "case_area": "Wakad",
+    "reading": "Dhanori"
    },
    {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
+    "case_area": "Wakad",
+    "reading": "Dhanori"
    },
    {
-    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Nasrapur Crime Case : अवघ्या दोन महिन्यांत निकाल; आरोपीला फाशीची शिक्षा",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    },
    {
-    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
-    "case_area": "Lonavala / Maval",
-    "reading": "Market Yard"
+    "t": "Nasrapur rape-murder convict gets death penalty; victim's family says justice served",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    },
    {
-    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Court pronounces death sentence to Narsapur rape and murder convict",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    },
    {
-    "t": "Bhor Crime: भोरमधील २१ वर्षीय तरुणाच्या खुनाचा छडा; चुलतमामांनीच कोयत्याने वार करून संपवले",
-    "case_area": "Bhor",
-    "reading": "Pimple Saudagar / Sangvi"
+    "t": "The Anatomy of a Death Sentence: Inside the Evidence and Judicial Reasoning that Sent Bhimrao Kamble to the Gallows",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    },
    {
-    "t": "A 70-year-old woman, Lata Ramchandra Undre, allegedly lost a cash pouch containing ₹48,000 while travelling on a PMPML bus from Alandi to Shivajinagar. The incident raises concerns about passenger safety and thefts on…",
-    "case_area": "Dighi / Alandi",
-    "reading": "Shivajinagar"
+    "t": "Pune Nasrapur Crime: नसरापूर प्रकरणाचा ऐतिहासिक निकाल! उन्हाळी सुटी रद्द करून झाली सुनावणी, १६ दिवसांत ५५ साक्षींची नोंद",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    },
    {
-    "t": "6-year-old girl dies after motorcycle hits tractor trolley in Pimpri",
-    "case_area": "Wagholi",
-    "reading": "Pimpri"
+    "t": "Pune Court Sentences Nasrapur Rape-Murder Accused Bhimrao Kamble to Death by Hanging",
+    "case_area": "Wakad",
+    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 4,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -671,18 +704,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -708,36 +729,49 @@
      "2026-10-10",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "prb",
-    "days": 4,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "near a residential society in Shivneri Nagar",
-    "area": "Kondhwa",
-    "t": "Pune: Kondhwa police arrest alleged Irani gang member in senior citizen’s gold-chain theft",
+    "place": "Suman Sudama Nagar, Dhanori",
+    "area": "Wakad",
+    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Dimbhe Dam area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Crime News: पुण्याच्या ग्रामीण भागात पुन्हा गँगवॉरचा भडका! मंचरमध्ये 22 वर्षीय तरुणाच",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Vedantanagari Society, Karvenagar",
+    "area": "Karve Nagar",
+    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Dehugaon",
+    "area": "Ravet / Dehu Road",
+    "t": "Pune: Six held over dangerous scooter over iron bench stunt in Dehu Road",
     "d": "2026-12-07"
    },
    {
     "place": "Pune airport",
     "area": "Dhanori",
-    "t": "Minor student detained for airport bomb hoax",
+    "t": "Pune: Minor detained over airport bomb hoax",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Kasarsai, Mulshi taluka",
+    "area": "Hinjewadi",
+    "t": "Fraud Case: जमीन व्यवहारातून ३ कोटी ७५ लाखांची फसवणूक",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "near a residential society in Shivneri Nagar",
+    "area": "Kondhwa",
+    "t": "Pune: Kondhwa police arrest alleged Irani gang member in senior citizen’s gold-chain theft",
     "d": "2026-12-07"
    },
    {
@@ -747,27 +781,9 @@
     "d": "2026-12-06"
    },
    {
-    "place": "Vedantanagari Society, Karvenagar",
-    "area": "Karve Nagar",
-    "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
-    "d": "2026-12-06"
-   },
-   {
     "place": "Kalepadal and Loni Kalbhor",
     "area": "Hadapsar",
     "t": "In a special operation, Pune Police arrested two people, including a blacksmith and a woma",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "near Dimbhe dam canal area, near Malunge village",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Crime: मंचरमध्ये खळबळ! मित्राच्या किरकोळ वादातून २१ वर्षीय तरुणाचा खून; अपहरणाच्या तक",
-    "d": "2026-12-06"
-   },
-   {
-    "place": "Suman Sudama Nagar, Dhanori",
-    "area": "Dhanori",
-    "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांक",
     "d": "2026-12-06"
    },
    {
@@ -795,12 +811,6 @@
     "d": "2026-12-06"
    },
    {
-    "place": "Dehugaon",
-    "area": "Ravet / Dehu Road",
-    "t": "Six youths arrested for scooter stunt with iron bench in Dehu Road",
-    "d": "2026-12-06"
-   },
-   {
     "place": "Nandi Chowk, Tambade Mala area, Pune-Nashik highway",
     "area": "Junnar / Ambegaon taluka",
     "t": "Three killed as container trucks crush Bolero near Manchar",
@@ -810,12 +820,6 @@
     "place": "Ramling Road, Jadhav Mala, Shirur",
     "area": "Shirur",
     "t": "Shirur Fraud News : मंत्रालयात शासकीय नोकरीचे आमिष; एका कुटुंबाची तब्बल नऊ लाख रुपयांची फस",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "opposite Mercedes Benz showroom, Pune-Ahilyanagar Road and Amruttulya Gotha area, Lohegaon",
-    "area": "Wagholi",
-    "t": "Wagholi News : वाघोली परिसरात गांजा विक्रीचा डाव पोलिसांनी उधळला ; गांजा, रिक्षा पोलिसांनी",
     "d": "2026-12-05"
    }
   ],
