@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:33:00.807Z",
+ "updated": "2026-12-07T13:31:34.862Z",
  "tests": [
   {
    "name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash",
@@ -598,24 +598,24 @@
   "split_cases": 8,
   "judged_same_kept_apart": 40,
   "date_spread": 20,
-  "waiting_for_judge": 2,
-  "pairs_judged": 18584,
-  "pairs_judged_same": 13373,
-  "judge_checked_by_expert": 8061,
-  "judge_overturned_by_expert": 3262,
+  "waiting_for_judge": 0,
+  "pairs_judged": 18595,
+  "pairs_judged_same": 13380,
+  "judge_checked_by_expert": 8111,
+  "judge_overturned_by_expert": 3276,
   "non_incident_wording": 9,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 61,
   "placed_spot": 283,
-  "placed_neighbourhood": 397,
-  "placed_area_only": 1415,
-  "named_place_not_spotted": 1228,
+  "placed_neighbourhood": 398,
+  "placed_area_only": 1416,
+  "named_place_not_spotted": 1230,
   "unverified": 1,
-  "ruled_out_by_ai": 1201,
+  "ruled_out_by_ai": 1202,
   "future_times": 0,
-  "reports": 5863,
-  "cases": 2209
+  "reports": 5869,
+  "cases": 2211
  },
  "examples": {
   "split_cases": [
@@ -802,14 +802,9 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 13,
+    "source": "fpj",
+    "days": 1,
     "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
      "2026-11-29"
     ]
    },
@@ -819,6 +814,26 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -835,13 +850,6 @@
    },
    {
     "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
     "days": 1,
     "examples": [
      "2026-11-29"
@@ -887,33 +895,43 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "near a canal in the Dimbhe dam area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Youth Abducted in Manchar, Allegedly Murdered Near Dimbhe Dam; Two Arrested",
+    "place": "Pawar Estate area, Thergaon",
+    "area": "Kalewadi / Thergaon",
+    "t": "Pune: Police Patrol Leads To Drug Bust In Thergaon, Two Held With MD Worth ₹5.19 Lakh",
     "d": "2026-12-07"
    },
    {
-    "place": "Pirangut Ghat, Lavale Phata",
-    "area": "Mulshi / Pirangut",
-    "t": "ब्रेक फेल झालेल्या सिमेंट टँकरची पिकअप व पीएमपीएल बसला धडक, दोघे जखमी, मुळशी तालुक्यातील घ",
+    "place": "Samarthnagar, Bibvewadi",
+    "area": "Bibwewadi",
+    "t": "कौटुंबिक वादातून पत्नीचे डोके फरशीवर आपटून डोक्यात हातोडी मारून केला खून; पतीला अटक, पुण्य",
     "d": "2026-12-07"
    },
    {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Dating App Blackmail: Pune Man Posed as Pakistani Army Officer, Threatened Woman Using RAW",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Akshara Residency, Hindavi Park, Bahirat Vasti, Nagar Road, Wagholi",
+    "area": "Wagholi",
+    "t": "वडील - मुलगा दोघेही दारूच्या नशेत; घरगुती भांडणातून मुलाने मानेवर चाकूने वार करुन केला खून",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "Lavale Phata, Pune-Kolad Highway, Pirangut",
+    "area": "Mulshi / Pirangut",
+    "t": "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बसस",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "near a canal in the Dimbhe dam area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Youth Abducted in Manchar, Allegedly Murdered Near Dimbhe Dam; Two Arrested",
     "d": "2026-12-07"
    },
    {
@@ -968,24 +986,6 @@
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
     "t": "Cyber Fraud : प्रसिद्ध देवस्थानात निवास आणि भोजन व्यवस्थेच्या आमिषाने पुण्यातील भाविकाची च",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Dehugaon",
-    "area": "Ravet / Dehu Road",
-    "t": "Pune: Six held over dangerous scooter over iron bench stunt in Dehu Road",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Kasarsai, Mulshi taluka",
-    "area": "Hinjewadi",
-    "t": "Fraud Case: जमीन व्यवहारातून ३ कोटी ७५ लाखांची फसवणूक",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "near a residential society in Shivneri Nagar",
-    "area": "Kondhwa",
-    "t": "Pune: Kondhwa police arrest alleged Irani gang member in senior citizen’s gold-chain theft",
     "d": "2026-12-07"
    }
   ],
