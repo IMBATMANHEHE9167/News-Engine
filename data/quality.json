@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:56:34.901Z",
+ "updated": "2026-12-07T16:12:41.934Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -89,6 +89,12 @@
    "name": "A saved fall while taking a photograph is recovered as a fatal accident",
    "ok": true,
    "detail": "report accident/fatal, case accident/fatal (counted)",
+   "bad": []
+  },
+  {
+   "name": "The June drowning and fort fall both stay separately counted",
+   "ok": true,
+   "detail": "2 counted cases",
    "bad": []
   },
   {
@@ -714,7 +720,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 326,
+  "waiting_for_judge": 334,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -725,13 +731,13 @@
   "source_gap_days": 61,
   "placed_spot": 336,
   "placed_neighbourhood": 378,
-  "placed_area_only": 1363,
-  "named_place_not_spotted": 1160,
-  "unverified": 28,
+  "placed_area_only": 1364,
+  "named_place_not_spotted": 1161,
+  "unverified": 31,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5830,
-  "cases": 2189
+  "reports": 5833,
+  "cases": 2190
  },
  "examples": {
   "split_cases": [
@@ -926,6 +932,13 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "prb",
     "days": 4,
     "examples": [
@@ -1003,13 +1016,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    }
   ],
@@ -1107,5 +1113,5 @@
   ],
   "future_times": []
  },
- "passed": 118
+ "passed": 119
 }
