@@ -11,6 +11,7 @@
   {"name": "A restored drowning involving a minor gets a generic public headline", "restored_death_privacy": ["15-year-old drowns in a pond", null, false, "Fatal accident involving a minor"]},
   {"name": "A restored report flagged as involving a minor gets a generic public headline", "restored_death_privacy": ["Student dies in a pond", null, true, "Fatal accident involving a minor"]},
   {"name": "A known adult's accident keeps its original public headline", "restored_death_privacy": ["College girl drowns in a pond", 20, false, null]},
+  {"name": "The Hadapsar harassment death and Lonavala murder both stay counted", "counted_reports_separately": ["18kcct9", "5hy82b"]},
   {"name": "A July crash already reported in print stays separate from the confirmed October Pirangut crash", "separate_reports": ["sa6o8r", "tpukkf"]},
   {"name": "Arrest coverage dates do not split the one 25 July Yerawada fireworks incident", "merged_reports": ["o1g9br", "efofbl", "88slhn"]},
   {"name": "A report that the court sought a reply remains a follow-up", "standalone_followup": ["8x1is0", "court_or_bail"]},

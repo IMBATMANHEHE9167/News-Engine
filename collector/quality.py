@@ -155,6 +155,13 @@ def build(items, events, verdicts, ask):
             else:
                 ok, detail = False, f'{len(matches)} case reports found'
             bad = [] if ok else [report_id]
+        elif 'counted_reports_separately' in t:
+            report_ids = set(t['counted_reports_separately'])
+            matches = [report_ids.intersection(r['id'] for r in e['reports']) for e in counted if not e.get('orphan')]
+            matches = [ids for ids in matches if ids]
+            ok = len(matches) == len(report_ids) and set().union(*matches) == report_ids
+            detail = f'{len(matches)} counted cases'
+            bad = [] if ok else sorted(report_ids)
         elif 'historical_followup' in t:
             report_id, day = t['historical_followup']
             hs = [e for e in events if any(r['id'] == report_id for r in e['reports'])]

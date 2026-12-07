@@ -477,12 +477,18 @@ def build(items, vec=None, verdicts=None):
         start[r] = min(start.get(r, 10 ** 9), recs[x]['pub'])
         size[r] += 1
     restored_groups = {root for root, group in groups.items() if all(recs[i]['restored_death'] for i in group)}
+    established_groups = {root for root, group in groups.items()
+                          if any(not recs[i]['restored_death'] and not recs[i]['r'].get('uv')
+                                 and recs[i]['pub'] < newest - 7 for i in group)}
     held = set()
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
         if k in followup_candidates:
             continue                             # never hold a known original just because a follow-up might match it
         if k not in verdicts and ri != rj:
+            # A restored report alone should not suspend either of two established cases. Keep the comparison queued.
+            if (recs[i]['restored_death'] or recs[j]['restored_death']) and ri in established_groups and rj in established_groups:
+                continue
             gated = recs[i]['r'].get('tg') or recs[j]['r'].get('tg')   # let in by the AI gate (also months back)
             if gated or max(recs[i]['pub'], recs[j]['pub']) >= newest - 7:
                 # The smaller side is held (on equal size, the later one). An established story (5 reports or more) is
