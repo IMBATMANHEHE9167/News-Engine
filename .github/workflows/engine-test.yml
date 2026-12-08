@@ -120,6 +120,7 @@ jobs:
         if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
         env:
           LIVE_BASELINE: 0c9847a217587007889acd0e115e39c94c4db844
+          V4_TRACE_HELD_CASES: '1lhk3ph 1sxjg76 36ibd5 hz4ud3 troglw vpe2fv'
         run: |
           git restore --source="$LIVE_BASELINE" --worktree -- data
           V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"

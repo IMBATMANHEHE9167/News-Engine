@@ -18,7 +18,9 @@ never allowed to decide which reports get compared; they only describe the case 
    the judge has seen that pair it is asked first; a "different" splits the report off on the next run.
 5. The case's details are decided by its reports together: type and area by majority, death or injury only when enough
    of its reports say so, the day of the crime by the days its reports are sure of (impossible days ignored)."""
+import os
 import re
+import sys
 from collections import Counter
 from datetime import date
 from decimal import Decimal
@@ -494,6 +496,13 @@ def build(items, vec=None, verdicts=None):
                           if any(not recs[i]['restored_death'] and not recs[i]['r'].get('uv')
                                  and recs[i]['pub'] < newest - 7 for i in group)}
     held = set()
+    trace_ids = set(os.environ.get('V4_TRACE_HELD_CASES', '').split())
+
+    def trace_hold(root, reason, pair):
+        if trace_ids:
+            for case_id in sorted(trace_ids.intersection(ids[m] for m in groups[root])):
+                print(f'::notice title=E5 hold {case_id}::{reason}; {pair}', file=sys.stderr)
+
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
         if k in followup_candidates:
@@ -510,6 +519,7 @@ def build(items, vec=None, verdicts=None):
                 side = min((ri, rj), key=lambda root: (root not in restored_groups, size[root], -start[root]))
                 if size[side] < 5:
                     held.add(side)
+                    trace_hold(side, 'awaiting duplicate decision', k)
     # Judged "same" by the fast judge, yet left in two cases (another pair across them was judged "different"): the verdicts
     # conflict. These go to the expert first (llm.audit_judges, CONFLICTS): the pair itself and the "different"s across the
     # two cases. The expert's word is final, so the conflict is settled for good on its next runs.
@@ -539,6 +549,7 @@ def build(items, vec=None, verdicts=None):
                 side = ra if (size[ra], -start[ra]) < (size[rb], -start[rb]) else rb
                 if size[side] < 5:
                     held.add(side)
+                    trace_hold(side, 'conflicting duplicate decisions', k)
             ga, gb = joined.get(ra, {ra}), joined.get(rb, {rb})
             if ga is not gb:
                 ga |= gb
@@ -555,6 +566,8 @@ def build(items, vec=None, verdicts=None):
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
+        if e.get('uv'):
+            trace_hold(root, 'all reports awaiting reading decisions', '')
         if root in pending_followups and all(recs[i]['dev'] for i in g):
             e['orphan'] = True                    # a dated follow-up with a plausible original is not a second count
         if root in held:
