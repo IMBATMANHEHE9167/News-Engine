@@ -56,12 +56,14 @@ def groq_response(secret=None):
         return 'request failed'
 
 
-def groq_diagnostic(secret):
+def groq_diagnostic(secret, compare=False):
     if not secret:
         return 'credential missing'
     if not secret.startswith('gsk_') or not re.fullmatch(r'gsk_[A-Za-z0-9_-]+', secret):
         return 'credential format unexpected'
     result = groq_response(secret)
+    if compare:
+        return f'{result}; original request: {check(GROQ_MODELS, secret)}; unauthenticated control: {groq_response()}'
     if not result.startswith(('HTTP 401', 'HTTP 403')):
         return result
     return f'{result}; unauthenticated control: {groq_response()}'
@@ -86,7 +88,7 @@ if __name__ == '__main__':
     if re.fullmatch(r'[0-9a-fA-F]{32}', account):
         url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search'
         cloudflare = check(url, os.environ.get('CLOUDFARE_API_KEY'))
-    groq = groq_diagnostic(os.environ.get('GROQ_API_KEY'))
+    groq = groq_diagnostic(os.environ.get('GROQ_API_KEY'), compare=os.environ.get('GROQ_COMPARE_HEADERS') == 'true')
     router = check('https://openrouter.ai/api/v1/key', os.environ.get('OPENROUTER_API_KEY'))
     results = {'Cloudflare Workers AI': cloudflare, 'Groq': groq, 'OpenRouter': router}
     lines = ['## Provider metadata checks', '', '| Provider | Metadata response |', '| --- | --- |']
