@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:22:54.746Z",
+ "updated": "2026-12-08T08:31:56.760Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,8 +725,8 @@
   "judged_same_kept_apart": 41,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 18831,
-  "pairs_judged_same": 13527,
+  "pairs_judged": 18861,
+  "pairs_judged_same": 13556,
   "judge_checked_by_expert": 8144,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
@@ -737,10 +737,10 @@
   "placed_neighbourhood": 404,
   "placed_area_only": 1436,
   "named_place_not_spotted": 1243,
-  "unverified": 5,
-  "ruled_out_by_ai": 1164,
+  "unverified": 2,
+  "ruled_out_by_ai": 1167,
   "future_times": 0,
-  "reports": 5921,
+  "reports": 5928,
   "cases": 2249
  },
  "examples": {
@@ -818,6 +818,7 @@
     "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
     "days": [
      "2026-11-13",
+     "2026-12-04",
      "2026-12-07"
     ]
    },
@@ -929,6 +930,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -953,6 +961,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -973,21 +989,6 @@
     "examples": [
      "2026-11-29",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1028,7 +1029,19 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "outside the department’s liaison office, Vadgaon Budruk",
+    "place": "hilly area near Mahalunge",
+    "area": "Sus / Mahalunge",
+    "t": "10-Year-Old Girl Raped and Murdered Near Chakan MIDC; Three Arrested, Police Conduct Quest",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "डेटिंग ॲपवरून तरुणीला प्रेमाच्या जाळ्यात ओढले; पाकिस्तानी लष्करी अधिकारी भासवून कुटुंबालाह",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "outside the department’s liaison office",
     "area": "Sinhgad Road",
     "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
     "d": "2026-12-08"
@@ -1040,21 +1053,9 @@
     "d": "2026-12-08"
    },
    {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "Pune City Cyber Police have arrested a 28-year-old cook, Rakesh Hemant Behera, a native of",
-    "d": "2026-12-08"
-   },
-   {
     "place": "near Sharma Complex, Chakan Road, Talegaon Dabhade",
     "area": "Talegaon Dabhade",
     "t": "Talegaon Dabhade Accident : तळेगाव-चाकण रस्त्यावर भीषण अपघात! भरधाव ऊसाच्या ट्रकने चिरडल्य",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "Pune Crime News: पुण्यात 10 वर्षीय चिमुरडीवर नको नको ते केलं; घटनास्थळ पाहिलं तर अंगावर का",
     "d": "2026-12-08"
    },
    {
