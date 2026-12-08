@@ -1,6 +1,60 @@
 {
- "updated": "2026-12-08T06:51:27.476Z",
+ "updated": "2026-12-08T11:16:38.411Z",
  "tests": [
+  {
+   "name": "Bribery: a stored extortion case moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a stored case also labelled cyber moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an explicit payment to an official is recognized without reading another article",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a Marathi bribe demand is recognized",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: impersonation for payment stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a demand backed by a threat stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an ACB headline alone is not enough",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: intake recognizes a reported bribe without an extortion keyword",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: one account of a bribe cannot settle conflicting readers",
+   "ok": true,
+   "detail": "still requires an expert",
+   "bad": []
+  },
   {
    "name": "Missing persons: a saved report of a missing child moves out of Kidnapping",
    "ok": true,
@@ -966,7 +1020,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 384,
+  "waiting_for_judge": 399,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -974,16 +1028,16 @@
   "non_incident_wording": 9,
   "area_disagreement": 87,
   "silent_days": 0,
-  "source_gap_days": 63,
+  "source_gap_days": 64,
   "placed_spot": 336,
-  "placed_neighbourhood": 379,
-  "placed_area_only": 1364,
-  "named_place_not_spotted": 1161,
-  "unverified": 48,
+  "placed_neighbourhood": 378,
+  "placed_area_only": 1360,
+  "named_place_not_spotted": 1158,
+  "unverified": 45,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5850,
-  "cases": 2191
+  "reports": 5847,
+  "cases": 2186
  },
  "examples": {
   "split_cases": [
@@ -1182,14 +1236,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1197,11 +1243,31 @@
     ]
    },
    {
-    "source": "lkm",
+    "source": "xpkn",
     "days": 2,
     "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
      "2026-11-20",
-     "2026-11-22"
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1236,23 +1302,11 @@
     ]
    },
    {
-    "source": "xpkn",
+    "source": "lkm",
     "days": 2,
     "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
      "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
+     "2026-11-22"
     ]
    },
    {
@@ -1361,5 +1415,5 @@
   ],
   "future_times": []
  },
- "passed": 160
+ "passed": 169
 }
