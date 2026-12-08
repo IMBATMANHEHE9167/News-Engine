@@ -1,14 +1,75 @@
 compile ok
+[0;93m2026-12-08 05:22:10.067606402 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 reports 5803, judged 4653, ruled out by AI 1150, unverified 1 (second 1, expert 0, unread 0)
-cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 2.5s
-before: 2256 incidents (2060 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1364, 'n': 379, 'x': 336}  after {'a': 1364, 'n': 379, 'x': 336}
+cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 4.2s
+before: 2263 incidents (2067 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'x': 336, 'a': 1365, 'n': 378}  after {'a': 1365, 'n': 378, 'x': 336}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 142/142 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 64, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
+quality: 152/152 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 64, "placed_spot": 336, "placed_neighbourhood": 378, "placed_area_only": 1365, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
 {
- "updated": "2026-12-08T05:03:36.782Z",
+ "updated": "2026-12-08T05:23:44.692Z",
  "tests": [
+  {
+   "name": "A saved narcotics case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A saved illicit liquor case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A saved banned tobacco case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A headline about a narcotics seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A reported hooch poisoning uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "An illicit liquor seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A reported FDA gutkha seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A Marathi banned tobacco seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A tobacco awareness campaign remains outside Intoxicants",
+   "ok": true,
+   "detail": "outside tally",
+   "bad": []
+  },
+  {
+   "name": "A pharmacy opening remains outside Intoxicants",
+   "ok": true,
+   "detail": "outside tally",
+   "bad": []
+  },
   {
    "name": "Saved bank embezzlement moves to offline fraud",
    "ok": true,
@@ -408,59 +469,7 @@ quality: 142/142 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
   {
    "name": "A 2026 court story preserves the July 2020 incident date without creating a new crime",
    "ok": true,
-   "detail": "2020-07-30 (follow-up only)",
-   "bad": []
-  },
-  {
-   "name": "A standalone bail report is held as a follow-up even with a known incident date inside coverage",
-   "ok": true,
-   "detail": "follow-up only",
-   "bad": []
-  },
-  {
-   "name": "An explicit Marathi koyta headline corrects a generic blade reading",
-   "ok": true,
-   "detail": "weapon: koyta",
-   "bad": []
-  },
-  {
-   "name": "An explicit billhook in the article corrects a generic blade reading",
-   "ok": true,
-   "detail": "weapon: koyta",
-   "bad": []
-  },
-  {
-   "name": "A sickle in an English headline is recorded as koyta",
-   "ok": true,
-   "detail": "weapon: koyta",
-   "bad": []
-  },
-  {
-   "name": "An unspecified blade remains a generic blade",
-   "ok": true,
-   "detail": "weapon: sword_or_knife",
-   "bad": []
-  },
-  {
-   "name": "Opium seized at Santoshnagar, Katraj (Nov 2026) is placed in the city, not Ambegaon taluka",
-   "ok": true,
-   "detail": "right part of the district",
-   "bad": []
-  },
-  {
-   "name": "Jambhulwadi multi-vehicle crash (near Katraj) is placed in the city, not Ambegaon taluka",
-   "ok": true,
-   "detail": "right part of the district",
-   "bad": []
-  },
-  {
-   "name": "Talegaon Dhamdhere (Shirur taluka) is Pune Rural, not Talegaon Dabhade",
-   "ok": true,
-   "detail": "right part of the district",
-   "bad": []
-  },
-  {
- 
+   "detail": "2020-07-3
 sample judge pairs:
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
@@ -486,7 +495,7 @@ sample judge pairs:
     Man, 12-year-old nephew drown while swimming in farm pond in Moshi
   धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
     बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-total 65.5s
+total 104.1s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
