@@ -60,9 +60,17 @@ For each article:
   A newly reported crime at a court is a new incident. Report the arrests or other action separately from when the crime happened.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
-  against women or children; kidnap; extortion (incl. ransom, sextortion,
-  protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
-  break-in); drugs; cyber (online or any fraud, cheating, scams); violence (assault, attack with weapons, attempt to
+  against women or children; kidnap when an abduction is reported; missing_person when someone is reported missing
+  or left voluntarily and the article gives no evidence of abduction. A kidnapping complaint filed after a disappearance
+  does not by itself establish abduction; extortion (incl. ransom, sextortion and protection money);
+  bribery when a report describes an improper payment offered, requested or accepted in exchange for official action
+  or misuse of an entrusted role. Impersonating an official to extract money or threatening someone for payment is not
+  bribery by itself; robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
+  break-in); intoxicants (narcotics enforcement, illicit liquor or hooch including poisoning, and reported banned
+  tobacco or illegal vaping products); cyber (a digital method is central to the deception, such as phishing, digital arrest or a fake
+  trading app); fraud (offline cheating, document or property fraud and embezzlement). A phone call, bank transfer or
+  online ad alone does not make a fraud cybercrime. Use the deception method, even if a different channel was used to
+  transfer money; violence (assault, attack with weapons, attempt to
   murder, gang clash, firing without death, illegal weapons seized); theft; accident (road crashes, including a
   vehicle hitting a person, accidental drowning or electrocution, well or excavation collapse, landslide, explicitly
   accidental fall or accidental firearm discharge). A fall with unclear cause is not an accident. Fire = fire or
@@ -246,7 +254,7 @@ def compact(f, model):
     kind = f.get('kind') if f.get('kind') in KINDS else 'not_incident'
     ok = kind != 'not_incident'
     out = dict(v=VERSION, m=model, ok=ok, k={'new_incident': 'n', 'development': 'd'}.get(kind, 'x'),
-               why=f.get('not_reason') if not ok else '', c=f.get('type') if ok else 'none', fu=kind == 'development',
+               why=f.get('not_reason') if not ok else '', c=E.category_id(f.get('type')) if ok else 'none', fu=kind == 'development',
                dt=E.valid_day(f.get('incident_date', '')), dc=bool(f.get('incident_date_certain')),
                vn=E.name_keys(f.get('victims') or []), an=E.name_keys(f.get('accused') or []), cl=(f.get('case_label') or '')[:140],
                o=f.get('outcome'), pl=f.get('place', ''), lo=f.get('locality', ''), ps=f.get('police_station', ''),
@@ -865,7 +873,9 @@ public-safety desk covering Pune district (Pune city, Pimpri-Chinchwad, Pune rur
 - A reported suicide linked to dowry or marital harassment is a crime report (type women). An unrelated suicide or a
   natural death is not an incident. Use accident for accidental drowning or electrocution, well or excavation collapse,
   landslide, explicitly accidental fall, or accidental firearm discharge. Leave falls with unclear cause out.
-- type: the incident's type (none if not an incident).
+- type: the incident's type (none if not an incident). Use cyber when a digital method is central to the deception.
+  Use fraud for offline cheating, property or document fraud and embezzlement. A bank transfer alone does not decide.
+  Use intoxicants for narcotics enforcement, illicit liquor or hooch, and reported banned tobacco or illegal vaping products.
 - situation: true if it reports a live or announced public situation in Pune district: a protest, bandh, strike, road
   blockade, unrest or prohibitory order; a disruption of transport or services (metro, train or bus breakdown, stranded
   commuters, road closure or diversion, long traffic jam, water or power cut); or an emergency (bomb threat, evacuation,
@@ -879,8 +889,10 @@ def triage(cands, limit=6, size=30):
     if not S.key or not cands:
         return {}
     kinds = [k for k, _, _ in E.SITU_KINDS]
+    incident_types = [c for c in TYPES if c != 'missing_person']
     schema = {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
-        'id': {'type': 'STRING'}, 'incident': {'type': 'BOOLEAN'}, 'type': {'type': 'STRING', 'enum': TYPES + ['none']},
+        'id': {'type': 'STRING'}, 'incident': {'type': 'BOOLEAN'},
+        'type': {'type': 'STRING', 'enum': incident_types + ['none']},
         'situation': {'type': 'BOOLEAN'}, 'kind': {'type': 'STRING', 'enum': kinds + ['none']}},
         'required': ['id', 'incident', 'type', 'situation', 'kind']}}
     out, asked, k, tries = {}, 0, 0, 0
@@ -904,7 +916,8 @@ def triage(cands, limit=6, size=30):
         k, tries = k + size, 0
         for f in res or []:
             if isinstance(f, dict) and f.get('id') in {c['id'] for c in chunk}:
-                t = f.get('type') if f.get('incident') and f.get('type') in TYPES else ''
+                category = E.category_id(f.get('type'))
+                t = category if f.get('incident') and category in incident_types else ''
                 s = f.get('kind') if f.get('situation') and f.get('kind') in kinds else ''
                 out[f['id']] = {'i': t, 's': s}
     S.state['triaged'] = S.state.get('triaged', 0) + len(out)

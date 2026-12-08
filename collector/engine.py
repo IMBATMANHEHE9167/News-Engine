@@ -42,7 +42,47 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 
 A = re.A
 I = re.I | re.A
+DISAPPEARANCE_CATEGORIES = frozenset(('kidnap', 'missing_person'))
+MISSING_PERSON = re.compile(r'\b(?:missing (?:person|child|boy|girl|woman|man|teenager|minor)|'
+                            r'(?:boy|girl|child|minor|teen(?:ager)?|woman|man|student|person|\d{1,2}[- ]year[- ]old)'
+                            r'\b[^.!?]{0,60}\b(?:went|goes?|gone|reported|has been) missing|'
+                            r'(?:ran|run) away from home|left home and (?:did not|has not) return\w*)\b|'
+                            r'(?:मुलगा|मुलगी|तरुण|महिला|अल्पवयीन)[^.!?।]{0,42}बेपत्ता', I)
+ABDUCTION_ACTION = re.compile(r'\b(?:(?:kidnapped|abducted) (?:by|from)|forcibly taken|held captive|'
+                              r'held hostage|rescued from (?:the )?(?:captors|kidnappers))\b|'
+                              r'जबरदस्तीने नेले|ओढून नेले', I)
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
+CYBER_CATEGORY = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|online (?:fraud\w*|scam\w*|cheat\w*))\b|'
+                            r'सायबर (?:गुन्हा|फसवणूक|चोर)|ऑनलाइन फसवणूक', I)
+CYBER_METHOD = re.compile(r'\b(?:digital arrest|phish\w*|apk|otp|'
+                         r'remote access|screen[- ]sharing|(?:malicious|fraudulent|fake) link|fake (?:trading )?app|'
+                         r'online (?:trading|investment|tender|task scam|recruitment scam)|'
+                         r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
+                         r'whatsapp (?:group|link|scam|fraud))\b|डिजिटल अरेस्ट|ओटीपी|एपीके', I)
+FRAUD_CATEGORIES = frozenset(('fraud', 'cyber'))
+BRIBERY_CANDIDATES = FRAUD_CATEGORIES | {'extortion', 'bribery'}
+BRIBERY_ACT = re.compile(
+    r'\b(?:(?:accept\w*|tak(?:e[ns]?|ing)|took|demand\w*|solicit\w*|offer\w*|receiv\w*)'
+    r'\s+(?:(?:an?|the)\s+)?(?:(?:₹|Rs\.?|INR)\s*[\d,.]+\s+)?(?:cash\s+)?brib(?:e|es)\b'
+    r'|bribery (?:case|trap|charges?)\b)'
+    r'|लाच\s*(?:घेत|स्वीकार|मागत|मागित|मागणी|देता|देत)', I)
+BRIBERY_IMPERSONATION = re.compile(
+    r'\b(?:pos(?:ed|ing) as|impersonat\w*|pretend\w* to be)\b[^.!?]{0,55}'
+    r'\b(?:police|officers?|government officials?|(?:anti[- ]corruption bureau|acb))\b'
+    r'|\bfake (?:police|officers?|(?:anti[- ]corruption bureau|acb))\b|बनावट\s*(?:पोलीस|अधिकारी)', I)
+FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
+                                 r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
+FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा|लूट', I)
+OFFLINE_FRAUD = re.compile(r'\b(?:embezzl\w*|misappropriat\w*|(?:fake|forged|forging|falsified) '
+                           r'(?:(?:government|official|educational|bank) )?(?:sale deeds?|property papers|land records|'
+                           r'(?:(?:municipal|government|recruitment) )?(?:job )?appointment letters?|'
+                           r'documents?|certificates?|gold|jewell?ery)|(?:appointment|joining) letters? '
+                           r'(?:was|were) (?:fake|forged|falsified))\b|अपहार|बनावट नियुक्त[ीि]पत्र', I)
+OFFLINE_LENDING = re.compile(r'\b(?:cooperative bank|credit society|chit fund|gold loan)\b|पतसंस्था|चिट फंड', I)
+OFFLINE_HANDOVER = re.compile(r'\b(?:paid in cash|(?:took|collected|accepted|received) cash|handed over cash|cash and gold)\b|'
+                              r'\b(?:met|meeting)\b[^.!?]{0,55}\b(?:at|in) (?:a |the )?(?:hotel|office)\b[^.!?]{0,55}'
+                              r'\b(?:paid|collected|handed over)\b|रोख रक्कम (?:घेतली|दिली)|रोख पैसे (?:घेतले|दिले)|'
+                              r'हॉटेलमधील भेटीत[^.!?।]{0,36}(?:रक्कम|पैसे)', I)
 DROWNS = re.compile(r'\b(?:drowns?|drowned)\b', I)
 DROWNING = re.compile(r'\b(?:drowns?|drowned|drowning)\b|बुडून|बुडाल', I)
 ELECTROCUTION = re.compile(r'\b(?:electrocut\w+|electric(?:al)? shock)\b|विजेचा धक्का|विद्युत धक्का|शॉक', I)
@@ -282,11 +322,69 @@ def filed_elsewhere(u):
     return bool(ELSEWHERE.search(section_of(u)))
 
 
+def fraud_channel(*evidence, article_channel=None, include_category_labels=True):
+    """Return an explicit fraud channel or None when the wording lacks one."""
+    if (article_channel == 'cyber' or any(CYBER_METHOD.search(text) for text in evidence)
+            or (include_category_labels and any(CYBER_CATEGORY.search(text) for text in evidence))):
+        return 'cyber'
+    if article_channel == 'fraud' or any(OFFLINE_FRAUD.search(text) or (FRAUD_DECEPTION.search(text) and (
+            FRAUD_TRANSACTIONS.search(text) or OFFLINE_LENDING.search(text) or OFFLINE_HANDOVER.search(text)))
+           for text in evidence):
+        return 'fraud'
+    return None
+
+
+def fraud_category(category, *evidence, article_channel=None):
+    """Split the legacy combined category using the reported deception method."""
+    if category not in FRAUD_CATEGORIES:
+        return category
+    return fraud_channel(*evidence, article_channel=article_channel) or category
+
+
+def bribery_category(category, *evidence):
+    """Recognize a reported bribe in categories that historically carried these reports."""
+    if category is not None and category not in BRIBERY_CANDIDATES:
+        return category
+    if any(BRIBERY_IMPERSONATION.search(text) for text in evidence):
+        return category
+    if any(BRIBERY_ACT.search(text) for text in evidence):
+        return 'bribery'
+    return category
+
+
+def disappearance_category(category, headline, summary):
+    if category not in DISAPPEARANCE_CATEGORIES:
+        return category
+    if reported_abduction(headline, summary):
+        return 'kidnap'
+    if any(MISSING_PERSON.search(text) for text in (headline, summary)):
+        return 'missing_person'
+    return category
+
+
+def reported_abduction(*evidence):
+    for text in evidence:
+        for match in ABDUCTION_ACTION.finditer(text):
+            if not re.search(r'\b(?:not|never)\s+(?:been\s+)?$', text[:match.start()], I):
+                return True
+    return False
+
+
+def public_missing_report(r):
+    """Expose a report count and provenance without publishing identifying details."""
+    return {**{k: r[k] for k in ('id', 's', 'd', 'c') if k in r}, 't': 'Missing-person report'}
+
+
+def article_fraud_channel(lead):
+    # News pages can append generic topic tags to their readable text. Require a deception method in the article.
+    return fraud_channel(*re.split(r'(?<=[.!?।])\s+', lead[:1200]), include_category_labels=False)
+
+
 def pick(s):
     for cid, pat, guard in RULES:
         if pat.search(s) and not (guard and guard.search(s)):
-            return cid
-    return None
+            return bribery_category(fraud_category(cid, s), s)
+    return bribery_category(None, s)
 
 
 # ------------------------------------------------------------------ type and place
@@ -613,9 +711,14 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
     if not c and (not index or EVENT.search(title)):
         c = classify(THREAT.sub(' ', title), THREAT.sub(' ', lead))
     if not c and ai:
-        c = ai
+        c = category_id(ai)
     if not c:
         return no('no incident type')
+    article_channel = None
+    if c in FRAUD_CATEGORIES and lead.strip():
+        # Retain the method from a page the collector already reads, stopping before unrelated page text.
+        article_channel = article_fraud_channel(lead)
+        c = fraud_category(c, title, article_channel=article_channel)
     if c == 'accident' and not ai and not ROAD.search(title + ' ' + slug + ' ' + lead[:500]):
         return no('accident, but not on the road')
     # A real murder report always speaks of police, a case, an arrest, a body or a death. A feature that only uses the
@@ -647,6 +750,8 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
         if h is not None and band(h) != w['band']:
             h = None
     out = dict(c=c, a=a, h=h, b=b, i=w['day'], f=fingerprint(title + ' . ' + lead[:900]))
+    if article_channel:
+        out['fc'] = article_channel
     if o:
         out['o'] = o
     p = spot(a, title, lead, slug)
@@ -744,10 +849,10 @@ def recheck(rec, text, trace=None):
     if not v:
         return False
     rec.pop('R0', None)                      # the rules' fresh judgement becomes the base the LLM reading is applied to
-    for k in ('c', 'a', 'h', 'b', 'i', 'ip', 'k', 'f', 'o', 'p'):
+    for k in ('c', 'a', 'h', 'b', 'i', 'ip', 'k', 'f', 'o', 'p', 'fc'):
         if k in v:
             rec[k] = v[k]
-        else:
+        elif k != 'fc' or text:
             rec.pop(k, None)
     rec['r'] = RULES_VERSION
     return True
@@ -786,7 +891,13 @@ def merge(existing, incoming, rejected=frozenset()):
 
 # ------------------------------------------------------------------ reports -> incidents
 
+def category_id(c):
+    """Read the legacy category ID without requiring stored reports to be read again."""
+    return 'intoxicants' if c == 'drugs' else c
+
+
 def fam(c):
+    c = category_id(c)
     return FAMILY.get(c, c)
 
 
@@ -901,7 +1012,7 @@ def group_events(items, vec=None):
     events = []
 
     def start(x):
-        e = dict(c=x['r']['c'], a=x['r'].get('a'), day=x['day'], stated=x['stated'], h=None, b=None, reports=[], fp={}, src=set(),
+        e = dict(c=category_id(x['r']['c']), a=x['r'].get('a'), day=x['day'], stated=x['stated'], h=None, b=None, reports=[], fp={}, src=set(),
                  spots=set(), ids=[], names=set(), late=False, orphan=False)
         events.append(e)
         return e
@@ -919,8 +1030,9 @@ def group_events(items, vec=None):
             e['late'] = True
         if not anchor:
             return
-        if SEVERITY.index(x['r']['c']) < SEVERITY.index(e['c']):
-            e['c'] = x['r']['c']
+        category = category_id(x['r']['c'])
+        if SEVERITY.index(category) < SEVERITY.index(e['c']):
+            e['c'] = category
         if not e['a'] and x['r'].get('a'):
             e['a'] = x['r']['a']
         if x['stated'] and (not e['stated'] or x['day'] < e['day']):
@@ -1290,6 +1402,11 @@ def verdict(rec):
     if X and (X.get('v') or 0) < R['llm'].get('valid_from', R['llm']['version']):
         X = None
     if not X:
+        # Older readers could both describe a bribe while giving it different legacy labels.
+        if (not BRIBERY_IMPERSONATION.search(rec['t']) and
+                all(reading.get('ok') and bribery_category(category_id(reading.get('c')),
+                    reading.get('cl') or '', reading.get('s') or '') == 'bribery' for reading in (L, L2))):
+            return L2 if L2.get('c') == (rec.get('R0') or rec).get('c') else L
         return 'expert'
     x = _view(X)
     return L if x == a else L2 if x == b else X
@@ -1344,6 +1461,8 @@ def _r0(rec):
 def apply_llm(rec):
     """Settle a report from its readings. Sets nx (not an incident, with why) or u (unverified), or the decided fields."""
     _r0(rec)
+    if rec.get('c') == 'drugs':
+        rec['c'] = category_id(rec['c'])
     v = verdict(rec)
     if not isinstance(v, dict):
         rec['uv'] = 1                                                 # unread, or waiting for a second reading
@@ -1352,8 +1471,11 @@ def apply_llm(rec):
     if not v.get('ok'):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
-    if v.get('c') in SEVERITY and v['c'] != rec['c']:
-        rec['c'], rec['cr'] = v['c'], rec['c']                        # the type the reading gives
+    category = fraud_category(category_id(v.get('c')), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
+    category = bribery_category(category, rec['t'], v.get('cl') or '', v.get('s') or '')
+    category = disappearance_category(category, rec['t'], v.get('s') or '')
+    if category in SEVERITY and category != rec['c']:
+        rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method
     rec.pop('k', None)
     stage = story_stage(rec['t'], v)
     if stage:

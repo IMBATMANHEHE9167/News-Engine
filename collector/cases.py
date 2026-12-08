@@ -18,7 +18,9 @@ never allowed to decide which reports get compared; they only describe the case 
    the judge has seen that pair it is asked first; a "different" splits the report off on the next run.
 5. The case's details are decided by its reports together: type and area by majority, death or injury only when enough
    of its reports say so, the day of the crime by the days its reports are sure of (impossible days ignored)."""
+import os
 import re
+import sys
 from collections import Counter
 from datetime import date
 from decimal import Decimal
@@ -30,7 +32,7 @@ try:
 except Exception:             # the case builder works without numpy, more slowly
     np = None
 
-PERSON = {'murder', 'women', 'kidnap', 'violence'}   # crimes against a person: a victim's name links these to each other
+PERSON = {'murder', 'women', 'violence'} | E.DISAPPEARANCE_CATEGORIES  # A victim's name can link these reports.
 PUB_WINDOW = 4          # days between publication of two reports compared as possible duplicates
 DEV_SPAN = 90           # days: a later development is compared with reports this far back
 CASE_SPAN = 365         # days: a named victim links a case's reports this far apart
@@ -130,6 +132,15 @@ def pair_key(a, b):
     return '|'.join(sorted((a, b)))
 
 
+# Reviewed on the 0c9847a2 snapshot. These individual pairs describe different incidents.
+REVIEWED_DISTINCT_PAIRS = dict.fromkeys((
+    '19i0bd4|36ibd5', '1hwwiaj|36ibd5', '1mis4of|36ibd5',
+    '1hwwiaj|4jufdp', '1lhk3ph|rrpzw6',
+    '102tx01|vpe2fv', '1jcc1j7|vpe2fv', '1imsmam|vpe2fv', 'jr3qn8|vpe2fv',
+    '4hfnha|hz4ud3', 'hz4ud3|qlz2o6', '1gozrxd|troglw',
+), 'diff')
+
+
 def distinctive(t):
     """A figure that identifies a case: a sum with decimals ("1.38C") or an uncommon number ("90916"), not "10L"."""
     if E.is_sum(t):
@@ -140,7 +151,7 @@ def distinctive(t):
 def build(items, vec=None, verdicts=None):
     """items: judged reports (no 'nx'). Returns (events, pairs_to_ask): pairs_to_ask = [(key, rec_a, rec_b)], most
     important first (checks of cases already shown, then the closest open pairs, newest first)."""
-    verdicts = verdicts or {}
+    verdicts = {**(verdicts or {}), **REVIEWED_DISTINCT_PAIRS}
     recs = []
     for r in items:
         L = E.best_reading(r) or {}
@@ -150,8 +161,14 @@ def build(items, vec=None, verdicts=None):
         weights = gold_weights(' '.join((r['t'], L.get('cl') or '', L.get('s') or ''))) if r['c'] in ('theft', 'burglary') else set()
         restored_death = E.is_recovered_death(r, L)
         cause = E.fatal_accident_cause(r['t'], L.get('s') or '') if restored_death and r['c'] == 'accident' else None
-        recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
-                         dev=r.get('k') == 'f', restored_death=restored_death, cause=cause,
+        fraud_channel = None
+        if r['c'] in E.FRAUD_CATEGORIES and not r.get('uv'):
+            fraud_channel = E.fraud_channel(r['t'], L.get('cl') or '', L.get('s') or '', article_channel=r.get('fc'))
+        abduction = (r['c'] in E.DISAPPEARANCE_CATEGORIES and not r.get('uv')
+                     and E.reported_abduction(r['t'], L.get('s') or ''))
+        recs.append(dict(r=r, id=r['id'], c=E.category_id(r['c']), f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
+                         dev=r.get('k') == 'f', restored_death=restored_death, cause=cause, fraud_channel=fraud_channel,
+                         abduction=abduction,
                          vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
@@ -488,6 +505,13 @@ def build(items, vec=None, verdicts=None):
                           if any(not recs[i]['restored_death'] and not recs[i]['r'].get('uv')
                                  and recs[i]['pub'] < newest - 7 for i in group)}
     held = set()
+    trace_ids = set(os.environ.get('V4_TRACE_HELD_CASES', '').split())
+
+    def trace_hold(root, reason, pair):
+        if trace_ids:
+            for case_id in sorted(trace_ids.intersection(ids[m] for m in groups[root])):
+                print(f'::notice title=E5 hold {case_id}::{reason}; {pair}', file=sys.stderr)
+
     for k, (i, j, s) in cand.items():
         ri, rj = find(i), find(j)
         if k in followup_candidates:
@@ -504,6 +528,7 @@ def build(items, vec=None, verdicts=None):
                 side = min((ri, rj), key=lambda root: (root not in restored_groups, size[root], -start[root]))
                 if size[side] < 5:
                     held.add(side)
+                    trace_hold(side, 'awaiting duplicate decision', k)
     # Judged "same" by the fast judge, yet left in two cases (another pair across them was judged "different"): the verdicts
     # conflict. These go to the expert first (llm.audit_judges, CONFLICTS): the pair itself and the "different"s across the
     # two cases. The expert's word is final, so the conflict is settled for good on its next runs.
@@ -533,6 +558,7 @@ def build(items, vec=None, verdicts=None):
                 side = ra if (size[ra], -start[ra]) < (size[rb], -start[rb]) else rb
                 if size[side] < 5:
                     held.add(side)
+                    trace_hold(side, 'conflicting duplicate decisions', k)
             ga, gb = joined.get(ra, {ra}), joined.get(rb, {rb})
             if ga is not gb:
                 ga |= gb
@@ -549,6 +575,8 @@ def build(items, vec=None, verdicts=None):
     events = []
     for root, g in groups.items():
         e = _case([recs[i] for i in g])
+        if e.get('uv'):
+            trace_hold(root, 'all reports awaiting reading decisions', '')
         if root in pending_followups and all(recs[i]['dev'] for i in g):
             e['orphan'] = True                    # a dated follow-up with a plausible original is not a second count
         if root in held:
@@ -610,14 +638,25 @@ def _case(xs):
     base = new or xs
     # Type: the one most reports give (new-incident reports count double); ties go to the gravest.
     votes = Counter()
+    offline_votes = 0
     for x in xs:
-        votes[x['c']] += 1 if x['dev'] else 2
+        weight = 1 if x['dev'] else 2
+        category = 'cyber' if x['c'] in E.FRAUD_CATEGORIES else 'kidnap' if x['c'] == 'missing_person' else x['c']
+        votes[category] += weight
+        if x['c'] == 'fraud':
+            offline_votes += weight
     top = max(votes.values())
     c = min((k for k, v in votes.items() if v == top), key=E.SEVERITY.index)
+    if c == 'cyber':
+        channels = {x['fraud_channel'] for x in xs}
+        if 'cyber' not in channels and ('fraud' in channels or offline_votes * 2 > votes['cyber']):
+            c = 'fraud'
+    if c == 'kidnap' and any(x['c'] == 'missing_person' for x in xs) and not any(x['abduction'] for x in xs):
+        c = 'missing_person'
     # Death or injury: only when at least a third of the reports that state an outcome say so (one misread report
     # cannot make a death); an attack whose victim died later becomes a murder the same way.
     c, o = outcome_from_reports(c, reports)
-    if c in ('violence', 'kidnap') and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
+    if (c == 'violence' or c in E.DISAPPEARANCE_CATEGORIES) and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
         c = 'murder'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None

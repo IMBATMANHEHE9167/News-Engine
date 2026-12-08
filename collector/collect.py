@@ -543,8 +543,10 @@ print('cases: %d from %d reports; %d pairs judged, %d waiting for the judge' % (
 
 events.sort(key=lambda e: e['last'], reverse=True)
 keep = ('id', 'c', 'a', 'd', 'last', 'stated', 'orphan', 'h', 'b', 'o', 'p', 'uv', 'rel', 'by', 'reports')
-DROP = ('R0', 'L', 'L2', 'X', 'Lx', 'Xx', 'f', 'r', 'e', 'x')    # working fields the page never needs
-def slim(r):
+DROP = ('R0', 'L', 'L2', 'X', 'Lx', 'Xx', 'f', 'r', 'e', 'x', 'fc')    # working fields the page never needs
+def slim(r, category):
+    if category == 'missing_person' or r['c'] == 'missing_person':
+        return E.public_missing_report(r)
     out = {k: v for k, v in r.items() if k not in DROP}
     reading = E.best_reading(r) or {}
     title = E.public_recovered_death_title(r, reading)
@@ -558,7 +560,15 @@ def slim(r):
     return out
 
 
-(DATA / 'events.json').write_text(dump_lines([{k: ([slim(r) for r in e[k]] if k == 'reports' else e[k]) for k in keep if k in e} for e in events]), 'utf-8')
+public_events = []
+for e in events:
+    public = {k: e[k] for k in keep if k in e}
+    public['reports'] = [slim(r, e['c']) for r in e['reports']]
+    if e['c'] == 'missing_person':
+        for k in ('p', 'rel', 'by'):
+            public.pop(k, None)
+    public_events.append(public)
+(DATA / 'events.json').write_text(dump_lines(public_events), 'utf-8')
 
 meta = dict(rules=E.RULES_VERSION, cats=E.CATS, sitkinds=[dict(id=k, name=n) for k, n in E.SITU_NAMES.items()], areas=[{k: a[k] for k in ('id', 'name', 'lat', 'lon', 'r')} for a in E.AREAS],
             feeds=[dict(id=f['id'], name=f['name']) for f in E.FEEDS])

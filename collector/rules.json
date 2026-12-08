@@ -185,11 +185,14 @@
    "murder",
    "women",
    "kidnap",
+   "missing_person",
    "extortion",
+   "bribery",
    "robbery",
    "burglary",
-   "drugs",
+   "intoxicants",
    "cyber",
+   "fraud",
    "violence",
    "theft",
    "accident",
@@ -362,7 +365,10 @@
    "murder": "person",
    "violence": "person",
    "kidnap": "person",
-   "extortion": "person"
+   "missing_person": "person",
+   "extortion": "person",
+   "bribery": "person",
+   "fraud": "cyber"
   },
   "DEV": "\\u0900-\\u097F"
  },
@@ -444,7 +450,18 @@
    ]
   ],
   [
-   "drugs",
+   "intoxicants",
+   [
+    "\\b(hooch (poisoning|tragedy|seizure|racket|seized)|(?:illicit|spurious|bootleg) liquor|liquor (seizure|seized|smuggling|racket)|banned (?:tobacco|gutkha)|gutkha (seized|haul|racket|smuggling)|seiz\\w+ (?:a )?(?:stock of )?gutkha|illegal (?:e-cigarettes?|vapes?))\\b|हातभट्टीची दारू|बनावट दारू|विषारी दारू|अवैध दारू|दारूचा साठा जप्त|गुटखा जप्त|गुटख्याची तस्करी|प्रतिबंधित तंबाखू",
+    "i"
+   ],
+   [
+    "\\b(awareness|advisory|public consultation|campaign)\\b|जनजागृती|आवाहन",
+    "i"
+   ]
+  ],
+  [
+   "intoxicants",
    [
     "\\b(mephedrone|ganja|cannabis|cocaine|heroin|charas|hashish|opium|narcotics?|ndps|meth|contraband|peddlers?|drugs? (peddl\\w+|racket|cartel|bust|haul|trafficking|smuggl\\w+|seizure|seized|worth|party|den|syndicate|supplier|case)|(seiz\\w+|smuggl\\w+|peddl\\w+|supply\\w*|sell\\w*|sold) (of )?drugs)\\b|गांजा|गांजाची|अमली पदार्थ|अंमली पदार्थ|मेफेड्रोन|ड्रग्ज|ड्रग्स|एमडी ड्रग|चरस|अफू|कोकेन",
     "i"
@@ -1679,8 +1696,16 @@
    "name": "Kidnapping"
   },
   {
+   "id": "missing_person",
+   "name": "Missing persons"
+  },
+  {
    "id": "extortion",
    "name": "Extortion & blackmail"
+  },
+  {
+   "id": "bribery",
+   "name": "Bribery"
   },
   {
    "id": "robbery",
@@ -1691,12 +1716,16 @@
    "name": "Burglary"
   },
   {
-   "id": "drugs",
-   "name": "Drugs"
+   "id": "intoxicants",
+   "name": "Intoxicants"
   },
   {
    "id": "cyber",
-   "name": "Cyber & fraud"
+   "name": "Cybercrime & unclassified fraud"
+  },
+  {
+   "id": "fraud",
+   "name": "Offline fraud"
   },
   {
    "id": "violence",

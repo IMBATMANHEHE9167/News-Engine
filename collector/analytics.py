@@ -21,7 +21,8 @@ import engine as E
 DATA = Path(__file__).resolve().parent.parent / 'data'
 WINDOW = 90                 # days looked at for problems, timing, places
 RECENT = 14                 # days that count as "now" for surges and trends
-HARM = dict(murder=10, women=6, kidnap=6, extortion=5, robbery=4, violence=4, burglary=3, drugs=2, cyber=2, theft=1, accident=2, fire=2)
+HARM = dict(murder=10, women=6, kidnap=6, missing_person=6, extortion=5, robbery=4, violence=4, burglary=3,
+            intoxicants=2, cyber=2, fraud=2, bribery=2, theft=1, accident=2, fire=2)
 FAMILY_NAME = dict(person='violence against people', property='property crime')
 SERIES_KINDS = {'robbery', 'burglary', 'theft', 'violence'}
 BANDS = ['morning', 'afternoon', 'evening', 'night']
@@ -68,7 +69,9 @@ def harm(e):
 
 def ev_ref(e):
     r = next((x for x in e['reports'] if x.get('k') != 'f'), e['reports'][0])
-    return dict(t=r['t'], u=r['u'], d=e['d'][:10], a=e['a'], c=e['c'])
+    if e['c'] == 'missing_person' or r['c'] == 'missing_person':
+        r = E.public_missing_report(r)
+    return dict(t=r['t'], u=r.get('u'), d=e['d'][:10], a=e['a'], c=e['c'])
 
 
 def poisson_sf(k, mu):
@@ -152,13 +155,13 @@ def problems(evs, today):
                 facts.append('%d%% at %s (of %d with a stated time)' % (round(share * 100), BAND_NAME[top_b].split(' (')[0], len(timed)))
         spots = {}
         for e in xs:
-            if e.get('p'):
+            if c != 'missing_person' and e.get('p'):
                 spots[e['p'][0]] = spots.get(e['p'][0], 0) + 1
         if spots:
             facts.append('named places: ' + ', '.join('%s%s' % (s, ' (%d)' % n if n > 1 else '') for s, n in sorted(spots.items(), key=lambda kv: -kv[1])[:3]))
         # How, and against whom: from the LLM reading of each incident's lead report, when one pattern dominates.
         reads = [(next((r for r in e['reports'] if r.get('k') != 'f'), e['reports'][0]).get('L') or {}) for e in xs]
-        reads = [L for L in reads if L.get('ok')]
+        reads = [L for L in reads if c != 'missing_person' and L.get('ok')]
         for key, name, skip in (('w', 'weapon', ('vehicle',)), ('vr', 'targets', ())):
             vals = {}
             for L in reads:
@@ -293,7 +296,7 @@ def places(evs):
     """Named spots with repeated incidents, and how concentrated incidents are across named spots."""
     spots = {}
     for e in evs:
-        if e.get('p') and e['p'][3] == 'x':
+        if e['c'] != 'missing_person' and e.get('p') and e['p'][3] == 'x':
             spots.setdefault(e['p'][0], []).append(e)
     rep = sorted(((s, xs) for s, xs in spots.items() if len(xs) >= 2), key=lambda kv: -len(kv[1]))
     out = []
