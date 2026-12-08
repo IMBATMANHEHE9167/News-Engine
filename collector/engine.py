@@ -1402,6 +1402,11 @@ def verdict(rec):
     if X and (X.get('v') or 0) < R['llm'].get('valid_from', R['llm']['version']):
         X = None
     if not X:
+        # Older readers could both describe a bribe while giving it different legacy labels.
+        if (not BRIBERY_IMPERSONATION.search(rec['t']) and
+                all(reading.get('ok') and bribery_category(category_id(reading.get('c')),
+                    reading.get('cl') or '', reading.get('s') or '') == 'bribery' for reading in (L, L2))):
+            return L2 if L2.get('c') == (rec.get('R0') or rec).get('c') else L
         return 'expert'
     x = _view(X)
     return L if x == a else L2 if x == b else X

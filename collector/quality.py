@@ -153,6 +153,12 @@ def build(items, events, verdicts, ask):
             headline, want = t['bribery_headline']
             got = E.classify(headline)
             ok, detail, bad = got == want, got or 'outside tally', []
+        elif 'bribery_disagreement' in t:
+            record = dict(t='Official accused of taking a bribe', c='extortion', tg='extortion',
+                          L=dict(ok=True, c='extortion', s='The official was accused of taking a bribe.'),
+                          L2=dict(ok=True, c='cyber', s='The report describes a fake payment link.', v=E.R['llm']['version']))
+            got = E.verdict(record)
+            ok, detail, bad = got == 'expert', 'still requires an expert' if got == 'expert' else 'settled too early', []
         elif 'missing_privacy' in t:
             report = dict(id='example', s='news', d='2026-08-01T12:00:00Z', c='missing_person',
                           t='Original headline', u='https://example.test/article', en='Identifying translation',

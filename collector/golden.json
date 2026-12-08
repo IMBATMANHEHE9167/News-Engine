@@ -9,6 +9,7 @@
   {"name": "Bribery: a demand backed by a threat stays in Extortion", "bribery_text": ["extortion", "Shopkeeper threatened over protection money", "", "extortion"]},
   {"name": "Bribery: an ACB headline alone is not enough", "bribery_text": ["extortion", "ACB holds awareness workshop on bribery", "", "extortion"]},
   {"name": "Bribery: intake recognizes a reported bribe without an extortion keyword", "bribery_headline": ["Pune: Official caught accepting a bribe", "bribery"]},
+  {"name": "Bribery: one account of a bribe cannot settle conflicting readers", "bribery_disagreement": true},
   {"name": "Missing persons: a saved report of a missing child moves out of Kidnapping", "report_category": ["tl7cbv", "missing_person"]},
   {"name": "Missing persons: a saved ransom kidnapping remains in Kidnapping", "report_category": ["1w4svv2", "kidnap"]},
   {"name": "Missing persons: a kidnapping complaint does not establish a taking", "disappearance_text": ["kidnap", "Boy goes missing; kidnapping complaint registered", "", "missing_person"]},
