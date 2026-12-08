@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:28:27.187Z",
+ "updated": "2026-12-08T13:28:14.195Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,23 +725,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18938,
-  "pairs_judged_same": 13604,
-  "judge_checked_by_expert": 8294,
-  "judge_overturned_by_expert": 3324,
+  "pairs_judged": 18951,
+  "pairs_judged_same": 13607,
+  "judge_checked_by_expert": 8344,
+  "judge_overturned_by_expert": 3342,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
   "placed_neighbourhood": 404,
-  "placed_area_only": 1438,
-  "named_place_not_spotted": 1244,
+  "placed_area_only": 1441,
+  "named_place_not_spotted": 1246,
   "unverified": 2,
-  "ruled_out_by_ai": 1168,
+  "ruled_out_by_ai": 1171,
   "future_times": 0,
-  "reports": 5944,
-  "cases": 2252
+  "reports": 5953,
+  "cases": 2254
  },
  "examples": {
   "split_cases": [
@@ -931,11 +931,37 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -964,32 +990,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1030,9 +1030,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Jagtap Nagar",
-    "area": "Wanowrie",
-    "t": "Crime News: सायबर चोरट्याकडून महिलेची आठ लाखांची फसवणूक",
+    "place": "Bhoir Colony, Chinchwad",
+    "area": "Chinchwad",
+    "t": "पिंपरी-चिंचवडमधील चिंचवडच्या भोईर कॉलनी परिसरात अल्पवयीन मुलाच्या भरधाव कारचा थरार पाहायला",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Patilnagar, Bavdhan",
+    "area": "Bavdhan",
+    "t": "Crime News : सिंगापूरमध्ये नोकरीच्या आमिषाने पावणेदहा लाखांचा गंडा",
     "d": "2026-12-08"
    },
    {
@@ -1042,27 +1048,33 @@
     "d": "2026-12-08"
    },
    {
+    "place": "near Dimbhe Dam",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "“Don’t Cook Dinner, I’ll Eat Biryani”: Manchar Youth’s Last Words to Mother Before Murder",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Jagtap Nagar",
+    "area": "Wanowrie",
+    "t": "Crime News: सायबर चोरट्याकडून महिलेची आठ लाखांची फसवणूक",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Swapnapurti Apartment, Wagholi, Pune",
+    "area": "Wagholi",
+    "t": "A 62-year-old man was allegedly killed by his 29-year-old son following a family dispute a",
+    "d": "2026-12-08"
+   },
+   {
     "place": "PMC tax collection contact office, Wadgaon Budruk",
     "area": "Sinhgad Road",
     "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
     "d": "2026-12-08"
    },
    {
-    "place": "Dimbhe Dam area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Manchar Crime : अनिकेत सरोदे खून प्रकरण धक्कादायक माहिती; वेळेत पोलिसांना माहिती मिळाली अस",
-    "d": "2026-12-08"
-   },
-   {
     "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
     "area": "Sus / Mahalunge",
     "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Hindavi Park, Bahirat Wasti, near Akshara Residency",
-    "area": "Wagholi",
-    "t": "Pune Crime: Husband Kills Wife With Hammer, Son Slits Father's Throat In Separate Incident",
     "d": "2026-12-08"
    },
    {
@@ -1105,18 +1117,6 @@
     "place": "Lavale Phata, Pune-Kolad Highway, Pirangut",
     "area": "Mulshi / Pirangut",
     "t": "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बसस",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Audumbar Colony No. 12, Tukai Darshan, Kalepadal",
-    "area": "Hadapsar",
-    "t": "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Parvati Darshan",
-    "area": "Parvati / Sahakarnagar",
-    "t": "इथला भाई कोण? पुण्यात दोन गटात मोठा राडा! थेट तरुणींवर हत्यारे उगारली, नेमकं काय घडलं? Pun",
     "d": "2026-12-07"
    }
   ],
