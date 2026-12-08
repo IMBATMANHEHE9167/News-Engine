@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:29:50.637Z",
+ "updated": "2026-12-08T15:27:00.275Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,23 +725,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18951,
-  "pairs_judged_same": 13607,
-  "judge_checked_by_expert": 8344,
-  "judge_overturned_by_expert": 3342,
+  "pairs_judged": 18973,
+  "pairs_judged_same": 13623,
+  "judge_checked_by_expert": 8369,
+  "judge_overturned_by_expert": 3352,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
   "placed_neighbourhood": 404,
-  "placed_area_only": 1441,
+  "placed_area_only": 1442,
   "named_place_not_spotted": 1246,
-  "unverified": 2,
-  "ruled_out_by_ai": 1171,
+  "unverified": 1,
+  "ruled_out_by_ai": 1175,
   "future_times": 0,
-  "reports": 5953,
-  "cases": 2254
+  "reports": 5961,
+  "cases": 2255
  },
  "examples": {
   "split_cases": [
@@ -931,6 +931,34 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -942,14 +970,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -965,31 +985,11 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 2,
     "examples": [
      "2026-11-29",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    },
    {
@@ -1030,6 +1030,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
+    "area": "Sus / Mahalunge",
+    "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "Pune Cyber Police Bust ‘Aryan Gulati’ Honeytrap: Nigdi Cook Arrested for Posing as Pakista",
+    "d": "2026-12-08"
+   },
+   {
     "place": "Bhoir Colony, Chinchwad",
     "area": "Chinchwad",
     "t": "पिंपरी-चिंचवडमधील चिंचवडच्या भोईर कॉलनी परिसरात अल्पवयीन मुलाच्या भरधाव कारचा थरार पाहायला",
@@ -1042,9 +1054,9 @@
     "d": "2026-12-08"
    },
    {
-    "place": "39 Phata near Jachakvasti",
+    "place": "bridge near 39 Phata at Jachakvasti, Indapur taluka",
     "area": "Indapur",
-    "t": "Indapur Bus Accident : इंदापूरच्या ३९ फाट्यावर एसटी बसची ट्रॅक्टर-ट्रॉलीला धडक; जखमींना बा",
+    "t": "A Maharashtra State Transport (ST) bus heading from Mangalwedha to Pune via Indapur and Ba",
     "d": "2026-12-08"
    },
    {
@@ -1069,18 +1081,6 @@
     "place": "PMC tax collection contact office, Wadgaon Budruk",
     "area": "Sinhgad Road",
     "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "डेटिंग ॲपवरून तरुणीला प्रेमाच्या जाळ्यात ओढले; पाकिस्तानी लष्करी अधिकारी भासवून कुटुंबालाह",
     "d": "2026-12-08"
    },
    {
