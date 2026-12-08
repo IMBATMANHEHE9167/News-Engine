@@ -91,6 +91,11 @@ jobs:
           CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python collector/v4_provider_check.py
+      - name: Pilot the real-report benchmark on OpenRouter
+        if: contains(github.event.head_commit.message, '[phase-a-benchmark]') && github.run_attempt == 1
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python collector/v4_provider_pilot.py
       - name: Compare incident dates on the pinned v4 snapshot
         if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
         run: |

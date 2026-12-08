@@ -28,9 +28,13 @@ GROQ_ERROR_CODES = {
 }
 
 
-def groq_response(secret=None):
+def groq_response(secret=None, *, accept=True, agent=True):
     """Return only recognized error categories and safe response metadata."""
-    headers = {'Accept': 'application/json', 'User-Agent': 'VIDRAKSH-provider-check/1.0'}
+    headers = {}
+    if accept:
+        headers['Accept'] = 'application/json'
+    if agent:
+        headers['User-Agent'] = 'VIDRAKSH-provider-check/1.0'
     if secret is not None:
         headers['Authorization'] = f'Bearer {secret}'
     try:
@@ -63,7 +67,12 @@ def groq_diagnostic(secret, compare=False):
         return 'credential format unexpected'
     result = groq_response(secret)
     if compare:
-        return f'{result}; original request: {check(GROQ_MODELS, secret)}; unauthenticated control: {groq_response()}'
+        original = groq_response(secret, accept=False, agent=False)
+        if result.startswith('HTTP 200') and original.startswith('HTTP 403'):
+            accept_only = groq_response(secret, agent=False)
+            agent_only = groq_response(secret, accept=False)
+            return f'{result}; original: {original}; Accept only: {accept_only}; User-Agent only: {agent_only}'
+        return f'{result}; original: {original}; unauthenticated control: {groq_response()}'
     if not result.startswith(('HTTP 401', 'HTTP 403')):
         return result
     return f'{result}; unauthenticated control: {groq_response()}'
