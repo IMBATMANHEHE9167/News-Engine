@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:23:04.983Z",
+ "updated": "2026-12-08T03:25:40.954Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,8 +725,8 @@
   "judged_same_kept_apart": 41,
   "date_spread": 20,
   "waiting_for_judge": 0,
-  "pairs_judged": 18707,
-  "pairs_judged_same": 13425,
+  "pairs_judged": 18714,
+  "pairs_judged_same": 13431,
   "judge_checked_by_expert": 8123,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
@@ -735,13 +735,13 @@
   "source_gap_days": 63,
   "placed_spot": 289,
   "placed_neighbourhood": 403,
-  "placed_area_only": 1435,
+  "placed_area_only": 1436,
   "named_place_not_spotted": 1241,
-  "unverified": 1,
+  "unverified": 3,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5883,
-  "cases": 2245
+  "reports": 5887,
+  "cases": 2246
  },
  "examples": {
   "split_cases": [
@@ -929,6 +929,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1012,37 +1024,31 @@
     "examples": [
      "2026-11-22"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
+    "place": "PMC contact office, Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Two PMC tax officials held for accepting ₹2 lakh bribe",
+    "d": "2026-12-08"
+   },
+   {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
-    "t": "Pune Crime News : तरुणीची बदनामी करण्यासाठी १४ बनावट इन्स्टाग्राम अकाउंट तयार; पाकिस्तानी ",
-    "d": "2026-12-07"
+    "t": "Man posing as Pakistani Army officer, RAW agent held for blackmailing woman",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "near canal in Dimbhe Dam area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Manchar youth abducted, murdered over minor dispute; two friends, minor held within six ho",
+    "d": "2026-12-08"
    },
    {
     "place": "Samarthnagar, Bibvewadi",
     "area": "Bibwewadi",
     "t": "Pune News : धक्कादायक! कौटुंबिक वादातून महिलेची निर्घृणपणे हत्या",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "kar akarani va kar sankalan vibhagatya sampark karyalayasamor, Vadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Pune News : करपावतीसाठी दोन लाखांची लाच स्वीकारणारे दोन कर निरीक्षक अटकेत; सिंहगड रस्त्याव",
     "d": "2026-12-07"
    },
    {
@@ -1067,12 +1073,6 @@
     "place": "Lavale Phata, Pune-Kolad Highway, Pirangut",
     "area": "Mulshi / Pirangut",
     "t": "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बसस",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "near a canal in the Dimbhe dam area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Youth Abducted in Manchar, Allegedly Murdered Near Dimbhe Dam; Two Arrested",
     "d": "2026-12-07"
    },
    {
