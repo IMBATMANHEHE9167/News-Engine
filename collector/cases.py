@@ -134,7 +134,8 @@ def pair_key(a, b):
 
 # Reviewed on the 0c9847a2 snapshot. These individual pairs describe different incidents.
 REVIEWED_DISTINCT_PAIRS = dict.fromkeys((
-    '19i0bd4|36ibd5', '1hwwiaj|4jufdp', '1lhk3ph|rrpzw6',
+    '19i0bd4|36ibd5', '1hwwiaj|36ibd5', '1mis4of|36ibd5',
+    '1hwwiaj|4jufdp', '1lhk3ph|rrpzw6',
     '102tx01|vpe2fv', '1jcc1j7|vpe2fv', '1imsmam|vpe2fv', 'jr3qn8|vpe2fv',
     '4hfnha|hz4ud3', 'hz4ud3|qlz2o6', '1gozrxd|troglw',
 ), 'diff')
