@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:22:48.348Z",
+ "updated": "2026-12-08T05:27:13.245Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,26 +722,26 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 41,
+  "judged_same_kept_apart": 49,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 18739,
-  "pairs_judged_same": 13448,
+  "pairs_judged": 18771,
+  "pairs_judged_same": 13468,
   "judge_checked_by_expert": 8123,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 289,
-  "placed_neighbourhood": 403,
-  "placed_area_only": 1436,
-  "named_place_not_spotted": 1241,
+  "placed_spot": 290,
+  "placed_neighbourhood": 404,
+  "placed_area_only": 1435,
+  "named_place_not_spotted": 1242,
   "unverified": 3,
-  "ruled_out_by_ai": 1160,
+  "ruled_out_by_ai": 1161,
   "future_times": 0,
-  "reports": 5892,
-  "cases": 2246
+  "reports": 5901,
+  "cases": 2247
  },
  "examples": {
   "split_cases": [
@@ -815,7 +815,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Municipal Corporation Bribery: पुणे महापालिकेचे दोन कर निरीक्षक २ लाखांची लाच घेताना जाळ्यात; आधीच स्वीकारले होते ३ लाख!",
+    "t": "Two property tax officials of Pune Municipal Corporation arrested by Anti-Corruption Bureau for demanding and accepting Rs2-lakh bribe",
     "days": [
      "2026-11-13",
      "2026-12-07"
@@ -936,6 +936,26 @@
     ]
    },
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -953,18 +973,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -994,14 +1002,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -1028,27 +1028,33 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Mulewadi area, Manchar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "22-year-old murdered after abduction in Manchar, two suspects arrested, one juvenile detai",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Warale-Mahalunge Road, Ambethan",
+    "area": "Sus / Mahalunge",
+    "t": "Pune: १० वर्षीय चिमुरडीवर अत्याचार करून निर्घृण हत्या; खेड तालुक्यात माणुसकीला काळीमा फासण",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Two property tax officials of Pune Municipal Corporation arrested by Anti-Corruption Burea",
+    "d": "2026-12-08"
+   },
+   {
     "place": "Vishrambag Police Station",
     "area": "Old city peths",
     "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
     "d": "2026-12-08"
    },
    {
-    "place": "near contact office, Vadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Pune Municipal Corporation Bribery: पुणे महापालिकेचे दोन कर निरीक्षक २ लाखांची लाच घेताना ",
-    "d": "2026-12-08"
-   },
-   {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Man posing as Pakistani Army officer, RAW agent held for blackmailing woman",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "near canal in Dimbhe Dam area",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Manchar youth abducted, murdered over minor dispute; two friends, minor held within six ho",
     "d": "2026-12-08"
    },
    {
@@ -1109,12 +1115,6 @@
     "place": "near new Katraj tunnel",
     "area": "Katraj",
     "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Pune airport",
-    "area": "Dhanori",
-    "t": "Pune Airport Bomb Threat: 16-Year-Old Student Taken Into Custody; Police Reveal Diwali Fir",
     "d": "2026-12-07"
    }
   ],
