@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:22:32.831Z",
+ "updated": "2026-12-08T00:21:22.915Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,11 +722,11 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 41,
+  "judged_same_kept_apart": 44,
   "date_spread": 20,
   "waiting_for_judge": 0,
-  "pairs_judged": 18700,
-  "pairs_judged_same": 13417,
+  "pairs_judged": 18707,
+  "pairs_judged_same": 13422,
   "judge_checked_by_expert": 8114,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
@@ -740,8 +740,8 @@
   "unverified": 1,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5881,
-  "cases": 2246
+  "reports": 5883,
+  "cases": 2245
  },
  "examples": {
   "split_cases": [
@@ -929,6 +929,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 2,
     "examples": [
@@ -992,18 +1004,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
