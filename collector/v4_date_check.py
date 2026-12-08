@@ -153,6 +153,13 @@ def count_changes(baseline, candidate):
 
     print('## Reasons the count changed')
     print()
+    print('| Change | Added | Removed | Net |')
+    print('| --- | ---: | ---: | ---: |')
+    for reason in sorted({reason for reason, _ in changes}):
+        added, removed = changes[reason, 'added'], changes[reason, 'removed']
+        print(f'| {reason} | {added} | {removed} | {added - removed:+d} |')
+        print(f'::notice title={reason}::{added} added, {removed} removed ({added - removed:+d})', file=sys.stderr)
+    print()
     print('## Cases behind the count change')
     print()
     print('| Change | Net | Before | After |')
@@ -180,13 +187,7 @@ def case_audit_id(event):
     state = 'held' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
     day = event['d'][:10] if event.get('stated') else 'unstated'
     return f"{event['id']} [{event['c']}, {day}, {state}, {len(event['reports'])} reports]"
-    print('| Change | Added | Removed | Net |')
-    print('| --- | ---: | ---: | ---: |')
-    for reason in sorted({reason for reason, _ in changes}):
-        added, removed = changes[reason, 'added'], changes[reason, 'removed']
-        print(f'| {reason} | {added} | {removed} | {added - removed:+d} |')
-        print(f'::notice title={reason}::{added} added, {removed} removed ({added - removed:+d})', file=sys.stderr)
-    print()
+
 
 
 if __name__ == '__main__':
