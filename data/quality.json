@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:43:10.444Z",
+ "updated": "2026-12-08T16:27:31.612Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18986,
-  "pairs_judged_same": 13632,
+  "pairs_judged": 19019,
+  "pairs_judged_same": 13649,
   "judge_checked_by_expert": 8369,
   "judge_overturned_by_expert": 3352,
   "non_incident_wording": 10,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 405,
-  "placed_area_only": 1441,
-  "named_place_not_spotted": 1246,
-  "unverified": 1,
-  "ruled_out_by_ai": 1175,
+  "placed_neighbourhood": 404,
+  "placed_area_only": 1443,
+  "named_place_not_spotted": 1247,
+  "unverified": 2,
+  "ruled_out_by_ai": 1176,
   "future_times": 0,
-  "reports": 5962,
-  "cases": 2255
+  "reports": 5968,
+  "cases": 2257
  },
  "examples": {
   "split_cases": [
@@ -1115,7 +1115,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
+    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
     "days": [
      "2026-10-22",
      "2026-11-13",
@@ -1231,6 +1231,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -1285,14 +1304,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1315,30 +1326,37 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
+    "place": "water-filter plant in Sainagar",
+    "area": "Shirur",
+    "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
     "d": "2026-12-08"
    },
    {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
-    "t": "Pune Cyber Police Bust ‘Aryan Gulati’ Honeytrap: Nigdi Cook Arrested for Posing as Pakista",
+    "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "ward office in Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Elin Lux project in NIBM Annexe",
+    "area": "NIBM / Undri",
+    "t": "A major safety scare was reported at the under-construction Elin Lux project in NIBM Annex",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
+    "area": "Sus / Mahalunge",
+    "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
     "d": "2026-12-08"
    },
    {
@@ -1378,12 +1396,6 @@
     "d": "2026-12-08"
    },
    {
-    "place": "PMC tax collection contact office, Wadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
-    "d": "2026-12-08"
-   },
-   {
     "place": "Vishrambag Police Station",
     "area": "Old city peths",
     "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
@@ -1405,18 +1417,6 @@
     "place": "Indrayani Nagar, Bhosari",
     "area": "Bhosari",
     "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Pawar Estate area, Thergaon",
-    "area": "Kalewadi / Thergaon",
-    "t": "Pune: Police Patrol Leads To Drug Bust In Thergaon, Two Held With MD Worth ₹5.19 Lakh",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Lavale Phata, Pune-Kolad Highway, Pirangut",
-    "area": "Mulshi / Pirangut",
-    "t": "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बसस",
     "d": "2026-12-07"
    }
   ],
