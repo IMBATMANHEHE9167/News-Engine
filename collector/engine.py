@@ -60,6 +60,16 @@ CYBER_METHOD = re.compile(r'\b(?:digital arrest|phish\w*|apk|otp|'
                          r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
                          r'whatsapp (?:group|link|scam|fraud))\b|डिजिटल अरेस्ट|ओटीपी|एपीके', I)
 FRAUD_CATEGORIES = frozenset(('fraud', 'cyber'))
+BRIBERY_CANDIDATES = FRAUD_CATEGORIES | {'extortion', 'bribery'}
+BRIBERY_ACT = re.compile(
+    r'\b(?:(?:accept\w*|tak(?:e[ns]?|ing)|took|demand\w*|solicit\w*|offer\w*|receiv\w*)'
+    r'\s+(?:(?:an?|the)\s+)?(?:(?:₹|Rs\.?|INR)\s*[\d,.]+\s+)?(?:cash\s+)?brib(?:e|es)\b'
+    r'|bribery (?:case|trap|charges?)\b)'
+    r'|लाच\s*(?:घेत|स्वीकार|मागत|मागित|मागणी|देता|देत)', I)
+BRIBERY_IMPERSONATION = re.compile(
+    r'\b(?:pos(?:ed|ing) as|impersonat\w*|pretend\w* to be)\b[^.!?]{0,55}'
+    r'\b(?:police|officers?|government officials?|(?:anti[- ]corruption bureau|acb))\b'
+    r'|\bfake (?:police|officers?|(?:anti[- ]corruption bureau|acb))\b|बनावट\s*(?:पोलीस|अधिकारी)', I)
 FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
                                  r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
 FRAUD_DECEPTION = re.compile(r'\b(?:fraud\w*|cheat\w*|scam\w*|duped|forg\w*|fake)\b|फसवणूक|फसवणुक|बनावट|गंडा|लूट', I)
@@ -331,6 +341,17 @@ def fraud_category(category, *evidence, article_channel=None):
     return fraud_channel(*evidence, article_channel=article_channel) or category
 
 
+def bribery_category(category, *evidence):
+    """Recognize a reported bribe in categories that historically carried these reports."""
+    if category is not None and category not in BRIBERY_CANDIDATES:
+        return category
+    if any(BRIBERY_IMPERSONATION.search(text) for text in evidence):
+        return category
+    if any(BRIBERY_ACT.search(text) for text in evidence):
+        return 'bribery'
+    return category
+
+
 def disappearance_category(category, headline, summary):
     if category not in DISAPPEARANCE_CATEGORIES:
         return category
@@ -362,8 +383,8 @@ def article_fraud_channel(lead):
 def pick(s):
     for cid, pat, guard in RULES:
         if pat.search(s) and not (guard and guard.search(s)):
-            return fraud_category(cid, s)
-    return None
+            return bribery_category(fraud_category(cid, s), s)
+    return bribery_category(None, s)
 
 
 # ------------------------------------------------------------------ type and place
@@ -1446,6 +1467,7 @@ def apply_llm(rec):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
     category = fraud_category(category_id(v.get('c')), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
+    category = bribery_category(category, rec['t'], v.get('cl') or '', v.get('s') or '')
     category = disappearance_category(category, rec['t'], v.get('s') or '')
     if category in SEVERITY and category != rec['c']:
         rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method

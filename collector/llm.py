@@ -62,8 +62,10 @@ For each article:
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
   against women or children; kidnap when an abduction is reported; missing_person when someone is reported missing
   or left voluntarily and the article gives no evidence of abduction. A kidnapping complaint filed after a disappearance
-  does not by itself establish abduction; extortion (incl. ransom, sextortion,
-  protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
+  does not by itself establish abduction; extortion (incl. ransom, sextortion and protection money);
+  bribery when a report describes an improper payment offered, requested or accepted in exchange for official action
+  or misuse of an entrusted role. Impersonating an official to extract money or threatening someone for payment is not
+  bribery by itself; robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
   break-in); intoxicants (narcotics enforcement, illicit liquor or hooch including poisoning, and reported banned
   tobacco or illegal vaping products); cyber (a digital method is central to the deception, such as phishing, digital arrest or a fake
   trading app); fraud (offline cheating, document or property fraud and embezzlement). A phone call, bank transfer or

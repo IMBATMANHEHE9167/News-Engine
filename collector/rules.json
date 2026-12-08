@@ -187,6 +187,7 @@
    "kidnap",
    "missing_person",
    "extortion",
+   "bribery",
    "robbery",
    "burglary",
    "intoxicants",
@@ -366,6 +367,7 @@
    "kidnap": "person",
    "missing_person": "person",
    "extortion": "person",
+   "bribery": "person",
    "fraud": "cyber"
   },
   "DEV": "\\u0900-\\u097F"
@@ -1700,6 +1702,10 @@
   {
    "id": "extortion",
    "name": "Extortion & blackmail"
+  },
+  {
+   "id": "bribery",
+   "name": "Bribery"
   },
   {
    "id": "robbery",

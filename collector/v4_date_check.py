@@ -9,6 +9,8 @@ from pathlib import Path
 
 FIXTURE = Path(__file__).with_name('v4_incident_dates.tsv')
 FRAUD_FIXTURE = Path(__file__).with_name('v4_fraud_channels.tsv')
+BRIBERY_CASES = ('qbhrg1', '1gbsykr', '1p03bea', 'vpe2fv', '1j9kgqk', 'fponis', '1b27vww', '7jsfn5',
+                 'ruzsp2', '1dyupl7', 'rrpzw6', 'ore4md')
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -58,6 +60,9 @@ def headline_counts(baseline, candidate):
           f'offline fraud {before["fraud"]} to {after["fraud"]}', file=sys.stderr)
     print(f'::notice title=Missing-person split on identical input::Kidnapping {before["kidnap"]} to {after["kidnap"]}; '
           f'missing persons {before["missing_person"]} to {after["missing_person"]}', file=sys.stderr)
+    print(f'::notice title=Bribery split on identical input::Extortion {before["extortion"]} to {after["extortion"]}; '
+          f'cybercrime {before["cyber"]} to {after["cyber"]}; bribery {before["bribery"]} to {after["bribery"]}',
+          file=sys.stderr)
     print()
 
 
@@ -85,6 +90,22 @@ def fraud_channels(baseline, candidate):
         print(f'- {category}: {result}')
         print(f'::notice title=Hand-coded {category} checks::{result}', file=sys.stderr)
     print()
+
+
+def bribery_cases(baseline, candidate):
+    """Score the 12 hand-coded bribery cases by shared report IDs on the v4 snapshot."""
+    old = {event['id']: event for event in baseline}
+    index = by_report(candidate)
+    before = Counter(old[case_id]['c'] for case_id in BRIBERY_CASES)
+    after = Counter()
+    for case_id in BRIBERY_CASES:
+        matches = set().union(*(index.get(report['id'], set()) for report in old[case_id]['reports']))
+        category = candidate[matches.pop()]['c'] if len(matches) == 1 else 'unresolved'
+        after[category] += 1
+    total = len(BRIBERY_CASES)
+    result = f'{before["bribery"]}/{total} before; {after["bribery"]}/{total} after; {after["unresolved"]} unresolved'
+    print(f'## Hand-coded bribery cases\n\n{result}\n')
+    print(f'::notice title=Hand-coded bribery cases::{result}', file=sys.stderr)
 
 
 def count_changes(baseline, candidate):
@@ -177,6 +198,7 @@ if __name__ == '__main__':
         check_intoxicants_migration(baseline, candidate)
         sys.exit(0)
     fraud_channels(baseline, candidate)
+    bribery_cases(baseline, candidate)
     with FIXTURE.open(encoding='utf-8', newline='') as file:
         expected = list(csv.DictReader(file, delimiter='\t'))
     original = {event['id']: event for event in baseline}

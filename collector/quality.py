@@ -145,6 +145,14 @@ def build(items, events, verdicts, ask):
             category, headline, summary, want = t['disappearance_text']
             got = E.disappearance_category(category, headline, summary)
             ok, detail, bad = got == want, got, []
+        elif 'bribery_text' in t:
+            category, headline, summary, want = t['bribery_text']
+            got = E.bribery_category(category, headline, summary)
+            ok, detail, bad = got == want, got, []
+        elif 'bribery_headline' in t:
+            headline, want = t['bribery_headline']
+            got = E.classify(headline)
+            ok, detail, bad = got == want, got or 'outside tally', []
         elif 'missing_privacy' in t:
             report = dict(id='example', s='news', d='2026-08-01T12:00:00Z', c='missing_person',
                           t='Original headline', u='https://example.test/article', en='Identifying translation',
