@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T11:16:38.411Z",
+ "updated": "2026-12-08T11:58:56.627Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,7 +1020,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 399,
+  "waiting_for_judge": 398,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -1030,14 +1030,14 @@
   "silent_days": 0,
   "source_gap_days": 64,
   "placed_spot": 336,
-  "placed_neighbourhood": 378,
-  "placed_area_only": 1360,
-  "named_place_not_spotted": 1158,
-  "unverified": 45,
+  "placed_neighbourhood": 379,
+  "placed_area_only": 1365,
+  "named_place_not_spotted": 1161,
+  "unverified": 51,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5847,
-  "cases": 2186
+  "reports": 5853,
+  "cases": 2192
  },
  "examples": {
   "split_cases": [
@@ -1224,25 +1224,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 2,
     "examples": [
@@ -1268,6 +1249,25 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
     ]
    },
    {
@@ -1322,6 +1322,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
+    "d": "2026-12-07"
+   },
    {
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
@@ -1404,12 +1410,6 @@
     "place": "Janata Vasahat",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
     "d": "2026-12-05"
    }
   ],
