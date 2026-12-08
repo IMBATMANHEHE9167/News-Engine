@@ -1,6 +1,54 @@
 {
- "updated": "2026-12-08T05:31:05.487Z",
+ "updated": "2026-12-08T06:51:27.476Z",
  "tests": [
+  {
+   "name": "Missing persons: a saved report of a missing child moves out of Kidnapping",
+   "ok": true,
+   "detail": "missing_person/missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a saved ransom kidnapping remains in Kidnapping",
+   "ok": true,
+   "detail": "kidnap/kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a kidnapping complaint does not establish a taking",
+   "ok": true,
+   "detail": "missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a reported taking stays a kidnapping",
+   "ok": true,
+   "detail": "kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: an explicit denial does not establish abduction",
+   "ok": true,
+   "detail": "missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a missing firearm does not turn into a missing person",
+   "ok": true,
+   "detail": "kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: the rule leaves unrelated categories alone",
+   "ok": true,
+   "detail": "theft",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: public evidence only has the generic title and basic report fields",
+   "ok": true,
+   "detail": "public report fields: c, d, id, s, t",
+   "bad": []
+  },
   {
    "name": "A saved narcotics case migrates to Intoxicants",
    "ok": true,
@@ -918,7 +966,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 358,
+  "waiting_for_judge": 384,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -928,13 +976,13 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 336,
-  "placed_neighbourhood": 378,
-  "placed_area_only": 1365,
+  "placed_neighbourhood": 379,
+  "placed_area_only": 1364,
   "named_place_not_spotted": 1161,
-  "unverified": 34,
+  "unverified": 48,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5836,
+  "reports": 5850,
   "cases": 2191
  },
  "examples": {
@@ -1122,6 +1170,41 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1134,26 +1217,10 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1177,18 +1244,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -1197,13 +1252,6 @@
      "2026-11-01",
      "2026-11-20",
      "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
      "2026-11-29"
     ]
    },
@@ -1313,5 +1361,5 @@
   ],
   "future_times": []
  },
- "passed": 152
+ "passed": 160
 }
