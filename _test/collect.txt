@@ -1,44 +1,43 @@
-[0;93m2026-12-07 18:12:50.694907502 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-ie   ERR found=0 new=0 HTTP 403
-ht   ok  found=3 new=2 
+ie   ok  found=22 new=1 
+ht   ok  found=4 new=4 
 toi  ok  found=3 new=3 
 ptm  ok  found=3 new=2 
-pkn  ERR found=0 new=0 HTTP 526
+pkn  ok  found=5 new=5 
 ppl  ok  found=2 new=2 
 pcl  ok  found=0 new=0 
 fpj  ok  found=0 new=0 
-tv9  ok  found=12 new=0 
-abp  ok  found=3 new=2 
-prb  ok  found=3 new=3 
-lks  ERR found=0 new=0 HTTP 403
-pud  ok  found=3 new=2 
+tv9  ok  found=13 new=1 
+abp  ok  found=4 new=3 
+prb  ok  found=0 new=0 
+lks  ok  found=3 new=3 
+pud  ok  found=3 new=3 
 lkm  ok  found=3 new=2 
-skl  ok  found=16 new=4 
+skl  ok  found=8 new=4 
 xptm ok  found=3 new=3 
 xppl ERR found=0 new=0 HTTP 500
-xpkn ok  found=8 new=3 
-xie  ok  found=12 new=0 
-xvb  ok  found=8 new=0 
-xpcp ok  found=20 new=0 
-xcp  ok  found=3 new=0 
-xpcc ERR found=0 new=0 HTTP 404
+xpkn ok  found=6 new=4 
+xie  ok  found=7 new=0 
+xvb  ok  found=5 new=0 
+xpcp ok  found=34 new=0 
+xcp  ok  found=2 new=0 
+xpcc ok  found=1 new=0 
 xprp ok  found=1 new=0 
-xtrf ok  found=1 new=0 
+xtrf ok  found=0 new=0 
 xmet ok  found=0 new=0 
 xmt3 ok  found=0 new=0 
 xpmp ok  found=0 new=0 
 xpmc ok  found=0 new=0 
-xlkm ok  found=0 new=0 
+xlkm ok  found=1 new=1 
 xskl ok  found=0 new=0 
 xlks ok  found=0 new=0 
 xabp ok  found=0 new=0 
-xtv9 ERR found=0 new=0 HTTP 404
-ai gate: 209 turned away by the words today, 0 asked; history 0 waiting, 0 asked; 0 let in as incidents
-llm: {"used": {}, "read": 5803, "older": 0, "unread": 28, "second": 1, "expert": 0, "not_incident": 1194, "note": "no GEMINI_API_KEY secret: the LLM layer is off"}
+xtv9 ok  found=1 new=1 
+ai gate: 298 turned away by the words today, 0 asked; history 0 waiting, 0 asked; 0 let in as incidents
+llm: {"used": {}, "read": 5803, "older": 0, "unread": 42, "second": 1, "expert": 0, "not_incident": 1194, "note": "no GEMINI_API_KEY secret: the LLM layer is off"}
 meaning fingerprints: on
-cases: 2256 from 4681 reports; 18226 pairs judged, 325 waiting for the judge
-total=5831 new=28 removed=0 incidents=2256
-organised crime: 884 tagged reports, andekar 244, bishnoi 95, ghaywal 76, mohol 61, marne 51, other 47, pathan 26, thombre 11, koyta 301
-analytics: city 7 problems, 2 surges, 1 series, 1 timing, 5 places
-quality: 138/138 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 325, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 61, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 29, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5831, "cases": 2191}
+cases: 2263 from 4695 reports; 18226 pairs judged, 376 waiting for the judge
+total=5845 new=42 removed=0 incidents=2263
+organised crime: 885 tagged reports, andekar 244, bishnoi 95, ghaywal 76, mohol 61, marne 51, other 47, pathan 26, thombre 11, koyta 302
+analytics: city 7 problems, 1 surges, 1 series, 1 timing, 5 places
+quality: 142/142 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 376, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 63, "placed_spot": 336, "placed_neighbourhood": 378, "placed_area_only": 1365, "named_place_not_spotted": 1161, "unverified": 43, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5845, "cases": 2191}
 exit 0

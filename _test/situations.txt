@@ -1,3 +1,2 @@
-[0;93m2026-12-07 18:07:35.779883236 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-situations: 18 new reports, 630 reports, 292 situations; sources ok 30, failed ['ie', 'lks', 'pkn', 'xlkm', 'xppl', 'xprp']
+situations: 14 new reports, 626 reports, 289 situations; sources ok 35, failed ['xppl']
 exit 0

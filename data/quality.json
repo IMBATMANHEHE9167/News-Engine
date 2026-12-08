@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:14:59.719Z",
+ "updated": "2026-12-08T05:08:23.727Z",
  "tests": [
   {
    "name": "Saved bank embezzlement moves to offline fraud",
@@ -113,6 +113,30 @@
    "name": "An article that only mentions a bank transfer leaves the channel unclassified",
    "ok": true,
    "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "Generic article topic tags do not supply digital evidence",
+   "ok": true,
+   "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "A generic Marathi online fraud description does not supply a method",
+   "ok": true,
+   "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "An article recognizes forged appointment papers described in Marathi",
+   "ok": true,
+   "detail": "article channel fraud, category fraud",
+   "bad": []
+  },
+  {
+   "name": "An article recognizes appointment letters described as fake after the noun",
+   "ok": true,
+   "detail": "article channel fraud, category fraud",
    "bad": []
   },
   {
@@ -834,7 +858,7 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 325,
+  "waiting_for_judge": 376,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
@@ -842,15 +866,15 @@
   "non_incident_wording": 9,
   "area_disagreement": 87,
   "silent_days": 0,
-  "source_gap_days": 61,
+  "source_gap_days": 63,
   "placed_spot": 336,
-  "placed_neighbourhood": 379,
-  "placed_area_only": 1364,
+  "placed_neighbourhood": 378,
+  "placed_area_only": 1365,
   "named_place_not_spotted": 1161,
-  "unverified": 29,
+  "unverified": 43,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5831,
+  "reports": 5845,
   "cases": 2191
  },
  "examples": {
@@ -1038,28 +1062,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 4,
+    "source": "toi",
+    "days": 7,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
     ]
    },
    {
@@ -1071,22 +1082,18 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1102,21 +1109,22 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
+    "source": "xpkn",
+    "days": 2,
     "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
+     "2026-11-29",
+     "2026-12-06"
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
+    "source": "ptm",
+    "days": 13,
     "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
      "2026-11-29"
     ]
    },
@@ -1131,9 +1139,33 @@
      "2026-11-22",
      "2026-11-29"
     ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
+    "d": "2026-12-07"
+   },
    {
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
@@ -1217,15 +1249,9 @@
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
     "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
-    "d": "2026-12-05"
    }
   ],
   "future_times": []
  },
- "passed": 138
+ "passed": 142
 }
