@@ -1,15 +1,16 @@
 {
- "scanned": "2026-12-08T07:00:24.600Z",
+ "scanned": "2026-12-08T07:15:30.508Z",
  "every": 15,
- "sources_ok": 31,
+ "sources_ok": 30,
  "sources_failed": [
-  "gn",
   "ie",
   "lks",
-  "xpmp",
+  "xmt3",
+  "xpkn",
+  "xpmc",
   "xppl"
  ],
- "reports": 647,
+ "reports": 648,
  "situations": 299,
- "new": 2
+ "new": 3
 }
