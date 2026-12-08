@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:26:10.171Z",
+ "updated": "2026-12-08T10:26:43.944Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,8 +725,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18869,
-  "pairs_judged_same": 13566,
+  "pairs_judged": 18891,
+  "pairs_judged_same": 13581,
   "judge_checked_by_expert": 8219,
   "judge_overturned_by_expert": 3304,
   "non_incident_wording": 10,
@@ -735,13 +735,13 @@
   "source_gap_days": 63,
   "placed_spot": 292,
   "placed_neighbourhood": 403,
-  "placed_area_only": 1436,
+  "placed_area_only": 1437,
   "named_place_not_spotted": 1242,
-  "unverified": 2,
+  "unverified": 1,
   "ruled_out_by_ai": 1168,
   "future_times": 0,
-  "reports": 5932,
-  "cases": 2248
+  "reports": 5937,
+  "cases": 2249
  },
  "examples": {
   "split_cases": [
@@ -815,7 +815,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: ACB Arrests Two PMC Tax Officials In ₹7 Lakh Property Tax Bribery Case",
+    "t": "The Anti-Corruption Bureau (ACB) on Monday apprehended two tax inspectors from the Pune Municipal Corporation’s (PMC) Property Tax Assessment and Collection Department while accepting a ₹2 lakh bribe outside the…",
     "days": [
      "2026-11-13",
      "2026-12-04",
@@ -930,6 +930,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 2,
     "examples": [
@@ -950,29 +969,10 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
     ]
    },
    {
@@ -1029,9 +1029,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "PMC tax collection contact office, Wadgaon Budruk",
+    "place": "Hindavi Park, Bahirat Wasti, near Akshara Residency",
+    "area": "Wagholi",
+    "t": "Pune Crime: Husband Kills Wife With Hammer, Son Slits Father's Throat In Separate Incident",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "outside Wadgaon Budruk contact office, Sinhagad Road",
     "area": "Sinhgad Road",
-    "t": "Pune: ACB Arrests Two PMC Tax Officials In ₹7 Lakh Property Tax Bribery Case",
+    "t": "The Anti-Corruption Bureau (ACB) on Monday apprehended two tax inspectors from the Pune Mu",
     "d": "2026-12-08"
    },
    {
@@ -1080,12 +1086,6 @@
     "place": "Pawar Estate area, Thergaon",
     "area": "Kalewadi / Thergaon",
     "t": "Pune: Police Patrol Leads To Drug Bust In Thergaon, Two Held With MD Worth ₹5.19 Lakh",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Akshara Residency, Hindavi Park, Bahirat Vasti, Nagar Road, Wagholi",
-    "area": "Wagholi",
-    "t": "वडील - मुलगा दोघेही दारूच्या नशेत; घरगुती भांडणातून मुलाने मानेवर चाकूने वार करुन केला खून",
     "d": "2026-12-07"
    },
    {
