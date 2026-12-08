@@ -1,4 +1,4 @@
-"""A one-request pilot using de-identified facts from hand-checked real reports."""
+"""A bounded comparison using de-identified facts from hand-checked real reports."""
 import json
 import os
 import re
@@ -28,19 +28,40 @@ REPORTS = (
     ('ndps-court-notice', 'A special court was set up to hear cases under the narcotics law.', 'none'),
 )
 LABELS = sorted({label for _, _, label in REPORTS} | {'none'})
+FOLLOWUPS = (
+    ('hlzab0', 'A court heard an appeal in a killing that took place on 12 June 2018.', 'court_or_bail', '2018-06-12'),
+    ('1v5dy2l', 'A court acquitted the accused in a case about a killing on 18 August 2019.', 'verdict', '2019-08-18'),
+    ('1djlcxl', 'A court convicted the accused in a case about a killing on 30 July 2020.', 'verdict', '2020-07-30'),
+    ('1j97hd0', 'Police reported an arrest over gold stolen on 14 June 2026.', 'arrest', '2026-06-14'),
+    ('w8cqky', 'A court rejected bail in an assault case. This excerpt does not give the incident date.', 'court_or_bail', 'unknown'),
+    ('ndps-court-notice', 'A special court was set up to hear cases under the narcotics law.', 'none', 'unknown'),
+)
+STAGES = ['new_incident', 'arrest', 'arrest_multiple', 'court_or_bail', 'verdict', 'round_up',
+          'other_development', 'none']
 SCHEMA = {
     'type': 'object',
-    'properties': {'categories': {'type': 'array', 'items': {'type': 'string', 'enum': LABELS}}},
-    'required': ['categories'],
+    'properties': {
+        'categories': {'type': 'array', 'items': {'type': 'string', 'enum': LABELS}},
+        'stages': {'type': 'array', 'items': {'type': 'string', 'enum': STAGES}},
+        'incident_dates': {'type': 'array', 'items': {'type': 'string'}},
+    },
+    'required': ['categories', 'stages', 'incident_dates'],
     'additionalProperties': False,
 }
 PROMPT = (
-    'Classify each Pune news report by the reported conduct. Use fraud for offline deception, cyber for '
+    'For group A, classify each Pune news report by the reported conduct. Use fraud for offline deception, cyber for '
     'a digital deception, bribery for a bribe involving an entrusted role, and extortion for a demand '
     'backed by a threat. Use intoxicants for seizures of drugs, illicit liquor or banned tobacco. '
-    'Use none when the report describes no incident. Return a JSON object with one categories array, '
-    'containing the category labels in order.\n\n'
+    'Use none when the report describes no incident. Return the labels in the categories array.\n\n'
+    'Group A\n'
     + '\n'.join(f'{n}. {report}' for n, (_, report, _) in enumerate(REPORTS, 1))
+    + '\n\nGroup B\n'
+    + '\n'.join(f'{n}. {report}' for n, (_, report, _, _) in enumerate(FOLLOWUPS, 1))
+    + '\n\nFor group B, return the stages and incident_dates arrays in order. Stage choices: '
+    + ', '.join(STAGES)
+    + '. Use none for material unrelated to an incident. Give the day the underlying incident happened in '
+    'YYYY-MM-DD, or unknown if it is absent. Do not substitute a court, arrest, or publication date. '
+    'Respond with one JSON object containing categories, stages, and incident_dates.'
 )
 GEMINI_MODEL = 'gemini-3.5-flash-lite'
 
@@ -110,20 +131,31 @@ def request_test(provider, model, url, key):
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
     if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
         model = reported
-    outputs = ''
     try:
         if provider == 'Gemini':
             outputs = ''.join(part.get('text', '') for part in result['candidates'][0]['content']['parts'] if not part.get('thought'))
         else:
             outputs = result['choices'][0]['message']['content']
-        labels = json.loads(outputs)['categories']
+        reading = json.loads(outputs)
+        labels = reading['categories']
+        stages = reading['stages']
+        days = reading['incident_dates']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
-        return f'{model}, invalid category response'
-    if not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels):
-        return f'{model}, invalid category response'
+        return f'{model}, invalid pilot response'
+    if (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels)
+            or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
+            or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
+            or any(not isinstance(day, str) or not re.fullmatch(r'(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)', day) for day in days)):
+        return f'{model}, invalid pilot response'
     score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
+    stage_score = sum(stage == want for stage, (_, _, want, _) in zip(stages, FOLLOWUPS))
+    known_dates = [(got, want) for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want != 'unknown']
+    unknown_dates = [got for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want == 'unknown']
+    date_score = sum(got == want for got, want in known_dates)
+    withheld = sum(got == 'unknown' for got in unknown_dates)
     usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
-    stats = [f'{model}, {score}/{len(REPORTS)} categories, one request']
+    stats = [f'{model}, {score}/{len(REPORTS)} categories, {stage_score}/{len(FOLLOWUPS)} stages, '
+             f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
     if isinstance(usage, dict):
         input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
         in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
