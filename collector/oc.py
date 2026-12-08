@@ -65,6 +65,8 @@ def build(events, get):
     LLM_WPN = dict(koyta='koyta', firearm='firearm', sword_or_knife='blade')
     for k, e in enumerate(events):
         for r in e['reports']:
+            if e['c'] == 'missing_person' or r['c'] == 'missing_person':
+                continue
             L = r.get('L') or {}
             t = tag(r['t'] + ' ' + L.get('g', ''))
             if L:

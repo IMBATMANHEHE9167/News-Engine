@@ -37,7 +37,12 @@ def build(items, events, verdicts, ask):
     except (OSError, ValueError):
         OCG = {}
     counted = [e for e in events if not e.get('uv')]
+    protected = {r['id'] for e in events for r in e['reports']
+                 if e['c'] == 'missing_person' or r['c'] == 'missing_person'}
     out = dict(updated=E.iso(datetime.now(timezone.utc)), tests=[], detectors={}, examples={})
+
+    def caption(r):
+        return E.public_missing_report(r)['t'] if r.get('id') in protected else r['t']
 
     # 1. Permanent tests.
     def holders(pat):
@@ -53,31 +58,31 @@ def build(items, events, verdicts, ask):
                        and any(rx1.search(r['t']) for r in e['reports'])]
             ok = len(hs) <= 1
             detail = '%d cases' % len(hs) if not ok else 'one case' if hs else 'no matching reports yet'
-            bad = [[r['t'] for r in e['reports'][:3]] for e in hs[1:6]] if not ok else []
+            bad = [[caption(r) for r in e['reports'][:3]] for e in hs[1:6]] if not ok else []
         elif 'apart' in t:
             a, b = (re.compile(p, re.I) for p in t['apart'])
             hs = [e for e in counted if any(a.search(r['t']) for r in e['reports']) and any(b.search(r['t']) for r in e['reports'])]
-            ok, detail, bad = not hs, '%d mixed cases' % len(hs) if hs else 'kept apart', [[r['t'] for r in e['reports'][:3]] for e in hs[:5]]
+            ok, detail, bad = not hs, '%d mixed cases' % len(hs) if hs else 'kept apart', [[caption(r) for r in e['reports'][:3]] for e in hs[:5]]
         elif 'not_incident' in t:
             hs = holders(t['not_incident'])
-            ok, detail, bad = not hs, '%d counted' % len(hs) if hs else 'not counted', [e['reports'][0]['t'] for e in hs[:5]]
+            ok, detail, bad = not hs, '%d counted' % len(hs) if hs else 'not counted', [caption(e['reports'][0]) for e in hs[:5]]
         elif 'region' in t:
             pat, want = t['region']
             hs = [e for e in holders(pat) if not e['a'] or E.AREA[e['a']]['r'] != want]
-            ok, detail, bad = not hs, ', '.join(sorted({E.AREA[e['a']]['name'] if e['a'] else 'no area' for e in hs})) or 'right part of the district', [e['reports'][0]['t'] for e in hs[:5]]
+            ok, detail, bad = not hs, ', '.join(sorted({E.AREA[e['a']]['name'] if e['a'] else 'no area' for e in hs})) or 'right part of the district', [caption(e['reports'][0]) for e in hs[:5]]
         elif 'connected' in t:
             hs = holders(t['connected'])
             ok = any(e.get('rel') for e in hs)
             detail = 'connected: ' + '; '.join(sorted({(r.get('r') or '') + ' ' + (r.get('cl') or '') for e in hs for r in e.get('rel') or []}))[:160] if ok else 'no connection recorded' if hs else 'no matching reports yet'
-            bad = [] if ok else [e['reports'][0]['t'] for e in hs[:3]]
+            bad = [] if ok else [caption(e['reports'][0]) for e in hs[:3]]
         elif 'counted' in t:
             hs = holders(t['counted'])
             ok = any(not e.get('orphan') for e in hs)
             detail = 'counted' if ok else 'not counted (later development only)' if hs else 'no matching reports yet'
-            bad = [e['reports'][0]['t'] for e in hs[:3]] if not ok else []
+            bad = [caption(e['reports'][0]) for e in hs[:3]] if not ok else []
         elif 'not_fatal' in t:
             hs = [e for e in holders(t['not_fatal']) if e.get('o') == 'fatal']
-            ok, detail, bad = not hs, '%d marked as a death' % len(hs) if hs else 'no death marked', [e['reports'][0]['t'] for e in hs[:5]]
+            ok, detail, bad = not hs, '%d marked as a death' % len(hs) if hs else 'no death marked', [caption(e['reports'][0]) for e in hs[:5]]
         elif 'situation_placed' in t:
             rx = re.compile(t['situation_placed'], re.I)
             try:
@@ -114,7 +119,7 @@ def build(items, events, verdicts, ask):
             where = lambda g: ('%s (%s), %d m off' % (g['p'][0], g['p'][3], E.PL.km(g['p'][1], g['p'][2], lat, lon) * 1000)
                                if g.get('p') else 'area centre of %s' % (E.AREA[g['a']]['name'] if g.get('a') else 'no area'))
             detail = ('%d placed right' % len(hs) if ok else '; '.join(where(g) for g in far[:3])) if hs else 'no matching reports yet'
-            bad = [g['reports'][0]['t'][:120] for g in far[:3]]
+            bad = [caption(g['reports'][0])[:120] for g in far[:3]]
         elif 'place' in t:
             # The resolver on its own: a place phrase in an area -> the right point at the right precision ('a': none).
             phrase, area, lat, lon, max_m, want = t['place']
@@ -129,13 +134,24 @@ def build(items, events, verdicts, ask):
         elif 'type' in t:
             pat, want = t['type']
             hs = [e for e in holders(pat) if e['c'] != want]
-            ok, detail, bad = not hs, ', '.join(sorted({e['c'] for e in hs})) or 'right type', [e['reports'][0]['t'] for e in hs[:5]]
+            ok, detail, bad = not hs, ', '.join(sorted({e['c'] for e in hs})) or 'right type', [caption(e['reports'][0]) for e in hs[:5]]
         elif 'report_category' in t:
             report_id, want = t['report_category']
             matches = [(e['c'], r['c']) for e in events for r in e['reports'] if r['id'] == report_id]
             ok = matches == [(want, want)]
             detail = ', '.join(f'{case_category}/{report_category}' for case_category, report_category in matches) or 'missing report'
             bad = [] if ok else [report_id]
+        elif 'disappearance_text' in t:
+            category, headline, summary, want = t['disappearance_text']
+            got = E.disappearance_category(category, headline, summary)
+            ok, detail, bad = got == want, got, []
+        elif 'missing_privacy' in t:
+            report = dict(id='example', s='news', d='2026-08-01T12:00:00Z', c='missing_person',
+                          t='Original headline', u='https://example.test/article', en='Identifying translation',
+                          p=['Exact spot'], L={'s': 'Identifying detail'})
+            got = E.public_missing_report(report)
+            want = dict(id='example', s='news', d='2026-08-01T12:00:00Z', c='missing_person', t='Missing-person report')
+            ok, detail, bad = got == want, 'public report fields: ' + ', '.join(sorted(got)), []
         elif 'intoxicant_headline' in t:
             headline, want = t['intoxicant_headline']
             got = E.classify(headline)
@@ -249,14 +265,14 @@ def build(items, events, verdicts, ask):
                     owner.setdefault(tuple(nm), set()).add(n)
     split = [sorted(s) for s in owner.values() if len(s) > 1]
     D['split_cases'] = len(split)
-    X['split_cases'] = [[counted[i]['reports'][0]['t'] for i in s[:3]] for s in split[:8]]
+    X['split_cases'] = [[caption(counted[i]['reports'][0]) for i in s[:3]] for s in split[:8]]
     # The judge read both articles and said "same incident", yet the two reports sit in different cases: a structural
     # error in joining (e.g. a lossy name check overruling the judge). Should stay at or near zero.
     where = {r['id']: n for n, e in enumerate(events) for r in e['reports']}
     apart = [k for k, v in verdicts.items() if E.same(v) and all(x in where for x in k.split('|'))
              and where[k.split('|')[0]] != where[k.split('|')[1]]]
     D['judged_same_kept_apart'] = len(apart)
-    X['judged_same_kept_apart'] = [[events[where[x]]['reports'][0]['t'] for x in k.split('|')] for k in apart[:8]]
+    X['judged_same_kept_apart'] = [[caption(events[where[x]]['reports'][0]) for x in k.split('|')] for k in apart[:8]]
 
     spread = []
     for e in counted:
@@ -264,7 +280,7 @@ def build(items, events, verdicts, ask):
         if len(days) > 1 and (date.fromisoformat(days[-1]) - date.fromisoformat(days[0])).days > 3:
             spread.append((e, days))
     D['date_spread'] = len(spread)
-    X['date_spread'] = [dict(t=e['reports'][0]['t'], days=d) for e, d in spread[:8]]
+    X['date_spread'] = [dict(t=caption(e['reports'][0]), days=d) for e, d in spread[:8]]
 
     D['waiting_for_judge'] = len(ask)
     D['pairs_judged'] = len(verdicts)
@@ -274,7 +290,7 @@ def build(items, events, verdicts, ask):
 
     wording = [e for e in counted if not e.get('orphan') and e['c'] != 'fire' and NOT_EVENT.search(e['reports'][-1]['t'])]
     D['non_incident_wording'] = len(wording)
-    X['non_incident_wording'] = [e['reports'][-1]['t'] for e in wording[:10]]
+    X['non_incident_wording'] = [caption(e['reports'][-1]) for e in wording[:10]]
 
     moved = []
     for e in counted:
@@ -282,7 +298,7 @@ def build(items, events, verdicts, ask):
             L = E.best_reading(r) or {}
             a = E.locate(L.get('lo', '')) if L.get('lo') else None
             if a and e['a'] and a != e['a'] and E.AREA[a]['r'] != E.AREA[e['a']]['r']:
-                moved.append(dict(t=r['t'], case_area=E.AREA[e['a']]['name'], reading=E.AREA[a]['name']))
+                moved.append(dict(t=caption(r), case_area=E.AREA[e['a']]['name'], reading=E.AREA[a]['name']))
     D['area_disagreement'] = len(moved)
     X['area_disagreement'] = moved[:8]
 
@@ -328,7 +344,8 @@ def build(items, events, verdicts, ask):
         for r in e['reports']:
             L = E.best_reading(r) or {}
             if L.get('pl') and E.PL.named(L['pl'], e['a']):
-                unplaced.append(dict(place=L['pl'][:90], area=E.AREA[e['a']]['name'], t=r['t'][:90], d=e['last'][:10]))
+                unplaced.append(dict(place=L['pl'][:90] if r['id'] not in protected else 'Withheld',
+                                     area=E.AREA[e['a']]['name'], t=caption(r)[:90], d=e['last'][:10]))
                 break
     unplaced.sort(key=lambda x: x['d'], reverse=True)
     D['named_place_not_spotted'] = len(unplaced)
@@ -339,7 +356,7 @@ def build(items, events, verdicts, ask):
     late = datetime.now(timezone.utc) + timedelta(minutes=15)
     future = [r for r in items if E.parse_date(r['d']) > late]   # a publication time later than now is a misread time zone
     D['future_times'] = len(future)
-    X['future_times'] = [dict(t=r['t'], s=r['s'], d=r['d']) for r in future[:8]]
+    X['future_times'] = [dict(t=caption(r), s=r['s'], d=r['d']) for r in future[:8]]
     D['reports'] = len(items)
     D['cases'] = len(counted)
     out['passed'] = sum(1 for t in out['tests'] if t['ok'])

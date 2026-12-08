@@ -1,6 +1,14 @@
 {
  "note": "Permanent error tests. Every error found by hand becomes a test here, so the same kind of mistake is caught every hour, for ever. one_case: every counted report matching the pattern is in exactly one case. apart: no case holds reports matching both patterns. not_incident: no counted case holds a report matching the pattern. type: every counted case holding a matching report has this type. not_fatal: no such case is marked as a death. counted: a case holding a matching report is counted as an incident. connected: such a case records a connected, separate incident. organised: a matching report is listed under Organised crime. situation_placed: the live situation holding a matching report has an area. placed / situation_at: [pattern, lat, lon, metres, precision]: the case (or situation) holding a matching report is drawn within that many metres of the true point at that precision (x a named spot, n a neighbourhood). place: [phrase, area, lat, lon, metres, precision]: the place resolver puts that phrase there (precision a: area only, no point). region: such cases lie in this part of the district (city, pcmc, rural). Patterns are case-insensitive regular expressions on headlines.",
  "tests": [
+  {"name": "Missing persons: a saved report of a missing child moves out of Kidnapping", "report_category": ["tl7cbv", "missing_person"]},
+  {"name": "Missing persons: a saved ransom kidnapping remains in Kidnapping", "report_category": ["1w4svv2", "kidnap"]},
+  {"name": "Missing persons: a kidnapping complaint does not establish a taking", "disappearance_text": ["kidnap", "Boy goes missing; kidnapping complaint registered", "", "missing_person"]},
+  {"name": "Missing persons: a reported taking stays a kidnapping", "disappearance_text": ["missing_person", "Woman reported missing", "Police said she was forcibly taken and held captive.", "kidnap"]},
+  {"name": "Missing persons: an explicit denial does not establish abduction", "disappearance_text": ["kidnap", "Woman reported missing", "She had not been abducted from her home.", "missing_person"]},
+  {"name": "Missing persons: a missing firearm does not turn into a missing person", "disappearance_text": ["kidnap", "Police investigate missing firearm", "", "kidnap"]},
+  {"name": "Missing persons: the rule leaves unrelated categories alone", "disappearance_text": ["theft", "Missing man reports belongings stolen", "", "theft"]},
+  {"name": "Missing persons: public evidence only has the generic title and basic report fields", "missing_privacy": true},
   {"name": "A saved narcotics case migrates to Intoxicants", "report_category": ["19v9a9x", "intoxicants"]},
   {"name": "A saved illicit liquor case migrates to Intoxicants", "report_category": ["1i0fiks", "intoxicants"]},
   {"name": "A saved banned tobacco case migrates to Intoxicants", "report_category": ["wuz4w3", "intoxicants"]},

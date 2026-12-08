@@ -56,6 +56,8 @@ def headline_counts(baseline, candidate):
           file=sys.stderr)
     print(f'::notice title=Fraud counts on identical input::Cybercrime {before["cyber"]} to {after["cyber"]}; '
           f'offline fraud {before["fraud"]} to {after["fraud"]}', file=sys.stderr)
+    print(f'::notice title=Missing-person split on identical input::Kidnapping {before["kidnap"]} to {after["kidnap"]}; '
+          f'missing persons {before["missing_person"]} to {after["missing_person"]}', file=sys.stderr)
     print()
 
 

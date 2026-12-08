@@ -44,7 +44,7 @@ document.documentElement.dataset.theme=t;})();
   /* Map & patterns only: six kinds of crime, each its own colour; the hotspot ramp (more is darker); the glass panels. */
   --area-line:rgba(18,18,18,.2);
   --live:#C62F26;   /* a live situation (today or ongoing) and a planned one: red, on the situations map and list only */
-  --f-violent:#C0392B; --f-women:#B83280; --f-property:#D98324; --f-fraud:#2C6FB7; --f-drugs:#2E8B57; --f-road:#6B7280;
+  --f-violent:#C0392B; --f-missing:#756398; --f-women:#B83280; --f-property:#D98324; --f-fraud:#2C6FB7; --f-drugs:#2E8B57; --f-road:#6B7280;
   --h1:#FFF7BC; --h2:#FEC44F; --h3:#FE9929; --h4:#D95F0E; --h5:#7F0000;
   --glass:rgba(249,248,246,.4); --glass-2:rgba(249,248,246,.28); --glass-edge:rgba(255,255,255,.7); --glass-blur:blur(7px) saturate(1.6);
   --glass-page:rgba(249,248,246,.93); --scope-bg:rgba(236,234,230,.87);   /* News and Analytics sheets; the Area/Time bar over the map */
@@ -67,7 +67,7 @@ document.documentElement.dataset.theme=t;})();
   --tile-filter:grayscale(1) brightness(.95);
   --area-line:rgba(238,235,230,.22);
   --live:#F2564B;
-  --f-violent:#E5594F; --f-women:#E26BA8; --f-property:#EDA44B; --f-fraud:#5FA0E6; --f-drugs:#4CBF80; --f-road:#9AA3AF;
+  --f-violent:#E5594F; --f-missing:#B9A5E1; --f-women:#E26BA8; --f-property:#EDA44B; --f-fraud:#5FA0E6; --f-drugs:#4CBF80; --f-road:#9AA3AF;
   --h1:#5A0F0F; --h2:#A51C1C; --h3:#E34A33; --h4:#FDBB84; --h5:#FFF7EC;
   --glass:rgba(22,21,20,.3); --glass-2:rgba(22,21,20,.22); --glass-edge:rgba(238,235,230,.16); --glass-blur:blur(7px) saturate(1.6);
   --glass-page:rgba(22,21,20,.92); --scope-bg:rgba(21,20,19,.85);
@@ -840,7 +840,9 @@ const istDay = d => new Date(new Date(d).getTime() + IST).toISOString().slice(0,
 const fmtDay = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 const ago = d => { const m = (Date.now() - new Date(d)) / 60000; return m < 60 ? Math.max(1, m | 0) + ' min ago' : m < 1440 ? (m / 60 | 0) + ' h ago' : fmtDay(d); };
 const isDark = e => e.h != null ? (e.h >= 19 || e.h < 6) : e.b === 'night';
-const link = (r, text) => `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const link = (r, text, style = '') => r.u
+  ? `<a class="${style}" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+  : `<span class="${style}">${text}</span>`;
 const fmtN = n => Number(n).toLocaleString('en-IN');
 const clock = d => new Date(d).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
 const hourName = h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
@@ -1043,7 +1045,7 @@ function newsRow(e) {
     <div class="rec-when" title="Latest report published ${esc(ago(e.last))}">${pubTime(e.last)}</div>
     <div>
       <div class="rec-type">${tag}<span>${esc(label(e))}</span></div>
-      ${link(r, esc(r.t)).replace('<a ', '<a class="rec-head" ')}
+      ${link(r, esc(r.t), 'rec-head')}
       ${enP(r, 'rec-sum')}
       <div class="rec-meta"><span class="place">${e.a ? esc(AREA[e.a].name) + (e.p ? ', ' + esc(e.p[0]) : '') : 'Area not stated'}</span>${happened ? `<span>${happened}</span>` : ''}<span>${esc(SRC[r.s] || r.s)}${others.length ? ', also ' + others.map(x => link(x, esc(SRC[x.s] || x.s))).join(', ') : ''}</span><button type="button" class="rec-open" data-k="${esc(k)}" aria-expanded="${sel}">${open}</button></div>
     </div>
@@ -1307,6 +1309,7 @@ const sizeKey = () => `<div class="heatkey"><span>fewer</span><i style="width:8p
 // kind, is shown as "Other" rather than put in the wrong kind.
 const FAMILIES = [
   ['violent', 'Murder, assault, kidnapping', ['murder', 'violence', 'kidnap']],
+  ['missing', 'Missing persons', ['missing_person']],
   ['women', 'Against women & children', ['women']],
   ['property', 'Robbery, burglary, theft', ['robbery', 'burglary', 'theft']],
   ['fraud', 'Fraud, cybercrime, extortion', ['fraud', 'cyber', 'extortion']],
@@ -1408,7 +1411,7 @@ function incCard(e) {
   const r = lead(e);
   return `<div class="mcard"><h3 class="sec-h">Selected incident</h3>
     <div class="rec-type"><span>${esc(label(e))}</span><span class="tag">${e.p ? (e.p[3] === 'x' ? 'Named spot' : 'Neighbourhood') : 'Area only'}</span></div>
-    <a class="rec-head" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a>${enP(r, 'rec-sum')}
+    ${link(r, esc(r.t), 'rec-head')}${enP(r, 'rec-sum')}
     <div class="rec-meta"><span class="place">${e.a && AREA[e.a] ? esc(AREA[e.a].name) + (e.p ? ', ' + esc(e.p[0]) : '') : 'Area not stated'}</span><span>Incident ${fmtDay(e.d)}${e.h != null ? ', ' + hourName(e.h) : ''}</span><span>${plural(e.reports.length, 'report')}</span>${e.o ? `<span>${e.o === 'fatal' ? 'Fatal' : 'Someone injured'}</span>` : ''}</div>
     <button type="button" class="back" data-newsfile="${esc(keyOf(e))}">Open its news file</button></div>`;
 }
@@ -1776,7 +1779,7 @@ function drawSits() {
       <div class="rec-when">${dayName(g)}</div>
       <div>
         <div class="rec-type">${kind === 'now' ? '<span class="live" title="Today, or a report says it continues">Live</span>' : ''}<span>${esc(SITK[g.k] || g.k)}</span>${kind === 'plan' ? '<span class="tag">Planned</span>' : ''}${g.st === 'on' && kind !== 'now' ? '<span class="tag" title="A report says it continues">Continuing</span>' : ''}</div>
-        ${link(r, esc(r.t)).replace('<a ', '<a class="rec-head" ')}${enP(r, 'rec-sum')}
+        ${link(r, esc(r.t), 'rec-head')}${enP(r, 'rec-sum')}
         <div class="rec-meta"><span class="place">${g.a ? esc(AREA[g.a].name) + (g.p ? ', ' + esc(g.p[0]) : '') : 'Pune, no place named'}</span><span>${papers.slice(0, 3).map(esc).join(', ')}${papers.length > 3 ? ' and ' + (papers.length - 3) + ' more' : ''}</span>${g.reports.length > 1 ? `<span>${plural(g.reports.length, 'report')}</span>` : ''}<span>First reported ${fmtDay(g.reports.reduce((m, x) => (x.d < m ? x.d : m), g.last))}</span></div>
       </div>
     </article>`;

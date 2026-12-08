@@ -60,7 +60,9 @@ For each article:
   A newly reported crime at a court is a new incident. Report the arrests or other action separately from when the crime happened.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
-  against women or children; kidnap; extortion (incl. ransom, sextortion,
+  against women or children; kidnap when an abduction is reported; missing_person when someone is reported missing
+  or left voluntarily and the article gives no evidence of abduction. A kidnapping complaint filed after a disappearance
+  does not by itself establish abduction; extortion (incl. ransom, sextortion,
   protection money); robbery (incl. chain or mobile snatching, dacoity, armed robbery); burglary (house, shop, temple
   break-in); intoxicants (narcotics enforcement, illicit liquor or hooch including poisoning, and reported banned
   tobacco or illegal vaping products); cyber (a digital method is central to the deception, such as phishing, digital arrest or a fake
@@ -885,8 +887,10 @@ def triage(cands, limit=6, size=30):
     if not S.key or not cands:
         return {}
     kinds = [k for k, _, _ in E.SITU_KINDS]
+    incident_types = [c for c in TYPES if c != 'missing_person']
     schema = {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
-        'id': {'type': 'STRING'}, 'incident': {'type': 'BOOLEAN'}, 'type': {'type': 'STRING', 'enum': TYPES + ['none']},
+        'id': {'type': 'STRING'}, 'incident': {'type': 'BOOLEAN'},
+        'type': {'type': 'STRING', 'enum': incident_types + ['none']},
         'situation': {'type': 'BOOLEAN'}, 'kind': {'type': 'STRING', 'enum': kinds + ['none']}},
         'required': ['id', 'incident', 'type', 'situation', 'kind']}}
     out, asked, k, tries = {}, 0, 0, 0
@@ -911,7 +915,7 @@ def triage(cands, limit=6, size=30):
         for f in res or []:
             if isinstance(f, dict) and f.get('id') in {c['id'] for c in chunk}:
                 category = E.category_id(f.get('type'))
-                t = category if f.get('incident') and category in TYPES else ''
+                t = category if f.get('incident') and category in incident_types else ''
                 s = f.get('kind') if f.get('situation') and f.get('kind') in kinds else ''
                 out[f['id']] = {'i': t, 's': s}
     S.state['triaged'] = S.state.get('triaged', 0) + len(out)

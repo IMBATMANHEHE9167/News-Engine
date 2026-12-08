@@ -185,6 +185,7 @@
    "murder",
    "women",
    "kidnap",
+   "missing_person",
    "extortion",
    "robbery",
    "burglary",
@@ -363,6 +364,7 @@
    "murder": "person",
    "violence": "person",
    "kidnap": "person",
+   "missing_person": "person",
    "extortion": "person",
    "fraud": "cyber"
   },
@@ -1690,6 +1692,10 @@
   {
    "id": "kidnap",
    "name": "Kidnapping"
+  },
+  {
+   "id": "missing_person",
+   "name": "Missing persons"
   },
   {
    "id": "extortion",

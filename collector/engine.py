@@ -42,6 +42,15 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 
 A = re.A
 I = re.I | re.A
+DISAPPEARANCE_CATEGORIES = frozenset(('kidnap', 'missing_person'))
+MISSING_PERSON = re.compile(r'\b(?:missing (?:person|child|boy|girl|woman|man|teenager|minor)|'
+                            r'(?:boy|girl|child|minor|teen(?:ager)?|woman|man|student|person|\d{1,2}[- ]year[- ]old)'
+                            r'\b[^.!?]{0,60}\b(?:went|goes?|gone|reported|has been) missing|'
+                            r'(?:ran|run) away from home|left home and (?:did not|has not) return\w*)\b|'
+                            r'(?:मुलगा|मुलगी|तरुण|महिला|अल्पवयीन)[^.!?।]{0,42}बेपत्ता', I)
+ABDUCTION_ACTION = re.compile(r'\b(?:(?:kidnapped|abducted) (?:by|from)|forcibly taken|held captive|'
+                              r'held hostage|rescued from (?:the )?(?:captors|kidnappers))\b|'
+                              r'जबरदस्तीने नेले|ओढून नेले', I)
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
 CYBER_CATEGORY = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|online (?:fraud\w*|scam\w*|cheat\w*))\b|'
                             r'सायबर (?:गुन्हा|फसवणूक|चोर)|ऑनलाइन फसवणूक', I)
@@ -320,6 +329,29 @@ def fraud_category(category, *evidence, article_channel=None):
     if category not in FRAUD_CATEGORIES:
         return category
     return fraud_channel(*evidence, article_channel=article_channel) or category
+
+
+def disappearance_category(category, headline, summary):
+    if category not in DISAPPEARANCE_CATEGORIES:
+        return category
+    if reported_abduction(headline, summary):
+        return 'kidnap'
+    if any(MISSING_PERSON.search(text) for text in (headline, summary)):
+        return 'missing_person'
+    return category
+
+
+def reported_abduction(*evidence):
+    for text in evidence:
+        for match in ABDUCTION_ACTION.finditer(text):
+            if not re.search(r'\b(?:not|never)\s+(?:been\s+)?$', text[:match.start()], I):
+                return True
+    return False
+
+
+def public_missing_report(r):
+    """Expose a report count and provenance without publishing identifying details."""
+    return {**{k: r[k] for k in ('id', 's', 'd', 'c') if k in r}, 't': 'Missing-person report'}
 
 
 def article_fraud_channel(lead):
@@ -1414,6 +1446,7 @@ def apply_llm(rec):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
     category = fraud_category(category_id(v.get('c')), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
+    category = disappearance_category(category, rec['t'], v.get('s') or '')
     if category in SEVERITY and category != rec['c']:
         rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method
     rec.pop('k', None)

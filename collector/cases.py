@@ -30,7 +30,7 @@ try:
 except Exception:             # the case builder works without numpy, more slowly
     np = None
 
-PERSON = {'murder', 'women', 'kidnap', 'violence'}   # crimes against a person: a victim's name links these to each other
+PERSON = {'murder', 'women', 'violence'} | E.DISAPPEARANCE_CATEGORIES  # A victim's name can link these reports.
 PUB_WINDOW = 4          # days between publication of two reports compared as possible duplicates
 DEV_SPAN = 90           # days: a later development is compared with reports this far back
 CASE_SPAN = 365         # days: a named victim links a case's reports this far apart
@@ -153,8 +153,11 @@ def build(items, vec=None, verdicts=None):
         fraud_channel = None
         if r['c'] in E.FRAUD_CATEGORIES and not r.get('uv'):
             fraud_channel = E.fraud_channel(r['t'], L.get('cl') or '', L.get('s') or '', article_channel=r.get('fc'))
+        abduction = (r['c'] in E.DISAPPEARANCE_CATEGORIES and not r.get('uv')
+                     and E.reported_abduction(r['t'], L.get('s') or ''))
         recs.append(dict(r=r, id=r['id'], c=E.category_id(r['c']), f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
                          dev=r.get('k') == 'f', restored_death=restored_death, cause=cause, fraud_channel=fraud_channel,
+                         abduction=abduction,
                          vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),
                          role=role_words(L.get('vr')), age=L.get('va') if isinstance(L.get('va'), int) else None,
@@ -616,7 +619,8 @@ def _case(xs):
     offline_votes = 0
     for x in xs:
         weight = 1 if x['dev'] else 2
-        votes['cyber' if x['c'] in E.FRAUD_CATEGORIES else x['c']] += weight
+        category = 'cyber' if x['c'] in E.FRAUD_CATEGORIES else 'kidnap' if x['c'] == 'missing_person' else x['c']
+        votes[category] += weight
         if x['c'] == 'fraud':
             offline_votes += weight
     top = max(votes.values())
@@ -625,10 +629,12 @@ def _case(xs):
         channels = {x['fraud_channel'] for x in xs}
         if 'cyber' not in channels and ('fraud' in channels or offline_votes * 2 > votes['cyber']):
             c = 'fraud'
+    if c == 'kidnap' and any(x['c'] == 'missing_person' for x in xs) and not any(x['abduction'] for x in xs):
+        c = 'missing_person'
     # Death or injury: only when at least a third of the reports that state an outcome say so (one misread report
     # cannot make a death); an attack whose victim died later becomes a murder the same way.
     c, o = outcome_from_reports(c, reports)
-    if c in ('violence', 'kidnap') and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
+    if (c == 'violence' or c in E.DISAPPEARANCE_CATEGORIES) and o == 'fatal' and any(x['c'] == 'murder' for x in xs):
         c = 'murder'
     areas = Counter(x['a'] for x in base if x['a']) or Counter(x['a'] for x in xs if x['a'])
     a = areas.most_common(1)[0][0] if areas else None
