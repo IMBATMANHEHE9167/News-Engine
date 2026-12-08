@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T11:27:59.637Z",
+ "updated": "2026-12-08T12:28:27.187Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,23 +725,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18905,
-  "pairs_judged_same": 13591,
-  "judge_checked_by_expert": 8269,
-  "judge_overturned_by_expert": 3318,
+  "pairs_judged": 18938,
+  "pairs_judged_same": 13604,
+  "judge_checked_by_expert": 8294,
+  "judge_overturned_by_expert": 3324,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 403,
-  "placed_area_only": 1437,
-  "named_place_not_spotted": 1242,
-  "unverified": 1,
+  "placed_neighbourhood": 404,
+  "placed_area_only": 1438,
+  "named_place_not_spotted": 1244,
+  "unverified": 2,
   "ruled_out_by_ai": 1168,
   "future_times": 0,
-  "reports": 5939,
-  "cases": 2250
+  "reports": 5944,
+  "cases": 2252
  },
  "examples": {
   "split_cases": [
@@ -815,8 +815,9 @@
   ],
   "date_spread": [
    {
-    "t": "The Anti-Corruption Bureau (ACB) on Monday apprehended two tax inspectors from the Pune Municipal Corporation’s (PMC) Property Tax Assessment and Collection Department while accepting a ₹2 lakh bribe outside the…",
+    "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
     "days": [
+     "2026-10-22",
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
@@ -930,22 +931,19 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 13,
+    "source": "lkm",
+    "days": 2,
     "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
+    "source": "skl",
+    "days": 2,
     "examples": [
-     "2026-11-29"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -969,26 +967,29 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1029,6 +1030,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Jagtap Nagar",
+    "area": "Wanowrie",
+    "t": "Crime News: सायबर चोरट्याकडून महिलेची आठ लाखांची फसवणूक",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "39 Phata near Jachakvasti",
+    "area": "Indapur",
+    "t": "Indapur Bus Accident : इंदापूरच्या ३९ फाट्यावर एसटी बसची ट्रॅक्टर-ट्रॉलीला धडक; जखमींना बा",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "PMC tax collection contact office, Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Pune: Two PMC Officials Arrested in Rs 7 Lakh Property Tax Bribery Case",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Dimbhe Dam area",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Manchar Crime : अनिकेत सरोदे खून प्रकरण धक्कादायक माहिती; वेळेत पोलिसांना माहिती मिळाली अस",
+    "d": "2026-12-08"
+   },
+   {
     "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
     "area": "Sus / Mahalunge",
     "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
@@ -1038,12 +1063,6 @@
     "place": "Hindavi Park, Bahirat Wasti, near Akshara Residency",
     "area": "Wagholi",
     "t": "Pune Crime: Husband Kills Wife With Hammer, Son Slits Father's Throat In Separate Incident",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "outside Wadgaon Budruk contact office, Sinhagad Road",
-    "area": "Sinhgad Road",
-    "t": "The Anti-Corruption Bureau (ACB) on Monday apprehended two tax inspectors from the Pune Mu",
     "d": "2026-12-08"
    },
    {
@@ -1062,12 +1081,6 @@
     "place": "near Sharma Complex, Chakan Road, Talegaon Dabhade",
     "area": "Talegaon Dabhade",
     "t": "Talegaon Dabhade Accident : तळेगाव-चाकण रस्त्यावर भीषण अपघात! भरधाव ऊसाच्या ट्रकने चिरडल्य",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Mulewadi area, Manchar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "22-year-old murdered after abduction in Manchar, two suspects arrested, one juvenile detai",
     "d": "2026-12-08"
    },
    {
@@ -1104,18 +1117,6 @@
     "place": "Parvati Darshan",
     "area": "Parvati / Sahakarnagar",
     "t": "इथला भाई कोण? पुण्यात दोन गटात मोठा राडा! थेट तरुणींवर हत्यारे उगारली, नेमकं काय घडलं? Pun",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "kaccha road leading to Phursungi village from Mantarwadi",
-    "area": "Hinjewadi",
-    "t": "Three men beat up software engineer in Pune, rob him of his phone, laptop",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "near new Katraj tunnel",
-    "area": "Katraj",
-    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
     "d": "2026-12-07"
    }
   ],
