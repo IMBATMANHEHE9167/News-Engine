@@ -408,8 +408,7 @@ STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
   2026-12-05 | Pune-Solapur National Highway service road, SBI Chowk | lo=Kurkumbh | Daund | n
   2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | n
   2026-12-05 | Market Yard | lo=Market Yard | Market Yard | a
-  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n[0;93m2026-12-08 11:05:44.933265123 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-
+  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n
   2026-12-05 | Bhosari flyover, Pune-Nashik Highway | lo=Bhosari | Bhosari | a
   2026-12-05 | Vishrambaug police station | lo=Vishrambaug | Old city peths | a
   2026-12-05 | Azadnagar, Wadgaon Budruk | lo=Wadgaon Budruk | Sinhgad Road | n
@@ -436,7 +435,7 @@ STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
   2026-12-04 | Swapnapurti building, Market Yard | lo=Market Yard | Market Yard | a
   2026-12-04 | Hotel Sawai Executive Lodge, near Okarwadi Phata, Saswad Road | lo=Okarwadi Phata | Kondhwa | a
 
-SITUATIONS with an area: before {'x': 49, 'a': 200, 'n': 18}  after {'a': 198, 'n': 16, 'x': 47}
+SITUATIONS with an area: before {'x': 52, 'a': 199, 'n': 18}  after {'a': 198, 'n': 16, 'x': 47}
   2026-12-06 emergency | Pune Airport | Lohegaon | Pune Airport (n, osm:n13640070190)
   2026-12-06 protest | Adavali | Velhe / Rajgad | area only
   2026-12-06 disruption | Anant Kanhere Path, Navi Peth | Old city peths | Navi Peth (n, osm:n245646635)
