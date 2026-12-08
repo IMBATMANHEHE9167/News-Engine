@@ -1,15 +1,69 @@
 compile ok
-[0;93m2026-12-08 06:43:36.681786981 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-08 11:08:56.095869407 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 reports 5803, judged 4653, ruled out by AI 1150, unverified 1 (second 1, expert 0, unread 0)
-cases 2228 (counted 1995, unverified 37, developments only 196); pairs for the judge 278; build 3.1s
-before: 2257 incidents (2061 counted)
-PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1365, 'n': 378, 'x': 336}  after {'a': 1364, 'n': 379, 'x': 336}
+cases 2228 (counted 1989, unverified 43, developments only 196); pairs for the judge 290; build 4.2s
+before: 2273 incidents (2077 counted)
+PLACES cases with an area (x named spot, n neighbourhood, a area only): before {'a': 1367, 'n': 377, 'x': 335}  after {'a': 1359, 'n': 378, 'x': 336}
 CASES joined from several stored cases: 0; stored cases now split: 0; conflict sets for the cluster judge: 1 (10 reports)
   CONFLICT SET: चाकणजवळ अपघात दोन तरुणांचा मृत्यू || 10-year-old boy killed after truck hits bike on Mhalunge roa || Pune Civic Body Asked to Pay ₹6 Lakh to Family of 10-Year-Ol || Dad’s bike falls on battered Nande-Mhalunge Road, 10-year-ol
-quality: 160/160 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 278, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 64, "placed_spot": 336, "placed_neighbourhood": 379, "placed_area_only": 1364, "named_place_not_spotted": 1161, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2191}
+quality: 169/169 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "date_spread": 20, "waiting_for_judge": 290, "pairs_judged": 18226, "pairs_judged_same": 13190, "judge_checked_by_expert": 7160, "judge_overturned_by_expert": 3050, "non_incident_wording": 9, "area_disagreement": 87, "silent_days": 0, "source_gap_days": 64, "placed_spot": 336, "placed_neighbourhood": 378, "placed_area_only": 1359, "named_place_not_spotted": 1158, "unverified": 1, "ruled_out_by_ai": 1150, "future_times": 0, "reports": 5803, "cases": 2185}
 {
- "updated": "2026-12-08T06:44:45.245Z",
+ "updated": "2026-12-08T11:10:31.092Z",
  "tests": [
+  {
+   "name": "Bribery: a stored extortion case moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a stored case also labelled cyber moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an explicit payment to an official is recognized without reading another article",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a Marathi bribe demand is recognized",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: impersonation for payment stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a demand backed by a threat stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an ACB headline alone is not enough",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: intake recognizes a reported bribe without an extortion keyword",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: one account of a bribe cannot settle conflicting readers",
+   "ok": true,
+   "detail": "still requires an expert",
+   "bad": []
+  },
   {
    "name": "Missing persons: a saved report of a missing child moves out of Kidnapping",
    "ok": true,
@@ -431,52 +485,16 @@ quality: 160/160 tests pass; {"split_cases": 9, "judged_same_kept_apart": 42, "d
    "bad": []
   },
   {
-   "name": "Only an expert-confirmed Pimpri match overrides conflicting incident dates",
-   "ok": true,
-   "detail": "2 of 2 reports in 1 cases",
-   "bad": []
-  },
-  {
-   "name": "Sadashiv Peth van crash and later viral footage are a single incident",
-   "ok": true,
-   "detail": "4 of 4 reports in 1 cases",
-   "bad": []
-  },
-  {
-   "name": "An old background date cannot replace the missing date of a freshly reported crash",
-   "ok": true,
-   "detail": "day: 2026-11-09, stated: False",
-   "bad": []
-  },
-  {
-   "name": "A confirmed 2017 crash stays separate from a new October 2026 crash",
-   "ok": true,
-   "detail": "2 of 2 reports in 2 cases",
-   "bad": []
-  },
-  {
-   "name": "A confirmed 2023 crash stays separate from a new November 2026 crash",
-   "ok": true,
-   "detail": "2 of 2 reports in 2 cases",
-   "bad": []
-  },
-  {
-   "name": "The 2017 crash remains a historical follow-up outside the live coverage window",
-   "ok": true,
-   "detail": "2017-04-29 (follow-up only)",
-   "bad": []
-  },
-  {
-   "name": "An explicit survival report corrects a false murder outcome",
-   "ok": true,
-   "detail": "case: violence, outcome: injured",
-   "bad": []
-  },
-  {
-   "name": "An explicit later death takes precedence over an earlier critical injury",
-   "ok": true,
-   "detail"
+   "name": "Only an expert-c
 sample judge pairs:
+  Two held with three country-made pistols in Pune
+    Pune PSI Adarsh Bhandare Arrested in Bribery Case; Key Details Emerge
+  Khadak police register two cross complaints of extortion
+    Pune PSI Adarsh Bhandare Arrested in Bribery Case; Key Details Emerge
+  Khadak police register two cross complaints of extortion
+    Pune Police Sub-Inspector Arrested Over Alleged Rs 10 Lakh Bribe Demand
+  Khadak police register two cross complaints of extortion
+    Pune Police Sub-Inspector Arrested Over Alleged Rs 10 Lakh Bribe Demand
   Beautician dies, brother suffers injured as four-wheeler hits motorcycle on Hadapsar flyover; driver flees
     Pune: 58-Year-Old Man Dies, Three Injured as Speeding Autorickshaw Overturns
   Tempo Bike Accident : पुणे-नगर रस्त्यावर टेम्पोच्या धडकेत दुचाकीस्वाराचा मृत्यू
@@ -493,15 +511,7 @@ sample judge pairs:
     In a heart-wrenching incident in Pimpri-Chinchwad, a 21-year-old youth and his 12-year-old nephew tragically d
   धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
     Man, 12-year-old nephew drown while swimming in farm pond in Moshi
-  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ pune
-    बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
-    Man, 12-year-old nephew drown in farm pond at Moshi
-  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
-    Man, 12-year-old nephew drown while swimming in farm pond in Moshi
-  धक्कादायक! पोहण्यासाठी गेलेल्या मामा भाच्याचा शेततळ्यात बुडून मृत्यू, पिंपरी चिंचवडच्या मोशी परीसरात हळहळ
-    बहिणीला भेटण्यासाठी आला अन् काळाने घातला घाला; मोशीतील शेततळ्यात बुडून मामा-भाच्याचा मृत्यू pune moshi death f
-total 75.8s
+total 104.4s
 
 DIAG Accident Outside PMC Building: 3 reports
   ef77g1 case=103 pub=2026-11-30 i=2026-11-30 ip=1 c=accident a=shivajinagar k=None o=fatal vn=0 an=0 Lo=fatal | Pune: Two College Students Dead, Three Injured in Late-Night Accident 
