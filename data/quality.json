@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:27:31.612Z",
+ "updated": "2026-12-08T17:25:48.641Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,9 +1024,9 @@
   "split_cases": 10,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 19019,
-  "pairs_judged_same": 13649,
+  "waiting_for_judge": 1,
+  "pairs_judged": 19027,
+  "pairs_judged_same": 13655,
   "judge_checked_by_expert": 8369,
   "judge_overturned_by_expert": 3352,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 404,
-  "placed_area_only": 1443,
+  "placed_neighbourhood": 405,
+  "placed_area_only": 1442,
   "named_place_not_spotted": 1247,
   "unverified": 2,
-  "ruled_out_by_ai": 1176,
+  "ruled_out_by_ai": 1177,
   "future_times": 0,
-  "reports": 5968,
+  "reports": 5970,
   "cases": 2257
  },
  "examples": {
@@ -1115,7 +1115,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
+    "t": "Pune News : मिळकतकर विभागातील खाबुगिरीला बसणार चाप; दोन कर्मचाऱ्यांना दोन लाखांची लाच घेताना पकडले, नवीन सॉफ्टवेअर दोन ते तीन दिवसांत कार्यान्वित होणार",
     "days": [
      "2026-10-22",
      "2026-11-13",
@@ -1231,6 +1231,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1238,14 +1254,6 @@
      "2026-11-17",
      "2026-11-21",
      "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
      "2026-12-06"
     ]
    },
@@ -1267,14 +1275,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "ward office in Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
+    "d": "2026-12-08"
+   },
+   {
     "place": "water-filter plant in Sainagar",
     "area": "Shirur",
     "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
@@ -1339,12 +1345,6 @@
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "ward office in Wadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
     "d": "2026-12-08"
    },
    {
