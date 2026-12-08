@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:23:47.659Z",
+ "updated": "2026-12-08T07:22:54.746Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -725,8 +725,8 @@
   "judged_same_kept_apart": 41,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 18799,
-  "pairs_judged_same": 13497,
+  "pairs_judged": 18831,
+  "pairs_judged_same": 13527,
   "judge_checked_by_expert": 8144,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
@@ -734,14 +734,14 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 291,
-  "placed_neighbourhood": 403,
+  "placed_neighbourhood": 404,
   "placed_area_only": 1436,
-  "named_place_not_spotted": 1242,
-  "unverified": 3,
-  "ruled_out_by_ai": 1163,
+  "named_place_not_spotted": 1243,
+  "unverified": 5,
+  "ruled_out_by_ai": 1164,
   "future_times": 0,
-  "reports": 5912,
-  "cases": 2248
+  "reports": 5921,
+  "cases": 2249
  },
  "examples": {
   "split_cases": [
@@ -815,7 +815,7 @@
   ],
   "date_spread": [
    {
-    "t": "Two property tax officials of Pune Municipal Corporation arrested by Anti-Corruption Bureau for demanding and accepting Rs2-lakh bribe",
+    "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
     "days": [
      "2026-11-13",
      "2026-12-07"
@@ -929,14 +929,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -949,14 +941,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 8,
     "examples": [
@@ -966,6 +950,37 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -985,14 +1000,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1017,16 +1024,33 @@
      "2026-12-03",
      "2026-12-06"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "outside the department’s liaison office, Vadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Khed Shivapur toll plaza, Pune-Satara highway",
+    "area": "Bhor",
+    "t": "पुणे-सातारा महामार्गावर बनावट मद्याची वाहतूक करणाऱ्या टोळीचा राज्य उत्पादन शुल्क विभागाने ",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "Pune City Cyber Police have arrested a 28-year-old cook, Rakesh Hemant Behera, a native of",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "near Sharma Complex, Chakan Road, Talegaon Dabhade",
+    "area": "Talegaon Dabhade",
+    "t": "Talegaon Dabhade Accident : तळेगाव-चाकण रस्त्यावर भीषण अपघात! भरधाव ऊसाच्या ट्रकने चिरडल्य",
+    "d": "2026-12-08"
+   },
    {
     "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
     "area": "Sus / Mahalunge",
@@ -1040,21 +1064,9 @@
     "d": "2026-12-08"
    },
    {
-    "place": "Wadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Two property tax officials of Pune Municipal Corporation arrested by Anti-Corruption Burea",
-    "d": "2026-12-08"
-   },
-   {
     "place": "Vishrambag Police Station",
     "area": "Old city peths",
     "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "Man posing as Pakistani Army officer, RAW agent held for blackmailing woman",
     "d": "2026-12-08"
    },
    {
@@ -1094,12 +1106,6 @@
     "d": "2026-12-07"
    },
    {
-    "place": "near Khed Shivapur toll plaza and Bhilarwadi Katraj Ghat",
-    "area": "Saswad / Jejuri",
-    "t": "Fake Liquor Racket Busted In Pune; 5 Arrested, Stock Worth ₹34.10 Lakh Seized",
-    "d": "2026-12-07"
-   },
-   {
     "place": "Parvati Darshan",
     "area": "Parvati / Sahakarnagar",
     "t": "इथला भाई कोण? पुण्यात दोन गटात मोठा राडा! थेट तरुणींवर हत्यारे उगारली, नेमकं काय घडलं? Pun",
@@ -1109,12 +1115,6 @@
     "place": "kaccha road leading to Phursungi village from Mantarwadi",
     "area": "Hinjewadi",
     "t": "Three men beat up software engineer in Pune, rob him of his phone, laptop",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "near new Katraj tunnel",
-    "area": "Katraj",
-    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
     "d": "2026-12-07"
    }
   ],
