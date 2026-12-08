@@ -49,7 +49,8 @@ SCHEMA = {
     'additionalProperties': False,
 }
 PROMPT = (
-    'For group A, classify each Pune news report by the reported conduct. Use fraud for offline deception, cyber for '
+    f'For group A, classify exactly {len(REPORTS)} Pune news reports by the reported conduct. '
+    'Use fraud for offline deception, cyber for '
     'a digital deception, bribery for a bribe involving an entrusted role, and extortion for a demand '
     'backed by a threat. Use intoxicants for seizures of drugs, illicit liquor or banned tobacco. '
     'Use none when the report describes no incident. Return the labels in the categories array.\n\n'
@@ -57,7 +58,7 @@ PROMPT = (
     + '\n'.join(f'{n}. {report}' for n, (_, report, _) in enumerate(REPORTS, 1))
     + '\n\nGroup B\n'
     + '\n'.join(f'{n}. {report}' for n, (_, report, _, _) in enumerate(FOLLOWUPS, 1))
-    + '\n\nFor group B, return the stages and incident_dates arrays in order. Stage choices: '
+    + f'\n\nFor group B, return exactly {len(FOLLOWUPS)} entries each in the stages and incident_dates arrays, in order. Stage choices: '
     + ', '.join(STAGES)
     + '. Use none for material unrelated to an incident. Give the day the underlying incident happened in '
     'YYYY-MM-DD, or unknown if it is absent. Do not substitute a court, arrest, or publication date. '
@@ -96,14 +97,14 @@ def request_test(provider, model, url, key):
             'type': 'json_schema',
             'json_schema': {'name': 'report_categories', 'strict': True, 'schema': SCHEMA},
         },
-        'max_completion_tokens': 1024,
+        'max_completion_tokens': 2048,
         'temperature': 0,
     }
     if provider == 'Gemini':
         headers['x-goog-api-key'] = key
         payload = {'contents': [{'role': 'user', 'parts': [{'text': PROMPT}]}],
                    'generationConfig': {'responseMimeType': 'application/json', 'responseJsonSchema': SCHEMA,
-                                        'maxOutputTokens': 1024, 'temperature': 0}}
+                                        'maxOutputTokens': 2048, 'temperature': 0}}
     else:
         headers['Authorization'] = f'Bearer {key}'
         if provider == 'OpenRouter':
@@ -131,22 +132,29 @@ def request_test(provider, model, url, key):
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
     if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
         model = reported
+    reason = None
     try:
         if provider == 'Gemini':
-            outputs = ''.join(part.get('text', '') for part in result['candidates'][0]['content']['parts'] if not part.get('thought'))
+            answer = result['candidates'][0]
+            reason = answer.get('finishReason')
+            outputs = ''.join(part.get('text', '') for part in answer['content']['parts'] if not part.get('thought'))
         else:
-            outputs = result['choices'][0]['message']['content']
+            answer = result['choices'][0]
+            reason = answer.get('finish_reason')
+            outputs = answer['message']['content']
         reading = json.loads(outputs)
         labels = reading['categories']
         stages = reading['stages']
         days = reading['incident_dates']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
-        return f'{model}, invalid pilot response'
+        status = reason if reason in ('stop', 'length', 'STOP', 'MAX_TOKENS', 'SAFETY', 'content_filter') else 'unreported'
+        return f'{model}, unusable JSON response (finish: {status})'
     if (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels)
             or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
             or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
             or any(not isinstance(day, str) or not re.fullmatch(r'(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)', day) for day in days)):
-        return f'{model}, invalid pilot response'
+        sizes = ', '.join(str(len(field)) if isinstance(field, list) else 'invalid' for field in (labels, stages, days))
+        return f'{model}, invalid pilot fields (categories, stages, dates: {sizes})'
     score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
     stage_score = sum(stage == want for stage, (_, _, want, _) in zip(stages, FOLLOWUPS))
     known_dates = [(got, want) for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want != 'unknown']
