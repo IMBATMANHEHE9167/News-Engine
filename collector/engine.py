@@ -43,12 +43,13 @@ FEEDS = [dict(f, path=rx(f['path']) if f.get('path') else None) for f in R['feed
 A = re.A
 I = re.I | re.A
 KOYTA = re.compile(next(pattern for key, _, pattern in R['organised']['weapons'] if key == 'koyta'), I)
-CYBER_CATEGORY = re.compile(r'\bcyber\s*(?:crime|fraud|scam)\b|सायबर (?:गुन्हा|फसवणूक|चोर)', I)
+CYBER_CATEGORY = re.compile(r'\b(?:cyber\s*(?:crime|fraud|scam)|online (?:fraud\w*|scam\w*|cheat\w*))\b|'
+                            r'सायबर (?:गुन्हा|फसवणूक|चोर)|ऑनलाइन फसवणूक', I)
 CYBER_METHOD = re.compile(r'\b(?:digital arrest|phish\w*|apk|otp|'
                          r'remote access|screen[- ]sharing|(?:malicious|fraudulent|fake) link|fake (?:trading )?app|'
-                         r'online (?:fraud\w*|scam\w*|cheat\w*|trading|investment|tender|task scam|recruitment scam)|'
+                         r'online (?:trading|investment|tender|task scam|recruitment scam)|'
                          r'(?:trading|investment) (?:app|portal)|(?:fake|spoofed) (?:website|email)|'
-                         r'whatsapp (?:group|link|scam|fraud))\b|डिजिटल अरेस्ट|ऑनलाइन फसवणूक|ओटीपी|एपीके', I)
+                         r'whatsapp (?:group|link|scam|fraud))\b|डिजिटल अरेस्ट|ओटीपी|एपीके', I)
 FRAUD_CATEGORIES = frozenset(('fraud', 'cyber'))
 FRAUD_TRANSACTIONS = re.compile(r'\b(?:property|land|plot|flats?|builder|real estate|in[- ]person|face[- ]to[- ]face)\b|'
                                  r'जमीन|जमिनी|सदनिका|फ्लॅट|खरेदीखत', I)
