@@ -2,9 +2,12 @@
 import json
 import os
 import re
+import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
+from zoneinfo import ZoneInfo
 
 from v4_provider_check import NoRedirect
 
@@ -22,66 +25,138 @@ REPORTS = (
     ('1639gkz', 'Impostors posing as police used a digital arrest scam and took money from the victim.', 'cyber'),
     ('17lnsvw', 'A person lost money after police impersonators subjected them to a digital arrest scam.', 'cyber'),
     ('mlvir4', 'Police arrested people accused of threatening a businessman to extort money.', 'extortion'),
+    ('ndps-court-notice', 'A special court was set up to hear cases under the narcotics law.', 'none'),
 )
 LABELS = sorted({label for _, _, label in REPORTS} | {'none'})
+SCHEMA = {
+    'type': 'object',
+    'properties': {'categories': {'type': 'array', 'items': {'type': 'string', 'enum': LABELS}}},
+    'required': ['categories'],
+    'additionalProperties': False,
+}
+PROMPT = (
+    'Classify each Pune news report by the reported conduct. Use fraud for offline deception, cyber for '
+    'a digital deception, bribery for a bribe involving an entrusted role, and extortion for a demand '
+    'backed by a threat. Use intoxicants for seizures of drugs, illicit liquor or banned tobacco. '
+    'Use none when the report describes no incident. Return a JSON object with one categories array, '
+    'containing the category labels in order.\n\n'
+    + '\n'.join(f'{n}. {report}' for n, (_, report, _) in enumerate(REPORTS, 1))
+)
+GEMINI_MODEL = 'gemini-3.5-flash-lite'
 
 
-def openrouter(key):
+def gemini_spare():
+    """Keep live processing first and use at most one spare request in a healthy window."""
+    try:
+        raw = subprocess.check_output(['git', 'show', 'refs/remotes/origin/main:data/llmstate.json'], stderr=subprocess.DEVNULL)
+        state = json.loads(raw)
+        now = datetime.now(timezone.utc)
+        update = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
+        cap = state['caps'][GEMINI_MODEL]
+        used = state.get('used', {}).get(GEMINI_MODEL, 0)
+        return (state['day'] == now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
+                and timedelta(0) <= now - update <= timedelta(minutes=90)
+                and all(state.get(key) == 0 for key in ('unread', 'second', 'expert', 'waiting'))
+                and not state.get('rested', {}).get(GEMINI_MODEL)
+                and used + 1 <= cap * 0.8)
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
+        return False
+
+
+def request_test(provider, model, url, key):
     if not key:
         return 'credential missing'
-    prompt = (
-        'Classify each Pune news report by the reported conduct. Use fraud for offline deception, cyber for '
-        'a digital deception, bribery for a bribe involving an entrusted role, and extortion for a demand '
-        'backed by a threat. Use intoxicants for seizures of drugs, illicit liquor or banned tobacco. '
-        'Use none for no incident. Return category labels in the order given.\n\n'
-        + '\n'.join(f'{n}. {report}' for n, (_, report, _) in enumerate(REPORTS, 1))
-    )
+    headers = {'Accept': 'application/json', 'Content-Type': 'application/json',
+               'User-Agent': 'VIDRAKSH-provider-check/1.0'}
     payload = {
-        'model': 'openrouter/free',
-        'messages': [{'role': 'user', 'content': prompt}],
-        'provider': {'max_price': {'prompt': 0, 'completion': 0}, 'require_parameters': True},
+        'model': model,
+        'messages': [{'role': 'user', 'content': PROMPT}],
         'response_format': {
             'type': 'json_schema',
-            'json_schema': {
-                'name': 'report_categories',
-                'strict': True,
-                'schema': {
-                    'type': 'object',
-                    'properties': {'categories': {'type': 'array', 'items': {'type': 'string', 'enum': LABELS}}},
-                    'required': ['categories'],
-                    'additionalProperties': False,
-                },
-            },
+            'json_schema': {'name': 'report_categories', 'strict': True, 'schema': SCHEMA},
         },
-        'max_completion_tokens': 768,
+        'max_completion_tokens': 1024,
         'temperature': 0,
     }
-    request = Request('https://openrouter.ai/api/v1/chat/completions', data=json.dumps(payload).encode(),
-                      headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
+    if provider == 'Gemini':
+        headers['x-goog-api-key'] = key
+        payload = {'contents': [{'role': 'user', 'parts': [{'text': PROMPT}]}],
+                   'generationConfig': {'responseMimeType': 'application/json', 'responseJsonSchema': SCHEMA,
+                                        'maxOutputTokens': 1024, 'temperature': 0}}
+    else:
+        headers['Authorization'] = f'Bearer {key}'
+        if provider == 'OpenRouter':
+            payload['provider'] = {'max_price': {'prompt': 0, 'completion': 0}, 'require_parameters': True}
+        elif provider == 'Groq':
+            payload['reasoning_effort'] = 'low'
+        else:
+            payload['response_format'] = {'type': 'json_object'}
+    request = Request(url, data=json.dumps(payload).encode(), headers=headers)
+    quota = {}
     try:
         with build_opener(NoRedirect()).open(request, timeout=60) as response:
             result = json.load(response)
+            if provider == 'Groq':
+                for name in ('limit-requests', 'remaining-requests', 'limit-tokens', 'remaining-tokens'):
+                    value = response.headers.get(f'x-ratelimit-{name}', '')
+                    if value.isascii() and value.isdecimal():
+                        quota[name] = value
     except HTTPError as error:
         return f'HTTP {error.code}'
     except (OSError, URLError, ValueError):
         return 'no usable API response'
     if not isinstance(result, dict) or result.get('error'):
         return 'endpoint returned an API error'
-    model = result.get('model')
-    model = model if isinstance(model, str) and re.fullmatch(r'[a-zA-Z0-9._:/-]{1,90}', model) else 'unreported model'
+    reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
+    if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
+        model = reported
+    outputs = ''
     try:
-        labels = json.loads(result['choices'][0]['message']['content'])['categories']
-        if not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels):
-            return f'{model}, invalid category response'
+        if provider == 'Gemini':
+            outputs = ''.join(part.get('text', '') for part in result['candidates'][0]['content']['parts'] if not part.get('thought'))
+        else:
+            outputs = result['choices'][0]['message']['content']
+        labels = json.loads(outputs)['categories']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         return f'{model}, invalid category response'
-    correct = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
-    return f'{model}, {correct}/{len(REPORTS)} matched hand-checked categories, one request'
+    if not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels):
+        return f'{model}, invalid category response'
+    score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
+    usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
+    stats = [f'{model}, {score}/{len(REPORTS)} categories, one request']
+    if isinstance(usage, dict):
+        input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
+        in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
+        if type(in_tokens) is int and type(out_tokens) is int:
+            stats.append(f'{in_tokens} input, {out_tokens} output tokens')
+            if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
+                neurons = (in_tokens * 9091 + out_tokens * 27273) / 1_000_000
+                stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
+    if quota:
+        stats.append(', '.join(f'{k}={v}' for k, v in quota.items()))
+    return '; '.join(stats)
 
 
 if __name__ == '__main__':
-    outcome = openrouter(os.environ.get('OPENROUTER_API_KEY'))
-    print(f'::notice title=OpenRouter real-report category pilot::{outcome}')
+    accounts = os.environ
+    results = {'OpenRouter': request_test('OpenRouter', 'openrouter/free',
+                                          'https://openrouter.ai/api/v1/chat/completions', accounts.get('OPENROUTER_API_KEY'))}
+    if accounts.get('PHASE_A_FREE_CONFIRMED') == 'true':
+        results['Groq'] = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
+                                      accounts.get('GROQ_API_KEY'))
+        account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
+        results['Cloudflare Workers AI'] = 'account ID missing or invalid'
+        if re.fullmatch(r'[0-9a-fA-F]{32}', account):
+            url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
+            results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
+                                                             accounts.get('CLOUDFARE_API_KEY'))
+        results['Gemini'] = 'deferred to protect live news; no request sent'
+        if gemini_spare():
+            url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
+            results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'))
+    for provider, outcome in results.items():
+        print(f'::notice title={provider} real-report category pilot::{outcome}')
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with Path(summary).open('a', encoding='utf-8') as stream:
-            stream.write(f'\n## OpenRouter real-report category pilot\n\n{outcome}\n')
+            stream.write('\n## Real-report category pilot\n\n')
+            stream.writelines(f'- {provider}: {outcome}\n' for provider, outcome in results.items())

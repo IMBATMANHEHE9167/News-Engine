@@ -91,9 +91,14 @@ jobs:
           CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python collector/v4_provider_check.py
-      - name: Pilot the real-report benchmark on OpenRouter
+      - name: Pilot the real-report benchmark on confirmed free providers
         if: contains(github.event.head_commit.message, '[phase-a-benchmark]') && github.run_attempt == 1
         env:
+          PHASE_A_FREE_CONFIRMED: ${{ contains(github.event.head_commit.message, '[phase-a-free-confirmed]') }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFARE_ACCOUNT_ID: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
+          CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python collector/v4_provider_pilot.py
       - name: Compare incident dates on the pinned v4 snapshot
