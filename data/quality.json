@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:31:56.760Z",
+ "updated": "2026-12-08T09:26:10.171Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,26 +722,26 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 41,
-  "date_spread": 21,
+  "judged_same_kept_apart": 40,
+  "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18861,
-  "pairs_judged_same": 13556,
-  "judge_checked_by_expert": 8144,
-  "judge_overturned_by_expert": 3278,
+  "pairs_judged": 18869,
+  "pairs_judged_same": 13566,
+  "judge_checked_by_expert": 8219,
+  "judge_overturned_by_expert": 3304,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 291,
-  "placed_neighbourhood": 404,
+  "placed_spot": 292,
+  "placed_neighbourhood": 403,
   "placed_area_only": 1436,
-  "named_place_not_spotted": 1243,
+  "named_place_not_spotted": 1242,
   "unverified": 2,
-  "ruled_out_by_ai": 1167,
+  "ruled_out_by_ai": 1168,
   "future_times": 0,
-  "reports": 5928,
-  "cases": 2249
+  "reports": 5932,
+  "cases": 2248
  },
  "examples": {
   "split_cases": [
@@ -805,8 +805,8 @@
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Pune IT Engineer Dies by Suicide, Husband and In-Laws Named in Dowry Harassment Case",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -815,7 +815,7 @@
   ],
   "date_spread": [
    {
-    "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
+    "t": "Pune: ACB Arrests Two PMC Tax Officials In ₹7 Lakh Property Tax Bribery Case",
     "days": [
      "2026-11-13",
      "2026-12-04",
@@ -827,6 +827,13 @@
     "days": [
      "2026-08-22",
      "2026-10-13"
+    ]
+   },
+   {
+    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
+    "days": [
+     "2026-09-29",
+     "2026-11-02"
     ]
    },
    {
@@ -863,13 +870,6 @@
     "days": [
      "2026-10-01",
      "2026-10-11"
-    ]
-   },
-   {
-    "t": "हडपसरमध्ये रुग्णालयात एकाला मारहाण",
-    "days": [
-     "2026-08-25",
-     "2026-10-03"
     ]
    }
   ],
@@ -930,6 +930,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -949,18 +976,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -974,21 +989,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
     ]
    },
    {
@@ -1029,6 +1029,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "PMC tax collection contact office, Wadgaon Budruk",
+    "area": "Sinhgad Road",
+    "t": "Pune: ACB Arrests Two PMC Tax Officials In ₹7 Lakh Property Tax Bribery Case",
+    "d": "2026-12-08"
+   },
+   {
     "place": "hilly area near Mahalunge",
     "area": "Sus / Mahalunge",
     "t": "10-Year-Old Girl Raped and Murdered Near Chakan MIDC; Three Arrested, Police Conduct Quest",
@@ -1038,12 +1044,6 @@
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "डेटिंग ॲपवरून तरुणीला प्रेमाच्या जाळ्यात ओढले; पाकिस्तानी लष्करी अधिकारी भासवून कुटुंबालाह",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "outside the department’s liaison office",
-    "area": "Sinhgad Road",
-    "t": "Two PMC Tax Inspectors Held By ACB In Rs 2 Lakh Bribe Case",
     "d": "2026-12-08"
    },
    {
@@ -1069,12 +1069,6 @@
     "area": "Old city peths",
     "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
     "d": "2026-12-08"
-   },
-   {
-    "place": "Samarthnagar, Bibvewadi",
-    "area": "Bibwewadi",
-    "t": "Pune News : धक्कादायक! कौटुंबिक वादातून महिलेची निर्घृणपणे हत्या",
-    "d": "2026-12-07"
    },
    {
     "place": "Indrayani Nagar, Bhosari",
@@ -1116,6 +1110,12 @@
     "place": "kaccha road leading to Phursungi village from Mantarwadi",
     "area": "Hinjewadi",
     "t": "Three men beat up software engineer in Pune, rob him of his phone, laptop",
+    "d": "2026-12-07"
+   },
+   {
+    "place": "near new Katraj tunnel",
+    "area": "Katraj",
+    "t": "गुरे आडवी आल्याने कारचालकाने ब्रेक दाबला; २ कार एकमेकांवर आदळल्या, पुण्यात नवीन कात्रज बोग",
     "d": "2026-12-07"
    }
   ],
