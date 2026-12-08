@@ -153,7 +153,7 @@ def build(items, vec=None, verdicts=None):
         fraud_channel = None
         if r['c'] in E.FRAUD_CATEGORIES and not r.get('uv'):
             fraud_channel = E.fraud_channel(r['t'], L.get('cl') or '', L.get('s') or '', article_channel=r.get('fc'))
-        recs.append(dict(r=r, id=r['id'], c=r['c'], f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
+        recs.append(dict(r=r, id=r['id'], c=E.category_id(r['c']), f=E.fam(r['c']), a=r.get('a'), day=day, pub=pub, stated=bool(r.get('ip')),
                          dev=r.get('k') == 'f', restored_death=restored_death, cause=cause, fraud_channel=fraud_channel,
                          vn=L.get('vn') or [], an=L.get('an') or [], fp=fp,
                          fig={t for t in fp if distinctive(t)}, p=r.get('p'), h=r.get('h'), o=r.get('o'),

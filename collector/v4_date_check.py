@@ -144,6 +144,15 @@ def count_changes(baseline, candidate):
     print()
 
 
+def check_intoxicants_migration(baseline, candidate):
+    before = {e['id'] for e in baseline if e['c'] in ('drugs', 'intoxicants') and not e.get('orphan') and not e.get('uv')}
+    after = {e['id'] for e in candidate if e['c'] == 'intoxicants' and not e.get('orphan') and not e.get('uv')}
+    print(f'::notice title=Counted Intoxicants on identical input::{len(before)} previously counted, '
+          f'{len(after)} after the rename', file=sys.stderr)
+    if before != after:
+        raise SystemExit(f'Intoxicants migration changed the tally: {len(before - after)} missing, {len(after - before)} new')
+
+
 def case_audit_id(event):
     state = 'held' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
     day = event['d'][:10] if event.get('stated') else 'unstated'
@@ -163,6 +172,7 @@ if __name__ == '__main__':
     headline_counts(baseline, candidate)
     if sys.argv[1] == '--counts-only':
         count_changes(baseline, candidate)
+        check_intoxicants_migration(baseline, candidate)
         sys.exit(0)
     fraud_channels(baseline, candidate)
     with FIXTURE.open(encoding='utf-8', newline='') as file:

@@ -136,6 +136,10 @@ def build(items, events, verdicts, ask):
             ok = matches == [(want, want)]
             detail = ', '.join(f'{case_category}/{report_category}' for case_category, report_category in matches) or 'missing report'
             bad = [] if ok else [report_id]
+        elif 'intoxicant_headline' in t:
+            headline, want = t['intoxicant_headline']
+            got = E.classify(headline)
+            ok, detail, bad = got == want, got or 'outside tally', []
         elif 'fraud_channel' in t:
             headline, summary, current, want = t['fraud_channel']
             got = E.fraud_category(current, headline, summary)

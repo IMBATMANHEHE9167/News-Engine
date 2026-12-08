@@ -658,7 +658,7 @@ def assess(title, link, text='', pub=None, home=False, index=False, keep_area=No
     if not c and (not index or EVENT.search(title)):
         c = classify(THREAT.sub(' ', title), THREAT.sub(' ', lead))
     if not c and ai:
-        c = ai
+        c = category_id(ai)
     if not c:
         return no('no incident type')
     article_channel = None
@@ -838,7 +838,13 @@ def merge(existing, incoming, rejected=frozenset()):
 
 # ------------------------------------------------------------------ reports -> incidents
 
+def category_id(c):
+    """Read the legacy category ID without requiring stored reports to be read again."""
+    return 'intoxicants' if c == 'drugs' else c
+
+
 def fam(c):
+    c = category_id(c)
     return FAMILY.get(c, c)
 
 
@@ -953,7 +959,7 @@ def group_events(items, vec=None):
     events = []
 
     def start(x):
-        e = dict(c=x['r']['c'], a=x['r'].get('a'), day=x['day'], stated=x['stated'], h=None, b=None, reports=[], fp={}, src=set(),
+        e = dict(c=category_id(x['r']['c']), a=x['r'].get('a'), day=x['day'], stated=x['stated'], h=None, b=None, reports=[], fp={}, src=set(),
                  spots=set(), ids=[], names=set(), late=False, orphan=False)
         events.append(e)
         return e
@@ -971,8 +977,9 @@ def group_events(items, vec=None):
             e['late'] = True
         if not anchor:
             return
-        if SEVERITY.index(x['r']['c']) < SEVERITY.index(e['c']):
-            e['c'] = x['r']['c']
+        category = category_id(x['r']['c'])
+        if SEVERITY.index(category) < SEVERITY.index(e['c']):
+            e['c'] = category
         if not e['a'] and x['r'].get('a'):
             e['a'] = x['r']['a']
         if x['stated'] and (not e['stated'] or x['day'] < e['day']):
@@ -1396,6 +1403,8 @@ def _r0(rec):
 def apply_llm(rec):
     """Settle a report from its readings. Sets nx (not an incident, with why) or u (unverified), or the decided fields."""
     _r0(rec)
+    if rec.get('c') == 'drugs':
+        rec['c'] = category_id(rec['c'])
     v = verdict(rec)
     if not isinstance(v, dict):
         rec['uv'] = 1                                                 # unread, or waiting for a second reading
@@ -1404,7 +1413,7 @@ def apply_llm(rec):
     if not v.get('ok'):
         rec['nx'], rec['why'] = 1, v.get('why') or 'other'          # the readings say: not an incident in Pune
         return
-    category = fraud_category(v.get('c'), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
+    category = fraud_category(category_id(v.get('c')), rec['t'], v.get('cl') or '', v.get('s') or '', article_channel=rec.get('fc'))
     if category in SEVERITY and category != rec['c']:
         rec['c'], rec['cr'] = category, rec['c']                      # type after checking the reported method
     rec.pop('k', None)

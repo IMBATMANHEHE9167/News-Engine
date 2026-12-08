@@ -1310,7 +1310,7 @@ const FAMILIES = [
   ['women', 'Against women & children', ['women']],
   ['property', 'Robbery, burglary, theft', ['robbery', 'burglary', 'theft']],
   ['fraud', 'Fraud, cybercrime, extortion', ['fraud', 'cyber', 'extortion']],
-  ['drugs', 'Drugs', ['drugs']],
+  ['drugs', 'Intoxicants', ['intoxicants', 'drugs']],
   ['road', 'Road accidents & fire', ['accident', 'fire']]
 ];
 const FAM_OF = {}; FAMILIES.forEach(([id, , cs]) => cs.forEach(c => { FAM_OF[c] = id; }));
@@ -1991,7 +1991,7 @@ const OC_KEYS = [
   { name: 'Murder', alias: ['murder', 'killed', 'hacked', 'खून', 'हत्या'], test: r => /murder|killed|hacked to death|खून|हत्या/i.test(r.t) },
   { name: 'Attack', alias: ['attack', 'assault', 'hamla', 'हल्ला'], test: r => /attack|assault|हल्ला/i.test(r.t) },
   { name: 'Rivalry or revenge', alias: ['rivalry', 'rival', 'revenge', 'feud', 'वर्चस्व', 'बदला'], test: r => /rival|revenge|feud|वर्चस्व|बदला/i.test(r.t) },
-  { name: 'Drugs', alias: ['drugs', 'mephedrone', 'md', 'ganja', 'narcotics', 'अमली'], test: r => /drug|mephedrone|ganja|narcotic|अमली|गांजा/i.test(r.t) },
+  { name: 'Intoxicants', alias: ['intoxicants', 'drugs', 'mephedrone', 'md', 'ganja', 'narcotics', 'hooch', 'gutkha', 'अमली', 'गुटखा'], test: r => /drug|mephedrone|ganja|narcotic|hooch|illicit liquor|banned tobacco|gutkha|अमली|गांजा|गुटखा|अवैध दारू/i.test(r.t) },
   { name: 'Land grabbing', alias: ['land', 'land grabbing', 'encroachment', 'जमीन'], test: r => /land.?grab|encroach|जमीन/i.test(r.t) },
   { name: 'Minors involved', alias: ['minor', 'minors', 'juvenile', 'अल्पवयीन'], test: r => !!r.j }
 ];
