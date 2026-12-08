@@ -48,6 +48,8 @@ SCHEMA = {
     'required': ['categories', 'stages', 'incident_dates'],
     'additionalProperties': False,
 }
+FOLLOWUP_SCHEMA = {**SCHEMA, 'properties': {key: SCHEMA['properties'][key] for key in ('stages', 'incident_dates')},
+                   'required': ['stages', 'incident_dates']}
 PROMPT = (
     f'For group A, classify exactly {len(REPORTS)} Pune news reports by the reported conduct. '
     'Use fraud for offline deception, cyber for '
@@ -65,6 +67,13 @@ PROMPT = (
     'Respond with one JSON object containing categories, stages, and incident_dates.'
 )
 GEMINI_MODEL = 'gemini-3.5-flash-lite'
+FOLLOWUP_PROMPT = (
+    'For each Pune news report, identify the story stage and the day of the underlying incident. '
+    'Reply with a JSON object containing two arrays, stages and incident_dates, each with exactly six entries in order. '
+    'Use one of these stages: ' + ', '.join(STAGES)
+    + '. For dates use YYYY-MM-DD or unknown. Use unknown if no incident date is given or the report describes no incident.'
+    + '\n\n' + '\n'.join(f'{n}. {report}' for n, (_, report, _, _) in enumerate(FOLLOWUPS, 1))
+)
 
 
 def gemini_spare():
@@ -85,26 +94,29 @@ def gemini_spare():
         return False
 
 
-def request_test(provider, model, url, key):
+def request_test(provider, model, url, key, *, followup_only=False):
     if not key:
         return 'credential missing'
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json',
                'User-Agent': 'VIDRAKSH-provider-check/1.0'}
+    schema = FOLLOWUP_SCHEMA if followup_only else SCHEMA
+    prompt = FOLLOWUP_PROMPT if followup_only else PROMPT
+    completion_limit = 1024 if followup_only else 2048
     payload = {
         'model': model,
-        'messages': [{'role': 'user', 'content': PROMPT}],
+        'messages': [{'role': 'user', 'content': prompt}],
         'response_format': {
             'type': 'json_schema',
-            'json_schema': {'name': 'report_categories', 'strict': True, 'schema': SCHEMA},
+            'json_schema': {'name': 'report_readings', 'strict': True, 'schema': schema},
         },
-        'max_completion_tokens': 2048,
+        'max_completion_tokens': completion_limit,
         'temperature': 0,
     }
     if provider == 'Gemini':
         headers['x-goog-api-key'] = key
-        payload = {'contents': [{'role': 'user', 'parts': [{'text': PROMPT}]}],
-                   'generationConfig': {'responseMimeType': 'application/json', 'responseJsonSchema': SCHEMA,
-                                        'maxOutputTokens': 2048, 'temperature': 0}}
+        payload = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                   'generationConfig': {'responseMimeType': 'application/json', 'responseJsonSchema': schema,
+                                        'maxOutputTokens': completion_limit, 'temperature': 0}}
     else:
         headers['Authorization'] = f'Bearer {key}'
         if provider == 'OpenRouter':
@@ -143,13 +155,13 @@ def request_test(provider, model, url, key):
             reason = answer.get('finish_reason')
             outputs = answer['message']['content']
         reading = json.loads(outputs)
-        labels = reading['categories']
+        labels = [] if followup_only else reading['categories']
         stages = reading['stages']
         days = reading['incident_dates']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         status = reason if reason in ('stop', 'length', 'STOP', 'MAX_TOKENS', 'SAFETY', 'content_filter') else 'unreported'
         return f'{model}, unusable JSON response (finish: {status})'
-    if (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels)
+    if (not followup_only and (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels))
             or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
             or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
             or any(not isinstance(day, str) or not re.fullmatch(r'(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)', day) for day in days)):
@@ -162,7 +174,8 @@ def request_test(provider, model, url, key):
     date_score = sum(got == want for got, want in known_dates)
     withheld = sum(got == 'unknown' for got in unknown_dates)
     usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
-    stats = [f'{model}, {score}/{len(REPORTS)} categories, {stage_score}/{len(FOLLOWUPS)} stages, '
+    category_stat = '' if followup_only else f'{score}/{len(REPORTS)} categories, '
+    stats = [f'{model}, {category_stat}{stage_score}/{len(FOLLOWUPS)} stages, '
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
     if isinstance(usage, dict):
         input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
@@ -179,21 +192,27 @@ def request_test(provider, model, url, key):
 
 if __name__ == '__main__':
     accounts = os.environ
-    results = {'OpenRouter': request_test('OpenRouter', 'openrouter/free',
-                                          'https://openrouter.ai/api/v1/chat/completions', accounts.get('OPENROUTER_API_KEY'))}
+    followups = accounts.get('PHASE_A_FOLLOWUPS_ONLY') == 'true'
+    route = 'particle-ai/particle-1:free' if followups else 'openrouter/free'
+    results = {'OpenRouter': request_test('OpenRouter', route,
+                                          'https://openrouter.ai/api/v1/chat/completions', accounts.get('OPENROUTER_API_KEY'),
+                                          followup_only=followups)}
     if accounts.get('PHASE_A_FREE_CONFIRMED') == 'true':
         results['Groq'] = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
-                                      accounts.get('GROQ_API_KEY'))
+                                      accounts.get('GROQ_API_KEY'), followup_only=followups)
         account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
         results['Cloudflare Workers AI'] = 'account ID missing or invalid'
-        if re.fullmatch(r'[0-9a-fA-F]{32}', account):
+        if followups:
+            results['Cloudflare Workers AI'] = 'already completed the combined comparison; no request sent'
+        elif re.fullmatch(r'[0-9a-fA-F]{32}', account):
             url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
             results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
                                                              accounts.get('CLOUDFARE_API_KEY'))
         results['Gemini'] = 'deferred to protect live news; no request sent'
         if gemini_spare():
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
-            results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'))
+            results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
+                                             followup_only=followups)
     for provider, outcome in results.items():
         print(f'::notice title={provider} real-report category pilot::{outcome}')
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
