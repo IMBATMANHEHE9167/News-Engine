@@ -8,7 +8,7 @@
   "gemini-3-flash-preview": 15,
   "gemini-3.1-flash-lite-preview": 2,
   "gemini-3.5-flash": 1,
-  "gemini-flash-latest": 3
+  "gemini-flash-latest": 5
  },
  "rested": {
   "gemini-3.6-flash": true,
@@ -16,7 +16,6 @@
   "gemini-3-flash-preview": true
  },
  "errors": [
-  "gemini-3-flash-preview: The read operation timed out",
   "gemini-3.6-flash: daily limit after 13 requests",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
@@ -26,6 +25,7 @@
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: daily limit after 15 requests",
+  "gemini-flash-latest: The read operation timed out",
   "gemini-flash-latest: The read operation timed out",
   "gemini-flash-latest: The read operation timed out"
  ],
@@ -72,11 +72,11 @@
  "second": 1,
  "expert": 2,
  "not_incident": 1222,
- "updated": "2026-12-08T19:23:51.903Z",
+ "updated": "2026-12-08T20:19:59.732Z",
  "judged": 437,
  "waiting": 0,
- "audited": 8394,
- "overturned": 3361,
+ "audited": 8419,
+ "overturned": 3372,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
