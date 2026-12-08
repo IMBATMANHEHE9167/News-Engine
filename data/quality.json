@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T05:27:13.245Z",
+ "updated": "2026-12-08T06:23:47.659Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,26 +722,26 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 49,
+  "judged_same_kept_apart": 41,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 18771,
-  "pairs_judged_same": 13468,
-  "judge_checked_by_expert": 8123,
+  "pairs_judged": 18799,
+  "pairs_judged_same": 13497,
+  "judge_checked_by_expert": 8144,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 290,
-  "placed_neighbourhood": 404,
-  "placed_area_only": 1435,
+  "placed_spot": 291,
+  "placed_neighbourhood": 403,
+  "placed_area_only": 1436,
   "named_place_not_spotted": 1242,
   "unverified": 3,
-  "ruled_out_by_ai": 1161,
+  "ruled_out_by_ai": 1163,
   "future_times": 0,
-  "reports": 5901,
-  "cases": 2247
+  "reports": 5912,
+  "cases": 2248
  },
  "examples": {
   "split_cases": [
@@ -929,6 +929,46 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -945,14 +985,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -976,14 +1008,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1000,43 +1024,19 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Mulewadi area, Manchar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "22-year-old murdered after abduction in Manchar, two suspects arrested, one juvenile detai",
+    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
+    "area": "Sus / Mahalunge",
+    "t": "Pune Crime News: पुण्यात 10 वर्षीय चिमुरडीवर नको नको ते केलं; घटनास्थळ पाहिलं तर अंगावर का",
     "d": "2026-12-08"
    },
    {
-    "place": "Warale-Mahalunge Road, Ambethan",
-    "area": "Sus / Mahalunge",
-    "t": "Pune: १० वर्षीय चिमुरडीवर अत्याचार करून निर्घृण हत्या; खेड तालुक्यात माणुसकीला काळीमा फासण",
+    "place": "Mulewadi area, Manchar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "22-year-old murdered after abduction in Manchar, two suspects arrested, one juvenile detai",
     "d": "2026-12-08"
    },
    {
