@@ -8,7 +8,7 @@
   "gemini-3-flash-preview": 15,
   "gemini-3.1-flash-lite-preview": 2,
   "gemini-3.5-flash": 1,
-  "gemini-flash-latest": 5
+  "gemini-flash-latest": 9
  },
  "rested": {
   "gemini-3.6-flash": true,
@@ -72,11 +72,11 @@
  "second": 1,
  "expert": 2,
  "not_incident": 1222,
- "updated": "2026-12-08T20:19:59.732Z",
+ "updated": "2026-12-08T21:20:46.254Z",
  "judged": 437,
  "waiting": 0,
- "audited": 8419,
- "overturned": 3372,
+ "audited": 8519,
+ "overturned": 3403,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
