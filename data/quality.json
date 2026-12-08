@@ -1,6 +1,306 @@
 {
- "updated": "2026-12-08T15:27:00.275Z",
+ "updated": "2026-12-08T15:43:10.444Z",
  "tests": [
+  {
+   "name": "Bribery: a stored extortion case moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a stored case also labelled cyber moves to Bribery",
+   "ok": true,
+   "detail": "bribery/bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an explicit payment to an official is recognized without reading another article",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a Marathi bribe demand is recognized",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: impersonation for payment stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: a demand backed by a threat stays in Extortion",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: an ACB headline alone is not enough",
+   "ok": true,
+   "detail": "extortion",
+   "bad": []
+  },
+  {
+   "name": "Bribery: intake recognizes a reported bribe without an extortion keyword",
+   "ok": true,
+   "detail": "bribery",
+   "bad": []
+  },
+  {
+   "name": "Bribery: one account of a bribe cannot settle conflicting readers",
+   "ok": true,
+   "detail": "still requires an expert",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a saved report of a missing child moves out of Kidnapping",
+   "ok": true,
+   "detail": "missing_person/missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a saved ransom kidnapping remains in Kidnapping",
+   "ok": true,
+   "detail": "kidnap/kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a kidnapping complaint does not establish a taking",
+   "ok": true,
+   "detail": "missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a reported taking stays a kidnapping",
+   "ok": true,
+   "detail": "kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: an explicit denial does not establish abduction",
+   "ok": true,
+   "detail": "missing_person",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: a missing firearm does not turn into a missing person",
+   "ok": true,
+   "detail": "kidnap",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: the rule leaves unrelated categories alone",
+   "ok": true,
+   "detail": "theft",
+   "bad": []
+  },
+  {
+   "name": "Missing persons: public evidence only has the generic title and basic report fields",
+   "ok": true,
+   "detail": "public report fields: c, d, id, s, t",
+   "bad": []
+  },
+  {
+   "name": "A saved narcotics case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A saved illicit liquor case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A saved banned tobacco case migrates to Intoxicants",
+   "ok": true,
+   "detail": "intoxicants/intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A headline about a narcotics seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A reported hooch poisoning uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "An illicit liquor seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A reported FDA gutkha seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A Marathi banned tobacco seizure uses Intoxicants",
+   "ok": true,
+   "detail": "intoxicants",
+   "bad": []
+  },
+  {
+   "name": "A tobacco awareness campaign remains outside Intoxicants",
+   "ok": true,
+   "detail": "outside tally",
+   "bad": []
+  },
+  {
+   "name": "A pharmacy opening remains outside Intoxicants",
+   "ok": true,
+   "detail": "outside tally",
+   "bad": []
+  },
+  {
+   "name": "Saved bank embezzlement moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved forged land transaction moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved fake gold collateral report moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved face-to-face fake documents report moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved fake municipal appointment-letter report moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved cash-and-gold investment fraud moves to offline fraud",
+   "ok": true,
+   "detail": "fraud/fraud",
+   "bad": []
+  },
+  {
+   "name": "A saved digital arrest remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A saved fake APK report remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "A cyber scam targeting a builder remains cybercrime",
+   "ok": true,
+   "detail": "cyber/cyber",
+   "bad": []
+  },
+  {
+   "name": "Bank transfer alone does not turn forged land papers into cybercrime",
+   "ok": true,
+   "detail": "fraud",
+   "bad": []
+  },
+  {
+   "name": "A spoofed website takes precedence over the forged documents it supplied",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "A fake trading app remains cybercrime when property is mentioned",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "A channel-free fraud report retains its existing category",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "A job promise alone leaves the channel unclassified",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "An investment promise alone leaves the channel unclassified",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "Online recruitment deception takes precedence over a cash payment",
+   "ok": true,
+   "detail": "cyber",
+   "bad": []
+  },
+  {
+   "name": "The article preserves an in-person job fraud when the reading leaves the channel generic",
+   "ok": true,
+   "detail": "article channel fraud, category fraud",
+   "bad": []
+  },
+  {
+   "name": "Digital recruitment evidence in the article overrides a forged-document clue",
+   "ok": true,
+   "detail": "article channel cyber, category cyber",
+   "bad": []
+  },
+  {
+   "name": "An article that only mentions a bank transfer leaves the channel unclassified",
+   "ok": true,
+   "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "Generic article topic tags do not supply digital evidence",
+   "ok": true,
+   "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "A generic Marathi online fraud description does not supply a method",
+   "ok": true,
+   "detail": "article channel None, category cyber",
+   "bad": []
+  },
+  {
+   "name": "An article recognizes forged appointment papers described in Marathi",
+   "ok": true,
+   "detail": "article channel fraud, category fraud",
+   "bad": []
+  },
+  {
+   "name": "An article recognizes appointment letters described as fake after the noun",
+   "ok": true,
+   "detail": "article channel fraud, category fraud",
+   "bad": []
+  },
   {
    "name": "A saved drowning report counts as a fatal accident",
    "ok": true,
@@ -725,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 18973,
-  "pairs_judged_same": 13623,
+  "pairs_judged": 18986,
+  "pairs_judged_same": 13632,
   "judge_checked_by_expert": 8369,
   "judge_overturned_by_expert": 3352,
   "non_incident_wording": 10,
@@ -734,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 404,
-  "placed_area_only": 1442,
+  "placed_neighbourhood": 405,
+  "placed_area_only": 1441,
   "named_place_not_spotted": 1246,
   "unverified": 1,
   "ruled_out_by_ai": 1175,
   "future_times": 0,
-  "reports": 5961,
+  "reports": 5962,
   "cases": 2255
  },
  "examples": {
@@ -1084,6 +1384,12 @@
     "d": "2026-12-08"
    },
    {
+    "place": "Vishrambag Police Station",
+    "area": "Old city peths",
+    "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
+    "d": "2026-12-08"
+   },
+   {
     "place": "Khed Shivapur toll plaza, Pune-Satara highway",
     "area": "Bhor",
     "t": "पुणे-सातारा महामार्गावर बनावट मद्याची वाहतूक करणाऱ्या टोळीचा राज्य उत्पादन शुल्क विभागाने ",
@@ -1093,12 +1399,6 @@
     "place": "near Sharma Complex, Chakan Road, Talegaon Dabhade",
     "area": "Talegaon Dabhade",
     "t": "Talegaon Dabhade Accident : तळेगाव-चाकण रस्त्यावर भीषण अपघात! भरधाव ऊसाच्या ट्रकने चिरडल्य",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Vishrambag Police Station",
-    "area": "Old city peths",
-    "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
     "d": "2026-12-08"
    },
    {
@@ -1122,5 +1422,5 @@
   ],
   "future_times": []
  },
- "passed": 117
+ "passed": 167
 }
