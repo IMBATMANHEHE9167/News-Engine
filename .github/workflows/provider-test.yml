@@ -1,0 +1,33 @@
+name: Phase A provider observations
+
+on:
+  push:
+    branches: [codex/provider-test]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-a-provider-observation
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the latest live allowance snapshot
+        run: git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
+      - name: Record a bounded real-report sample
+        env:
+          PHASE_A_FREE_CONFIRMED: 'true'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFARE_ACCOUNT_ID: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
+          CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 collector/v4_provider_pilot.py
