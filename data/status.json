@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T01:19:39.530Z",
+ "updated": "2026-12-08T02:20:56.184Z",
  "total": 5883,
  "added": 0,
  "removed": 0,
@@ -128,7 +128,7 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 3,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 8,
+   "found": 17,
    "added": 0,
    "note": ""
   },
@@ -178,13 +178,13 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 9,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -192,39 +192,39 @@
    "id": "xie",
    "name": "Express Pune on X",
    "ok": true,
-   "found": 10,
+   "found": 5,
    "added": 0,
    "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": true,
-   "found": 8,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 20,
+   "found": 11,
    "added": 0,
    "note": ""
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": true,
-   "found": 8,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 1,
+   "found": 4,
    "added": 0,
    "note": ""
   },
