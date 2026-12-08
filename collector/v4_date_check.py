@@ -197,6 +197,17 @@ if __name__ == '__main__':
     if sys.argv[1] == '--counts-only':
         count_changes(baseline, candidate)
         check_intoxicants_migration(baseline, candidate)
+        reviewed = {'1lhk3ph', '1sxjg76', '36ibd5', 'hz4ud3', 'troglw', 'vpe2fv'}
+        def counted_members(events):
+            return {e['id']: {r['id'] for r in e['reports']} for e in events
+                    if not e.get('orphan') and not e.get('uv')}
+        before, after = counted_members(baseline), counted_members(candidate)
+        if not reviewed <= before.keys() or any(before[k] != after.get(k) for k in reviewed):
+            raise SystemExit('Reviewed E5 cases must remain counted with the same member reports')
+        if before.keys() != after.keys():
+            raise SystemExit('Pinned E5 replay changed the set of counted case IDs')
+        print(f'::notice title=E5 release replay::All six cases restored; {len(after)} counted IDs preserved.',
+              file=sys.stderr)
         sys.exit(0)
     fraud_channels(baseline, candidate)
     bribery_cases(baseline, candidate)

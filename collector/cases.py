@@ -132,6 +132,14 @@ def pair_key(a, b):
     return '|'.join(sorted((a, b)))
 
 
+# Reviewed on the 0c9847a2 snapshot. These individual pairs describe different incidents.
+REVIEWED_DISTINCT_PAIRS = dict.fromkeys((
+    '19i0bd4|36ibd5', '1hwwiaj|4jufdp', '1lhk3ph|rrpzw6',
+    '102tx01|vpe2fv', '1jcc1j7|vpe2fv', '1imsmam|vpe2fv', 'jr3qn8|vpe2fv',
+    '4hfnha|hz4ud3', 'hz4ud3|qlz2o6', '1gozrxd|troglw',
+), 'diff')
+
+
 def distinctive(t):
     """A figure that identifies a case: a sum with decimals ("1.38C") or an uncommon number ("90916"), not "10L"."""
     if E.is_sum(t):
@@ -142,7 +150,7 @@ def distinctive(t):
 def build(items, vec=None, verdicts=None):
     """items: judged reports (no 'nx'). Returns (events, pairs_to_ask): pairs_to_ask = [(key, rec_a, rec_b)], most
     important first (checks of cases already shown, then the closest open pairs, newest first)."""
-    verdicts = verdicts or {}
+    verdicts = {**(verdicts or {}), **REVIEWED_DISTINCT_PAIRS}
     recs = []
     for r in items:
         L = E.best_reading(r) or {}
