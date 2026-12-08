@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:25:40.954Z",
+ "updated": "2026-12-08T04:22:48.348Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -723,10 +723,10 @@
  "detectors": {
   "split_cases": 10,
   "judged_same_kept_apart": 41,
-  "date_spread": 20,
+  "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 18714,
-  "pairs_judged_same": 13431,
+  "pairs_judged": 18739,
+  "pairs_judged_same": 13448,
   "judge_checked_by_expert": 8123,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
@@ -740,7 +740,7 @@
   "unverified": 3,
   "ruled_out_by_ai": 1160,
   "future_times": 0,
-  "reports": 5887,
+  "reports": 5892,
   "cases": 2246
  },
  "examples": {
@@ -815,6 +815,13 @@
   ],
   "date_spread": [
    {
+    "t": "Pune Municipal Corporation Bribery: पुणे महापालिकेचे दोन कर निरीक्षक २ लाखांची लाच घेताना जाळ्यात; आधीच स्वीकारले होते ३ लाख!",
+    "days": [
+     "2026-11-13",
+     "2026-12-07"
+    ]
+   },
+   {
     "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
     "days": [
      "2026-08-22",
@@ -862,13 +869,6 @@
     "days": [
      "2026-08-25",
      "2026-10-03"
-    ]
-   },
-   {
-    "t": "Pune: ‘Bigg Boss’ Fame Divya Shinde’s Police Custody Extended Till October 2 in Extortion, Attack Case",
-    "days": [
-     "2026-09-17",
-     "2026-09-24"
     ]
    }
   ],
@@ -929,6 +929,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -979,14 +994,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1017,20 +1024,19 @@
      "2026-11-22",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "PMC contact office, Wadgaon Budruk",
+    "place": "Vishrambag Police Station",
+    "area": "Old city peths",
+    "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
+    "d": "2026-12-08"
+   },
+   {
+    "place": "near contact office, Vadgaon Budruk",
     "area": "Sinhgad Road",
-    "t": "Two PMC tax officials held for accepting ₹2 lakh bribe",
+    "t": "Pune Municipal Corporation Bribery: पुणे महापालिकेचे दोन कर निरीक्षक २ लाखांची लाच घेताना ",
     "d": "2026-12-08"
    },
    {
@@ -1109,12 +1115,6 @@
     "place": "Pune airport",
     "area": "Dhanori",
     "t": "Pune Airport Bomb Threat: 16-Year-Old Student Taken Into Custody; Police Reveal Diwali Fir",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Suman Sudama Nagar, Dhanori",
-    "area": "Wakad",
-    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "d": "2026-12-07"
    }
   ],
