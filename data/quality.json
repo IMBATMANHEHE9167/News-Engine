@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:21:22.915Z",
+ "updated": "2026-12-08T01:21:39.599Z",
  "tests": [
   {
    "name": "A saved drowning report counts as a fatal accident",
@@ -722,20 +722,20 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 44,
+  "judged_same_kept_apart": 41,
   "date_spread": 20,
   "waiting_for_judge": 0,
   "pairs_judged": 18707,
-  "pairs_judged_same": 13422,
-  "judge_checked_by_expert": 8114,
+  "pairs_judged_same": 13425,
+  "judge_checked_by_expert": 8123,
   "judge_overturned_by_expert": 3278,
   "non_incident_wording": 10,
   "area_disagreement": 90,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 289,
-  "placed_neighbourhood": 404,
-  "placed_area_only": 1434,
+  "placed_neighbourhood": 403,
+  "placed_area_only": 1435,
   "named_place_not_spotted": 1241,
   "unverified": 1,
   "ruled_out_by_ai": 1160,
@@ -1028,6 +1028,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "Pune Crime News : तरुणीची बदनामी करण्यासाठी १४ बनावट इन्स्टाग्राम अकाउंट तयार; पाकिस्तानी ",
+    "d": "2026-12-07"
+   },
+   {
     "place": "Samarthnagar, Bibvewadi",
     "area": "Bibwewadi",
     "t": "Pune News : धक्कादायक! कौटुंबिक वादातून महिलेची निर्घृणपणे हत्या",
@@ -1043,12 +1049,6 @@
     "place": "Indrayani Nagar, Bhosari",
     "area": "Bhosari",
     "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
-    "d": "2026-12-07"
-   },
-   {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "Pune Crime News : तरुणीची बदनामी करण्यासाठी १४ बनावट इन्स्टाग्राम अकाउंट तयार; पाकिस्तानी ",
     "d": "2026-12-07"
    },
    {
