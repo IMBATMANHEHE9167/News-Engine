@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:25:48.641Z",
+ "updated": "2026-12-08T18:26:05.562Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,8 +1024,8 @@
   "split_cases": 10,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 19027,
+  "waiting_for_judge": 0,
+  "pairs_judged": 19030,
   "pairs_judged_same": 13655,
   "judge_checked_by_expert": 8369,
   "judge_overturned_by_expert": 3352,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 405,
+  "placed_neighbourhood": 406,
   "placed_area_only": 1442,
-  "named_place_not_spotted": 1247,
-  "unverified": 2,
-  "ruled_out_by_ai": 1177,
+  "named_place_not_spotted": 1248,
+  "unverified": 3,
+  "ruled_out_by_ai": 1178,
   "future_times": 0,
-  "reports": 5970,
-  "cases": 2257
+  "reports": 5973,
+  "cases": 2258
  },
  "examples": {
   "split_cases": [
@@ -1231,14 +1231,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1247,13 +1239,10 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
+    "source": "xpkn",
+    "days": 2,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
+     "2026-11-29",
      "2026-12-06"
     ]
    },
@@ -1267,6 +1256,17 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1329,6 +1329,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Pune Airport",
+    "area": "Lohegaon",
+    "t": "Gold Worth Rs 14.68 Lakh Hidden Inside Dummy Mobile Phone Seized at Pune Airport",
+    "d": "2026-12-08"
+   },
    {
     "place": "ward office in Wadgaon Budruk",
     "area": "Sinhgad Road",
@@ -1412,12 +1418,6 @@
     "area": "Talegaon Dabhade",
     "t": "Talegaon Dabhade Accident : तळेगाव-चाकण रस्त्यावर भीषण अपघात! भरधाव ऊसाच्या ट्रकने चिरडल्य",
     "d": "2026-12-08"
-   },
-   {
-    "place": "Indrayani Nagar, Bhosari",
-    "area": "Bhosari",
-    "t": "An 84-year-old senior citizen from Indrayani Nagar, Bhosari, was allegedly cheated of ₹13.",
-    "d": "2026-12-07"
    }
   ],
   "future_times": []
