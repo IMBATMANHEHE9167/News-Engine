@@ -1,8 +1,11 @@
 {
- "checked": "2026-12-08T03:42:16.187Z",
+ "checked": "2026-12-09T04:01:51.878Z",
  "ncrb_latest": null,
- "searches_ok": 7,
- "failed": [],
+ "searches_ok": 5,
+ "failed": [
+  "Pune police commissioner crime figures: HTTPError",
+  "NCRB Crime in India Pune: HTTPError"
+ ],
  "items": [
   {
    "t": "Juvenile crime cases jump 58% in Pune in two years; 1,202 children involved | Hindustan Times",
