@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:25:48.958Z",
+ "updated": "2026-12-09T10:27:39.100Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,28 +1025,28 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19228,
-  "pairs_judged_same": 13813,
-  "judge_checked_by_expert": 8840,
-  "judge_overturned_by_expert": 3484,
+  "pairs_judged": 19238,
+  "pairs_judged_same": 13821,
+  "judge_checked_by_expert": 8914,
+  "judge_overturned_by_expert": 3490,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 293,
-  "placed_neighbourhood": 411,
+  "placed_neighbourhood": 412,
   "placed_area_only": 1445,
-  "named_place_not_spotted": 1252,
+  "named_place_not_spotted": 1253,
   "unverified": 1,
-  "ruled_out_by_ai": 1190,
+  "ruled_out_by_ai": 1189,
   "future_times": 0,
-  "reports": 6025,
-  "cases": 2268
+  "reports": 6027,
+  "cases": 2269
  },
  "examples": {
   "split_cases": [
    [
-    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital",
+    "The prime accused in the Lonavala murder case of Abhay Manik Marathe, his grandfather Motiram Marathe, has died during treatment at Pune's Sassoon General Hospital. According to the allegations, on October 5, 2026,…",
     "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
@@ -1230,13 +1230,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1264,6 +1257,13 @@
      "2026-08-15",
      "2026-08-16",
      "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
      "2026-11-29"
     ]
    },
@@ -1329,9 +1329,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Ambethan",
+    "place": "Shreyas Nursery, Girmewasti, Kurkumbh",
+    "area": "Daund",
+    "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Mahalunge, Khed",
     "area": "Sus / Mahalunge",
-    "t": "चाकण औद्योगिक पट्ट्यात बालसुरक्षेचा प्रश्न ऐरणीवर; चिमुरडीच्या हत्येने परिसर हादरला, आंबेठ",
+    "t": "Expressing deep grief and condemning the tragic incident involving a minor girl at Mahalun",
     "d": "2026-12-09"
    },
    {
@@ -1410,12 +1416,6 @@
     "place": "Bhoir Colony, Chinchwad",
     "area": "Chinchwad",
     "t": "पिंपरी-चिंचवडमधील चिंचवडच्या भोईर कॉलनी परिसरात अल्पवयीन मुलाच्या भरधाव कारचा थरार पाहायला",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Patilnagar, Bavdhan",
-    "area": "Bavdhan",
-    "t": "Crime News : सिंगापूरमध्ये नोकरीच्या आमिषाने पावणेदहा लाखांचा गंडा",
     "d": "2026-12-08"
    }
   ],

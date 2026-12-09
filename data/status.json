@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-09T09:22:05.369Z",
- "total": 6025,
- "added": 6,
- "removed": 0,
+ "updated": "2026-12-09T10:21:34.184Z",
+ "total": 6027,
+ "added": 3,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 5,
-   "added": 1,
+   "found": 4,
+   "added": 0,
    "note": ""
   },
   {
@@ -144,7 +144,7 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 7,
+   "found": 8,
    "added": 1,
    "note": ""
   },
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 3,
+   "found": 2,
    "added": 1,
    "note": ""
   },
@@ -178,13 +178,13 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 6,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -199,24 +199,24 @@
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
+   "ok": true,
+   "found": 8,
+   "added": 0,
+   "note": ""
+  },
+  {
+   "id": "xpcp",
+   "name": "Pune City Police on X",
    "ok": false,
    "found": 0,
    "added": 0,
    "note": "HTTP 404"
   },
   {
-   "id": "xpcp",
-   "name": "Pune City Police on X",
-   "ok": true,
-   "found": 34,
-   "added": 0,
-   "note": ""
-  },
-  {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 2,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -224,17 +224,17 @@
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 2,
+   "found": 5,
    "added": 0,
    "note": ""
   },
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": true,
-   "found": 1,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtrf",
