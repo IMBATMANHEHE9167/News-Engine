@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:24:13.953Z",
+ "updated": "2026-12-09T05:23:03.420Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,31 +1022,31 @@
  ],
  "detectors": {
   "split_cases": 10,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 42,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19092,
-  "pairs_judged_same": 13705,
+  "pairs_judged": 19105,
+  "pairs_judged_same": 13712,
   "judge_checked_by_expert": 8694,
   "judge_overturned_by_expert": 3440,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 292,
+  "placed_spot": 293,
   "placed_neighbourhood": 407,
   "placed_area_only": 1443,
-  "named_place_not_spotted": 1249,
-  "unverified": 6,
+  "named_place_not_spotted": 1248,
+  "unverified": 7,
   "ruled_out_by_ai": 1181,
   "future_times": 0,
-  "reports": 5991,
-  "cases": 2260
+  "reports": 5998,
+  "cases": 2261
  },
  "examples": {
   "split_cases": [
    [
-    "लोणावळ्यात नातवाला गोळ्या झाडून संपवलं, आरोपी आजोबांचा ससून रुग्णालयात उपचारावेळी मृत्यू",
+    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
     "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
@@ -1231,10 +1231,14 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "fpj",
-    "days": 1,
+    "source": "prb",
+    "days": 5,
     "examples": [
-     "2026-11-29"
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1242,18 +1246,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
     ]
    },
    {
@@ -1266,6 +1258,25 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -1309,17 +1320,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1330,9 +1330,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pune International Airport",
+    "place": "Jio Petrol Pump, near Shikrapur Police Station, Shikrapur, Shirur",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Pune District : शिक्रापूर पोलिसांच्या कारवाईत दोन लाखांचे एम डी ड्रग्ज जप्त",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Pune Airport arrival toilet",
     "area": "Viman Nagar",
-    "t": "Pune Airport Gold Smuggling: Gold Worth ₹14.68 Lakh Found Hidden Inside Dummy Mobile Phone",
+    "t": "Pune customs suspect insider nexus after gold biscuit found in airport toilet tank",
     "d": "2026-12-09"
    },
    {
@@ -1411,12 +1417,6 @@
     "place": "Vishrambag Police Station",
     "area": "Old city peths",
     "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Khed Shivapur toll plaza, Pune-Satara highway",
-    "area": "Bhor",
-    "t": "पुणे-सातारा महामार्गावर बनावट मद्याची वाहतूक करणाऱ्या टोळीचा राज्य उत्पादन शुल्क विभागाने ",
     "d": "2026-12-08"
    }
   ],
