@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:22:51.934Z",
+ "updated": "2026-12-09T07:24:16.895Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,11 +1022,11 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 42,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19114,
-  "pairs_judged_same": 13717,
+  "pairs_judged": 19141,
+  "pairs_judged_same": 13740,
   "judge_checked_by_expert": 8700,
   "judge_overturned_by_expert": 3443,
   "non_incident_wording": 10,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 293,
-  "placed_neighbourhood": 411,
-  "placed_area_only": 1443,
-  "named_place_not_spotted": 1250,
-  "unverified": 7,
-  "ruled_out_by_ai": 1183,
+  "placed_neighbourhood": 410,
+  "placed_area_only": 1445,
+  "named_place_not_spotted": 1251,
+  "unverified": 8,
+  "ruled_out_by_ai": 1185,
   "future_times": 0,
-  "reports": 6005,
-  "cases": 2265
+  "reports": 6012,
+  "cases": 2266
  },
  "examples": {
   "split_cases": [
    [
-    "Lonavala Crime News : जमिनीच्या वादातून रक्ताची नाती संपवली! आधी नातवाचा खून केला, आता आजोबांचाही ससूनमध्ये मृत्यू; तपासात समोर आलेल्या गोष्टींनी पोलीसही हादरले",
+    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital",
     "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
@@ -1092,8 +1092,12 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
+    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital"
+   ],
+   [
+    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
+    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1104,12 +1108,8 @@
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
-   ],
-   [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ]
   ],
   "date_spread": [
@@ -1187,6 +1187,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
+   },
+   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1207,11 +1212,6 @@
     "reading": "Wanowrie"
    },
    {
-    "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
-    "case_area": "Sus / Mahalunge",
-    "reading": "Chakan"
-   },
-   {
     "t": "Minor student detained for airport bomb hoax",
     "case_area": "Dhanori",
     "reading": "Dighi / Alandi"
@@ -1230,11 +1230,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "ptm",
+    "days": 13,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -1256,6 +1260,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1271,18 +1283,6 @@
     "source": "fpj",
     "days": 1,
     "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
      "2026-11-29"
     ]
    },
@@ -1329,6 +1329,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Umaji Bhagwant Dhokkar's farm near Ambethan",
+    "area": "Shirur",
+    "t": "Shirur : मृत्यूपूर्वी सुसाईड नोट लिहिली अन् उचलले टोकाचे पाऊल; शिरूरमध्ये खळबळ!",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Palkhi Highway, Sansar",
+    "area": "Indapur",
+    "t": "Sansar ST Bus Accident: सणसर येथे एसटी बसची उसाच्या ट्रॅक्टर ट्रेलरला धडक; ट्रेलर पलटी, वा",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Ambethan",
+    "area": "Sus / Mahalunge",
+    "t": "चाकण औद्योगिक पट्ट्यात बालसुरक्षेचा प्रश्न ऐरणीवर; चिमुरडीच्या हत्येने परिसर हादरला, आंबेठ",
+    "d": "2026-12-09"
+   },
+   {
     "place": "Jio Petrol Pump, near Shikrapur Police Station, Shikrapur, Shirur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Pune District : शिक्रापूर पोलिसांच्या कारवाईत दोन लाखांचे एम डी ड्रग्ज जप्त",
@@ -1356,12 +1374,6 @@
     "place": "Chavan Vasti, behind Chintamani High School, Theur road",
     "area": "Loni Kalbhor",
     "t": "Woman electrocuted while drying clothes in Theur, 2 booked",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "hillock near Chakan industrial belt",
-    "area": "Sus / Mahalunge",
-    "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
     "d": "2026-12-09"
    },
    {
@@ -1401,21 +1413,9 @@
     "d": "2026-12-08"
    },
    {
-    "place": "bridge near 39 Phata at Jachakvasti, Indapur taluka",
-    "area": "Indapur",
-    "t": "A Maharashtra State Transport (ST) bus heading from Mangalwedha to Pune via Indapur and Ba",
-    "d": "2026-12-08"
-   },
-   {
     "place": "near Dimbhe Dam",
     "area": "Junnar / Ambegaon taluka",
     "t": "“Don’t Cook Dinner, I’ll Eat Biryani”: Manchar Youth’s Last Words to Mother Before Murder",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Jagtap Nagar",
-    "area": "Wanowrie",
-    "t": "Crime News: सायबर चोरट्याकडून महिलेची आठ लाखांची फसवणूक",
     "d": "2026-12-08"
    }
   ],
