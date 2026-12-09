@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:23:58.009Z",
+ "updated": "2026-12-09T18:32:15.455Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19357,
-  "pairs_judged_same": 13910,
-  "judge_checked_by_expert": 9317,
-  "judge_overturned_by_expert": 3582,
+  "pairs_judged": 19366,
+  "pairs_judged_same": 13912,
+  "judge_checked_by_expert": 9367,
+  "judge_overturned_by_expert": 3617,
   "non_incident_wording": 10,
   "area_disagreement": 92,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 295,
   "placed_neighbourhood": 412,
-  "placed_area_only": 1447,
+  "placed_area_only": 1448,
   "named_place_not_spotted": 1255,
   "unverified": 1,
   "ruled_out_by_ai": 1197,
   "future_times": 0,
-  "reports": 6055,
-  "cases": 2275
+  "reports": 6058,
+  "cases": 2276
  },
  "examples": {
   "split_cases": [
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "water-filter plant in Sainagar",
+    "area": "Shirur",
+    "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
+    "d": "2026-12-09"
+   },
+   {
     "place": "hilly area near Chakan MIDC",
     "area": "Sus / Mahalunge",
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे",
@@ -1412,12 +1418,6 @@
     "area": "Loni Kalbhor",
     "t": "Woman electrocuted while drying clothes in Theur, 2 booked",
     "d": "2026-12-09"
-   },
-   {
-    "place": "water-filter plant in Sainagar",
-    "area": "Shirur",
-    "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
-    "d": "2026-12-08"
    }
   ],
   "future_times": []
