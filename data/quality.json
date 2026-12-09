@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:23:03.420Z",
+ "updated": "2026-12-09T06:22:51.934Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,33 +1021,37 @@
   }
  ],
  "detectors": {
-  "split_cases": 10,
-  "judged_same_kept_apart": 42,
+  "split_cases": 11,
+  "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19105,
-  "pairs_judged_same": 13712,
-  "judge_checked_by_expert": 8694,
-  "judge_overturned_by_expert": 3440,
+  "pairs_judged": 19114,
+  "pairs_judged_same": 13717,
+  "judge_checked_by_expert": 8700,
+  "judge_overturned_by_expert": 3443,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 293,
-  "placed_neighbourhood": 407,
+  "placed_neighbourhood": 411,
   "placed_area_only": 1443,
-  "named_place_not_spotted": 1248,
+  "named_place_not_spotted": 1250,
   "unverified": 7,
-  "ruled_out_by_ai": 1181,
+  "ruled_out_by_ai": 1183,
   "future_times": 0,
-  "reports": 5998,
-  "cases": 2261
+  "reports": 6005,
+  "cases": 2265
  },
  "examples": {
   "split_cases": [
    [
-    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
+    "Lonavala Crime News : जमिनीच्या वादातून रक्ताची नाती संपवली! आधी नातवाचा खून केला, आता आजोबांचाही ससूनमध्ये मृत्यू; तपासात समोर आलेल्या गोष्टींनी पोलीसही हादरले",
     "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
+   ],
+   [
+    "Pirangut Drunk Driving Accident: पिरंगुटमध्ये मद्यधुंद मिक्सर चालकाचा धुमाकूळ; टेम्पो व पादचाऱ्याला धडक, चौघे जखमी",
+    "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बससह तीन वाहनांचे नुकसान, पाच जण जखमी"
    ],
    [
     "Pune Ketan Agarwal Case Update: Major Courtroom Development Ahead of December 14 Hearing",
@@ -1071,11 +1075,6 @@
    ],
    [
     "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
-   ],
-   [
-    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage",
     "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
    ]
   ],
@@ -1231,6 +1230,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1318,14 +1325,6 @@
      "2026-11-22",
      "2026-11-29"
     ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
    }
   ],
   "named_place_not_spotted": [
@@ -1333,6 +1332,12 @@
     "place": "Jio Petrol Pump, near Shikrapur Police Station, Shikrapur, Shirur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Pune District : शिक्रापूर पोलिसांच्या कारवाईत दोन लाखांचे एम डी ड्रग्ज जप्त",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Lavale Phata, Pirangut",
+    "area": "Mulshi / Pirangut",
+    "t": "Pirangut Drunk Driving Accident: पिरंगुटमध्ये मद्यधुंद मिक्सर चालकाचा धुमाकूळ; टेम्पो व पा",
     "d": "2026-12-09"
    },
    {
@@ -1411,12 +1416,6 @@
     "place": "Jagtap Nagar",
     "area": "Wanowrie",
     "t": "Crime News: सायबर चोरट्याकडून महिलेची आठ लाखांची फसवणूक",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Vishrambag Police Station",
-    "area": "Old city peths",
-    "t": "Pune Police Bribe Case: पुण्यातील बड्या पोलीस अधिकारी सस्पेंड; चांगलं पद, मोठा पगार, तरी त",
     "d": "2026-12-08"
    }
   ],
