@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:27:39.100Z",
+ "updated": "2026-12-09T11:27:32.260Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19238,
-  "pairs_judged_same": 13821,
-  "judge_checked_by_expert": 8914,
-  "judge_overturned_by_expert": 3490,
+  "pairs_judged": 19306,
+  "pairs_judged_same": 13883,
+  "judge_checked_by_expert": 8989,
+  "judge_overturned_by_expert": 3495,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
@@ -1038,9 +1038,9 @@
   "placed_area_only": 1445,
   "named_place_not_spotted": 1253,
   "unverified": 1,
-  "ruled_out_by_ai": 1189,
+  "ruled_out_by_ai": 1191,
   "future_times": 0,
-  "reports": 6027,
+  "reports": 6035,
   "cases": 2269
  },
  "examples": {
@@ -1114,7 +1114,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune News : मिळकतकर विभागातील खाबुगिरीला बसणार चाप; दोन कर्मचाऱ्यांना दोन लाखांची लाच घेताना पकडले, नवीन सॉफ्टवेअर दोन ते तीन दिवसांत कार्यान्वित होणार",
+    "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
     "days": [
      "2026-10-22",
      "2026-11-13",
@@ -1230,6 +1230,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1279,14 +1287,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1329,15 +1329,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Shreyas Nursery, Girmewasti, Kurkumbh",
-    "area": "Daund",
-    "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
+    "place": "Vadgaon Budruk municipal contact office",
+    "area": "Sinhgad Road",
+    "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
     "d": "2026-12-09"
    },
    {
     "place": "Mahalunge, Khed",
     "area": "Sus / Mahalunge",
     "t": "Expressing deep grief and condemning the tragic incident involving a minor girl at Mahalun",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Shreyas Nursery, Girmewasti, Kurkumbh",
+    "area": "Daund",
+    "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
     "d": "2026-12-09"
    },
    {
@@ -1393,12 +1399,6 @@
     "area": "Loni Kalbhor",
     "t": "Woman electrocuted while drying clothes in Theur, 2 booked",
     "d": "2026-12-09"
-   },
-   {
-    "place": "ward office in Wadgaon Budruk",
-    "area": "Sinhgad Road",
-    "t": "Pune: Two PMC Property Tax Inspectors Arrested In ₹7 Lakh Bribery Case",
-    "d": "2026-12-08"
    },
    {
     "place": "water-filter plant in Sainagar",
