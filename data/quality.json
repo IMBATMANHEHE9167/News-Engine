@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:24:16.895Z",
+ "updated": "2026-12-09T08:25:42.560Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,13 +1022,13 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 42,
+  "judged_same_kept_apart": 43,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19141,
-  "pairs_judged_same": 13740,
-  "judge_checked_by_expert": 8700,
-  "judge_overturned_by_expert": 3443,
+  "pairs_judged": 19197,
+  "pairs_judged_same": 13784,
+  "judge_checked_by_expert": 8760,
+  "judge_overturned_by_expert": 3460,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
@@ -1037,11 +1037,11 @@
   "placed_neighbourhood": 410,
   "placed_area_only": 1445,
   "named_place_not_spotted": 1251,
-  "unverified": 8,
-  "ruled_out_by_ai": 1185,
+  "unverified": 1,
+  "ruled_out_by_ai": 1188,
   "future_times": 0,
-  "reports": 6012,
-  "cases": 2266
+  "reports": 6019,
+  "cases": 2267
  },
  "examples": {
   "split_cases": [
@@ -1092,14 +1092,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
-    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital"
-   ],
-   [
-    "नातवाच्या खून प्रकरणातील आरोपी आजोबा मोतीराम मराठे यांचा ससूनमध्ये मृत्यू; लोणावळ्यातील बहुचर्चित प्रकरणाला नवे वळण pune lonavala family death money business",
-    "Lonavala Murder Case Takes New Turn as Grandfather Accused of Killing Grandson Dies at Sassoon Hospital"
-   ],
-   [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
@@ -1110,6 +1102,14 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ]
   ],
   "date_spread": [
@@ -1230,6 +1230,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -1265,25 +1284,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1329,21 +1329,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Nigdi Pradhikaran",
+    "area": "Nigdi / Akurdi",
+    "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
+    "d": "2026-12-09"
+   },
+   {
     "place": "Umaji Bhagwant Dhokkar's farm near Ambethan",
     "area": "Shirur",
     "t": "Shirur : मृत्यूपूर्वी सुसाईड नोट लिहिली अन् उचलले टोकाचे पाऊल; शिरूरमध्ये खळबळ!",
     "d": "2026-12-09"
    },
    {
-    "place": "Palkhi Highway, Sansar",
-    "area": "Indapur",
-    "t": "Sansar ST Bus Accident: सणसर येथे एसटी बसची उसाच्या ट्रॅक्टर ट्रेलरला धडक; ट्रेलर पलटी, वा",
-    "d": "2026-12-09"
-   },
-   {
     "place": "Ambethan",
     "area": "Sus / Mahalunge",
     "t": "चाकण औद्योगिक पट्ट्यात बालसुरक्षेचा प्रश्न ऐरणीवर; चिमुरडीच्या हत्येने परिसर हादरला, आंबेठ",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Palkhi Highway, Sansar",
+    "area": "Indapur",
+    "t": "Sansar ST Bus Accident: सणसर येथे एसटी बसची उसाच्या ट्रॅक्टर ट्रेलरला धडक; ट्रेलर पलटी, वा",
     "d": "2026-12-09"
    },
    {
@@ -1359,15 +1365,15 @@
     "d": "2026-12-09"
    },
    {
-    "place": "Pune Airport arrival toilet",
-    "area": "Viman Nagar",
+    "place": "arrival area washroom, Pune International Airport",
+    "area": "Lohegaon",
     "t": "Pune customs suspect insider nexus after gold biscuit found in airport toilet tank",
     "d": "2026-12-09"
    },
    {
-    "place": "Bahirat Vasti, Wagholi",
+    "place": "Hindavi Park, near Akshara Residency, Bahirat Wasti, Wagholi",
     "area": "Wagholi",
-    "t": "Call centre employee kills father by stabbing him in neck after drunken argument in Waghol",
+    "t": "Man held for allegedly stabbing father to death in Wagholi",
     "d": "2026-12-09"
    },
    {
@@ -1386,12 +1392,6 @@
     "place": "water-filter plant in Sainagar",
     "area": "Shirur",
     "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
     "d": "2026-12-08"
    },
    {
