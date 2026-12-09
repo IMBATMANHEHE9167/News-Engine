@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:27:33.715Z",
+ "updated": "2026-12-09T15:30:04.680Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,29 +1022,33 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 41,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19323,
-  "pairs_judged_same": 13893,
-  "judge_checked_by_expert": 9139,
-  "judge_overturned_by_expert": 3519,
+  "pairs_judged": 19342,
+  "pairs_judged_same": 13895,
+  "judge_checked_by_expert": 9189,
+  "judge_overturned_by_expert": 3537,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 294,
-  "placed_neighbourhood": 411,
-  "placed_area_only": 1448,
+  "placed_neighbourhood": 412,
+  "placed_area_only": 1447,
   "named_place_not_spotted": 1255,
   "unverified": 1,
-  "ruled_out_by_ai": 1195,
+  "ruled_out_by_ai": 1197,
   "future_times": 0,
-  "reports": 6045,
-  "cases": 2272
+  "reports": 6053,
+  "cases": 2274
  },
  "examples": {
   "split_cases": [
+   [
+    "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
+    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+   ],
    [
     "The prime accused in the Lonavala murder case of Abhay Manik Marathe, his grandfather Motiram Marathe, has died during treatment at Pune's Sassoon General Hospital. According to the allegations, on October 5, 2026,…",
     "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
@@ -1059,10 +1063,6 @@
    ],
    [
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
-   ],
-   [
-    "Senior citizen loses ₹32 lakh in digital arrest fraud",
     "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
    ],
    [
@@ -1114,6 +1114,14 @@
   ],
   "date_spread": [
    {
+    "t": "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
+    "days": [
+     "2026-10-06",
+     "2026-11-06",
+     "2026-11-12"
+    ]
+   },
+   {
     "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
     "days": [
      "2026-10-22",
@@ -1141,13 +1149,6 @@
     "days": [
      "2026-11-21",
      "2026-11-25"
-    ]
-   },
-   {
-    "t": "Senior citizen loses ₹32 lakh in digital arrest fraud",
-    "days": [
-     "2026-10-06",
-     "2026-11-06"
     ]
    },
    {
@@ -1230,11 +1231,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
+    "source": "skl",
     "days": 2,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1242,6 +1243,14 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1284,14 +1293,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
