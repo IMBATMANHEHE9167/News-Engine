@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:25:58.708Z",
+ "updated": "2026-12-09T14:27:33.715Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19306,
-  "pairs_judged_same": 13883,
-  "judge_checked_by_expert": 9064,
-  "judge_overturned_by_expert": 3505,
+  "pairs_judged": 19323,
+  "pairs_judged_same": 13893,
+  "judge_checked_by_expert": 9139,
+  "judge_overturned_by_expert": 3519,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 294,
-  "placed_neighbourhood": 412,
-  "placed_area_only": 1445,
-  "named_place_not_spotted": 1253,
+  "placed_neighbourhood": 411,
+  "placed_area_only": 1448,
+  "named_place_not_spotted": 1255,
   "unverified": 1,
-  "ruled_out_by_ai": 1194,
+  "ruled_out_by_ai": 1195,
   "future_times": 0,
-  "reports": 6039,
-  "cases": 2270
+  "reports": 6045,
+  "cases": 2272
  },
  "examples": {
   "split_cases": [
@@ -1238,6 +1238,13 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1265,13 +1272,6 @@
      "2026-08-15",
      "2026-08-16",
      "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
      "2026-11-29"
     ]
    },
@@ -1329,15 +1329,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Vadgaon Budruk municipal contact office",
-    "area": "Sinhgad Road",
-    "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
+    "place": "in front of Gavthan crematorium, Wadgaon Sheri",
+    "area": "Chandan Nagar",
+    "t": "Pune Crime: गांजा विक्रीसाठी आले अन् पोलिसांच्या जाळ्यात अडकले; चंदननगरमध्ये दोघांना अटक",
     "d": "2026-12-09"
    },
    {
     "place": "Mahalunge, Khed",
     "area": "Sus / Mahalunge",
     "t": "Expressing deep grief and condemning the tragic incident involving a minor girl at Mahalun",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "near VTP Circle, Mahalunge",
+    "area": "Bavdhan",
+    "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Vadgaon Budruk municipal contact office",
+    "area": "Sinhgad Road",
+    "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
     "d": "2026-12-09"
    },
    {
@@ -1404,18 +1416,6 @@
     "place": "water-filter plant in Sainagar",
     "area": "Shirur",
     "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Elin Lux project in NIBM Annexe",
-    "area": "NIBM / Undri",
-    "t": "A major safety scare was reported at the under-construction Elin Lux project in NIBM Annex",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "Bhoir Colony, Chinchwad",
-    "area": "Chinchwad",
-    "t": "पिंपरी-चिंचवडमधील चिंचवडच्या भोईर कॉलनी परिसरात अल्पवयीन मुलाच्या भरधाव कारचा थरार पाहायला",
     "d": "2026-12-08"
    }
   ],
