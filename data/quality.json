@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:25:42.560Z",
+ "updated": "2026-12-09T09:25:48.958Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 43,
+  "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19197,
-  "pairs_judged_same": 13784,
-  "judge_checked_by_expert": 8760,
-  "judge_overturned_by_expert": 3460,
+  "pairs_judged": 19228,
+  "pairs_judged_same": 13813,
+  "judge_checked_by_expert": 8840,
+  "judge_overturned_by_expert": 3484,
   "non_incident_wording": 10,
   "area_disagreement": 91,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 293,
-  "placed_neighbourhood": 410,
+  "placed_neighbourhood": 411,
   "placed_area_only": 1445,
-  "named_place_not_spotted": 1251,
+  "named_place_not_spotted": 1252,
   "unverified": 1,
-  "ruled_out_by_ai": 1188,
+  "ruled_out_by_ai": 1190,
   "future_times": 0,
-  "reports": 6019,
-  "cases": 2267
+  "reports": 6025,
+  "cases": 2268
  },
  "examples": {
   "split_cases": [
@@ -1230,6 +1230,20 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1239,13 +1253,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1269,13 +1276,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1329,6 +1329,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Ambethan",
+    "area": "Sus / Mahalunge",
+    "t": "चाकण औद्योगिक पट्ट्यात बालसुरक्षेचा प्रश्न ऐरणीवर; चिमुरडीच्या हत्येने परिसर हादरला, आंबेठ",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Vrindavan Park, Sai Satyam, Wagholi",
+    "area": "Wagholi",
+    "t": "Pune MD Drugs Seizure: पुण्यात एमडी ड्रग्ज विक्रीसाठी आलेले चौघे जेरबंद; १६.३७ लाखांचा मुद",
+    "d": "2026-12-09"
+   },
+   {
     "place": "Nigdi Pradhikaran",
     "area": "Nigdi / Akurdi",
     "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
@@ -1338,12 +1350,6 @@
     "place": "Umaji Bhagwant Dhokkar's farm near Ambethan",
     "area": "Shirur",
     "t": "Shirur : मृत्यूपूर्वी सुसाईड नोट लिहिली अन् उचलले टोकाचे पाऊल; शिरूरमध्ये खळबळ!",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Ambethan",
-    "area": "Sus / Mahalunge",
-    "t": "चाकण औद्योगिक पट्ट्यात बालसुरक्षेचा प्रश्न ऐरणीवर; चिमुरडीच्या हत्येने परिसर हादरला, आंबेठ",
     "d": "2026-12-09"
    },
    {
@@ -1371,9 +1377,9 @@
     "d": "2026-12-09"
    },
    {
-    "place": "Hindavi Park, near Akshara Residency, Bahirat Wasti, Wagholi",
+    "place": "Bahirat Vasti, Wagholi",
     "area": "Wagholi",
-    "t": "Man held for allegedly stabbing father to death in Wagholi",
+    "t": "Call centre employee kills father by stabbing him in neck after drunken argument in Waghol",
     "d": "2026-12-09"
    },
    {
@@ -1410,12 +1416,6 @@
     "place": "Patilnagar, Bavdhan",
     "area": "Bavdhan",
     "t": "Crime News : सिंगापूरमध्ये नोकरीच्या आमिषाने पावणेदहा लाखांचा गंडा",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "near Dimbhe Dam",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "“Don’t Cook Dinner, I’ll Eat Biryani”: Manchar Youth’s Last Words to Mother Before Murder",
     "d": "2026-12-08"
    }
   ],
