@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:22:11.685Z",
+ "updated": "2026-12-09T02:24:17.322Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19030,
-  "pairs_judged_same": 13657,
+  "pairs_judged": 19044,
+  "pairs_judged_same": 13670,
   "judge_checked_by_expert": 8694,
   "judge_overturned_by_expert": 3440,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 292,
-  "placed_neighbourhood": 406,
-  "placed_area_only": 1442,
+  "placed_neighbourhood": 405,
+  "placed_area_only": 1443,
   "named_place_not_spotted": 1248,
   "unverified": 3,
   "ruled_out_by_ai": 1178,
   "future_times": 0,
-  "reports": 5974,
+  "reports": 5975,
   "cases": 2258
  },
  "examples": {
@@ -1231,6 +1231,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1304,18 +1316,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1329,6 +1329,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "isolated hill along the Mahalunge-Varale Road, Mahalunge area",
+    "area": "Sus / Mahalunge",
+    "t": "10-year-old girl with learning disability kidnapped, sexually assaulted and murdered near ",
+    "d": "2026-12-09"
+   },
    {
     "place": "Pune Airport",
     "area": "Lohegaon",
@@ -1357,12 +1363,6 @@
     "place": "Elin Lux project in NIBM Annexe",
     "area": "NIBM / Undri",
     "t": "A major safety scare was reported at the under-construction Elin Lux project in NIBM Annex",
-    "d": "2026-12-08"
-   },
-   {
-    "place": "hilly and dense area near Mahalunge village, Chakan MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "Chakan Crime News: घरासमोर खेळताना खाऊचं अमिष दाखवलं; डोंगराळ, घनदाट परिसरात नेलं, 10 वर्ष",
     "d": "2026-12-08"
    },
    {

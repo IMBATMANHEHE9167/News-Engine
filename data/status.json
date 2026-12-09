@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-09T01:20:10.796Z",
- "total": 5974,
- "added": 0,
+ "updated": "2026-12-09T02:22:10.173Z",
+ "total": 5975,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -64,8 +64,8 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 3,
-   "added": 0,
+   "found": 4,
+   "added": 1,
    "note": ""
   },
   {
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -162,13 +162,13 @@
    "ok": true,
    "found": 14,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 8,
+   "found": 13,
    "added": 0,
    "note": ""
   },
@@ -178,23 +178,23 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 6,
+   "found": 2,
    "added": 0,
    "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": true,
-   "found": 7,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xvb",
@@ -207,16 +207,16 @@
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": true,
-   "found": 11,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 2,
+   "found": 8,
    "added": 0,
    "note": ""
   },
@@ -224,7 +224,7 @@
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
    "ok": true,
-   "found": 2,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -255,10 +255,10 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmp",
@@ -272,17 +272,17 @@
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
    "ok": true,
-   "found": 0,
+   "found": 1,
    "added": 0,
    "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xskl",
