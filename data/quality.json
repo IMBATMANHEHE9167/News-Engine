@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:31:09.081Z",
+ "updated": "2026-12-09T17:23:58.009Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,15 +1022,15 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 41,
+  "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19343,
-  "pairs_judged_same": 13895,
-  "judge_checked_by_expert": 9239,
-  "judge_overturned_by_expert": 3541,
+  "pairs_judged": 19357,
+  "pairs_judged_same": 13910,
+  "judge_checked_by_expert": 9317,
+  "judge_overturned_by_expert": 3582,
   "non_incident_wording": 10,
-  "area_disagreement": 91,
+  "area_disagreement": 92,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 295,
@@ -1040,7 +1040,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1197,
   "future_times": 0,
-  "reports": 6054,
+  "reports": 6055,
   "cases": 2275
  },
  "examples": {
@@ -1188,6 +1188,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे चिकनवर ताव मारला; चाकण प्रकरणात परप्रांतीय नराधमांचं धक्कादायक कृत्य समोर",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
+   },
+   {
     "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
@@ -1219,11 +1224,6 @@
    },
    {
     "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "case_area": "Wakad",
-    "reading": "Dhanori"
-   },
-   {
-    "t": "Pune : पाणी भरण्याच्या वादातून धानोरीत तरुणावर धारदार शस्त्राने वार; विश्रांतवाडी पोलिसांकडून विधिसंघर्षित बालकाविरोधात गुन्हा दाखल",
     "case_area": "Wakad",
     "reading": "Dhanori"
    }
@@ -1330,15 +1330,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "in front of Gavthan crematorium, Wadgaon Sheri",
-    "area": "Chandan Nagar",
-    "t": "Pune Crime: गांजा विक्रीसाठी आले अन् पोलिसांच्या जाळ्यात अडकले; चंदननगरमध्ये दोघांना अटक",
+    "place": "hilly area near Chakan MIDC",
+    "area": "Sus / Mahalunge",
+    "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे",
     "d": "2026-12-09"
    },
    {
-    "place": "Mahalunge, Khed",
-    "area": "Sus / Mahalunge",
-    "t": "Expressing deep grief and condemning the tragic incident involving a minor girl at Mahalun",
+    "place": "road from Water Bay Society towards Mula-Mutha river, opposite Wadgaon Sheri village crema",
+    "area": "Chandan Nagar",
+    "t": "Pune police arrest two men, seize hydroponic ganja worth ₹34.72 lakh in Vadgaon Sheri",
     "d": "2026-12-09"
    },
    {
