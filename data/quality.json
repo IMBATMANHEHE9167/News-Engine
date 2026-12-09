@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:32:15.455Z",
+ "updated": "2026-12-09T19:29:54.559Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,24 +1024,24 @@
   "split_cases": 11,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 19366,
-  "pairs_judged_same": 13912,
-  "judge_checked_by_expert": 9367,
-  "judge_overturned_by_expert": 3617,
+  "waiting_for_judge": 12,
+  "pairs_judged": 19576,
+  "pairs_judged_same": 13966,
+  "judge_checked_by_expert": 9392,
+  "judge_overturned_by_expert": 3642,
   "non_incident_wording": 10,
-  "area_disagreement": 92,
+  "area_disagreement": 98,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 295,
-  "placed_neighbourhood": 412,
+  "placed_spot": 293,
+  "placed_neighbourhood": 413,
   "placed_area_only": 1448,
   "named_place_not_spotted": 1255,
   "unverified": 1,
-  "ruled_out_by_ai": 1197,
+  "ruled_out_by_ai": 1201,
   "future_times": 0,
-  "reports": 6058,
-  "cases": 2276
+  "reports": 6072,
+  "cases": 2277
  },
  "examples": {
   "split_cases": [
@@ -1193,7 +1193,22 @@
     "reading": "Chakan"
    },
    {
+    "t": "चाकण लैंगिक अत्याचार प्रकरणाची सुनेत्रा पवारांकडून गंभीर दखल, मुलीच्या खून प्रकरणाचा सखोल तपास करा, पोलिसांना आदेश",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
+   },
+   {
+    "t": "चाकण एमआयडीसीत १० वर्षांच्या मुलीवर लैंगिक अत्याचार करून खून, तिघांना अटक",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
+   },
+   {
     "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
+   },
+   {
+    "t": "10-year-old girl with special needs kidnapped, raped and killed; 3 held: Police",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
    },
@@ -1211,25 +1226,30 @@
     "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
     "case_area": "Lonavala / Maval",
     "reading": "Market Yard"
-   },
-   {
-    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
-   },
-   {
-    "t": "Minor student detained for airport bomb hoax",
-    "case_area": "Dhanori",
-    "reading": "Dighi / Alandi"
-   },
-   {
-    "t": "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "case_area": "Wakad",
-    "reading": "Dhanori"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "xpkn",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 8,
+    "examples": [
+     "2026-07-23",
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29"
+    ]
+   },
    {
     "source": "skl",
     "days": 2,
@@ -1305,26 +1325,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 8,
-    "examples": [
-     "2026-07-23",
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29"
     ]
    }
   ],
