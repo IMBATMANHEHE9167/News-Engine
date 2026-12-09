@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:21:59.011Z",
+ "updated": "2026-12-09T04:24:13.953Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19050,
-  "pairs_judged_same": 13674,
+  "pairs_judged": 19092,
+  "pairs_judged_same": 13705,
   "judge_checked_by_expert": 8694,
   "judge_overturned_by_expert": 3440,
   "non_incident_wording": 10,
@@ -1035,16 +1035,20 @@
   "source_gap_days": 63,
   "placed_spot": 292,
   "placed_neighbourhood": 407,
-  "placed_area_only": 1442,
+  "placed_area_only": 1443,
   "named_place_not_spotted": 1249,
-  "unverified": 3,
-  "ruled_out_by_ai": 1180,
+  "unverified": 6,
+  "ruled_out_by_ai": 1181,
   "future_times": 0,
-  "reports": 5981,
-  "cases": 2259
+  "reports": 5991,
+  "cases": 2260
  },
  "examples": {
   "split_cases": [
+   [
+    "लोणावळ्यात नातवाला गोळ्या झाडून संपवलं, आरोपी आजोबांचा ससून रुग्णालयात उपचारावेळी मृत्यू",
+    "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
+   ],
    [
     "Pune Ketan Agarwal Case Update: Major Courtroom Development Ahead of December 14 Hearing",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
@@ -1060,10 +1064,6 @@
    [
     "Scooterist dies in hit-and-run",
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
-   ],
-   [
-    "Property dispute: Man held for grandson’s murder in Lonavla",
-    "Pune: Former Lonavala Councillor’s 33-Year-Old Son Dies After Licensed Rifle Accidentally Fires During Cleaning"
    ],
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
@@ -1231,15 +1231,29 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ht",
-    "days": 22,
+    "source": "fpj",
+    "days": 1,
     "examples": [
-     "2026-10-08",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
      "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
+     "2026-11-29"
     ]
    },
    {
@@ -1260,6 +1274,18 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
@@ -1300,39 +1326,19 @@
      "2026-11-20",
      "2026-11-22"
     ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Hindavi Park, near Akshara Residency, Bahirat Wasti, Wagholi",
+    "place": "Pune International Airport",
+    "area": "Viman Nagar",
+    "t": "Pune Airport Gold Smuggling: Gold Worth ₹14.68 Lakh Found Hidden Inside Dummy Mobile Phone",
+    "d": "2026-12-09"
+   },
+   {
+    "place": "Bahirat Vasti, Wagholi",
     "area": "Wagholi",
-    "t": "Man held for allegedly stabbing father to death in Wagholi",
+    "t": "Call centre employee kills father by stabbing him in neck after drunken argument in Waghol",
     "d": "2026-12-09"
    },
    {
@@ -1346,12 +1352,6 @@
     "area": "Sus / Mahalunge",
     "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
     "d": "2026-12-09"
-   },
-   {
-    "place": "Pune Airport",
-    "area": "Lohegaon",
-    "t": "Gold Worth Rs 14.68 Lakh Hidden Inside Dummy Mobile Phone Seized at Pune Airport",
-    "d": "2026-12-08"
    },
    {
     "place": "ward office in Wadgaon Budruk",
