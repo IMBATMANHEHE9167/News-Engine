@@ -49,6 +49,12 @@ COMMON_CHOICES = {
     'round_up': ['yes', 'no'],
 }
 COMMON_COUNTS = ('cases_solved', 'items_recovered')
+COMMON_LISTS = {
+    'prior_incidents_between_parties': ['complaint', 'attack', 'threat'],
+    'minor_roles': ['attacker', 'victim', 'hired', 'carrier'],
+    'event_context': ['festival', 'procession', 'sporting_event', 'public_gathering', 'other_event'],
+    'social_media_roles': ['reel', 'threat', 'deal', 'other'],
+}
 
 SYSTEM = """You read Indian news reports (Marathi or English) about Pune district, Maharashtra, for a crime-incident database.
 Accuracy matters more than anything: read the whole article, answer only from it, never guess. Some sites block us, so
@@ -161,11 +167,18 @@ place or station name alone does not establish the force. Use the reported relat
 to the victim and the stated motive. Only record alcohol involvement or an official role when supported
 by the report. Round-up means the report covers several separate incidents. Cases solved and items
 recovered are counts, never currency amounts, weights or estimates. Omit unstated facts. Use zero or
-an explicit negative only when reported. Use other only for a stated fact outside the listed choices."""
+an explicit negative only when reported. Use other only for a stated fact outside the listed choices.
+Record prior complaints, attacks or threats only between the same parties. Give the most recent such
+date in prior_incident_date if expressly dated (YYYY-MM-DD). A minor can have multiple roles; give
+roles only, never identities. Record festival or other event context and social media roles only
+when connected to this incident. Omit unstated lists."""
 for field, choices in COMMON_CHOICES.items():
     ITEM['properties'][field] = {'type': 'STRING', 'enum': choices + ['not_stated']}
 for field in COMMON_COUNTS:
     ITEM['properties'][field] = {'type': 'INTEGER', 'nullable': True}
+for field, choices in COMMON_LISTS.items():
+    ITEM['properties'][field] = {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': choices}}
+ITEM['properties']['prior_incident_date'] = {'type': 'STRING'}
 SCHEMA = {'type': 'ARRAY', 'items': ITEM}
 
 JUDGE = """You compare pairs of news reports from Pune district. For each pair, decide whether both reports are about the
@@ -291,6 +304,16 @@ def compact(f, model):
         out['stage'] = f['story_stage']
     if ok:
         facts = {key: f[key] for key, choices in COMMON_CHOICES.items() if f.get(key) in choices}
+        for key, choices in COMMON_LISTS.items():
+            values = f.get(key)
+            if isinstance(values, list):
+                selected = [choice for choice in choices if choice in values]
+                if selected:
+                    facts[key] = selected
+        if 'prior_incidents_between_parties' in facts and isinstance(f.get('prior_incident_date'), str):
+            day = E.valid_day(f['prior_incident_date'])
+            if day:
+                facts['prior_incident_date'] = day
         for key in COMMON_COUNTS:
             value = f.get(key)
             if type(value) is int and value >= 0:

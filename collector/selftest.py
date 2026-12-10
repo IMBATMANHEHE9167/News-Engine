@@ -21,6 +21,12 @@ if saved.get('facts') != {'registering_force': 'pune_rural', 'round_up': 'no', '
     raise ValueError('Common reading fields failed save/reload')
 if 'facts' in llm.compact({'kind': 'new_incident'}, 'test'):
     raise ValueError('Missing answers must remain unknown on older readings')
+prior = dict(kind='development', prior_incidents_between_parties=['threat', 'threat'],
+             prior_incident_date='2026-06-02', minor_roles=['carrier', 'unsupported'])
+if json.loads(json.dumps(llm.compact(prior, 'test')))['facts'] != {
+        'prior_incidents_between_parties': ['threat'], 'prior_incident_date': '2026-06-02',
+        'minor_roles': ['carrier']}:
+    raise ValueError('Prior history or role answers failed save/reload')
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))
