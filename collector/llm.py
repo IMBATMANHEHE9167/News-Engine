@@ -54,6 +54,9 @@ CATEGORY_FIELDS = {
         'first_contact_date': 'date', 'last_transfer_date': 'date', 'complaint_date': 'date',
         'called_1930': 'yes_no', 'minutes_to_1930': 'count',
         'frozen_rupees': 'count', 'refunded_rupees': 'count',
+        'first_contact_channel': ['phone', 'sms', 'messaging_app', 'social_network', 'email', 'website', 'other'],
+        'fraud_pretext': ['investment', 'employment', 'impersonation', 'purchase', 'credit', 'other'],
+        'arrested_role': ['money_mule', 'sim_seller', 'organiser', 'other', 'multiple'],
     },
     'murder': {
         'body_identified_date': 'date', 'initial_death_report': ['accident', 'suicide', 'other'],
@@ -63,6 +66,13 @@ CATEGORY_FIELDS = {
         'hit_and_run': 'yes_no', 'parked_vehicle_involved': 'yes_no', 'ambulance_minutes': 'count',
     },
     'missing_person': {'person_returned': 'yes_no'},
+    'women': {
+        'disclosure_context': ['hospital', 'pregnancy', 'school_session', 'helpline', 'other', 'multiple'],
+        'days_to_complaint': 'count', 'intimate_images_involved': 'yes_no',
+    },
+    'violence': {'victim_had_objected': 'yes_no', 'bail_date': 'date', 'hearing_date': 'date'},
+    'intoxicants': {'drug_only_value_rupees': 'count', 'named_enforcement_drive': 'yes_no',
+                    'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple']},
     'kidnap': {'person_returned': 'yes_no'},
     'fire': {'cylinder_change': 'yes_no', 'battery_involved': 'yes_no', 'power_cut': 'yes_no'},
 }
@@ -200,7 +210,11 @@ SYSTEM += """
 For category-specific questions include only facts explicitly reported for that category. Use YYYY-MM-DD
 for dates. minutes_to_1930 is the reported delay between the loss and calling the Indian cyber helpline.
 ambulance_minutes is the reported time between the call and the ambulance arriving. Use whole rupees
-for frozen and refunded amounts separately; a reported loss is neither. Omit unknown amounts and durations."""
+for frozen and refunded amounts separately; a reported loss is neither. Omit unknown amounts and durations.
+For a disclosure record how the incident first came to light; later treatment alone does not establish
+hospital disclosure. Record the reported delay to complaint in whole days. For seizures exclude vehicles,
+cash and other property from the drug-only value; omit the value if only a combined total is reported.
+Record a bail or hearing date only for the corresponding proceeding."""
 for fields in CATEGORY_FIELDS.values():
     for field, spec in fields.items():
         if spec == 'count':

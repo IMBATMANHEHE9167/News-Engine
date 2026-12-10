@@ -34,6 +34,11 @@ if json.loads(json.dumps(llm.compact(cyber, 'test')))['facts'] != {
         'called_1930': 'yes', 'minutes_to_1930': 0, 'last_transfer_date': '2026-05-14',
         'frozen_rupees': 25000}:
     raise ValueError('Category-specific answers failed validation or save/reload')
+disclosure = dict(kind='new_incident', type='women', disclosure_context='helpline',
+                  days_to_complaint=0, intimate_images_involved='not_stated', drug_only_value_rupees=2000)
+if json.loads(json.dumps(llm.compact(disclosure, 'test')))['facts'] != {
+        'disclosure_context': 'helpline', 'days_to_complaint': 0}:
+    raise ValueError('Disclosure context or complaint delay failed save/reload')
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))
