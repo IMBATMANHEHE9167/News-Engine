@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T03:22:24.191Z",
+ "updated": "2026-12-10T04:23:01.395Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 42,
+  "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19616,
-  "pairs_judged_same": 13989,
-  "judge_checked_by_expert": 9742,
-  "judge_overturned_by_expert": 3869,
+  "pairs_judged": 19622,
+  "pairs_judged_same": 13991,
+  "judge_checked_by_expert": 9748,
+  "judge_overturned_by_expert": 3873,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 295,
   "placed_neighbourhood": 412,
-  "placed_area_only": 1451,
-  "named_place_not_spotted": 1257,
+  "placed_area_only": 1453,
+  "named_place_not_spotted": 1258,
   "unverified": 1,
-  "ruled_out_by_ai": 1202,
+  "ruled_out_by_ai": 1204,
   "future_times": 0,
-  "reports": 6081,
-  "cases": 2279
+  "reports": 6087,
+  "cases": 2282
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,18 @@
     ]
    },
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1305,18 +1317,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1330,15 +1330,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pune and Sangola",
-    "area": "Bharati Vidyapeeth",
-    "t": "Pune: ED Seizes Jewellery Worth ₹5.96 Crore, Freezes 35 Bank Accounts In Probe Into Sinhag",
+    "place": "Noida",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "₹100 Crore Mephedrone Seized As Pimpri-Chinchwad Police Bust Noida Drug Factory, 12 Held",
     "d": "2026-12-10"
    },
    {
-    "place": "Noida",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Pimpri Chinchwad Police: शंभर कोटींहून अधिक किमतीचे अमली पदार्थ जप्त, पिंपरी-चिंचवड पोलिसा",
+    "place": "Shivnerinagar, Kondhwa",
+    "area": "Kondhwa",
+    "t": "Pune contractor dies after altercation, case filed against worker",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Pune and Sangola",
+    "area": "Bharati Vidyapeeth",
+    "t": "Sinhagad Technical Education Society Probe: ED Seizes Jewellery, Cash and Foreign Currency",
     "d": "2026-12-10"
    },
    {
@@ -1411,12 +1417,6 @@
     "place": "Jio Petrol Pump, near Shikrapur Police Station, Shikrapur, Shirur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Pune District : शिक्रापूर पोलिसांच्या कारवाईत दोन लाखांचे एम डी ड्रग्ज जप्त",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Lavale Phata, Pirangut",
-    "area": "Mulshi / Pirangut",
-    "t": "Pirangut Drunk Driving Accident: पिरंगुटमध्ये मद्यधुंद मिक्सर चालकाचा धुमाकूळ; टेम्पो व पा",
     "d": "2026-12-09"
    }
   ],
