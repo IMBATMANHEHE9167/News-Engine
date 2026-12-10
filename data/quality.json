@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:25:19.248Z",
+ "updated": "2026-12-10T09:24:58.214Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19656,
+  "pairs_judged": 19666,
   "pairs_judged_same": 14016,
   "judge_checked_by_expert": 9847,
   "judge_overturned_by_expert": 3928,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 63,
   "placed_spot": 297,
   "placed_neighbourhood": 412,
-  "placed_area_only": 1454,
-  "named_place_not_spotted": 1259,
+  "placed_area_only": 1456,
+  "named_place_not_spotted": 1260,
   "unverified": 1,
   "ruled_out_by_ai": 1212,
   "future_times": 0,
-  "reports": 6106,
-  "cases": 2286
+  "reports": 6108,
+  "cases": 2288
  },
  "examples": {
   "split_cases": [
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Thakar Vasti, Kadachiwadi",
+    "area": "Chakan",
+    "t": "Crime News: फरशीच्या फटीत रक्ताचा डाग दिसला अन् खुनाच्या गुन्ह्याचा उलगडा झाला..!",
+    "d": "2026-12-10"
+   },
+   {
     "place": "Noida",
     "area": "Pimple Saudagar / Sangvi",
     "t": "Crime News : पिंपरी-चिंचवड पोलिसांची नोएडात धडक; शंभर कोटींवर अमली पदार्थ जप्त",
@@ -1411,12 +1417,6 @@
     "place": "Umaji Bhagwant Dhokkar's farm near Ambethan",
     "area": "Shirur",
     "t": "Shirur : मृत्यूपूर्वी सुसाईड नोट लिहिली अन् उचलले टोकाचे पाऊल; शिरूरमध्ये खळबळ!",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Palkhi Highway, Sansar",
-    "area": "Indapur",
-    "t": "Sansar ST Bus Accident: सणसर येथे एसटी बसची उसाच्या ट्रॅक्टर ट्रेलरला धडक; ट्रेलर पलटी, वा",
     "d": "2026-12-09"
    }
   ],
