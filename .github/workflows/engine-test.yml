@@ -83,6 +83,8 @@ jobs:
         with:
           path: ~/.cache/fastembed
           key: fastembed-paraphrase-multilingual-minilm-l12-v2
+      - name: Verify archive restart on separate processes
+        run: python collector/v4_archive_check.py
       - name: Check provider credentials without reading articles
         env:
           GROQ_COMPARE_HEADERS: ${{ contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}

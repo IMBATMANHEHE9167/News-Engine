@@ -1,0 +1,25 @@
+"""Archive progress keyed by source report ID and frozen reading-form version."""
+import json
+import sqlite3
+from contextlib import closing
+
+
+def process_report(database, record, version, read):
+    """Claim before calling the provider. An interrupted claim requires reconciliation."""
+    key = (record['id'], version)
+    with closing(sqlite3.connect(database, timeout=30)) as db:
+        with db:
+            db.execute('CREATE TABLE IF NOT EXISTS readings (report TEXT NOT NULL, '
+                       'version INTEGER NOT NULL, answer TEXT, PRIMARY KEY(report, version))')
+            claimed = db.execute('INSERT INTO readings(report, version) VALUES (?, ?) '
+                                 'ON CONFLICT(report, version) DO NOTHING', key).rowcount
+            if not claimed:
+                answer, = db.execute('SELECT answer FROM readings WHERE report=? AND version=?', key).fetchone()
+                return ('saved', json.loads(answer)) if answer is not None else ('needs_review', None)
+        reading = read(record)
+        if not isinstance(reading, dict) or reading.get('v') != version or type(reading.get('ok')) is not bool:
+            raise ValueError('Invalid compact reading or wrong form version')
+        with db:
+            db.execute('UPDATE readings SET answer=? WHERE report=? AND version=?',
+                       (json.dumps(reading, allow_nan=False), *key))
+        return 'saved', reading
