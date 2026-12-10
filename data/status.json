@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-10T22:24:43.379Z",
- "total": 6134,
- "added": 1,
- "removed": 0,
+ "updated": "2026-12-10T23:23:36.091Z",
+ "total": 6135,
+ "added": 2,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -64,8 +64,8 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 2,
+   "added": 2,
    "note": ""
   },
   {
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }
