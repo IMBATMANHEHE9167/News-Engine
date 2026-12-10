@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:23:01.395Z",
+ "updated": "2026-12-10T05:22:38.563Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19622,
-  "pairs_judged_same": 13991,
+  "pairs_judged": 19637,
+  "pairs_judged_same": 14001,
   "judge_checked_by_expert": 9748,
   "judge_overturned_by_expert": 3873,
   "non_incident_wording": 10,
@@ -1038,9 +1038,9 @@
   "placed_area_only": 1453,
   "named_place_not_spotted": 1258,
   "unverified": 1,
-  "ruled_out_by_ai": 1204,
+  "ruled_out_by_ai": 1206,
   "future_times": 0,
-  "reports": 6087,
+  "reports": 6092,
   "cases": 2282
  },
  "examples": {
@@ -1243,6 +1243,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1302,14 +1310,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1329,6 +1329,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near village crematorium, Vadgaon Sheri",
+    "area": "Chandan Nagar",
+    "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
+    "d": "2026-12-10"
+   },
    {
     "place": "Noida",
     "area": "Pimple Saudagar / Sangvi",
@@ -1351,12 +1357,6 @@
     "place": "Pune airport",
     "area": "Lohegaon",
     "t": "Gold worth ₹14.68 lakh hidden in dummy phone seized at Pune airport",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "on the road from Water Bee Society towards the Mula-Mutha river, opposite the Wadgaon Sher",
-    "area": "Chandan Nagar",
-    "t": "Two held with hydroponic ganja worth ₹34.72 lakh in Chandannagar",
     "d": "2026-12-10"
    },
    {
