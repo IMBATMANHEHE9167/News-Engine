@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T21:23:12.368Z",
- "total": 6133,
- "added": 0,
+ "updated": "2026-12-10T22:24:43.379Z",
+ "total": 6134,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -64,7 +64,7 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
