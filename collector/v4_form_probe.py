@@ -1,0 +1,50 @@
+"""One de-identified news report, checked through the current reading form."""
+import json
+import os
+import tempfile
+from pathlib import Path
+from urllib.request import Request, build_opener
+
+import llm
+from v4_provider_check import NoRedirect
+from v4_provider_pilot import GEMINI_MODEL, gemini_spare
+
+# Indian Express, May 24 2024, article 9348350. Paraphrased without identities.
+record = {'id': 'form-probe-9348350', 'd': '2024-05-24T08:19:00Z',
+          't': 'One dead and three injured after a car falls into a canal in Pune district'}
+body = ('A car fell into a canal in Pune district. One person died and three people were injured. '
+        'An FIR concerning this incident was filed at the Uruli Kanchan police station. '
+        'The report identifies this station as part of Pune Rural police.')
+
+
+def verify(form, model):
+    if form.get('id') != record['id']:
+        raise ValueError('Returned form does not match report ID')
+    saved = llm.compact(form, model)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'reading.json'
+        path.write_text(json.dumps(saved), encoding='utf-8')
+        loaded = json.loads(path.read_text(encoding='utf-8'))
+    if (loaded != saved or not loaded['ok'] or loaded['c'] != 'accident'
+            or loaded.get('facts', {}).get('registering_force') != 'pune_rural'):
+        raise ValueError('Category, stated force or persistence check failed')
+    print(f'::notice title=Expanded form verified::{model}: accident and Pune Rural survived save and reload')
+
+
+if __name__ == '__main__':
+    if gemini_spare():
+        verify(llm.read(os.environ['GEMINI_API_KEY'], GEMINI_MODEL, [(record, body)])[record['id']], GEMINI_MODEL)
+    else:
+        print('::notice title=Gemini form check::Deferred for live news')
+    model = 'openai/gpt-oss-20b'
+    payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
+               'response_format': {'type': 'json_object'},
+               'messages': [{'role': 'system', 'content': llm.SYSTEM + '\nReturn one JSON object. Form: '
+                             + json.dumps(llm.ITEM, separators=(',', ':'))},
+                            {'role': 'user', 'content': json.dumps({**record, 'text': body})}]}
+    request = Request('https://api.groq.com/openai/v1/chat/completions', data=json.dumps(payload).encode(),
+                      headers={'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY'],
+                               'Content-Type': 'application/json', 'User-Agent': 'VIDRAKSH-provider-check/1.0'})
+    with build_opener(NoRedirect()).open(request, timeout=60) as response:
+        result = json.load(response)
+    verify(json.loads(result['choices'][0]['message']['content']), model)
