@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:24:58.214Z",
+ "updated": "2026-12-10T10:24:26.807Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19666,
+  "pairs_judged": 19667,
   "pairs_judged_same": 14016,
   "judge_checked_by_expert": 9847,
   "judge_overturned_by_expert": 3928,
@@ -1033,15 +1033,15 @@
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 297,
-  "placed_neighbourhood": 412,
-  "placed_area_only": 1456,
+  "placed_spot": 298,
+  "placed_neighbourhood": 413,
+  "placed_area_only": 1455,
   "named_place_not_spotted": 1260,
   "unverified": 1,
   "ruled_out_by_ai": 1212,
   "future_times": 0,
-  "reports": 6108,
-  "cases": 2288
+  "reports": 6110,
+  "cases": 2289
  },
  "examples": {
   "split_cases": [
@@ -1231,25 +1231,10 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1262,6 +1247,21 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "water plant in Karegaon village",
+    "area": "Shirur",
+    "t": "Pune Police Arrest Main Shooter In Shirur Water Plant Murder After 75 Days",
+    "d": "2026-12-10"
+   },
+   {
     "place": "Thakar Vasti, Kadachiwadi",
     "area": "Chakan",
     "t": "Crime News: फरशीच्या फटीत रक्ताचा डाग दिसला अन् खुनाच्या गुन्ह्याचा उलगडा झाला..!",
@@ -1370,12 +1376,6 @@
     "area": "Lohegaon",
     "t": "Gold worth ₹14.68 lakh hidden in dummy phone seized at Pune airport",
     "d": "2026-12-10"
-   },
-   {
-    "place": "water-filter plant in Sainagar",
-    "area": "Shirur",
-    "t": "Pune: Worker Shot Dead After Killers Mistake Him for Their Intended Target, Five Held",
-    "d": "2026-12-09"
    },
    {
     "place": "hilly area near Chakan MIDC",
