@@ -14,6 +14,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-before-dispatch:
+    if: contains(github.event.head_commit.message, '[archive-durable]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish synthetic claim and interrupt dispatch
+        run: |
+          status=0
+          python3 collector/v4_archive_remote_check.py interrupt || status=$?
+          test "$status" = 17
+  archive-after-interruption:
+    needs: archive-before-dispatch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engine-test
+          persist-credentials: false
+      - name: Recover from just the remote pre-dispatch claim
+        run: python3 collector/v4_archive_remote_check.py resume
   archive-checkpoint:
     if: contains(github.event.head_commit.message, '[archive-runner]')
     runs-on: ubuntu-latest
