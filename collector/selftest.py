@@ -39,6 +39,11 @@ disclosure = dict(kind='new_incident', type='women', disclosure_context='helplin
 if json.loads(json.dumps(llm.compact(disclosure, 'test')))['facts'] != {
         'disclosure_context': 'helpline', 'days_to_complaint': 0}:
     raise ValueError('Disclosure context or complaint delay failed save/reload')
+registration = dict(kind='development', type='kidnap', initial_registration='missing_person',
+                    forced_upi_transfer='not_stated', person_returned='no', repeat_fire_site='yes')
+if json.loads(json.dumps(llm.compact(registration, 'test')))['facts'] != {
+        'initial_registration': 'missing_person', 'person_returned': 'no'}:
+    raise ValueError('Original registration or return status failed save/reload')
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))
