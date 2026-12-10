@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:24:46.181Z",
+ "updated": "2026-12-10T16:24:05.610Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 40,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 19730,
+  "pairs_judged": 19733,
   "pairs_judged_same": 14054,
   "judge_checked_by_expert": 9947,
   "judge_overturned_by_expert": 4018,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 63,
   "placed_spot": 299,
   "placed_neighbourhood": 414,
-  "placed_area_only": 1460,
-  "named_place_not_spotted": 1267,
+  "placed_area_only": 1461,
+  "named_place_not_spotted": 1268,
   "unverified": 1,
-  "ruled_out_by_ai": 1213,
+  "ruled_out_by_ai": 1214,
   "future_times": 0,
-  "reports": 6129,
-  "cases": 2296
+  "reports": 6131,
+  "cases": 2297
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,17 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1244,17 +1255,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1329,6 +1329,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Market Yard",
+    "area": "Market Yard",
+    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता",
+    "d": "2026-12-10"
+   },
    {
     "place": "S.P. Residency, Bhekrainagar",
     "area": "Manjri / Fursungi",
@@ -1411,12 +1417,6 @@
     "place": "near village crematorium, Vadgaon Sheri",
     "area": "Chandan Nagar",
     "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "near Hotel Pinache, Katraj-Mantriwadi Road",
-    "area": "Manjri / Fursungi",
-    "t": "Late-Night U-Turn Scare on Katraj-Mantriwadi Road: Speeding WagonR Rams Mahindra 3XO Near ",
     "d": "2026-12-10"
    }
   ],
