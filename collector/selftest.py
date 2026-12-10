@@ -27,6 +27,13 @@ if json.loads(json.dumps(llm.compact(prior, 'test')))['facts'] != {
         'prior_incidents_between_parties': ['threat'], 'prior_incident_date': '2026-06-02',
         'minor_roles': ['carrier']}:
     raise ValueError('Prior history or role answers failed save/reload')
+cyber = dict(kind='development', type='cyber', called_1930='yes', minutes_to_1930=0,
+             complaint_date='2026-02-30', last_transfer_date='2026-05-14',
+             refunded_rupees=False, frozen_rupees=25000, hit_and_run='yes')
+if json.loads(json.dumps(llm.compact(cyber, 'test')))['facts'] != {
+        'called_1930': 'yes', 'minutes_to_1930': 0, 'last_transfer_date': '2026-05-14',
+        'frozen_rupees': 25000}:
+    raise ValueError('Category-specific answers failed validation or save/reload')
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))

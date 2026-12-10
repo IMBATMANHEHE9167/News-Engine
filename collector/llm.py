@@ -49,6 +49,23 @@ COMMON_CHOICES = {
     'round_up': ['yes', 'no'],
 }
 COMMON_COUNTS = ('cases_solved', 'items_recovered')
+CATEGORY_FIELDS = {
+    'cyber': {
+        'first_contact_date': 'date', 'last_transfer_date': 'date', 'complaint_date': 'date',
+        'called_1930': 'yes_no', 'minutes_to_1930': 'count',
+        'frozen_rupees': 'count', 'refunded_rupees': 'count',
+    },
+    'murder': {
+        'body_identified_date': 'date', 'initial_death_report': ['accident', 'suicide', 'other'],
+        'dowry_mentioned': 'yes_no',
+    },
+    'accident': {
+        'hit_and_run': 'yes_no', 'parked_vehicle_involved': 'yes_no', 'ambulance_minutes': 'count',
+    },
+    'missing_person': {'person_returned': 'yes_no'},
+    'kidnap': {'person_returned': 'yes_no'},
+    'fire': {'cylinder_change': 'yes_no', 'battery_involved': 'yes_no', 'power_cut': 'yes_no'},
+}
 COMMON_LISTS = {
     'prior_incidents_between_parties': ['complaint', 'attack', 'threat'],
     'minor_roles': ['attacker', 'victim', 'hired', 'carrier'],
@@ -179,6 +196,20 @@ for field in COMMON_COUNTS:
 for field, choices in COMMON_LISTS.items():
     ITEM['properties'][field] = {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': choices}}
 ITEM['properties']['prior_incident_date'] = {'type': 'STRING'}
+SYSTEM += """
+For category-specific questions include only facts explicitly reported for that category. Use YYYY-MM-DD
+for dates. minutes_to_1930 is the reported delay between the loss and calling the Indian cyber helpline.
+ambulance_minutes is the reported time between the call and the ambulance arriving. Use whole rupees
+for frozen and refunded amounts separately; a reported loss is neither. Omit unknown amounts and durations."""
+for fields in CATEGORY_FIELDS.values():
+    for field, spec in fields.items():
+        if spec == 'count':
+            ITEM['properties'][field] = {'type': 'INTEGER', 'nullable': True}
+        elif spec == 'date':
+            ITEM['properties'][field] = {'type': 'STRING'}
+        else:
+            choices = ['yes', 'no'] if spec == 'yes_no' else spec
+            ITEM['properties'][field] = {'type': 'STRING', 'enum': choices + ['not_stated']}
 SCHEMA = {'type': 'ARRAY', 'items': ITEM}
 
 JUDGE = """You compare pairs of news reports from Pune district. For each pair, decide whether both reports are about the
@@ -317,6 +348,16 @@ def compact(f, model):
         for key in COMMON_COUNTS:
             value = f.get(key)
             if type(value) is int and value >= 0:
+                facts[key] = value
+        for key, spec in CATEGORY_FIELDS.get(out['c'], {}).items():
+            value = f.get(key)
+            if spec == 'date':
+                if isinstance(value, str) and E.valid_day(value):
+                    facts[key] = value.strip()
+            elif spec == 'count':
+                if type(value) is int and value >= 0:
+                    facts[key] = value
+            elif value in (['yes', 'no'] if spec == 'yes_no' else spec):
                 facts[key] = value
         if facts:
             out['facts'] = facts
