@@ -102,6 +102,8 @@ def request_test(provider, model, url, key, *, followup_only=False):
     schema = FOLLOWUP_SCHEMA if followup_only else SCHEMA
     prompt = FOLLOWUP_PROMPT if followup_only else PROMPT
     completion_limit = 1024 if followup_only else 2048
+    if provider == 'Cloudflare Workers AI':
+        completion_limit = 3072
     payload = {
         'model': model,
         'messages': [{'role': 'user', 'content': prompt}],
