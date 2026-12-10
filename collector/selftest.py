@@ -11,6 +11,16 @@ import engine as E
 import cases as C
 import quality as Q
 from ml import embed
+import llm
+
+sample = {'kind': 'new_incident', 'type': 'violence', 'registering_force': 'pune_rural',
+          'round_up': 'no', 'items_recovered': 0, 'cases_solved': False,
+          'alcohol_involved': 'not_stated', 'reported_motive': 'unsupported'}
+saved = json.loads(json.dumps(llm.compact(sample, 'test')))
+if saved.get('facts') != {'registering_force': 'pune_rural', 'round_up': 'no', 'items_recovered': 0}:
+    raise ValueError('Common reading fields failed save/reload')
+if 'facts' in llm.compact({'kind': 'new_incident'}, 'test'):
+    raise ValueError('Missing answers must remain unknown on older readings')
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 items = json.loads((DATA / 'incidents.json').read_text('utf-8'))

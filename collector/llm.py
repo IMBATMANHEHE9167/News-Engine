@@ -38,6 +38,18 @@ EMPTY_TEXT = re.compile(r'\b(text|article|content|page)\b[^.]{0,30}\b(is |was )?
                         r'\b(empty|no|missing) (article )?(text|content)\b', re.I)
 WHY = ['none', 'outside_pune_district', 'no_specific_incident', 'suicide_or_natural_death', 'animal_attack', 'other']
 
+COMMON_CHOICES = {
+    'registering_force': ['pune_city', 'pimpri_chinchwad', 'pune_rural', 'other'],
+    'offender_relationship': ['stranger', 'partner_or_ex', 'family', 'neighbour', 'colleague',
+                              'acquaintance', 'other'],
+    'reported_motive': ['financial', 'domestic_dispute', 'personal_dispute', 'retaliation',
+                        'robbery', 'political', 'other'],
+    'offender_public_role': ['police_officer', 'other_public_servant', 'neither'],
+    'alcohol_involved': ['yes', 'no'],
+    'round_up': ['yes', 'no'],
+}
+COMMON_COUNTS = ('cases_solved', 'items_recovered')
+
 SYSTEM = """You read Indian news reports (Marathi or English) about Pune district, Maharashtra, for a crime-incident database.
 Accuracy matters more than anything: read the whole article, answer only from it, never guess. Some sites block us, so
 the text may be empty or not the article (a sign-in or cookie notice): then decide from the headline alone. A missing text
@@ -143,6 +155,17 @@ ITEM = {
                  'case_label', 'outcome', 'place', 'locality', 'police_station', 'time', 'part_of_day', 'weapon', 'method',
                  'victim_role', 'minor_involved', 'gang', 'police_action', 'summary', 'connected'],
 }
+SYSTEM += """
+For incident reports, record the registering force only if the report identifies it. An arresting unit,
+place or station name alone does not establish the force. Use the reported relationship of the accused
+to the victim and the stated motive. Only record alcohol involvement or an official role when supported
+by the report. Round-up means the report covers several separate incidents. Cases solved and items
+recovered are counts, never currency amounts, weights or estimates. Omit unstated facts. Use zero or
+an explicit negative only when reported. Use other only for a stated fact outside the listed choices."""
+for field, choices in COMMON_CHOICES.items():
+    ITEM['properties'][field] = {'type': 'STRING', 'enum': choices + ['not_stated']}
+for field in COMMON_COUNTS:
+    ITEM['properties'][field] = {'type': 'INTEGER', 'nullable': True}
 SCHEMA = {'type': 'ARRAY', 'items': ITEM}
 
 JUDGE = """You compare pairs of news reports from Pune district. For each pair, decide whether both reports are about the
@@ -266,6 +289,14 @@ def compact(f, model):
                     for c in (f.get('connected') or [])[:2] if ok and c.get('relation')])
     if ok and f.get('story_stage') in E.STORY_STAGES:
         out['stage'] = f['story_stage']
+    if ok:
+        facts = {key: f[key] for key, choices in COMMON_CHOICES.items() if f.get(key) in choices}
+        for key in COMMON_COUNTS:
+            value = f.get(key)
+            if type(value) is int and value >= 0:
+                facts[key] = value
+        if facts:
+            out['facts'] = facts
     if out['c'] not in TYPES:
         out['c'] = 'none'
     return {k: v for k, v in out.items() if v not in ('', None, [], 'unknown', 'none_or_unknown', 'none') or k in ('ok', 'c', 'v', 'm', 'k')}
