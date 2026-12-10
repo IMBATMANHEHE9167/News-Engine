@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:22:38.563Z",
+ "updated": "2026-12-10T06:22:58.548Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19637,
-  "pairs_judged_same": 14001,
+  "pairs_judged": 19652,
+  "pairs_judged_same": 14011,
   "judge_checked_by_expert": 9748,
   "judge_overturned_by_expert": 3873,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 295,
-  "placed_neighbourhood": 412,
+  "placed_spot": 297,
+  "placed_neighbourhood": 413,
   "placed_area_only": 1453,
-  "named_place_not_spotted": 1258,
+  "named_place_not_spotted": 1259,
   "unverified": 1,
-  "ruled_out_by_ai": 1206,
+  "ruled_out_by_ai": 1207,
   "future_times": 0,
-  "reports": 6092,
-  "cases": 2282
+  "reports": 6098,
+  "cases": 2285
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -1310,13 +1317,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1333,6 +1333,12 @@
     "place": "near village crematorium, Vadgaon Sheri",
     "area": "Chandan Nagar",
     "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "near Hotel Pinache, Katraj-Mantriwadi Road",
+    "area": "Manjri / Fursungi",
+    "t": "Late-Night U-Turn Scare on Katraj-Mantriwadi Road: Speeding WagonR Rams Mahindra 3XO Near ",
     "d": "2026-12-10"
    },
    {
@@ -1411,12 +1417,6 @@
     "place": "Palkhi Highway, Sansar",
     "area": "Indapur",
     "t": "Sansar ST Bus Accident: सणसर येथे एसटी बसची उसाच्या ट्रॅक्टर ट्रेलरला धडक; ट्रेलर पलटी, वा",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Jio Petrol Pump, near Shikrapur Police Station, Shikrapur, Shirur",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Pune District : शिक्रापूर पोलिसांच्या कारवाईत दोन लाखांचे एम डी ड्रग्ज जप्त",
     "d": "2026-12-09"
    }
   ],
