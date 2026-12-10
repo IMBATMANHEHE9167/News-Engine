@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:24:26.807Z",
+ "updated": "2026-12-10T11:24:40.896Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19667,
-  "pairs_judged_same": 14016,
-  "judge_checked_by_expert": 9847,
-  "judge_overturned_by_expert": 3928,
+  "pairs_judged": 19675,
+  "pairs_judged_same": 14018,
+  "judge_checked_by_expert": 9922,
+  "judge_overturned_by_expert": 3995,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 63,
-  "placed_spot": 298,
-  "placed_neighbourhood": 413,
-  "placed_area_only": 1455,
-  "named_place_not_spotted": 1260,
+  "placed_spot": 299,
+  "placed_neighbourhood": 412,
+  "placed_area_only": 1457,
+  "named_place_not_spotted": 1262,
   "unverified": 1,
   "ruled_out_by_ai": 1212,
   "future_times": 0,
-  "reports": 6110,
-  "cases": 2289
+  "reports": 6114,
+  "cases": 2291
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1274,14 +1282,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1329,6 +1329,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vaishali Hotel, Uruli Kanchan",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan Theft : ज्येष्ठाला चहा पिणे पडले महागात चोरट्याने मारला दोन लाखावर हात!",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Nimbalkarvasti, Nhavare",
+    "area": "Shirur",
+    "t": "Nhavare Burglary : न्हावरेत मोठी घरफोडी; साडेसदतीस तोळे सोने, सहा भार चांदी आणि ३३ हजारांच",
+    "d": "2026-12-10"
+   },
    {
     "place": "water plant in Karegaon village",
     "area": "Shirur",
@@ -1405,18 +1417,6 @@
     "place": "Vrindavan Park, Sai Satyam, Wagholi",
     "area": "Wagholi",
     "t": "Pune MD Drugs Seizure: पुण्यात एमडी ड्रग्ज विक्रीसाठी आलेले चौघे जेरबंद; १६.३७ लाखांचा मुद",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Nigdi Pradhikaran",
-    "area": "Nigdi / Akurdi",
-    "t": "Pune man posing as Pakistani soldier arrested for dating app blackmail",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Umaji Bhagwant Dhokkar's farm near Ambethan",
-    "area": "Shirur",
-    "t": "Shirur : मृत्यूपूर्वी सुसाईड नोट लिहिली अन् उचलले टोकाचे पाऊल; शिरूरमध्ये खळबळ!",
     "d": "2026-12-09"
    }
   ],
