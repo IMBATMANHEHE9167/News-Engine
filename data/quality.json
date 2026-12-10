@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:26:42.402Z",
+ "updated": "2026-12-10T19:26:40.525Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 45,
-  "date_spread": 23,
-  "waiting_for_judge": 0,
-  "pairs_judged": 19770,
-  "pairs_judged_same": 14083,
-  "judge_checked_by_expert": 10047,
-  "judge_overturned_by_expert": 4060,
+  "judged_same_kept_apart": 41,
+  "date_spread": 22,
+  "waiting_for_judge": 1,
+  "pairs_judged": 19777,
+  "pairs_judged_same": 14095,
+  "judge_checked_by_expert": 10113,
+  "judge_overturned_by_expert": 4093,
   "non_incident_wording": 10,
   "area_disagreement": 96,
   "silent_days": 0,
-  "source_gap_days": 63,
+  "source_gap_days": 70,
   "placed_spot": 299,
-  "placed_neighbourhood": 414,
-  "placed_area_only": 1461,
-  "named_place_not_spotted": 1268,
+  "placed_neighbourhood": 416,
+  "placed_area_only": 1460,
+  "named_place_not_spotted": 1269,
   "unverified": 1,
   "ruled_out_by_ai": 1214,
   "future_times": 0,
   "reports": 6133,
-  "cases": 2297
+  "cases": 2298
  },
  "examples": {
   "split_cases": [
@@ -1092,10 +1092,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
-    "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टाकला छापा; ५९ वर्षीय महिलेला अटक, तीन धारदार कोयत्यांसह साहित्य जप्त"
-   ],
-   [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
@@ -1108,8 +1104,12 @@
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Pune Police Go After Koyta Manufacturers Amid Rise in Weapon-Related Crimes",
-    "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टाकला छापा; ५९ वर्षीय महिलेला अटक, तीन धारदार कोयत्यांसह साहित्य जप्त"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ]
   ],
   "date_spread": [
@@ -1135,13 +1135,6 @@
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
-    ]
-   },
-   {
-    "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
-    "days": [
-     "2026-08-22",
-     "2026-10-13"
     ]
    },
    {
@@ -1171,6 +1164,13 @@
      "2026-09-17",
      "2026-10-17",
      "2026-10-19"
+    ]
+   },
+   {
+    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
+    "days": [
+     "2026-10-01",
+     "2026-10-11"
     ]
    }
   ],
@@ -1309,21 +1309,33 @@
    },
    {
     "source": "xpkn",
-    "days": 2,
+    "days": 3,
     "examples": [
      "2026-11-29",
-     "2026-12-06"
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
     "source": "pkn",
-    "days": 8,
+    "days": 9,
     "examples": [
-     "2026-07-23",
      "2026-08-15",
      "2026-11-01",
      "2026-11-20",
      "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "lks",
+    "days": 5,
+    "examples": [
+     "2026-11-17",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-28",
      "2026-11-29"
     ]
    }
@@ -1351,6 +1363,12 @@
     "place": "Angoor Wine, Kadamwakvasti",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor Accident : महामार्गावर भरधाव चारचाकीची दुचाकीला धडक; दुचाकी मेकॅनिकचा मृत्यू,",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Badodekar Wada area, behind Vitthal Temple, Loni Kalbhor",
+    "area": "Hadapsar",
+    "t": "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टा",
     "d": "2026-12-10"
    },
    {
@@ -1411,12 +1429,6 @@
     "place": "near village crematorium, Vadgaon Sheri",
     "area": "Chandan Nagar",
     "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "near Hotel Pinache, Katraj-Mantriwadi Road",
-    "area": "Manjri / Fursungi",
-    "t": "Late-Night U-Turn Scare on Katraj-Mantriwadi Road: Speeding WagonR Rams Mahindra 3XO Near ",
     "d": "2026-12-10"
    }
   ],
