@@ -279,7 +279,7 @@ TRACES (part -> nearest candidates: name [kind id tier conf] km from area centre
       Sai Chowk -> Sai Chowk [landmark ovt:bb3aa8a0-629a-43c5-b4ed-16f5b71f53cb x 0.90 common] 1.2km; Sai Chowk [junction osm:n10650812100 x 0.95 common] 4.7km; Sai Chowk [junction osm:n10285662730 x 0.95 common] 6.8km; Sai Chowk [junction osm:n1011184954 x 0.95 common] 9.7km; Sai Chowk [junction osm:w123
       Pimpri -> -
 
-REPORTS with an area: before {'a': 2734, 'n': 745, 'x': 861}  after {'a': 2673, 'n': 719, 'x': 948}
+REPORTS with an area: before {'a': 2734, 'n': 745, 'x': 861}  after {'a': 2672, 'n': 720, 'x': 948}
 
 NEWLY PLACED / CHANGED (newest 70): reading place | area | before -> after (conf, id, km from area centre)
   2026-12-06 | Audumbar Colony, Tukaidarshan area, Kalepadal | Hadapsar | area -> Tukai Darshan(x, 0.8, ovt:5c175bbf-8d13-477a-a509-6c96eda68a1c, 3.3 km)
@@ -340,6 +340,7 @@ NEWLY PLACED / CHANGED (newest 70): reading place | area | before -> after (conf
   2026-10-25 | near Sassoon General Hospital | Pune Station / Bund Garden | area -> Sassoon General Hospital(x, 0.9, ovt:140361fd-05e4-49d5-9899-f28ff5fdd9f2, 2.3 km)
   2026-10-24 | YCM Hospital, Pimpri | Pimpri | area -> YCM Hospital(x, 0.9, ovt:cdeebc24-4563-41c6-86ef-a38f16a57f45, 2.4 km)
   2026-10-24 | near Venkatesh Heights Society, Sambhajinagar, Kadamwakvasti | Loni Kalbhor | area -> Sambhajinagar(x, 0.9, ovt:5ae4fdfa-a853-4926-8ca7-ba7e01be0a12, 1.1 km)
+  2026-10-23 | in front of the Golf Club, Yerawada | Yerawada | area -> Poona Club Golf Course(n, 0.78, osm:w31046226, 0.8 km)
   2026-10-22 | a lodge near Baramati Club | Baramati | area -> Baramati Club(x, 0.8, ovt:71ad4d29-7e29-4ea6-b006-00dc90e91939, 0.9 km)
   2026-10-21 | Pune International Airport, Lohegaon | Lohegaon | Pune International Airport(n) -> area
   2026-10-20 | Pune International Airport, Viman Nagar | Viman Nagar | Pune International Airport(n) -> area
@@ -351,7 +352,6 @@ NEWLY PLACED / CHANGED (newest 70): reading place | area | before -> after (conf
   2026-10-06 | near Gajanan Maharaj Temple, Tukai Darshan, Kale Borate Naga | Hadapsar | area -> Tukai Darshan(x, 0.9, ovt:5c175bbf-8d13-477a-a509-6c96eda68a1c, 3.3 km)
   2026-10-04 | Gangadham Chowk | Bibwewadi | area -> Gangadham Chowk(x, 0.9, ovt:a8f7f137-a059-421e-b82e-6b39f34208c7, 1.7 km)
   2026-10-03 | Kashewadi, Bhavani Peth | Old city peths | area -> Akashvedh(x, 0.8, ovt:c5068463-6ea4-4df3-b19c-c1f4fe72ff63, 0.6 km)
-  2026-10-03 | Pune International Airport, Lohegaon | Lohegaon | Pune International Airport(n) -> area
 
 STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
   2026-12-06 | Vedantanagari Society, Karvenagar | lo=Karvenagar | Karve Nagar | a
@@ -408,9 +408,9 @@ STILL NOT ON A SPOT though the reading names a place: 2115 (newest 80)
   2026-12-05 | Pune-Solapur National Highway service road, SBI Chowk | lo=Kurkumbh | Daund | n
   2026-12-05 | Koregaon Park | lo=Koregaon Park | Koregaon Park | n
   2026-12-05 | Market Yard | lo=Market Yard | Market Yard | a
-  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n
-  2026-12-05 | Bhosari flyover, Pune-Nashik Highway | lo=Bhosari | Bhosari | a[0;93m2026-12-10 11:58:41.093503931 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  2026-12-05 | Koregaon Park area | lo=Koregaon Park | Koregaon Park | n[0;93m2026-12-10 12:06:47.701495448 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 
+  2026-12-05 | Bhosari flyover, Pune-Nashik Highway | lo=Bhosari | Bhosari | a
   2026-12-05 | Vishrambaug police station | lo=Vishrambaug | Old city peths | a
   2026-12-05 | Azadnagar, Wadgaon Budruk | lo=Wadgaon Budruk | Sinhgad Road | n
   2026-12-05 | Vishrambaug Police Station | lo= | Old city peths | a
