@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:22:45.139Z",
+ "updated": "2026-12-10T08:25:19.248Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19653,
-  "pairs_judged_same": 14012,
-  "judge_checked_by_expert": 9748,
-  "judge_overturned_by_expert": 3873,
+  "pairs_judged": 19656,
+  "pairs_judged_same": 14016,
+  "judge_checked_by_expert": 9847,
+  "judge_overturned_by_expert": 3928,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
@@ -1038,10 +1038,10 @@
   "placed_area_only": 1454,
   "named_place_not_spotted": 1259,
   "unverified": 1,
-  "ruled_out_by_ai": 1209,
+  "ruled_out_by_ai": 1212,
   "future_times": 0,
-  "reports": 6101,
-  "cases": 2285
+  "reports": 6106,
+  "cases": 2286
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1254,14 +1262,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Noida",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Crime News : पिंपरी-चिंचवड पोलिसांची नोएडात धडक; शंभर कोटींवर अमली पदार्थ जप्त",
+    "d": "2026-12-10"
+   },
+   {
     "place": "near village crematorium, Vadgaon Sheri",
     "area": "Chandan Nagar",
     "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
@@ -1339,12 +1345,6 @@
     "place": "near Hotel Pinache, Katraj-Mantriwadi Road",
     "area": "Manjri / Fursungi",
     "t": "Late-Night U-Turn Scare on Katraj-Mantriwadi Road: Speeding WagonR Rams Mahindra 3XO Near ",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Noida",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "₹100 Crore Mephedrone Seized As Pimpri-Chinchwad Police Bust Noida Drug Factory, 12 Held",
     "d": "2026-12-10"
    },
    {
