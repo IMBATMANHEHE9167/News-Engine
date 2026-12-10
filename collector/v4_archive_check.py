@@ -21,7 +21,17 @@ def run_worker(folder, mode):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
+    if sys.argv[2:] == ['verify-restored']:
+        folder = Path(sys.argv[1])
+        for mode, expected in [('resume', ['saved', {'v': 5, 'ok': True, 'facts': {'cases_solved': 0}}]),
+                               ('retry', ['needs_review', None])]:
+            output = subprocess.check_output([sys.executable, __file__, str(folder), mode], text=True)
+            if json.loads(output) != expected:
+                raise AssertionError('Restored checkpoint returned the wrong reading state')
+        if (folder / 'calls').read_text().splitlines() != ['complete', 'unfinished']:
+            raise AssertionError('Restored runner repeated a provider call')
+        print('::notice title=Fresh runner verified::Both reports restored without another simulated request.')
+    elif len(sys.argv) > 1:
         run_worker(Path(sys.argv[1]), sys.argv[2])
     else:
         with tempfile.TemporaryDirectory() as directory:

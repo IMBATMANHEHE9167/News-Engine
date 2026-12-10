@@ -14,6 +14,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-checkpoint:
+    if: contains(github.event.head_commit.message, '[archive-runner]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save one synthetic reading and simulate one interrupted request
+        run: |
+          mkdir checkpoint
+          python3 collector/v4_archive_check.py checkpoint save
+          status=0
+          python3 collector/v4_archive_check.py checkpoint interrupt || status=$?
+          test "$status" = 17
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-archive-checkpoint
+          path: checkpoint/
+          if-no-files-found: error
+          retention-days: 1
+  archive-resume:
+    needs: archive-checkpoint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: synthetic-archive-checkpoint
+          path: checkpoint
+      - name: Resume on a fresh runner without sending either request again
+        run: python3 collector/v4_archive_check.py checkpoint verify-restored
   test:
     needs: v4-intake
     if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
