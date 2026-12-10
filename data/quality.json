@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:25:50.728Z",
+ "updated": "2026-12-10T15:24:46.181Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 40,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 19727,
+  "pairs_judged": 19730,
   "pairs_judged_same": 14054,
   "judge_checked_by_expert": 9947,
   "judge_overturned_by_expert": 4018,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 63,
   "placed_spot": 299,
   "placed_neighbourhood": 414,
-  "placed_area_only": 1459,
-  "named_place_not_spotted": 1266,
+  "placed_area_only": 1460,
+  "named_place_not_spotted": 1267,
   "unverified": 1,
   "ruled_out_by_ai": 1213,
   "future_times": 0,
-  "reports": 6128,
-  "cases": 2295
+  "reports": 6129,
+  "cases": 2296
  },
  "examples": {
   "split_cases": [
@@ -1330,6 +1330,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "S.P. Residency, Bhekrainagar",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Crime : पैशांच्या वादातून हातोडीने मारहाण करून तरुणाचा खून",
+    "d": "2026-12-10"
+   },
+   {
     "place": "Theur Phata, Pune-Solapur Highway",
     "area": "Loni Kalbhor",
     "t": "Theur Accident : थेऊर फाट्यावर अज्ञात वाहनाची पादचाऱ्याला धडक; उपचारादरम्यान मृत्यू; तीन द",
@@ -1411,12 +1417,6 @@
     "place": "near Hotel Pinache, Katraj-Mantriwadi Road",
     "area": "Manjri / Fursungi",
     "t": "Late-Night U-Turn Scare on Katraj-Mantriwadi Road: Speeding WagonR Rams Mahindra 3XO Near ",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Shivnerinagar, Kondhwa",
-    "area": "Kondhwa",
-    "t": "Pune contractor dies after altercation, case filed against worker",
     "d": "2026-12-10"
    }
   ],
