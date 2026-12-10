@@ -212,6 +212,17 @@ if __name__ == '__main__':
     if accounts.get('PHASE_A_FREE_CONFIRMED') == 'true':
         results['Groq'] = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
                                       accounts.get('GROQ_API_KEY'), followup_only=followups, batch=batch)
+        if batch is not None:
+            previous = results['Groq']
+            for extra in range(1, 4):
+                limits = dict(re.findall(r'(limit-requests|remaining-requests|remaining-tokens)=(\d+)', previous))
+                if ('structurally valid' not in previous or len(limits) != 3
+                        or int(limits['remaining-requests']) - 1 < (int(limits['limit-requests']) + 4) // 5
+                        or int(limits['remaining-tokens']) < 3200):
+                    break
+                previous = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
+                                        accounts.get('GROQ_API_KEY'), followup_only=True, batch=select_batch(extra))
+                results[f'Groq batch {extra + 1}'] = previous
         account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
         results['Cloudflare Workers AI'] = 'account ID missing or invalid'
         if re.fullmatch(r'[0-9a-fA-F]{32}', account):
