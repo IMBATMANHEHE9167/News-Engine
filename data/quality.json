@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:23:11.093Z",
+ "updated": "2026-12-10T13:24:40.844Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1023,25 +1023,25 @@
  "detectors": {
   "split_cases": 11,
   "judged_same_kept_apart": 40,
-  "date_spread": 22,
+  "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 19681,
-  "pairs_judged_same": 14023,
-  "judge_checked_by_expert": 9922,
-  "judge_overturned_by_expert": 3995,
+  "pairs_judged": 19721,
+  "pairs_judged_same": 14053,
+  "judge_checked_by_expert": 9947,
+  "judge_overturned_by_expert": 4018,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 63,
   "placed_spot": 299,
   "placed_neighbourhood": 413,
-  "placed_area_only": 1458,
-  "named_place_not_spotted": 1263,
+  "placed_area_only": 1459,
+  "named_place_not_spotted": 1264,
   "unverified": 1,
-  "ruled_out_by_ai": 1212,
+  "ruled_out_by_ai": 1213,
   "future_times": 0,
-  "reports": 6119,
-  "cases": 2293
+  "reports": 6125,
+  "cases": 2294
  },
  "examples": {
   "split_cases": [
@@ -1114,6 +1114,13 @@
   ],
   "date_spread": [
    {
+    "t": "२४ ग्रॅम ‘एमडी’चा धागा अन् १०८ कोटींच्या अमली पदार्थांचे रॅकेट उघड!",
+    "days": [
+     "2026-10-28",
+     "2026-12-09"
+    ]
+   },
+   {
     "t": "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
     "days": [
      "2026-10-06",
@@ -1164,13 +1171,6 @@
      "2026-09-17",
      "2026-10-17",
      "2026-10-19"
-    ]
-   },
-   {
-    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
-    "days": [
-     "2026-10-01",
-     "2026-10-11"
     ]
    }
   ],
@@ -1231,17 +1231,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1255,6 +1244,17 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1330,6 +1330,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Badodekar Wada area, behind Vitthal Temple, Loni Kalbhor",
+    "area": "Hadapsar",
+    "t": "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टा",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Greater Noida",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Pimpri Chinchwad Crime : पिंपरी-चिंचवड पोलिसांचा नोएडात ‘सर्जिकल स्ट्राईक’!, अमली पदार्थाच",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Mahalunge village near Chakan",
+    "area": "Sus / Mahalunge",
+    "t": "The brutal rape and murder of a 10-year-old girl in Mahalunge village near Chakan has prom",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Samadhan Tea Center, Malawarchi Devi area",
+    "area": "Baramati",
+    "t": "Crime News : पिस्तुलाचा धाक दाखवून दोन लाखांची खंडणी मागितली",
+    "d": "2026-12-10"
+   },
+   {
     "place": "Nimbalkarvasti, Nhavare",
     "area": "Shirur",
     "t": "Pune Gramin : न्हावरेत चोरट्यांचा धुमाकूळ; ३० लाख ६३ हजारांचा ऐवज लंपास",
@@ -1345,12 +1369,6 @@
     "place": "near Jio Petrol Pump, Shikrapur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Crime News : शिक्रापुरात कारमधून आणलेले ६९ ग्रॅम एमडी ड्रग्ज जप्त",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Greater Noida",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Pimpri Chinchwad Crime : पिंपरी-चिंचवड पोलिसांचा नोएडात ‘सर्जिकल स्ट्राईक’!, अमली पदार्थाच",
     "d": "2026-12-10"
    },
    {
@@ -1400,24 +1418,6 @@
     "area": "Lohegaon",
     "t": "Gold worth ₹14.68 lakh hidden in dummy phone seized at Pune airport",
     "d": "2026-12-10"
-   },
-   {
-    "place": "hilly area near Chakan MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "near VTP Circle, Mahalunge",
-    "area": "Bavdhan",
-    "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Vadgaon Budruk municipal contact office",
-    "area": "Sinhgad Road",
-    "t": "सात लाखांच्या लाचेची मागणी; महापालिकेचे दोन कर निरीक्षक जाळ्यात",
-    "d": "2026-12-09"
    }
   ],
   "future_times": []
