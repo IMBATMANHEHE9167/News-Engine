@@ -20,12 +20,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Read the latest live allowance snapshot
         run: git fetch --depth=1 origin refs/heads/main:refs/remotes/origin/main
       - name: Record a bounded real-report sample
         env:
           PHASE_A_FREE_CONFIRMED: 'true'
           PHASE_A_FOLLOWUPS_ONLY: 'true'
+          PHASE_A_CAPACITY: 'true'
+          PHASE_A_FIRST_RUN: '1'
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLOUDFARE_ACCOUNT_ID: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
           CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}
         run: python3 collector/v4_provider_pilot.py

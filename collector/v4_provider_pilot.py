@@ -94,13 +94,16 @@ def gemini_spare():
         return False
 
 
-def request_test(provider, model, url, key, *, followup_only=False):
+def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     if not key:
         return 'credential missing'
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json',
                'User-Agent': 'VIDRAKSH-provider-check/1.0'}
     schema = FOLLOWUP_SCHEMA if followup_only else SCHEMA
     prompt = FOLLOWUP_PROMPT if followup_only else PROMPT
+    if batch is not None:
+        prompt = FOLLOWUP_PROMPT.split('\n\n', 1)[0] + '\n\n' + '\n'.join(
+            f'{i}. {summary}' for i, (_, summary) in enumerate(batch, 1))
     completion_limit = 1024 if followup_only else 2048
     if provider == 'Cloudflare Workers AI':
         completion_limit = 3072
@@ -179,6 +182,8 @@ def request_test(provider, model, url, key, *, followup_only=False):
     category_stat = '' if followup_only else f'{score}/{len(REPORTS)} categories, '
     stats = [f'{model}, {category_stat}{stage_score}/{len(FOLLOWUPS)} stages, '
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
+    if batch is not None:
+        stats = [f'{model}, {len(batch)} structurally valid report readings in one request; accuracy unscored']
     if isinstance(usage, dict):
         input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
         in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
@@ -195,24 +200,29 @@ def request_test(provider, model, url, key, *, followup_only=False):
 if __name__ == '__main__':
     accounts = os.environ
     followups = accounts.get('PHASE_A_FOLLOWUPS_ONLY') == 'true'
+    batch = None
+    if accounts.get('PHASE_A_CAPACITY') == 'true':
+        from v4_capacity_sample import select_batch
+        batch = select_batch()
+        followups = True
     route = 'openrouter/free'
     results = {'OpenRouter': request_test('OpenRouter', route,
                                           'https://openrouter.ai/api/v1/chat/completions', accounts.get('OPENROUTER_API_KEY'),
-                                          followup_only=followups)}
+                                          followup_only=followups, batch=batch)}
     if accounts.get('PHASE_A_FREE_CONFIRMED') == 'true':
         results['Groq'] = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
-                                      accounts.get('GROQ_API_KEY'), followup_only=followups)
+                                      accounts.get('GROQ_API_KEY'), followup_only=followups, batch=batch)
         account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
         results['Cloudflare Workers AI'] = 'account ID missing or invalid'
         if re.fullmatch(r'[0-9a-fA-F]{32}', account):
             url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
             results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
-                                                             accounts.get('CLOUDFARE_API_KEY'), followup_only=followups)
+                                                             accounts.get('CLOUDFARE_API_KEY'), followup_only=followups, batch=batch)
         results['Gemini'] = 'deferred to protect live news; no request sent'
         if gemini_spare():
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
             results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
-                                             followup_only=followups)
+                                             followup_only=followups, batch=batch)
     for provider, outcome in results.items():
         print(f'::notice title={provider} real-report category pilot::{outcome}')
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
