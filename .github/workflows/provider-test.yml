@@ -25,6 +25,7 @@ jobs:
       - name: Record a bounded real-report sample
         env:
           PHASE_A_FREE_CONFIRMED: 'true'
+          PHASE_A_FOLLOWUPS_ONLY: 'true'
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CLOUDFARE_ACCOUNT_ID: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
           CLOUDFARE_API_KEY: ${{ secrets.CLOUDFARE_API_KEY }}

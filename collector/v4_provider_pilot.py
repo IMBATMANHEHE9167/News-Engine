@@ -193,7 +193,7 @@ def request_test(provider, model, url, key, *, followup_only=False):
 if __name__ == '__main__':
     accounts = os.environ
     followups = accounts.get('PHASE_A_FOLLOWUPS_ONLY') == 'true'
-    route = 'particle-ai/particle-1:free' if followups else 'openrouter/free'
+    route = 'openrouter/free'
     results = {'OpenRouter': request_test('OpenRouter', route,
                                           'https://openrouter.ai/api/v1/chat/completions', accounts.get('OPENROUTER_API_KEY'),
                                           followup_only=followups)}
@@ -202,12 +202,10 @@ if __name__ == '__main__':
                                       accounts.get('GROQ_API_KEY'), followup_only=followups)
         account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
         results['Cloudflare Workers AI'] = 'account ID missing or invalid'
-        if followups:
-            results['Cloudflare Workers AI'] = 'already completed the combined comparison; no request sent'
-        elif re.fullmatch(r'[0-9a-fA-F]{32}', account):
+        if re.fullmatch(r'[0-9a-fA-F]{32}', account):
             url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
             results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
-                                                             accounts.get('CLOUDFARE_API_KEY'))
+                                                             accounts.get('CLOUDFARE_API_KEY'), followup_only=followups)
         results['Gemini'] = 'deferred to protect live news; no request sent'
         if gemini_spare():
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
