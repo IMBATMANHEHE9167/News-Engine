@@ -1,8 +1,9 @@
 {
- "scanned": "2026-12-10T20:45:25.160Z",
+ "scanned": "2026-12-10T21:00:23.318Z",
  "every": 15,
- "sources_ok": 16,
+ "sources_ok": 14,
  "sources_failed": [
+  "gn",
   "ie",
   "lks",
   "xabp",
@@ -19,6 +20,7 @@
   "xpmp",
   "xppl",
   "xprp",
+  "xptm",
   "xskl",
   "xtrf",
   "xtv9",
