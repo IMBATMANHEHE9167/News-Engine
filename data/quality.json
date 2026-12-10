@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:22:46.035Z",
+ "updated": "2026-12-10T03:22:24.191Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,11 +1022,11 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 42,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19590,
-  "pairs_judged_same": 13974,
+  "pairs_judged": 19616,
+  "pairs_judged_same": 13989,
   "judge_checked_by_expert": 9742,
   "judge_overturned_by_expert": 3869,
   "non_incident_wording": 10,
@@ -1035,12 +1035,12 @@
   "source_gap_days": 63,
   "placed_spot": 295,
   "placed_neighbourhood": 412,
-  "placed_area_only": 1449,
-  "named_place_not_spotted": 1255,
+  "placed_area_only": 1451,
+  "named_place_not_spotted": 1257,
   "unverified": 1,
-  "ruled_out_by_ai": 1201,
+  "ruled_out_by_ai": 1202,
   "future_times": 0,
-  "reports": 6072,
+  "reports": 6081,
   "cases": 2279
  },
  "examples": {
@@ -1231,6 +1231,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 2,
     "examples": [
@@ -1248,14 +1280,6 @@
      "2026-11-20",
      "2026-11-22",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1293,18 +1317,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1314,21 +1326,33 @@
      "2026-12-03",
      "2026-12-06"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Pune and Sangola",
+    "area": "Bharati Vidyapeeth",
+    "t": "Pune: ED Seizes Jewellery Worth ₹5.96 Crore, Freezes 35 Bank Accounts In Probe Into Sinhag",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Noida",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Pimpri Chinchwad Police: शंभर कोटींहून अधिक किमतीचे अमली पदार्थ जप्त, पिंपरी-चिंचवड पोलिसा",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "Pune airport",
+    "area": "Lohegaon",
+    "t": "Gold worth ₹14.68 lakh hidden in dummy phone seized at Pune airport",
+    "d": "2026-12-10"
+   },
+   {
+    "place": "on the road from Water Bee Society towards the Mula-Mutha river, opposite the Wadgaon Sher",
+    "area": "Chandan Nagar",
+    "t": "Two held with hydroponic ganja worth ₹34.72 lakh in Chandannagar",
+    "d": "2026-12-10"
+   },
    {
     "place": "water-filter plant in Sainagar",
     "area": "Shirur",
@@ -1339,12 +1363,6 @@
     "place": "hilly area near Chakan MIDC",
     "area": "Sus / Mahalunge",
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "road from Water Bay Society towards Mula-Mutha river, opposite Wadgaon Sheri village crema",
-    "area": "Chandan Nagar",
-    "t": "Pune police arrest two men, seize hydroponic ganja worth ₹34.72 lakh in Vadgaon Sheri",
     "d": "2026-12-09"
    },
    {
@@ -1399,24 +1417,6 @@
     "place": "Lavale Phata, Pirangut",
     "area": "Mulshi / Pirangut",
     "t": "Pirangut Drunk Driving Accident: पिरंगुटमध्ये मद्यधुंद मिक्सर चालकाचा धुमाकूळ; टेम्पो व पा",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "arrival area washroom, Pune International Airport",
-    "area": "Lohegaon",
-    "t": "Pune customs suspect insider nexus after gold biscuit found in airport toilet tank",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Bahirat Vasti, Wagholi",
-    "area": "Wagholi",
-    "t": "Call centre employee kills father by stabbing him in neck after drunken argument in Waghol",
-    "d": "2026-12-09"
-   },
-   {
-    "place": "Chavan Vasti, behind Chintamani High School, Theur road",
-    "area": "Loni Kalbhor",
-    "t": "Woman electrocuted while drying clothes in Theur, 2 booked",
     "d": "2026-12-09"
    }
   ],
