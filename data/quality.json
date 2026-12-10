@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T11:58:56.627Z",
+ "updated": "2026-12-10T12:16:51.345Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,23 +1020,23 @@
   "split_cases": 9,
   "judged_same_kept_apart": 42,
   "date_spread": 20,
-  "waiting_for_judge": 398,
+  "waiting_for_judge": 371,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
   "judge_overturned_by_expert": 3050,
   "non_incident_wording": 9,
   "area_disagreement": 87,
-  "silent_days": 0,
-  "source_gap_days": 64,
+  "silent_days": 1,
+  "source_gap_days": 86,
   "placed_spot": 336,
   "placed_neighbourhood": 379,
-  "placed_area_only": 1365,
-  "named_place_not_spotted": 1161,
-  "unverified": 51,
+  "placed_area_only": 1366,
+  "named_place_not_spotted": 1162,
+  "unverified": 61,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5853,
+  "reports": 5863,
   "cases": 2192
  },
  "examples": {
@@ -1221,8 +1221,120 @@
     "reading": "Bhor"
    }
   ],
-  "silent_days": [],
+  "silent_days": [
+   {
+    "day": "2026-12-07",
+    "incidents": 0,
+    "usual": 7
+   }
+  ],
   "source_gaps": [
+   {
+    "source": "prb",
+    "days": 7,
+    "examples": [
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 4,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 4,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 3,
+    "examples": [
+     "2026-11-22",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 9,
+    "examples": [
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 24,
+    "examples": [
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 11,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08"
+    ]
+   },
    {
     "source": "xpkn",
     "days": 2,
@@ -1232,102 +1344,15 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "skl",
+    "source": "xlkm",
     "days": 2,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
+     "2026-12-07",
+     "2026-12-08"
     ]
    }
   ],
   "named_place_not_spotted": [
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
-    "d": "2026-12-07"
-   },
    {
     "place": "Vedantanagari Society, Karvenagar",
     "area": "Karve Nagar",
@@ -1410,6 +1435,12 @@
     "place": "Janata Vasahat",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
+    "d": "2026-12-05"
+   },
+   {
+    "place": "Vishrambaug Police Station",
+    "area": "Old city peths",
+    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
     "d": "2026-12-05"
    }
   ],
