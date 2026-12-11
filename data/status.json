@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T19:23:18.670Z",
+ "updated": "2026-12-11T20:23:28.015Z",
  "total": 6192,
  "added": 0,
  "removed": 0,
@@ -170,7 +170,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xppl",
@@ -303,18 +303,18 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }

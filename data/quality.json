@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T19:27:24.038Z",
+ "updated": "2026-12-11T20:28:10.443Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,18 +1024,18 @@
   "split_cases": 11,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 0,
+  "waiting_for_judge": 2,
   "pairs_judged": 20061,
   "pairs_judged_same": 14295,
-  "judge_checked_by_expert": 10879,
-  "judge_overturned_by_expert": 4623,
+  "judge_checked_by_expert": 10929,
+  "judge_overturned_by_expert": 4655,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 300,
-  "placed_neighbourhood": 419,
-  "placed_area_only": 1472,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1473,
   "named_place_not_spotted": 1283,
   "unverified": 1,
   "ruled_out_by_ai": 1222,
@@ -1047,7 +1047,7 @@
   "split_cases": [
    [
     "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
-    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+    "Five held after firing incident in Ambegaon"
    ],
    [
     "The prime accused in the Lonavala murder case of Abhay Manik Marathe, his grandfather Motiram Marathe, has died during treatment at Pune's Sassoon General Hospital. According to the allegations, on October 5, 2026,…",
@@ -1063,7 +1063,7 @@
    ],
    [
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+    "Five held after firing incident in Ambegaon"
    ],
    [
     "Scooterist dies in hit-and-run",
