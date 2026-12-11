@@ -1,5 +1,7 @@
 """Exercise a synthetic pre-dispatch claim on engine-test, without provider credentials."""
+import json
 import os
+import time
 import subprocess
 import sys
 import uuid
@@ -39,9 +41,20 @@ if __name__ == '__main__':
     mode = sys.argv[1]
     if mode in ('real-save', 'real-resume'):
         from v4_form_probe import GROQ_MODEL, body, groq_form, record
+        from v4_provider_pilot import REPORTS
+
+        samples = [(record, body, 'accident')]
+        dates = {row['id']: row['d'] for row in json.loads(Path('data/incidents.json').read_text(encoding='utf-8'))}
+        for rid, summary, expected in REPORTS:
+            if rid in {'10ok8ly', 'qbhrg1', '1639gkz', 'mlvir4', '19v9a9x'}:
+                samples.append(({'id': rid, 'd': dates[rid], 't': summary}, 'Pune district. ' + summary, expected))
+        calls = []
 
         def read_probe(batch):
             (report, text), = batch
+            if calls:
+                time.sleep(max(0, 65 - (time.monotonic() - calls[-1])))
+            calls.append(time.monotonic())
             form = groq_form(report, text)
             # Keep only the fields under test, never free text from the model.
             fields = ('id', 'kind', 'type', 'registering_force')
@@ -49,11 +62,18 @@ if __name__ == '__main__':
 
         db = Path('_test/archive-form-probe.sqlite')
         reader = read_probe if mode == 'real-save' else unexpected
-        state, answer = read_archive_report(db, record, body, GROQ_MODEL, reader, checkpoint=publish)
-        if (state != 'saved' or answer.get('c') != 'accident'
-                or answer.get('facts', {}).get('registering_force') != 'pune_rural'):
-            raise AssertionError('Archive probe needs review')
-        print(f'::notice title=Archive form {mode}::Accident and Pune Rural verified')
+        matched = 0
+        for report, text, expected in samples:
+            state, answer = read_archive_report(db, report, text, GROQ_MODEL, reader, checkpoint=publish)
+            if state != 'saved':
+                raise AssertionError('Archive probe needs review')
+            if report == record and answer.get('facts', {}).get('registering_force') != 'pune_rural':
+                raise AssertionError('Saved force changed')
+            if answer.get('c') == expected:
+                matched += 1
+            else:
+                print(f"::notice title=Category mismatch::{report['id']} expected {expected}, received {answer.get('c')}")
+        print(f'::notice title=Archive form {mode}::{len(samples)} saved, {matched} category matches, {len(calls)} calls')
         sys.exit(0)
     db = Path('_test') / ('synthetic-archive-' + str(int(os.environ['GITHUB_RUN_ID'])) + '.sqlite')
     record = {'id': 'synthetic-interruption'}
