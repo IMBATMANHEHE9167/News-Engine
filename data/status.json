@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:24:05.520Z",
+ "updated": "2026-12-11T19:23:18.670Z",
  "total": 6192,
  "added": 0,
  "removed": 0,
@@ -71,10 +71,10 @@
   {
    "id": "ptm",
    "name": "Pune Times Mirror",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "The read operation timed out"
+   "note": ""
   },
   {
    "id": "pkn",
@@ -104,7 +104,7 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -160,9 +160,9 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 21,
+   "found": 7,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xptm",
@@ -186,7 +186,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xie",
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   }
  ]
 }
