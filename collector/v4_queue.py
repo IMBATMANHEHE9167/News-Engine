@@ -5,9 +5,13 @@ from collections import Counter
 from pathlib import Path
 
 
+HISTORY_SNAPSHOTS = ('9cf44bcca4c2bb22830fca2703656bb36d219377',
+                     '2bca87b07350823afcf07c3dc02cc5013ad44e80')
+
+
 def inventory(snapshot):
-    def load(name):
-        return json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/{name}.json']))
+    def load(name, revision=snapshot):
+        return json.loads(subprocess.check_output(['git', 'show', f'{revision}:data/{name}.json']))
 
     triage = load('triage')
     sources = {'incidents': load('incidents'), 'organised': load('ocreports'),
@@ -35,7 +39,47 @@ def inventory(snapshot):
     shared = sum(len(entry['sources']) > 1 for entry in reports.values())
     print(f'::notice title=Queue total::{len(reports)} distinct IDs, {shared} shared across sources, '
           f'{sum(entry["live_waiting"] for entry in reports.values())} also awaiting live screening')
-    return {'snapshot': snapshot, 'reports': reports}
+    active_count = len(reports)
+    historical = set()
+    for revision in HISTORY_SNAPSHOTS:
+        for row in load('triage', revision)['hist']:
+            rid = row['id']
+            if not isinstance(rid, str) or not rid:
+                raise ValueError('Missing historical report identifier')
+            historical.add(rid)
+            entry = reports.setdefault(rid, {'sources': {}, 'live_waiting': rid in live})
+            entry.setdefault('history_refs', []).append(revision)
+            entry['history_year'] = (row.get('d') or '')[:4] or 'unknown'
+
+    counts = Counter()
+    historic_counts = Counter()
+    for rid, entry in reports.items():
+        decision = triage['seen'].get(rid)
+        entry['screened'] = bool(decision)
+        if entry['live_waiting'] or 'history' in entry['sources']:
+            state = 'pending_screening'
+        elif entry.get('reading_version') is not None:
+            state = 'saved_incident_reading'
+        elif entry['sources']:
+            state = 'stored_without_incident_reading'
+        elif decision == '-|-':
+            state = 'screened_out_history_only'
+        elif decision:
+            state = 'flagged_history_only'
+        else:
+            state = 'unresolved_history_only'
+        entry['state'] = state
+        counts[state] += 1
+        if rid in historical:
+            historic_counts[state] += 1
+    if sum(counts.values()) != len(reports) or sum(historic_counts.values()) != len(historical):
+        raise ValueError('Queue counts do not reconcile')
+    print(f'::notice title=Historical overlap::{len(historical)} unique historical IDs, '
+          f'{active_count + len(historical) - len(reports)} also stored, {len(reports)} combined')
+    print('::notice title=Historical reading status::' + json.dumps(historic_counts))
+    print('::notice title=Combined reading status::' + json.dumps(counts))
+    return {'snapshot': snapshot, 'history_snapshots': list(HISTORY_SNAPSHOTS),
+            'counts': dict(counts), 'reports': reports}
 
 
 if __name__ == '__main__':
