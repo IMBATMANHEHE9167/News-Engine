@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:25:43.104Z",
+ "updated": "2026-12-11T01:26:03.291Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19781,
-  "pairs_judged_same": 14094,
+  "pairs_judged": 19792,
+  "pairs_judged_same": 14097,
   "judge_checked_by_expert": 10288,
   "judge_overturned_by_expert": 4231,
   "non_incident_wording": 10,
-  "area_disagreement": 96,
+  "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 299,
   "placed_neighbourhood": 416,
-  "placed_area_only": 1461,
-  "named_place_not_spotted": 1269,
+  "placed_area_only": 1463,
+  "named_place_not_spotted": 1270,
   "unverified": 1,
   "ruled_out_by_ai": 1215,
   "future_times": 0,
-  "reports": 6135,
-  "cases": 2299
+  "reports": 6139,
+  "cases": 2301
  },
  "examples": {
   "split_cases": [
@@ -1188,11 +1188,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता गुन्हा",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
-   },
-   {
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे चिकनवर ताव मारला; चाकण प्रकरणात परप्रांतीय नराधमांचं धक्कादायक कृत्य समोर",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
@@ -1226,6 +1221,11 @@
     "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
+   },
+   {
+    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
+    "case_area": "Lonavala / Maval",
+    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
@@ -1342,10 +1342,16 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Sai Sneh Hospital, Katraj",
+    "area": "Katraj",
+    "t": "Drunk driver rams scooter into photo studio in Pune, police initiate licence cancellation ",
+    "d": "2026-12-11"
+   },
+   {
     "place": "Market Yard",
-    "area": "Baramati",
-    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता",
-    "d": "2026-12-10"
+    "area": "Market Yard",
+    "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
+    "d": "2026-12-11"
    },
    {
     "place": "S.P. Residency, Bhekrainagar",
@@ -1423,12 +1429,6 @@
     "place": "Thakar Vasti, Kadachiwadi",
     "area": "Chakan",
     "t": "Crime News: फरशीच्या फटीत रक्ताचा डाग दिसला अन् खुनाच्या गुन्ह्याचा उलगडा झाला..!",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "near village crematorium, Vadgaon Sheri",
-    "area": "Chandan Nagar",
-    "t": "Hydroponic Ganja Worth ₹38.72 Lakh Seized in Pune; Two Arrested In Chandaon Nagar",
     "d": "2026-12-10"
    }
   ],
