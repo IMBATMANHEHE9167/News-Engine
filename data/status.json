@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T16:24:00.853Z",
- "total": 6189,
- "added": 0,
+ "updated": "2026-12-11T17:24:12.869Z",
+ "total": 6192,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -47,10 +47,10 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 403"
+   "ok": true,
+   "found": 26,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "ht",
@@ -80,15 +80,15 @@
    "id": "pkn",
    "name": "Punekar News",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 4,
+   "added": 1,
    "note": ""
   },
   {
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 4,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -135,10 +135,10 @@
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 403"
+   "ok": true,
+   "found": 1,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "pud",
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpkn",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
