@@ -14,6 +14,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-cyber:
+    if: contains(github.event.head_commit.message, '[archive-cyber]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check three fictional examples
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 collector/v4_archive_cyber_check.py save
+  archive-cyber-resume:
+    needs: archive-cyber
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engine-test
+          persist-credentials: false
+      - run: python3 collector/v4_archive_cyber_check.py resume
   archive-saved-replay:
     if: contains(github.event.head_commit.message, '[archive-replay]')
     runs-on: ubuntu-latest
