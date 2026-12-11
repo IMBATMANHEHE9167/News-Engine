@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:26:09.606Z",
+ "updated": "2026-12-11T04:26:11.435Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19838,
+  "pairs_judged": 19844,
   "pairs_judged_same": 14127,
   "judge_checked_by_expert": 10288,
   "judge_overturned_by_expert": 4231,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 299,
-  "placed_neighbourhood": 417,
-  "placed_area_only": 1463,
-  "named_place_not_spotted": 1271,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1464,
+  "named_place_not_spotted": 1273,
   "unverified": 2,
   "ruled_out_by_ai": 1217,
   "future_times": 0,
-  "reports": 6152,
-  "cases": 2302
+  "reports": 6154,
+  "cases": 2304
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "lks",
     "days": 5,
     "examples": [
@@ -1239,13 +1246,6 @@
      "2026-11-22",
      "2026-11-28",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1342,6 +1342,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Vehergaon",
+    "area": "Lonavala / Maval",
+    "t": "Vehergaon MD Drugs Seizure: वेहेरगावात बाप-लेकाला अटक; १०१ ग्रॅम एमडी अमली पदार्थ जप्त, १०",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "near Kharadevasti, Shelgav-Kalas Road",
+    "area": "Indapur",
+    "t": "Shelgav Kalas Road Accident: शेळगाव-कळस रस्त्यावर पहिला बळी; अपघातात गंभीर जखमी १८ वर्षीय ",
+    "d": "2026-12-11"
+   },
+   {
     "place": "Greater Noida",
     "area": "Pimple Saudagar / Sangvi",
     "t": "Food delivery boys, a professor, car-wash workers: How police went undercover to bust inte",
@@ -1417,18 +1429,6 @@
     "place": "near Jio Petrol Pump, Shikrapur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Crime News : शिक्रापुरात कारमधून आणलेले ६९ ग्रॅम एमडी ड्रग्ज जप्त",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Vaishali Hotel, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan Theft : ज्येष्ठाला चहा पिणे पडले महागात चोरट्याने मारला दोन लाखावर हात!",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "water plant in Karegaon village",
-    "area": "Shirur",
-    "t": "Pune Police Arrest Main Shooter In Shirur Water Plant Murder After 75 Days",
     "d": "2026-12-10"
    }
   ],
