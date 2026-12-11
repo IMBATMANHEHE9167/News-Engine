@@ -1,9 +1,11 @@
 {
- "scanned": "2026-12-11T09:30:32.970Z",
+ "scanned": "2026-12-11T09:45:27.066Z",
  "every": 15,
- "sources_ok": 16,
+ "sources_ok": 14,
  "sources_failed": [
-  "ptm",
+  "gn",
+  "ie",
+  "lks",
   "xabp",
   "xcp",
   "xie",
@@ -24,7 +26,7 @@
   "xtv9",
   "xvb"
  ],
- "reports": 703,
- "situations": 321,
- "new": 2
+ "reports": 704,
+ "situations": 322,
+ "new": 3
 }
