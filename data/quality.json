@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:27:42.333Z",
+ "updated": "2026-12-11T14:35:33.215Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,24 +1024,24 @@
   "split_cases": 11,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 19931,
-  "pairs_judged_same": 14183,
-  "judge_checked_by_expert": 10538,
-  "judge_overturned_by_expert": 4395,
+  "waiting_for_judge": 2,
+  "pairs_judged": 19991,
+  "pairs_judged_same": 14242,
+  "judge_checked_by_expert": 10563,
+  "judge_overturned_by_expert": 4406,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 300,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1470,
-  "named_place_not_spotted": 1279,
+  "placed_neighbourhood": 417,
+  "placed_area_only": 1473,
+  "named_place_not_spotted": 1281,
   "unverified": 1,
-  "ruled_out_by_ai": 1219,
+  "ruled_out_by_ai": 1222,
   "future_times": 0,
-  "reports": 6177,
-  "cases": 2312
+  "reports": 6187,
+  "cases": 2313
  },
  "examples": {
   "split_cases": [
@@ -1231,15 +1231,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ht",
-    "days": 22,
+    "source": "skl",
+    "days": 2,
     "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1255,6 +1251,25 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1263,25 +1278,10 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1341,6 +1341,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "outside a country liquor shop on Anthurne Road, Ratnapuri",
+    "area": "Indapur",
+    "t": "Ratnapuri Murder : रत्नपुरीमध्ये देशी दारुच्या दुकानासमोर भांडणामध्ये दोघांचा मृत्यू....",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "Savai Wada, Chavdi Chowk, Talegaon Dabhade",
+    "area": "Talegaon Dabhade",
+    "t": "Pune: Domestic Dispute Turns Fatal As Woman Allegedly Kills 64-Year-Old Mother-In-Law",
+    "d": "2026-12-11"
+   },
    {
     "place": "S. P. Residency, near Lexicon School, Bhekrainagar, Fursungi",
     "area": "Manjri / Fursungi",
@@ -1417,18 +1429,6 @@
     "place": "Theur Phata, Pune-Solapur Highway",
     "area": "Loni Kalbhor",
     "t": "Theur Accident : थेऊर फाट्यावर अज्ञात वाहनाची पादचाऱ्याला धडक; उपचारादरम्यान मृत्यू; तीन द",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Angoor Wine, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Accident : महामार्गावर भरधाव चारचाकीची दुचाकीला धडक; दुचाकी मेकॅनिकचा मृत्यू,",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Badodekar Wada area, behind Vitthal Temple, Loni Kalbhor",
-    "area": "Hadapsar",
-    "t": "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टा",
     "d": "2026-12-10"
    }
   ],
