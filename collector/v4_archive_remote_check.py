@@ -81,7 +81,7 @@ if __name__ == '__main__':
         sys.exit(0)
     db = Path('_test') / ('synthetic-archive-' + str(int(os.environ['GITHUB_RUN_ID'])) + '.sqlite')
     record = {'id': 'synthetic-interruption'}
-    finished = {'id': 'synthetic-completed'}
+    finished = {'id': 'synthetic-completed', 't': 'Report registered by Pune Rural Police'}
     if mode == 'interrupt':
         read_archive_report(db, finished, '', 'test', complete, checkpoint=publish)
         read_archive_report(db, record, '', 'test', interrupted, checkpoint=publish)

@@ -1,7 +1,32 @@
 """Archive progress keyed by source report ID and frozen reading-form version."""
 import json
+import re
 import sqlite3
 from contextlib import closing
+
+
+def archive_view(answer, text):
+    """Reapply evidence checks without changing the provider's stored answer."""
+    import engine
+
+    result = dict(answer)
+    facts = dict(answer.get('facts', {}))
+    result['c'] = engine.fraud_category(answer['c'], text)
+    if result['c'] == 'fraud' and re.search(r'\bonline purchase scam\b', text, re.I):
+        result['c'] = 'cyber'
+    force = facts.get('registering_force')
+    names = {'pune_city': r'Pune City Police|पुणे शहर पोलीस',
+             'pune_rural': r'Pune Rural Police|पुणे ग्रामीण पोलीस',
+             'pimpri_chinchwad': r'Pimpri[ -]Chinchwad Police|पिंपरी चिंचवड पोलीस'}
+    if force and (force not in names or not re.search(names[force], text, re.I)):
+        facts.pop('registering_force')
+    if result['c'] == 'cyber':
+        if re.search(r'\bretired (?:teacher|lecturer)\b', text, re.I):
+            facts['retired_from_sector'] = 'education'
+        elif re.search(r'\bretired bank (?:officer|clerk|manager)\b', text, re.I):
+            facts['retired_from_sector'] = 'banking'
+    result['facts'] = facts
+    return result
 
 
 def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint):
@@ -17,7 +42,10 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
             raise ValueError('Unknown archive category')
         return llm.compact(form, model)
 
-    return process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint)
+    state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint)
+    if saved is None:
+        return state, None
+    return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
 def process_report(database, record, version, read, *, checkpoint=None):

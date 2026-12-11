@@ -60,6 +60,8 @@ def run(resume):
     print(f'::notice title=Cyber archive sample::{revision}, {len(calls)} calls, '
           f'{categories}/3 categories, {sectors}/3 retirement sectors, {unsupported} unsupported recovery amounts, '
           f'{invented_force} unsupported forces')
+    if (categories, sectors, unsupported, invented_force) != (3, 3, 0, 0):
+        raise AssertionError('Archive evidence checks failed')
 
 
 if __name__ == '__main__':
