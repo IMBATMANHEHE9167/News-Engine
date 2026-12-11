@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:29:35.800Z",
+ "updated": "2026-12-11T11:28:09.972Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19918,
-  "pairs_judged_same": 14176,
-  "judge_checked_by_expert": 10438,
-  "judge_overturned_by_expert": 4312,
+  "pairs_judged": 19931,
+  "pairs_judged_same": 14183,
+  "judge_checked_by_expert": 10463,
+  "judge_overturned_by_expert": 4333,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 300,
   "placed_neighbourhood": 417,
-  "placed_area_only": 1470,
-  "named_place_not_spotted": 1278,
+  "placed_area_only": 1471,
+  "named_place_not_spotted": 1279,
   "unverified": 1,
   "ruled_out_by_ai": 1219,
   "future_times": 0,
-  "reports": 6174,
-  "cases": 2311
+  "reports": 6177,
+  "cases": 2312
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1251,18 +1275,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1292,18 +1304,6 @@
      "2026-11-22",
      "2026-11-28",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1345,6 +1345,12 @@
     "place": "S. P. Residency, near Lexicon School, Bhekrainagar, Fursungi",
     "area": "Manjri / Fursungi",
     "t": "खून करून पुण्यातून मुंबई गाठली; CCTV ट्रॅकिंगने झारखंडच्या ठेकेदाराला धारावीत अटक",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "New Parmeshwari Apartment, Chinchwad village",
+    "area": "Chinchwad",
+    "t": "Pune Crime News: घराबाहेर बुटात चावी ठेवून जाणाऱ्यांसाठी महत्त्वाची बातमी; एका चुकीची मोठी",
     "d": "2026-12-11"
    },
    {
@@ -1423,12 +1429,6 @@
     "place": "Badodekar Wada area, behind Vitthal Temple, Loni Kalbhor",
     "area": "Hadapsar",
     "t": "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टा",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Mahalunge village near Chakan",
-    "area": "Sus / Mahalunge",
-    "t": "The brutal rape and murder of a 10-year-old girl in Mahalunge village near Chakan has prom",
     "d": "2026-12-10"
    }
   ],
