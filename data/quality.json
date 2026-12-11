@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:27:15.456Z",
+ "updated": "2026-12-11T07:26:32.648Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19888,
-  "pairs_judged_same": 14162,
+  "pairs_judged": 19894,
+  "pairs_judged_same": 14163,
   "judge_checked_by_expert": 10288,
   "judge_overturned_by_expert": 4231,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 70,
   "placed_spot": 299,
   "placed_neighbourhood": 417,
-  "placed_area_only": 1466,
-  "named_place_not_spotted": 1274,
+  "placed_area_only": 1468,
+  "named_place_not_spotted": 1276,
   "unverified": 2,
   "ruled_out_by_ai": 1218,
   "future_times": 0,
-  "reports": 6161,
-  "cases": 2305
+  "reports": 6164,
+  "cases": 2307
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1280,14 +1295,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1297,13 +1304,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1341,6 +1341,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "mini market room, Khadki",
+    "area": "Khadki",
+    "t": "Pune Khadki Crime : पुण्यात खळबळजनक घटना ! १९ वर्षीय तरुणीवर सामूहिक लैंगिक अत्याचार, गुंग",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "Sahajpur village, Daund taluka",
+    "area": "Daund",
+    "t": "Pune: Woman Murdered Over Ancestral Property Dispute In Daund; Brother-in-Law Arrested",
+    "d": "2026-12-11"
+   },
    {
     "place": "Market Yard branch of Pune Urban Co-operative Bank",
     "area": "Market Yard",
@@ -1417,18 +1429,6 @@
     "place": "Samadhan Tea Center, Malawarchi Devi area",
     "area": "Baramati",
     "t": "Crime News : पिस्तुलाचा धाक दाखवून दोन लाखांची खंडणी मागितली",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Nimbalkarvasti, Nhavare",
-    "area": "Shirur",
-    "t": "Pune Gramin : न्हावरेत चोरट्यांचा धुमाकूळ; ३० लाख ६३ हजारांचा ऐवज लंपास",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Bazar Maidan and Tupevasti, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "Cannabis Consumption : उरुळी कांचनमध्ये सार्वजनिक ठिकाणी गांजाचे सेवन केल्याचा आरोप; बाजार",
     "d": "2026-12-10"
    }
   ],
