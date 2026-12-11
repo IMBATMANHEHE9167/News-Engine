@@ -39,19 +39,27 @@ def run(resume):
         fields.update(llm.CATEGORY_FIELDS['cyber'], llm.COMMON_CHOICES, llm.COMMON_LISTS, llm.COMMON_COUNTS)
         return {report['id']: {key: form[key] for key in fields if key in form}}
 
-    categories = sectors = unsupported = 0
+    categories = sectors = unsupported = invented_force = 0
     for index, (summary, sector) in enumerate(EXAMPLES):
         report = {'id': f'fictional-{index}', 'd': '2025-01-01T00:00:00Z', 't': summary}
-        state, answer = read_archive_report(database, report, 'Pune district. ' + summary,
-                                            GROQ_MODEL, fetch, checkpoint=publish)
+        try:
+            state, answer = read_archive_report(database, report, 'Pune district. ' + summary,
+                                                GROQ_MODEL, fetch, checkpoint=publish)
+        except Exception as error:
+            print(f'::error title=Sample checkpoint::{index} {type(error).__name__}')
+            raise
         if state != 'saved':
             raise RuntimeError('Uncertain request awaiting review')
         facts = answer.get('facts', {})
         categories += answer['c'] == 'cyber'
         sectors += facts.get('retired_from_sector') == sector
         unsupported += any(key in facts for key in ('frozen_rupees', 'refunded_rupees'))
+        invented_force += 'registering_force' in facts
+        print(f'::notice title=Fictional example {index}::{answer["c"]}, '
+              f'unsupported force={"registering_force" in facts}')
     print(f'::notice title=Cyber archive sample::{revision}, {len(calls)} calls, '
-          f'{categories}/3 categories, {sectors}/3 retirement sectors, {unsupported} unsupported recovery amounts')
+          f'{categories}/3 categories, {sectors}/3 retirement sectors, {unsupported} unsupported recovery amounts, '
+          f'{invented_force} unsupported forces')
 
 
 if __name__ == '__main__':
