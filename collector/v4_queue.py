@@ -2,14 +2,65 @@
 import json
 import os
 import subprocess
+import time
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener
 from collections import Counter
 from pathlib import Path
 
 import engine
+from v4_fraud_source_check import SamePublicationRedirect
 
 
 HISTORY_SNAPSHOTS = ('9cf44bcca4c2bb22830fca2703656bb36d219377',
                      '2bca87b07350823afcf07c3dc02cc5013ad44e80')
+
+
+def review_pages(candidates, seen, reports, by_title):
+    hosts = {'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'}
+    paused = set()
+    opener = build_opener(SamePublicationRedirect())
+    counts = Counter()
+    for rid, entry in reports.items():
+        if entry.get('review_reason') != 'requires_page_evidence':
+            continue
+        row = candidates[rid]
+        url = urlsplit(row['u'])
+        host = url.netloc
+        if url.scheme != 'https' or host not in hosts:
+            outcome = 'outside approved publications'
+        elif host in paused:
+            outcome = 'publisher paused'
+        else:
+            time.sleep(1)
+            try:
+                request = Request(row['u'], headers={'User-Agent': 'VIDRAKSH source evidence check'})
+                with opener.open(request, timeout=10) as response:
+                    html = response.read(2_000_000).decode(response.headers.get_content_charset() or 'utf-8', 'replace')
+                title = engine.page_head(html)['title'] or ''
+                if any(word in title.casefold() for word in ('captcha', 'just a moment', 'access denied', 'verify you are human')):
+                    paused.add(host)
+                    outcome = 'access check'
+                elif not title or len(engine.page_text(html).strip()) < 120:
+                    outcome = 'insufficient page evidence'
+                elif (row['s'], title) in by_title:
+                    outcome = 'same source and title'
+                else:
+                    date = engine.parse_date(row['d'])
+                    candidate = dict(link=row['u'], date=date, home=row.get('home', True))
+                    record = engine.finish(engine.feed_of(row['s']), candidate, html, date, ai=seen[rid].split('|')[0])
+                    outcome = 'passes intake' if record else 'excluded by current rules'
+            except HTTPError as error:
+                outcome = f'HTTP {error.code}'
+                if error.code in (401, 403, 429):
+                    paused.add(host)
+            except (OSError, LookupError, ValueError):
+                outcome = 'page unavailable'
+                paused.add(host)
+        entry['page_review'] = outcome
+        counts[outcome] += 1
+    print('::notice title=Newspaper review::' + json.dumps(counts))
 
 
 def trace_flags(snapshot, candidates, incidents, seen, reports):
@@ -58,6 +109,8 @@ def trace_flags(snapshot, candidates, incidents, seen, reports):
         reports[rid]['review_reason'] = reason
         counts[reason] += 1
     print('::notice title=Flag review::' + json.dumps(counts))
+    if os.getenv('REVIEW_PAGES') == 'true':
+        review_pages(candidates, seen, reports, by_title)
 
 
 def inventory(snapshot):

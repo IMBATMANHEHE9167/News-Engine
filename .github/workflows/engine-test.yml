@@ -27,6 +27,7 @@ jobs:
       - run: python3 collector/v4_queue.py
         env:
           INVENTORY_REF: 9367548c80ee6f0f30d9b967d260b2906c6b9d4a
+          REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
       - uses: actions/upload-artifact@v4
         with:
           name: archive-inventory
