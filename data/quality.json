@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:26:32.648Z",
+ "updated": "2026-12-11T08:28:04.195Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19894,
-  "pairs_judged_same": 14163,
-  "judge_checked_by_expert": 10288,
-  "judge_overturned_by_expert": 4231,
+  "pairs_judged": 19902,
+  "pairs_judged_same": 14169,
+  "judge_checked_by_expert": 10363,
+  "judge_overturned_by_expert": 4263,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 70,
-  "placed_spot": 299,
+  "placed_spot": 300,
   "placed_neighbourhood": 417,
   "placed_area_only": 1468,
   "named_place_not_spotted": 1276,
-  "unverified": 2,
-  "ruled_out_by_ai": 1218,
+  "unverified": 1,
+  "ruled_out_by_ai": 1219,
   "future_times": 0,
-  "reports": 6164,
-  "cases": 2307
+  "reports": 6168,
+  "cases": 2308
  },
  "examples": {
   "split_cases": [
@@ -1231,11 +1231,22 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
+    "source": "pud",
+    "days": 1,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
     ]
    },
    {
@@ -1243,6 +1254,14 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1262,13 +1281,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1326,31 +1338,19 @@
      "2026-12-06",
      "2026-12-09"
     ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "mini market room, Khadki",
-    "area": "Khadki",
-    "t": "Pune Khadki Crime : पुण्यात खळबळजनक घटना ! १९ वर्षीय तरुणीवर सामूहिक लैंगिक अत्याचार, गुंग",
+    "place": "Thoratwadi, Sahajpur",
+    "area": "Daund",
+    "t": "Daund Crime: दौंडमध्ये दिराकडून भावजयीची हत्या; यवत पोलिसांनी दोन तासांत संशयिताला घेतले त",
     "d": "2026-12-11"
    },
    {
-    "place": "Sahajpur village, Daund taluka",
-    "area": "Daund",
-    "t": "Pune: Woman Murdered Over Ancestral Property Dispute In Daund; Brother-in-Law Arrested",
+    "place": "Towerline area, Chikhali",
+    "area": "Chikhali / Moshi",
+    "t": "Road Rage in Pune: Three Men Assault Youth, Attack Him With Sickle In Chikhali",
     "d": "2026-12-11"
    },
    {
