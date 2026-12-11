@@ -14,6 +14,7 @@ def inventory(snapshot):
         return json.loads(subprocess.check_output(['git', 'show', f'{revision}:data/{name}.json']))
 
     triage = load('triage')
+    rejected = set(load('rejected'))
     sources = {'incidents': load('incidents'), 'organised': load('ocreports'),
                'situations': load('sitreports'), 'history': triage['hist']}
     live = {row['id'] for row in triage['wait']}
@@ -64,11 +65,18 @@ def inventory(snapshot):
             state = 'stored_without_incident_reading'
         elif decision == '-|-':
             state = 'screened_out_history_only'
+        elif decision and decision.startswith('-|'):
+            state = 'situations_history_only'
+        elif decision and rid in rejected:
+            state = 'incident_flag_later_rejected'
         elif decision:
-            state = 'flagged_history_only'
+            state = 'incident_flag_needs_review'
         else:
             state = 'unresolved_history_only'
         entry['state'] = state
+        if decision:
+            entry['incident_flag'] = not decision.startswith('-|')
+            entry['situations_flag'] = not decision.endswith('|-')
         counts[state] += 1
         if rid in historical:
             historic_counts[state] += 1
