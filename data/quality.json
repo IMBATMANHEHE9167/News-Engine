@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:26:56.509Z",
+ "updated": "2026-12-11T06:27:15.456Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19864,
-  "pairs_judged_same": 14144,
+  "pairs_judged": 19888,
+  "pairs_judged_same": 14162,
   "judge_checked_by_expert": 10288,
   "judge_overturned_by_expert": 4231,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 299,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1465,
+  "placed_neighbourhood": 417,
+  "placed_area_only": 1466,
   "named_place_not_spotted": 1274,
   "unverified": 2,
-  "ruled_out_by_ai": 1217,
+  "ruled_out_by_ai": 1218,
   "future_times": 0,
-  "reports": 6157,
+  "reports": 6161,
   "cases": 2305
  },
  "examples": {
@@ -1231,6 +1231,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1239,14 +1247,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1342,6 +1342,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Market Yard branch of Pune Urban Co-operative Bank",
+    "area": "Market Yard",
+    "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
+    "d": "2026-12-11"
+   },
+   {
     "place": "Noida",
     "area": "Pimple Saudagar / Sangvi",
     "t": "Electricity bill : एका वीजबिलाने फोडले ड्रग्ज फॅक्टरीचे बिंग! तीन आठवडे नोएडात पोलिसांची ग",
@@ -1363,12 +1369,6 @@
     "place": "near Kharadevasti, Shelgav-Kalas Road",
     "area": "Indapur",
     "t": "Shelgav Kalas Road Accident: शेळगाव-कळस रस्त्यावर पहिला बळी; अपघातात गंभीर जखमी १८ वर्षीय ",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Market Yard branch, Pune Urban Co-operative Bank",
-    "area": "Market Yard",
-    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
     "d": "2026-12-11"
    },
    {
