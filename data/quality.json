@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:28:04.195Z",
+ "updated": "2026-12-11T09:31:44.922Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19902,
-  "pairs_judged_same": 14169,
-  "judge_checked_by_expert": 10363,
-  "judge_overturned_by_expert": 4263,
+  "pairs_judged": 19912,
+  "pairs_judged_same": 14173,
+  "judge_checked_by_expert": 10413,
+  "judge_overturned_by_expert": 4287,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 300,
-  "placed_neighbourhood": 417,
-  "placed_area_only": 1468,
-  "named_place_not_spotted": 1276,
-  "unverified": 1,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1469,
+  "named_place_not_spotted": 1278,
+  "unverified": 3,
   "ruled_out_by_ai": 1219,
   "future_times": 0,
-  "reports": 6168,
-  "cases": 2308
+  "reports": 6173,
+  "cases": 2310
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1254,22 +1270,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1342,6 +1342,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Umbraj No. 1",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "House Burglary : घरफोडीचा छडा लावण्यात ओतूर पोलिसांना यश, १९ तोळे सोने आणि अडीच किलो चांदी",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "S.P. Residency, Bhekrainagar",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Crime : पैशांच्या वादातून हातोडीने मारहाण करून तरुणाचा खून",
+    "d": "2026-12-11"
+   },
+   {
     "place": "Thoratwadi, Sahajpur",
     "area": "Daund",
     "t": "Daund Crime: दौंडमध्ये दिराकडून भावजयीची हत्या; यवत पोलिसांनी दोन तासांत संशयिताला घेतले त",
@@ -1396,12 +1408,6 @@
     "d": "2026-12-11"
    },
    {
-    "place": "S.P. Residency, Bhekrainagar",
-    "area": "Manjri / Fursungi",
-    "t": "Pune Crime : पैशांच्या वादातून हातोडीने मारहाण करून तरुणाचा खून",
-    "d": "2026-12-10"
-   },
-   {
     "place": "Theur Phata, Pune-Solapur Highway",
     "area": "Loni Kalbhor",
     "t": "Theur Accident : थेऊर फाट्यावर अज्ञात वाहनाची पादचाऱ्याला धडक; उपचारादरम्यान मृत्यू; तीन द",
@@ -1423,12 +1429,6 @@
     "place": "Mahalunge village near Chakan",
     "area": "Sus / Mahalunge",
     "t": "The brutal rape and murder of a 10-year-old girl in Mahalunge village near Chakan has prom",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Samadhan Tea Center, Malawarchi Devi area",
-    "area": "Baramati",
-    "t": "Crime News : पिस्तुलाचा धाक दाखवून दोन लाखांची खंडणी मागितली",
     "d": "2026-12-10"
    }
   ],
