@@ -14,6 +14,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-inventory:
+    if: contains(github.event.head_commit.message, '[archive-inventory]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 collector/v4_queue.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-inventory
+          path: archive-inventory.json
+          retention-days: 7
+          if-no-files-found: error
   archive-cyber:
     if: contains(github.event.head_commit.message, '[archive-cyber]') && github.run_attempt == 1
     runs-on: ubuntu-latest
