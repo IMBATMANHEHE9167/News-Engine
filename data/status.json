@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T04:23:47.557Z",
- "total": 6154,
- "added": 2,
+ "updated": "2026-12-11T05:24:31.706Z",
+ "total": 6157,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 3,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -128,8 +128,8 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 2,
+   "added": 2,
    "note": ""
   },
   {
@@ -144,15 +144,15 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 11,
-   "added": 2,
+   "found": 9,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 3,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xprp",
