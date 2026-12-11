@@ -21,8 +21,12 @@ def review_pages(candidates, seen, reports, by_title):
     hosts = {'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'}
     paused = set()
     opener = build_opener(SamePublicationRedirect())
-    counts = Counter()
-    for rid, entry in reports.items():
+    previous = json.loads(Path('previous/archive-inventory.json').read_text())['reports']
+    counts = {'retry': Counter(), 'recheck': Counter()}
+    def group(rid):
+        return 'recheck' if previous[rid].get('page_review') == 'excluded by current rules' else 'retry'
+
+    for rid, entry in sorted(reports.items(), key=lambda pair: group(pair[0]) == 'recheck'):
         if entry.get('review_reason') != 'requires_page_evidence':
             continue
         row = candidates[rid]
@@ -47,10 +51,11 @@ def review_pages(candidates, seen, reports, by_title):
                 elif (row['s'], title) in by_title:
                     outcome = 'same source and title'
                 else:
-                    date = engine.parse_date(row['d'])
-                    candidate = dict(link=row['u'], date=date, home=row.get('home', True))
-                    record = engine.finish(engine.feed_of(row['s']), candidate, html, date, ai=seen[rid].split('|')[0])
-                    outcome = 'passes intake' if record else 'excluded by current rules'
+                    date = engine.page_head(html)['date'] or engine.parse_date(row['d'])
+                    trace = {}
+                    result = engine.assess(title, row['u'], engine.page_text(html), date,
+                                           row.get('home', True), True, trace=trace, ai=seen[rid].split('|')[0])
+                    outcome = 'passes intake' if result else trace.get('why', 'unresolved').split(':')[0]
             except HTTPError as error:
                 outcome = f'HTTP {error.code}'
                 if error.code in (401, 403, 429):
@@ -59,7 +64,9 @@ def review_pages(candidates, seen, reports, by_title):
                 outcome = 'page unavailable'
                 paused.add(host)
         entry['page_review'] = outcome
-        counts[outcome] += 1
+        counts[group(rid)][outcome] += 1
+    if sum(counts['retry'].values()) != 14 or sum(counts['recheck'].values()) != 182:
+        raise ValueError('Candidate groups changed')
     print('::notice title=Newspaper review::' + json.dumps(counts))
 
 
@@ -109,8 +116,6 @@ def trace_flags(snapshot, candidates, incidents, seen, reports):
         reports[rid]['review_reason'] = reason
         counts[reason] += 1
     print('::notice title=Flag review::' + json.dumps(counts))
-    if os.getenv('REVIEW_PAGES') == 'true':
-        review_pages(candidates, seen, reports, by_title)
 
 
 def inventory(snapshot):
@@ -140,7 +145,7 @@ def inventory(snapshot):
     print('::notice title=Stored reading versions::' + json.dumps(versions))
     for name, rows in sources.items():
         years = Counter(entry['sources'][name]['year'] for entry in reports.values() if name in entry['sources'])
-        print(f'::notice title=Queue {name}::{len(rows)} rows, {sum(years.values())} unique IDs, {dict(sorted(years.items()))}')
+        print(f'Queue {name}: {len(rows)} rows, {sum(years.values())} unique IDs, {dict(sorted(years.items()))}')
     shared = sum(len(entry['sources']) > 1 for entry in reports.values())
     print(f'::notice title=Queue total::{len(reports)} distinct IDs, {shared} shared across sources, '
           f'{sum(entry["live_waiting"] for entry in reports.values())} also awaiting live screening')
@@ -193,6 +198,8 @@ def inventory(snapshot):
     print('::notice title=Historical reading status::' + json.dumps(historic_counts))
     print('::notice title=Combined reading status::' + json.dumps(counts))
     trace_flags(snapshot, candidates, sources['incidents'], triage['seen'], reports)
+    if os.getenv('REVIEW_PAGES') == 'true':
+        review_pages(candidates, triage['seen'], reports, {(r['s'], r['t']) for r in sources['incidents']})
     return {'snapshot': snapshot, 'history_snapshots': list(HISTORY_SNAPSHOTS),
             'counts': dict(counts), 'reports': reports}
 
