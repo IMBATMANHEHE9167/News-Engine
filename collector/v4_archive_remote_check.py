@@ -5,7 +5,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from v4_archive import process_report
+from v4_archive import read_archive_report
 
 
 def publish(path):
@@ -27,17 +27,30 @@ def unexpected(record):
     raise AssertionError('Repeated simulated provider request')
 
 
+def complete(batch):
+    (report, _), = batch
+    return {report['id']: {'id': report['id'], 'kind': 'new_incident', 'type': 'accident',
+                           'registering_force': 'pune_rural', 'ambulance_minutes': 0}}
+
+
 if __name__ == '__main__':
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test':
         raise SystemExit('Requires engine-test')
     mode = sys.argv[1]
     db = Path('_test') / ('synthetic-archive-' + str(int(os.environ['GITHUB_RUN_ID'])) + '.sqlite')
     record = {'id': 'synthetic-interruption'}
+    finished = {'id': 'synthetic-completed'}
     if mode == 'interrupt':
-        process_report(db, record, 5, interrupted, checkpoint=publish)
+        read_archive_report(db, finished, '', 'test', complete, checkpoint=publish)
+        read_archive_report(db, record, '', 'test', interrupted, checkpoint=publish)
         raise AssertionError('Expected simulated interruption')
     if mode != 'resume' or not db.is_file():
         raise AssertionError('Missing remote checkpoint')
-    if process_report(db, record, 5, unexpected, checkpoint=publish) != ('needs_review', None):
+    state, saved = read_archive_report(db, finished, '', 'test', unexpected, checkpoint=publish)
+    if (state != 'saved' or saved.get('c') != 'accident'
+            or saved.get('facts') != {'registering_force': 'pune_rural', 'ambulance_minutes': 0}):
+        raise AssertionError('Completed form did not survive remote restart')
+    print('::notice title=Archive answer restored::Saved category, force and zero duration reused without dispatch')
+    if read_archive_report(db, record, '', 'test', unexpected, checkpoint=publish) != ('needs_review', None):
         raise AssertionError('Uncertain request must be held')
     print('::notice title=Durable archive claim::Fresh checkout held the interrupted request without redispatch')

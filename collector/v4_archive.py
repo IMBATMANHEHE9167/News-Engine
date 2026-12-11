@@ -4,6 +4,22 @@ import sqlite3
 from contextlib import closing
 
 
+def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint):
+    """Use the collector's form format and return only a matching, validated reading."""
+    import llm
+
+    def read_one(report):
+        forms = fetch_forms([(report, text)])
+        form = forms.get(report['id'])
+        if not isinstance(form, dict) or form.get('id') != report['id'] or form.get('kind') not in llm.KINDS:
+            raise ValueError('Missing or mismatched archive form')
+        if form['kind'] != 'not_incident' and form.get('type') not in llm.TYPES:
+            raise ValueError('Unknown archive category')
+        return llm.compact(form, model)
+
+    return process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint)
+
+
 def process_report(database, record, version, read, *, checkpoint=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
