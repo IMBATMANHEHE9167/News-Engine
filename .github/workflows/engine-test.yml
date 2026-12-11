@@ -14,6 +14,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-review-summary:
+    if: contains(github.event.head_commit.message, '[review-summary]')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-inventory
+          run-id: 48828182908
+          github-token: ${{ github.token }}
+      - name: Reconcile saved decisions without fetching articles
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+          data = json.loads(Path('archive-inventory.json').read_text())
+          rows = [r for r in data['reports'].values() if r['state'] == 'incident_flag_needs_review']
+          outcomes = Counter(r.get('page_review', r['review_reason']) for r in rows)
+          print('::notice title=Reconciled flags::' + json.dumps(outcomes))
+          if len(rows) != 199 or 'requires_page_evidence' in outcomes:
+              raise SystemExit('Incomplete evidence review')
+          PY
   archive-inventory:
     if: contains(github.event.head_commit.message, '[archive-inventory]')
     runs-on: ubuntu-latest
