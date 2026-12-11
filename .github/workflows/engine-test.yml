@@ -14,6 +14,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  archive-real-save:
+    if: contains(github.event.head_commit.message, '[archive-real]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save one de-identified report through the archive reader
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 collector/v4_archive_remote_check.py real-save
+  archive-real-resume:
+    needs: archive-real-save
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: engine-test
+          persist-credentials: false
+      - name: Recover the report without a provider key
+        run: python3 collector/v4_archive_remote_check.py real-resume
   archive-before-dispatch:
     if: contains(github.event.head_commit.message, '[archive-durable]')
     runs-on: ubuntu-latest

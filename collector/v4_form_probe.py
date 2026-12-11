@@ -31,20 +31,27 @@ def verify(form, model):
     print(f'::notice title=Expanded form verified::{model}: accident and Pune Rural survived save and reload')
 
 
-if __name__ == '__main__':
-    if gemini_spare():
-        verify(llm.read(os.environ['GEMINI_API_KEY'], GEMINI_MODEL, [(record, body)])[record['id']], GEMINI_MODEL)
-    else:
-        print('::notice title=Gemini form check::Deferred for live news')
-    model = 'openai/gpt-oss-20b'
+GROQ_MODEL = 'openai/gpt-oss-20b'
+
+
+def groq_form(report, text):
+    model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
                'response_format': {'type': 'json_object'},
                'messages': [{'role': 'system', 'content': llm.SYSTEM + '\nReturn one JSON object. Form: '
                              + json.dumps(llm.ITEM, separators=(',', ':'))},
-                            {'role': 'user', 'content': json.dumps({**record, 'text': body})}]}
+                            {'role': 'user', 'content': json.dumps({**report, 'text': text})}]}
     request = Request('https://api.groq.com/openai/v1/chat/completions', data=json.dumps(payload).encode(),
                       headers={'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY'],
                                'Content-Type': 'application/json', 'User-Agent': 'VIDRAKSH-provider-check/1.0'})
     with build_opener(NoRedirect()).open(request, timeout=60) as response:
         result = json.load(response)
-    verify(json.loads(result['choices'][0]['message']['content']), model)
+    return json.loads(result['choices'][0]['message']['content'])
+
+
+if __name__ == '__main__':
+    if gemini_spare():
+        verify(llm.read(os.environ['GEMINI_API_KEY'], GEMINI_MODEL, [(record, body)])[record['id']], GEMINI_MODEL)
+    else:
+        print('::notice title=Gemini form check::Deferred for live news')
+    verify(groq_form(record, body), GROQ_MODEL)
