@@ -1,12 +1,63 @@
 """Build a text-free inventory from a single saved snapshot, with no provider calls."""
 import json
+import os
 import subprocess
 from collections import Counter
 from pathlib import Path
 
+import engine
+
 
 HISTORY_SNAPSHOTS = ('9cf44bcca4c2bb22830fca2703656bb36d219377',
                      '2bca87b07350823afcf07c3dc02cc5013ad44e80')
+
+
+def trace_flags(snapshot, candidates, incidents, seen, reports):
+    """Use saved evidence only. Current rule outcomes cannot prove a historical decision."""
+    by_title = {(row['s'], row['t']): row for row in incidents if row.get('t')}
+    flagged = {rid for rid, entry in reports.items() if entry['state'] == 'incident_flag_needs_review'}
+    prior = set()
+    read = set()
+    # Incident snapshots are line-oriented. Inspect changed records, never print their text.
+    command = ['git', 'log', '--format=', '--no-renames', '-U0', HISTORY_SNAPSHOTS[0] + '^..' + snapshot,
+               '--', 'data/incidents.json']
+    with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+        for line in process.stdout:
+            if line[:1] not in (b'+', b'-') or not line[1:].lstrip().startswith(b'{'):
+                continue
+            row = json.loads(line[1:].strip().rstrip(b','))
+            if row.get('id') in flagged:
+                prior.add(row['id'])
+                if row.get('L'):
+                    read.add(row['id'])
+        if process.wait():
+            raise RuntimeError('Could not verify earlier incident snapshots')
+    counts = Counter()
+    for rid in flagged:
+        row = candidates[rid]
+        title_match = by_title.get((row['s'], row.get('t')))
+        if rid in read:
+            reason = 'previous_reading'
+        elif rid in prior:
+            reason = 'previous_record'
+        elif title_match:
+            reason = 'same_source_and_title'
+            reports[rid]['matching_id'] = title_match['id']
+        elif not engine.feed_of(row['s']):
+            reason = 'unknown_feed'
+        elif row.get('cand'):
+            reason = 'requires_page_evidence'
+        else:
+            trace = {}
+            result = engine.assess(row['t'], row['u'], row.get('x', ''), engine.parse_date(row['d']),
+                                   row.get('home', False), trace=trace, ai=seen[rid].split('|')[0])
+            if result:
+                reason = 'passes_current_rules'
+            else:
+                reason = trace.get('why', 'unresolved').split(':')[0]
+        reports[rid]['review_reason'] = reason
+        counts[reason] += 1
+    print('::notice title=Flag review::' + json.dumps(counts))
 
 
 def inventory(snapshot):
@@ -42,12 +93,14 @@ def inventory(snapshot):
           f'{sum(entry["live_waiting"] for entry in reports.values())} also awaiting live screening')
     active_count = len(reports)
     historical = set()
+    candidates = {}
     for revision in HISTORY_SNAPSHOTS:
         for row in load('triage', revision)['hist']:
             rid = row['id']
             if not isinstance(rid, str) or not rid:
                 raise ValueError('Missing historical report identifier')
             historical.add(rid)
+            candidates[rid] = row
             entry = reports.setdefault(rid, {'sources': {}, 'live_waiting': rid in live})
             entry.setdefault('history_refs', []).append(revision)
             entry['history_year'] = (row.get('d') or '')[:4] or 'unknown'
@@ -86,12 +139,13 @@ def inventory(snapshot):
           f'{active_count + len(historical) - len(reports)} also stored, {len(reports)} combined')
     print('::notice title=Historical reading status::' + json.dumps(historic_counts))
     print('::notice title=Combined reading status::' + json.dumps(counts))
+    trace_flags(snapshot, candidates, sources['incidents'], triage['seen'], reports)
     return {'snapshot': snapshot, 'history_snapshots': list(HISTORY_SNAPSHOTS),
             'counts': dict(counts), 'reports': reports}
 
 
 if __name__ == '__main__':
-    revision = subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip()
+    revision = subprocess.check_output(['git', 'rev-parse', os.getenv('INVENTORY_REF', 'origin/main')], text=True).strip()
     result = inventory(revision)
     path = Path('archive-inventory.json')
     path.write_text(json.dumps(result, sort_keys=True), encoding='utf-8')
