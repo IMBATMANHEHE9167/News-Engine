@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:35:33.215Z",
+ "updated": "2026-12-11T15:29:00.215Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,11 +1024,11 @@
   "split_cases": 11,
   "judged_same_kept_apart": 40,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 19991,
-  "pairs_judged_same": 14242,
-  "judge_checked_by_expert": 10563,
-  "judge_overturned_by_expert": 4406,
+  "waiting_for_judge": 0,
+  "pairs_judged": 20002,
+  "pairs_judged_same": 14253,
+  "judge_checked_by_expert": 10613,
+  "judge_overturned_by_expert": 4438,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
@@ -1040,7 +1040,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1222,
   "future_times": 0,
-  "reports": 6187,
+  "reports": 6189,
   "cases": 2313
  },
  "examples": {
@@ -1231,6 +1231,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1267,14 +1275,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1342,9 +1342,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "outside a country liquor shop on Anthurne Road, Ratnapuri",
+    "place": "ratnapuri, rangav boundary, near country liquor shop, walchandnagar-junction road",
     "area": "Indapur",
-    "t": "Ratnapuri Murder : रत्नपुरीमध्ये देशी दारुच्या दुकानासमोर भांडणामध्ये दोघांचा मृत्यू....",
+    "t": "देशी दारूच्या दुकानासमोर किरकोळ वादातून दुहेरी हत्याकांड; भांडण सोडवायला गेलेल्याचाही हकना",
     "d": "2026-12-11"
    },
    {

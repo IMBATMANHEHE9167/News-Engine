@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T14:26:11.668Z",
- "total": 6187,
- "added": 10,
+ "updated": "2026-12-11T15:24:10.825Z",
+ "total": 6189,
+ "added": 2,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -81,7 +81,7 @@
    "name": "Punekar News",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -97,7 +97,7 @@
    "name": "Pune City Live",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -105,7 +105,7 @@
    "name": "Free Press Journal",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -152,16 +152,16 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 20,
-   "added": 2,
+   "found": 21,
+   "added": 1,
    "note": ""
   },
   {
@@ -279,18 +279,18 @@
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": true,
-   "found": 2,
-   "added": 2,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
   },
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
