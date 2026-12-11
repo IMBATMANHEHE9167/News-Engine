@@ -1,8 +1,10 @@
 {
- "checked": "2026-12-10T04:23:51.183Z",
+ "checked": "2026-12-11T04:19:00.149Z",
  "ncrb_latest": null,
- "searches_ok": 7,
- "failed": [],
+ "searches_ok": 6,
+ "failed": [
+  "पिंपरी चिंचवड पोलीस गुन्हे आकडेवारी: HTTPError"
+ ],
  "items": [
   {
    "t": "Juvenile crime cases jump 58% in Pune in two years; 1,202 children involved | Hindustan Times",
