@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-11T09:25:10.148Z",
- "total": 6173,
- "added": 5,
+ "updated": "2026-12-11T10:25:38.202Z",
+ "total": 6174,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -47,10 +47,10 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": true,
-   "found": 25,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 403"
   },
   {
    "id": "ht",
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -135,16 +135,16 @@
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": true,
-   "found": 1,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 403"
   },
   {
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 8,
+   "found": 7,
    "added": 0,
    "note": ""
   },
@@ -161,7 +161,7 @@
    "name": "Sakal",
    "ok": true,
    "found": 17,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtrf",
@@ -287,10 +287,10 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
@@ -303,18 +303,18 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   }
  ]
 }
