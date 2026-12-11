@@ -40,6 +40,7 @@ if __name__ == '__main__':
         raise SystemExit('Requires engine-test')
     mode = sys.argv[1]
     if mode in ('real-save', 'real-resume'):
+        import engine
         from v4_form_probe import GROQ_MODEL, body, groq_form, record
         from v4_provider_pilot import REPORTS
 
@@ -63,17 +64,20 @@ if __name__ == '__main__':
         db = Path('_test/archive-form-probe.sqlite')
         reader = read_probe if mode == 'real-save' else unexpected
         matched = 0
+        after_rules = 0
         for report, text, expected in samples:
             state, answer = read_archive_report(db, report, text, GROQ_MODEL, reader, checkpoint=publish)
             if state != 'saved':
                 raise AssertionError('Archive probe needs review')
             if report == record and answer.get('facts', {}).get('registering_force') != 'pune_rural':
                 raise AssertionError('Saved force changed')
+            after_rules += engine.fraud_category(answer['c'], report['t']) == expected
             if answer.get('c') == expected:
                 matched += 1
             else:
                 print(f"::notice title=Category mismatch::{report['id']} expected {expected}, received {answer.get('c')}")
         print(f'::notice title=Archive form {mode}::{len(samples)} saved, {matched} category matches, {len(calls)} calls')
+        print(f'::notice title=Archive fraud rule::{after_rules}/{len(samples)} matched after the fraud rule')
         sys.exit(0)
     db = Path('_test') / ('synthetic-archive-' + str(int(os.environ['GITHUB_RUN_ID'])) + '.sqlite')
     record = {'id': 'synthetic-interruption'}
