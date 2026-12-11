@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:25:42.380Z",
+ "updated": "2026-12-11T03:26:09.606Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 19797,
-  "pairs_judged_same": 14098,
+  "pairs_judged": 19838,
+  "pairs_judged_same": 14127,
   "judge_checked_by_expert": 10288,
   "judge_overturned_by_expert": 4231,
   "non_incident_wording": 10,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 70,
   "placed_spot": 299,
-  "placed_neighbourhood": 416,
+  "placed_neighbourhood": 417,
   "placed_area_only": 1463,
-  "named_place_not_spotted": 1270,
-  "unverified": 1,
-  "ruled_out_by_ai": 1215,
+  "named_place_not_spotted": 1271,
+  "unverified": 2,
+  "ruled_out_by_ai": 1217,
   "future_times": 0,
-  "reports": 6140,
-  "cases": 2301
+  "reports": 6152,
+  "cases": 2302
  },
  "examples": {
   "split_cases": [
@@ -1114,7 +1114,7 @@
   ],
   "date_spread": [
    {
-    "t": "२४ ग्रॅम ‘एमडी’चा धागा अन् १०८ कोटींच्या अमली पदार्थांचे रॅकेट उघड!",
+    "t": "Food delivery boys, a professor, car-wash workers: How police went undercover to bust international drug racket",
     "days": [
      "2026-10-28",
      "2026-12-09"
@@ -1231,6 +1231,36 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lks",
+    "days": 5,
+    "examples": [
+     "2026-11-17",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1270,13 +1300,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1293,18 +1316,6 @@
      "2026-08-16",
      "2026-10-10",
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1327,30 +1338,31 @@
      "2026-11-29",
      "2026-12-09"
     ]
-   },
-   {
-    "source": "lks",
-    "days": 5,
-    "examples": [
-     "2026-11-17",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Sai Sneh Hospital, Katraj",
-    "area": "Katraj",
-    "t": "Drunk driver rams scooter into photo studio in Pune, police initiate licence cancellation ",
+    "place": "Greater Noida",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Food delivery boys, a professor, car-wash workers: How police went undercover to bust inte",
     "d": "2026-12-11"
    },
    {
-    "place": "Market Yard",
+    "place": "Market Yard branch, Pune Urban Co-operative Bank",
     "area": "Market Yard",
-    "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
+    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "Khulewadi, near Durgamata temple along Pune-Ahmednagar Road",
+    "area": "Viman Nagar",
+    "t": "Pune man gets eight years’ RI for culpable homicide",
+    "d": "2026-12-11"
+   },
+   {
+    "place": "near Sai Sneh Hospital, Katraj",
+    "area": "Katraj",
+    "t": "Drunk driver rams scooter into photo studio in Pune, police initiate licence cancellation ",
     "d": "2026-12-11"
    },
    {
@@ -1375,12 +1387,6 @@
     "place": "Badodekar Wada area, behind Vitthal Temple, Loni Kalbhor",
     "area": "Hadapsar",
     "t": "Loni Kalbhor Crime : घराच्या शेडमध्येच कोयते बनवून विक्रीचा धंदा; पोलिसांनी ग्राहक बनून टा",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Greater Noida",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Pimpri Chinchwad Crime : पिंपरी-चिंचवड पोलिसांचा नोएडात ‘सर्जिकल स्ट्राईक’!, अमली पदार्थाच",
     "d": "2026-12-10"
    },
    {
@@ -1423,12 +1429,6 @@
     "place": "water plant in Karegaon village",
     "area": "Shirur",
     "t": "Pune Police Arrest Main Shooter In Shirur Water Plant Murder After 75 Days",
-    "d": "2026-12-10"
-   },
-   {
-    "place": "Thakar Vasti, Kadachiwadi",
-    "area": "Chakan",
-    "t": "Crime News: फरशीच्या फटीत रक्ताचा डाग दिसला अन् खुनाच्या गुन्ह्याचा उलगडा झाला..!",
     "d": "2026-12-10"
    }
   ],
