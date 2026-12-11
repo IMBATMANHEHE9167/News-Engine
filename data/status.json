@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-10T23:23:36.091Z",
+ "updated": "2026-12-11T00:23:32.128Z",
  "total": 6135,
- "added": 2,
- "removed": 1,
+ "added": 0,
+ "removed": 0,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -65,7 +65,7 @@
    "name": "Times of India",
    "ok": true,
    "found": 2,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 1,
+   "found": 3,
    "added": 0,
    "note": ""
   },
