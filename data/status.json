@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:23:49.580Z",
+ "updated": "2026-12-12T00:23:40.316Z",
  "total": 6192,
  "added": 0,
  "removed": 0,
@@ -79,10 +79,10 @@
   {
    "id": "pkn",
    "name": "Punekar News",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 403"
+   "note": ""
   },
   {
    "id": "ppl",
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   }
  ]
 }
