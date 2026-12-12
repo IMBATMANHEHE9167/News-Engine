@@ -17,8 +17,8 @@ body = ('A car fell into a canal in Pune district. One person died and three peo
         'The report identifies this station as part of Pune Rural police.')
 
 
-def verify(form, model):
-    if form.get('id') != record['id']:
+def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural'):
+    if form.get('id') != expected_id:
         raise ValueError('Returned form does not match report ID')
     saved = llm.compact(form, model)
     with tempfile.TemporaryDirectory() as tmp:
@@ -26,10 +26,10 @@ def verify(form, model):
         path.write_text(json.dumps(saved), encoding='utf-8')
         loaded = json.loads(path.read_text(encoding='utf-8'))
     if (loaded != saved or not loaded['ok'] or loaded['c'] != 'accident'
-            or loaded.get('facts', {}).get('registering_force') != 'pune_rural'):
+            or loaded.get('facts', {}).get('registering_force') != expected_force):
         raise ValueError('Category, stated force or persistence check failed')
     facts = loaded.get('facts', {})
-    if facts.get('vehicle_classes') != ['car']:
+    if facts.get('vehicle_classes') != [expected_vehicle]:
         raw_classes = form.get('vehicle_classes')
         shape = type(raw_classes).__name__ if 'vehicle_classes' in form else 'absent'
         raise ValueError(f'Reported vehicle class mismatch: source field {shape}, '
@@ -38,7 +38,7 @@ def verify(form, model):
     unexpected = sorted(unstated.intersection(facts))
     if unexpected:
         raise ValueError('Unstated accident fields recorded: ' + ', '.join(unexpected))
-    print(f'::notice title=Expanded form verified::{model}: accident, force, car and unknown details verified')
+    print(f'::notice title=Expanded form verified::{model}: {expected_id} category, force, vehicle and unstated details verified')
 
 
 GROQ_MODEL = 'openai/gpt-oss-20b'

@@ -31,6 +31,30 @@ jobs:
           from v4_form_probe import body, groq_category_form, GROQ_MODEL, record, verify
           verify(groq_category_form(record, body), GROQ_MODEL)
           PY
+  held-out-accident-check:
+    if: contains(github.event.head_commit.message, '[held-out-accident]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from v4_form_probe import groq_category_form, GROQ_MODEL, verify
+          from v4_provider_pilot import REPORTS
+          rid = '106po6z'
+          text = next(summary for key, summary, _ in REPORTS if key == rid)
+          row = next(r for r in json.loads(Path('../data/incidents.json').read_text()) if r['id'] == rid)
+          record = {'id': rid, 'd': row['d'], 't': 'Pune district road crash'}
+          verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_vehicle='truck', expected_force=None)
+          PY
   accident-form-check:
     if: contains(github.event.head_commit.message, '[accident-form]')
     runs-on: ubuntu-latest
