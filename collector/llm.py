@@ -70,6 +70,7 @@ CATEGORY_FIELDS = {
     'accident': {
         'hit_and_run': 'yes_no', 'parked_vehicle_involved': 'yes_no', 'ambulance_minutes': 'count',
         'inside_heavy_vehicle_entry_hours': 'yes_no',
+        'pedestrian_crossing_reported': 'yes_no', 'traffic_signal_reported': 'yes_no',
     },
     'missing_person': {'person_returned': 'yes_no'},
     'women': {
@@ -230,6 +231,8 @@ for frozen and refunded amounts separately; a reported loss is neither. Omit unk
 For a disclosure record how the incident first came to light; later treatment alone does not establish
 hospital disclosure. Record the reported delay to complaint in whole days. For seizures exclude vehicles,
 cash and other property from the drug-only value; omit the value if only a combined total is reported.
+For an accident, record whether a pedestrian crossing and a traffic signal were explicitly reported
+present or absent at the crash location. Silence about either feature leaves its answer unknown.
 Record a bail or hearing date only for the corresponding proceeding."""
 for fields in CATEGORY_FIELDS.values():
     for field, spec in fields.items():

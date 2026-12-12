@@ -14,6 +14,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  accident-form-check:
+    if: contains(github.event.head_commit.message, '[accident-form]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        run: |
+          python3 - <<'PY'
+          import llm
+          base = {'kind': 'new_incident', 'type': 'accident'}
+          fields = {'pedestrian_crossing_reported': 'no', 'traffic_signal_reported': 'yes'}
+          for key in fields:
+              assert set(llm.ITEM['properties'][key]['enum']) == {'yes', 'no', 'not_stated'}
+          assert llm.compact(base | fields, 'test')['facts'] == fields
+          for form in (base, base | dict.fromkeys(fields, 'not_stated'), base | fields | {'type': 'fire'}):
+              assert not fields.keys() & llm.compact(form, 'test').get('facts', {}).keys()
+          PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
     runs-on: ubuntu-latest
@@ -245,6 +266,7 @@ jobs:
           git add -f _test/result.txt _test/collect.txt _test/situations.txt data/events.json data/meta.json data/situations.json data/quality.json
           git commit -q -m "engine test result" && (git push -q || echo "a newer test was pushed meanwhile; this result is not saved")
   v4-intake:
+    if: ${{ !contains(github.event.head_commit.message, '[accident-form]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
