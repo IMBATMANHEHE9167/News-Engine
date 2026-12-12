@@ -14,6 +14,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  provider-budget-check:
+    if: contains(github.event.head_commit.message, '[provider-budget-check]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        run: |
+          python3 - <<'PY'
+          import json
+          from unittest.mock import patch
+          import v4_provider_pilot as pilot
+          with patch.object(pilot, 'build_opener') as opener:
+              send = opener.return_value.open
+              send.side_effect = OSError('offline test')
+              pilot.request_test('OpenRouter', 'openrouter/free', 'https://example.invalid', 'fixture', followup_only=True)
+              payload = json.loads(send.call_args.args[0].data)
+              assert payload['max_completion_tokens'] == 3072
+              assert payload['model'] == 'openrouter/free'
+              assert payload['provider']['max_price'] == {'prompt': 0, 'completion': 0}
+              assert send.call_count == 1
+          PY
   station-evidence-check:
     if: contains(github.event.head_commit.message, '[station-evidence]')
     runs-on: ubuntu-latest
