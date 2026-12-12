@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:25:21.502Z",
+ "updated": "2026-12-12T17:29:03.546Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,30 +1021,34 @@
   }
  ],
  "detectors": {
-  "split_cases": 11,
+  "split_cases": 12,
   "judged_same_kept_apart": 40,
   "date_spread": 23,
-  "waiting_for_judge": 5,
-  "pairs_judged": 20353,
+  "waiting_for_judge": 0,
+  "pairs_judged": 20358,
   "pairs_judged_same": 14547,
-  "judge_checked_by_expert": 11793,
-  "judge_overturned_by_expert": 5084,
+  "judge_checked_by_expert": 11843,
+  "judge_overturned_by_expert": 5099,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 304,
-  "placed_neighbourhood": 418,
+  "placed_neighbourhood": 419,
   "placed_area_only": 1481,
-  "named_place_not_spotted": 1290,
+  "named_place_not_spotted": 1291,
   "unverified": 1,
   "ruled_out_by_ai": 1228,
   "future_times": 0,
   "reports": 6244,
-  "cases": 2324
+  "cases": 2325
  },
  "examples": {
   "split_cases": [
+   [
+    "Pune crime : राजकीय ओळखीचा धाक दाखवून सराफाची फसवणूक; आरोपीचा अटकपूर्व जामीन अर्ज फेटाळला",
+    "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati"
+   ],
    [
     "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
     "Five held after firing incident in Ambegaon"
@@ -1072,10 +1076,6 @@
    [
     "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
     "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
-   ],
-   [
-    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1334,6 +1334,12 @@
    {
     "place": "Market Yard",
     "area": "Market Yard",
+    "t": "Pune crime : राजकीय ओळखीचा धाक दाखवून सराफाची फसवणूक; आरोपीचा अटकपूर्व जामीन अर्ज फेटाळला",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Market Yard",
+    "area": "Market Yard",
     "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
     "d": "2026-12-12"
    },
@@ -1413,12 +1419,6 @@
     "place": "Savai Wada, Chavdi Chowk, Talegaon Dabhade",
     "area": "Talegaon Dabhade",
     "t": "Pune: Domestic Dispute Turns Fatal As Woman Allegedly Kills 64-Year-Old Mother-In-Law",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "New Parmeshwari Apartment, Chinchwad village",
-    "area": "Chinchwad",
-    "t": "Pune Crime News: घराबाहेर बुटात चावी ठेवून जाणाऱ्यांसाठी महत्त्वाची बातमी; एका चुकीची मोठी",
     "d": "2026-12-11"
    }
   ],
