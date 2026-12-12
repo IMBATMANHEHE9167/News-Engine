@@ -95,7 +95,8 @@ CATEGORY_FIELDS = {
         'vehicle_classes': ('bicycle', 'motorcycle_or_scooter', 'autorickshaw', 'car', 'van', 'bus',
                             'truck', 'tractor', 'train', 'other'),
     },
-    'missing_person': {'person_returned': 'yes_no'},
+    'missing_person': {'person_returned': 'yes_no',
+                       'reported_disappearance': ['missing', 'abduction_alleged', 'abduction_confirmed']},
     'women': {
         'disclosure_context': ['hospital', 'pregnancy', 'school_session', 'helpline', 'other', 'multiple'],
         'days_to_complaint': 'count', 'intimate_images_involved': 'yes_no',
@@ -109,7 +110,8 @@ CATEGORY_FIELDS = {
                     'reported_legal_regime': ('ndps', 'excise_or_prohibition', 'food_safety', 'other'),
                     'reported_arresting_unit': ['local_police', 'crime_branch', 'anti_narcotics_unit', 'excise',
                                               'central_agency', 'food_safety', 'multiple', 'other']},
-    'kidnap': {**REGISTRATION_FIELDS, 'person_returned': 'yes_no'},
+    'kidnap': {**REGISTRATION_FIELDS, 'person_returned': 'yes_no',
+               'reported_disappearance': ['missing', 'abduction_alleged', 'abduction_confirmed']},
     'robbery': REGISTRATION_FIELDS,
     'extortion': {**REGISTRATION_FIELDS,
                   'reported_extorter_role': ['public_official', 'impersonator', 'gang_member', 'acquaintance', 'other'],
@@ -252,6 +254,8 @@ for an explicitly dated event. Use initial_registration only when the report ide
 registration before a change in classification. Do not infer retired_from_sector from age, or a
 reported extorter role from the type of threat. A claimed official title is not evidence of a public post.
 Use reported_pretext only for a reason given before the incident, not an investigator's account of motive.
+For a disappearance, distinguish someone reported missing from an alleged or explicitly confirmed
+abduction. A missing-person complaint, a later return, or the article category alone cannot establish abduction.
 For theft, distinguish the time of entry from discovery. Record a reason for absence only when the
 report explicitly links it to an empty home. A camera mentioned in passing does not establish CCTV evidence.
 For a seizure, record only the law and the unit explicitly reported to have made the arrest. A substance name alone
@@ -446,6 +450,8 @@ def compact(f, model):
                     facts[key] = value
             elif value in (['yes', 'no'] if spec == 'yes_no' else spec):
                 facts[key] = value
+        if facts.get('home_occupied') == 'yes':
+            facts.pop('reported_absence_reason', None)
         if facts:
             out['facts'] = facts
     if out['c'] not in TYPES:

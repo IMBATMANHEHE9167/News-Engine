@@ -112,6 +112,12 @@ jobs:
           for category in ('theft', 'burglary'):
               assert llm.compact(base | theft | {'type': category}, 'test')['facts'] == theft
           assert not llm.compact(base | theft, 'test').get('facts')
+          occupied = llm.compact(base | theft | {'type': 'burglary', 'home_occupied': 'yes'}, 'test')
+          assert occupied['facts']['home_occupied'] == 'yes' and 'reported_absence_reason' not in occupied['facts']
+          for category in ('missing_person', 'kidnap'):
+              facts = {'reported_disappearance': 'abduction_alleged', 'person_returned': 'yes'}
+              assert llm.compact(base | facts | {'type': category}, 'test')['facts'] == facts
+              assert 'reported_disappearance' not in llm.compact(base | {'type': category}, 'test').get('facts', {})
           examples = {'intoxicants': {'reported_legal_regime': ['ndps', 'excise_or_prohibition'],
                                       'reported_arresting_unit': 'crime_branch'},
                       'violence': {'firearm_misfire_reported': 'no', 'second_weapon_reported': 'yes'},
