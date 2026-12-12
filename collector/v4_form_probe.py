@@ -59,6 +59,25 @@ def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM):
     return json.loads(result['choices'][0]['message']['content'])
 
 
+def groq_category_form(report, text):
+    form = groq_form(report, text)
+    if form.get('id') != report['id']:
+        raise ValueError('Category reader received a mismatched initial report')
+    fields = llm.CATEGORY_FIELDS.get(form.get('type'), {})
+    if form.get('kind') == 'not_incident' or not fields:
+        return form
+    properties = {k: llm.ITEM['properties'][k] for k in ('id', *fields)}
+    details = groq_form(report, text, schema={'type': 'OBJECT', 'properties': properties, 'required': ['id']},
+                        instructions='Extract only explicitly stated facts about this report. Copy its id. '
+                        'Use the field names and allowed values in the form. Omit unstated fields entirely. '
+                        'Use an array for a list even when it contains only one value. '
+                        'Do not infer a road name, dates, counts or negative answers from silence.')
+    if details.get('id') != report['id']:
+        raise ValueError('Category details did not match the original report')
+    return {**{k: v for k, v in form.items() if k not in fields},
+            **{k: details[k] for k in fields if k in details}}
+
+
 if __name__ == '__main__':
     if gemini_spare():
         verify(llm.read(os.environ['GEMINI_API_KEY'], GEMINI_MODEL, [(record, body)])[record['id']], GEMINI_MODEL)
