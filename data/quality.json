@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T05:23:39.295Z",
+ "updated": "2026-12-12T06:22:49.891Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20199,
-  "pairs_judged_same": 14418,
+  "pairs_judged": 20247,
+  "pairs_judged_same": 14462,
   "judge_checked_by_expert": 11058,
   "judge_overturned_by_expert": 4749,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 303,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1479,
+  "placed_neighbourhood": 417,
+  "placed_area_only": 1480,
   "named_place_not_spotted": 1287,
   "unverified": 2,
   "ruled_out_by_ai": 1225,
   "future_times": 0,
-  "reports": 6217,
+  "reports": 6223,
   "cases": 2321
  },
  "examples": {
@@ -1232,6 +1232,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1240,10 +1259,15 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
+    "source": "ptm",
+    "days": 13,
     "examples": [
-     "2026-11-22"
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
     ]
    },
    {
@@ -1282,18 +1306,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1309,18 +1321,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1332,9 +1332,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Damodar Colony, Bhangarwadi",
+    "place": "Damodar Colony area of Bhangarwadi",
     "area": "Lonavala / Maval",
-    "t": "विद्यार्थ्यांच्या स्कूल व्हॅनचा ड्रग्ज तस्करीसाठी वापर; लोणावळ्यातील धक्कादायक प्रकार, २१ ",
+    "t": "Lonavala: School Van Used For MD Drug Trafficking; Drugs Worth ₹6 Lakh Seized, Vehicle Wor",
     "d": "2026-12-12"
    },
    {
