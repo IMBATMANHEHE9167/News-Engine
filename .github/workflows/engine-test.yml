@@ -32,6 +32,16 @@ jobs:
           for key in fields:
               assert set(llm.ITEM['properties'][key]['enum']) == {'yes', 'no', 'not_stated'}
           assert llm.compact(base | fields, 'test')['facts'] == fields
+          places = {'road_stretch': 'Old highway', 'nearest_crossing': 'Market junction',
+                    'nearest_traffic_signal': 'Station square'}
+          answers = places | {'vehicle_classes': ['truck', 'car', 'truck', 'invalid']}
+          assert llm.compact(base | answers, 'test')['facts'] == places | {'vehicle_classes': ['car', 'truck']}
+          assert llm.ITEM['properties']['vehicle_classes']['items']['type'] == 'STRING'
+          for key in places:
+              assert llm.ITEM['properties'][key]['type'] == 'STRING'
+          for form in (base | dict.fromkeys(places, 'not stated'), base | {'vehicle_classes': 'car'},
+                       base | answers | {'type': 'fire'}):
+              assert not answers.keys() & llm.compact(form, 'test').get('facts', {}).keys()
           for form in (base, base | dict.fromkeys(fields, 'not_stated'), base | fields | {'type': 'fire'}):
               assert not fields.keys() & llm.compact(form, 'test').get('facts', {}).keys()
           PY

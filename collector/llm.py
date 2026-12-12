@@ -71,6 +71,9 @@ CATEGORY_FIELDS = {
         'hit_and_run': 'yes_no', 'parked_vehicle_involved': 'yes_no', 'ambulance_minutes': 'count',
         'inside_heavy_vehicle_entry_hours': 'yes_no',
         'pedestrian_crossing_reported': 'yes_no', 'traffic_signal_reported': 'yes_no',
+        'road_stretch': 'place_label', 'nearest_crossing': 'place_label', 'nearest_traffic_signal': 'place_label',
+        'vehicle_classes': ('bicycle', 'motorcycle_or_scooter', 'autorickshaw', 'car', 'van', 'bus',
+                            'truck', 'tractor', 'train', 'other'),
     },
     'missing_person': {'person_returned': 'yes_no'},
     'women': {
@@ -233,13 +236,18 @@ hospital disclosure. Record the reported delay to complaint in whole days. For s
 cash and other property from the drug-only value; omit the value if only a combined total is reported.
 For an accident, record whether a pedestrian crossing and a traffic signal were explicitly reported
 present or absent at the crash location. Silence about either feature leaves its answer unknown.
+List the classes of vehicles involved. Give road_stretch as the reported road or section name.
+Give nearest_crossing and nearest_traffic_signal only when identified as nearest in the report.
+Use short public place labels only, without personal details or commentary. Omit unknown labels.
 Record a bail or hearing date only for the corresponding proceeding."""
 for fields in CATEGORY_FIELDS.values():
     for field, spec in fields.items():
         if spec == 'count':
             ITEM['properties'][field] = {'type': 'INTEGER', 'nullable': True}
-        elif spec == 'date':
+        elif spec in ('date', 'place_label'):
             ITEM['properties'][field] = {'type': 'STRING'}
+        elif isinstance(spec, tuple):
+            ITEM['properties'][field] = {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': list(spec)}}
         else:
             choices = ['yes', 'no'] if spec == 'yes_no' else spec
             ITEM['properties'][field] = {'type': 'STRING', 'enum': choices + ['not_stated']}
@@ -387,6 +395,16 @@ def compact(f, model):
             if spec == 'date':
                 if isinstance(value, str) and E.valid_day(value):
                     facts[key] = value.strip()
+            elif spec == 'place_label':
+                if isinstance(value, str):
+                    label = value.strip()
+                    if 0 < len(label) <= 120 and label.casefold() not in ('unknown', 'none', 'not stated', 'not_stated'):
+                        facts[key] = label
+            elif isinstance(spec, tuple):
+                if isinstance(value, list):
+                    selected = [choice for choice in spec if choice in value]
+                    if selected:
+                        facts[key] = selected
             elif spec == 'count':
                 if type(value) is int and value >= 0:
                     facts[key] = value
