@@ -259,7 +259,10 @@ hospital disclosure. Record the reported delay to complaint in whole days. For s
 cash and other property from the drug-only value; omit the value if only a combined total is reported.
 For an accident, record whether a pedestrian crossing and a traffic signal were explicitly reported
 present or absent at the crash location. Silence about either feature leaves its answer unknown.
-List the classes of vehicles involved. Give road_stretch as the reported road or section name.
+For an accident, put every explicitly identified vehicle class into the top-level vehicle_classes
+array, even if only one vehicle is involved. Use the schema's exact enum spellings.
+Do not leave a stated category-specific answer only in the summary or nest it inside facts.
+Give road_stretch as the reported road or section name.
 Give nearest_crossing and nearest_traffic_signal only when identified as nearest in the report.
 Use short public place labels only, without personal details or commentary. Omit unknown labels.
 Record a bail or hearing date only for the corresponding proceeding."""

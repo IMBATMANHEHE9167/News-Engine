@@ -30,7 +30,10 @@ def verify(form, model):
         raise ValueError('Category, stated force or persistence check failed')
     facts = loaded.get('facts', {})
     if facts.get('vehicle_classes') != ['car']:
-        raise ValueError('Reported vehicle class did not survive save and reload')
+        raw_classes = form.get('vehicle_classes')
+        shape = type(raw_classes).__name__ if 'vehicle_classes' in form else 'absent'
+        raise ValueError(f'Reported vehicle class mismatch: source field {shape}, '
+                         f'accepted classes {facts.get("vehicle_classes", [])}')
     unstated = set(llm.CATEGORY_FIELDS['accident']) - {'vehicle_classes'}
     unexpected = sorted(unstated.intersection(facts))
     if unexpected:
