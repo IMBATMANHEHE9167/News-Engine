@@ -1,7 +1,7 @@
 {
- "scanned": "2026-12-12T04:00:27.317Z",
+ "scanned": "2026-12-12T04:15:22.191Z",
  "every": 15,
- "sources_ok": 22,
+ "sources_ok": 21,
  "sources_failed": [
   "ie",
   "lks",
@@ -12,6 +12,7 @@
   "xpcc",
   "xpcp",
   "xpkn",
+  "xpmp",
   "xppl",
   "xprp",
   "xptm",
