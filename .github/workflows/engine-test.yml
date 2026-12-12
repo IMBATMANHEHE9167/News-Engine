@@ -14,6 +14,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  historical-situation-probe:
+    if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 collector/v4_situation_probe.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-situation-probe
+          path: historical-situation-probe.json
+          if-no-files-found: error
   archive-review-summary:
     if: contains(github.event.head_commit.message, '[review-summary]')
     runs-on: ubuntu-latest

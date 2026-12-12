@@ -34,12 +34,12 @@ def verify(form, model):
 GROQ_MODEL = 'openai/gpt-oss-20b'
 
 
-def groq_form(report, text):
+def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM):
     model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
                'response_format': {'type': 'json_object'},
-               'messages': [{'role': 'system', 'content': llm.SYSTEM + '\nReturn one JSON object. Form: '
-                             + json.dumps(llm.ITEM, separators=(',', ':'))},
+               'messages': [{'role': 'system', 'content': instructions + '\nReturn one JSON object. Form: '
+                             + json.dumps(schema, separators=(',', ':'))},
                             {'role': 'user', 'content': json.dumps({**report, 'text': text})}]}
     request = Request('https://api.groq.com/openai/v1/chat/completions', data=json.dumps(payload).encode(),
                       headers={'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY'],
