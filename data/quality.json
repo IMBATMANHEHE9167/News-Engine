@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:29:03.546Z",
+ "updated": "2026-12-12T18:27:19.591Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20358,
-  "pairs_judged_same": 14547,
-  "judge_checked_by_expert": 11843,
-  "judge_overturned_by_expert": 5099,
+  "pairs_judged": 20378,
+  "pairs_judged_same": 14556,
+  "judge_checked_by_expert": 11892,
+  "judge_overturned_by_expert": 5130,
   "non_incident_wording": 10,
-  "area_disagreement": 48,
+  "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 304,
-  "placed_neighbourhood": 419,
-  "placed_area_only": 1481,
-  "named_place_not_spotted": 1291,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1483,
+  "named_place_not_spotted": 1292,
   "unverified": 1,
   "ruled_out_by_ai": 1228,
   "future_times": 0,
   "reports": 6244,
-  "cases": 2325
+  "cases": 2326
  },
  "examples": {
   "split_cases": [
@@ -1080,10 +1080,6 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Protest march to condemn Wakad minor rape incident",
-    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute"
-   ],
-   [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
@@ -1102,6 +1098,10 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
