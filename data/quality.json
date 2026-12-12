@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:25:49.739Z",
+ "updated": "2026-12-12T10:26:32.448Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1027,8 +1027,8 @@
   "waiting_for_judge": 0,
   "pairs_judged": 20297,
   "pairs_judged_same": 14508,
-  "judge_checked_by_expert": 11193,
-  "judge_overturned_by_expert": 4771,
+  "judge_checked_by_expert": 11293,
+  "judge_overturned_by_expert": 4812,
   "non_incident_wording": 10,
   "area_disagreement": 97,
   "silent_days": 0,
@@ -1040,7 +1040,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1227,
   "future_times": 0,
-  "reports": 6234,
+  "reports": 6235,
   "cases": 2321
  },
  "examples": {
@@ -1332,6 +1332,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Sixteen Hills Winds Plotting, Survey No. 16/4, Wadachiwadi",
+    "area": "Hadapsar",
+    "t": "Pune: Woman Alleges Threats, Assault, And Attempt To Run Over Son In Wadachiwadi Plot Disp",
+    "d": "2026-12-12"
+   },
+   {
     "place": "in front of Ramapir Medical, Kudalwadi",
     "area": "Chikhali / Moshi",
     "t": "कंटेनरच्या धडकेत ५ वर्षीय चिमुरड्याचा मृत्यू; वडील गंभीर जखमी, चिखलीच्या कुदळवाडीतील घटना",
@@ -1347,12 +1353,6 @@
     "place": "Shinde Vasti",
     "area": "Wanowrie",
     "t": "Pune: Four Arrested After 19-Year-Old Dies In Attack Over Old Dispute In Wanowrie",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Survey No. 16/4, Wadachiwadi",
-    "area": "Hadapsar",
-    "t": "Pune: Woman Alleges Assault, Death Threats and Attempt to Run Thar Over Son in Wadachiwadi",
     "d": "2026-12-12"
    },
    {
