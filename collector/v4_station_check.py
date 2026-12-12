@@ -16,9 +16,10 @@ def station_key(name):
     return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', ' '.join(name.split()))
 
 
-def coverage(rows, evidence, aliases, mapped_names):
+def coverage(rows, evidence, aliases, mapped_names, transferred):
     counts = Counter()
     unresolved = Counter()
+    date_review = Counter()
     for row in rows:
         reading = engine.verdict(row)
         if not isinstance(reading, dict) or not reading.get('ok'):
@@ -28,6 +29,9 @@ def coverage(rows, evidence, aliases, mapped_names):
             counts['no station in settled reading'] += 1
             continue
         canonical = aliases.get(name, name)
+        if canonical in transferred:
+            # Neither publication day nor crime day establishes the original registration day.
+            date_review[canonical] += 1
         observations = evidence.get(canonical, [])
         if not observations:
             counts['no exact station match'] += 1
@@ -39,7 +43,7 @@ def coverage(rows, evidence, aliases, mapped_names):
             counts['verified alternate name matches evidence'] += 1
         else:
             counts['station name matches evidence'] += 1
-    return counts, unresolved
+    return counts, unresolved, date_review
 
 
 if __name__ == '__main__':
@@ -70,9 +74,21 @@ if __name__ == '__main__':
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
     with path.with_name('station_review_candidates.csv').open(encoding='utf-8-sig', newline='') as stream:
         mapped_names = {station_key(item['map_label']) for item in csv.DictReader(stream)}
-    counts, unresolved = coverage(rows, evidence, aliases, mapped_names)
+    transferred = set()
+    with path.with_name('station_force_transfers.csv').open(encoding='utf-8-sig', newline='') as stream:
+        for item in csv.DictReader(stream):
+            day = date.fromisoformat(item['effective_date'])
+            name = station_key(item['station'])
+            if not item['source'] or item['previous_force'] == item['new_force']:
+                raise ValueError('Incomplete transfer evidence')
+            if not any(e['force_as_reported'] == item['new_force'] and date.fromisoformat(e['source_date']) >= day
+                       for e in evidence[name]):
+                raise ValueError('Transfer lacks corroborating later force evidence')
+            transferred.add(name)
+    counts, unresolved, date_review = coverage(rows, evidence, aliases, mapped_names, transferred)
     if not counts['station name matches evidence']:
         raise ValueError('No station evidence matched the saved readings')
     print(f'::notice title=Station evidence coverage::{len(evidence)} station names, {json.dumps(counts)}')
     # Only published map labels may appear in the output. Never print unchecked text from an article.
     print('::notice title=Unresolved mapped station names::' + json.dumps(unresolved.most_common(10)))
+    print('::notice title=Registration date review for transferred stations::' + json.dumps(date_review))
