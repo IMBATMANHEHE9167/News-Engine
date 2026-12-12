@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:25:00.157Z",
+ "updated": "2026-12-12T13:27:06.513Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,22 +1025,22 @@
   "judged_same_kept_apart": 40,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20308,
-  "pairs_judged_same": 14516,
-  "judge_checked_by_expert": 11468,
-  "judge_overturned_by_expert": 4934,
+  "pairs_judged": 20340,
+  "pairs_judged_same": 14545,
+  "judge_checked_by_expert": 11543,
+  "judge_overturned_by_expert": 4990,
   "non_incident_wording": 10,
-  "area_disagreement": 97,
+  "area_disagreement": 98,
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 303,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1480,
+  "placed_neighbourhood": 417,
+  "placed_area_only": 1481,
   "named_place_not_spotted": 1289,
   "unverified": 1,
   "ruled_out_by_ai": 1228,
   "future_times": 0,
-  "reports": 6239,
+  "reports": 6241,
   "cases": 2322
  },
  "examples": {
@@ -1189,6 +1189,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
+    "case_area": "Market Yard",
+    "reading": "Baramati"
+   },
+   {
     "t": "Pune: 22-Year-Old Youth Dies After Brutal Assault Over Firecracker Dispute in Viman Nagar",
     "case_area": "Indapur",
     "reading": "Viman Nagar"
@@ -1222,23 +1227,10 @@
     "t": "10-year-old girl with special needs kidnapped, raped and killed; 3 held: Police",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
-   },
-   {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
    }
   ],
   "silent_days": [],
   "source_gaps": [
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
    {
     "source": "pkn",
     "days": 9,
@@ -1249,6 +1241,26 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 13,
+    "examples": [
+     "2026-07-12",
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1263,18 +1275,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 13,
-    "examples": [
-     "2026-07-12",
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29"
     ]
    },
    {
@@ -1331,6 +1331,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Market Yard",
+    "area": "Market Yard",
+    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
+    "d": "2026-12-12"
+   },
    {
     "place": "Dehu-Dehu Road Palkhi Marg, near Jarebra Hotel, Chincholi",
     "area": "Ravet / Dehu Road",
@@ -1413,12 +1419,6 @@
     "place": "New Parmeshwari Apartment, Chinchwad village",
     "area": "Chinchwad",
     "t": "Pune Crime News: घराबाहेर बुटात चावी ठेवून जाणाऱ्यांसाठी महत्त्वाची बातमी; एका चुकीची मोठी",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Umbraj No. 1",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "House Burglary : घरफोडीचा छडा लावण्यात ओतूर पोलिसांना यश, १९ तोळे सोने आणि अडीच किलो चांदी",
     "d": "2026-12-11"
    }
   ],
