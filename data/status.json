@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-12T22:20:17.687Z",
+ "updated": "2026-12-12T23:20:17.180Z",
  "total": 6245,
- "added": 1,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 3,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -137,7 +137,7 @@
    "name": "Loksatta",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
