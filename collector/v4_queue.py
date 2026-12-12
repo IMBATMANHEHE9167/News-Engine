@@ -1,6 +1,7 @@
 """Build a text-free inventory from a single saved snapshot, with no provider calls."""
 import json
 import os
+import re
 import subprocess
 import time
 from urllib.error import HTTPError
@@ -16,18 +17,48 @@ from v4_fraud_source_check import SamePublicationRedirect
 HISTORY_SNAPSHOTS = ('9cf44bcca4c2bb22830fca2703656bb36d219377',
                      '2bca87b07350823afcf07c3dc02cc5013ad44e80')
 
+STATIONS = (
+    r'Nanded City|नांदेड सिटी|Baner|बाणेर|Kalepadal|काळेपडळ|Phursungi|Fursungi|फुरसुंगी|'
+    r'Kharadi|खराडी|Ambegaon|आंबेगाव|Wagholi|वाघोली|Sant Tukaram Nagar|संत तुकाराम नगर|'
+    r'Dapodi|दापोडी|Kalewadi|काळेवाडी|Bavdhan|बावधन|Loni\s?Kand|लोणीकंद|'
+    r'Loni\s?Kalbhor|लोणी काळभोर|Uruli Kanchan|उरुळी कांचन'
+)
+STATION_MENTION = re.compile(r'(?<!\w)(' + STATIONS + r')\s+(?:police station|पोलीस ठाण|पोलिस ठाण)', re.I)
+DISTRICT_MENTION = re.compile(r'\bPune district\b|पुणे जिल्ह', re.I)
+
+
+def location_evidence(title, html):
+    # Restrict this diagnostic to editorial fields. Paragraphs elsewhere can include unrelated stories.
+    values = [title, engine.meta_of(html, 'og:description') or engine.meta_of(html, 'description') or '']
+    for encoded in re.findall(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html):
+        try:
+            values.append(engine.strip(json.loads(encoded)))
+        except ValueError:
+            continue
+    text = ' '.join(values)
+    if STATION_MENTION.search(text):
+        return 'station named'
+    if DISTRICT_MENTION.search(text):
+        return 'district named'
+    if engine.locate(title, ' '.join(values[1:])):
+        return 'recognised locality'
+    return 'no match in checked fields'
+
 
 def review_pages(candidates, seen, reports, by_title):
     hosts = {'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'}
     paused = set()
     opener = build_opener(SamePublicationRedirect())
     previous = json.loads(Path('previous/archive-inventory.json').read_text())['reports']
+    location_only = os.getenv('LOCATION_REVIEW') == 'true'
     counts = {'retry': Counter(), 'recheck': Counter()}
     def group(rid):
         return 'recheck' if previous[rid].get('page_review') == 'excluded by current rules' else 'retry'
 
     for rid, entry in sorted(reports.items(), key=lambda pair: group(pair[0]) == 'recheck'):
         if entry.get('review_reason') != 'requires_page_evidence':
+            continue
+        if location_only and previous[rid].get('page_review') != 'no area found, and neither headline nor dateline says Pune':
             continue
         row = candidates[rid]
         url = urlsplit(row['u'])
@@ -48,6 +79,8 @@ def review_pages(candidates, seen, reports, by_title):
                     outcome = 'access check'
                 elif not title or len(engine.page_text(html).strip()) < 120:
                     outcome = 'insufficient page evidence'
+                elif location_only:
+                    outcome = location_evidence(title, html)
                 elif (row['s'], title) in by_title:
                     outcome = 'same source and title'
                 else:
@@ -65,7 +98,10 @@ def review_pages(candidates, seen, reports, by_title):
                 paused.add(host)
         entry['page_review'] = outcome
         counts[group(rid)][outcome] += 1
-    if sum(counts['retry'].values()) != 14 or sum(counts['recheck'].values()) != 182:
+    if location_only:
+        if sum(sum(group_counts.values()) for group_counts in counts.values()) != 154:
+            raise ValueError('Location review cohort changed')
+    elif sum(counts['retry'].values()) != 14 or sum(counts['recheck'].values()) != 182:
         raise ValueError('Candidate groups changed')
     print('::notice title=Newspaper review::' + json.dumps(counts))
 
