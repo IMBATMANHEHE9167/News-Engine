@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:24:04.531Z",
+ "updated": "2026-12-12T08:25:15.826Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,25 +1022,25 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 44,
-  "date_spread": 22,
+  "judged_same_kept_apart": 40,
+  "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20265,
-  "pairs_judged_same": 14475,
-  "judge_checked_by_expert": 11058,
-  "judge_overturned_by_expert": 4749,
+  "pairs_judged": 20297,
+  "pairs_judged_same": 14508,
+  "judge_checked_by_expert": 11118,
+  "judge_overturned_by_expert": 4756,
   "non_incident_wording": 10,
-  "area_disagreement": 95,
+  "area_disagreement": 97,
   "silent_days": 0,
   "source_gap_days": 65,
   "placed_spot": 303,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1479,
-  "named_place_not_spotted": 1287,
-  "unverified": 2,
-  "ruled_out_by_ai": 1225,
+  "placed_neighbourhood": 417,
+  "placed_area_only": 1480,
+  "named_place_not_spotted": 1288,
+  "unverified": 1,
+  "ruled_out_by_ai": 1227,
   "future_times": 0,
-  "reports": 6227,
+  "reports": 6234,
   "cases": 2321
  },
  "examples": {
@@ -1114,6 +1114,13 @@
   ],
   "date_spread": [
    {
+    "t": "Ratnapuri Crime: इंदापूर तालुक्यात किरकोळ वादातून दुहेरी हत्याकांड; रत्नपुरीत दोघांचा मृत्यू, एक गंभीर",
+    "days": [
+     "2026-11-08",
+     "2026-12-11"
+    ]
+   },
+   {
     "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 Crore International Drug Bust",
     "days": [
      "2026-10-28",
@@ -1166,13 +1173,6 @@
      "2026-10-17",
      "2026-10-19"
     ]
-   },
-   {
-    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
-    "days": [
-     "2026-10-01",
-     "2026-10-11"
-    ]
    }
   ],
   "non_incident_wording": [
@@ -1188,6 +1188,16 @@
    "Power Infrastructure Theft: भराडीतील घोडनदीकाठी दोन रोहित्र फोडून ४५० लिटर ऑइल चोरी; महावितरणचे दीड लाखांचे नुकसान"
   ],
   "area_disagreement": [
+   {
+    "t": "Pune: 22-Year-Old Youth Dies After Brutal Assault Over Firecracker Dispute in Viman Nagar",
+    "case_area": "Indapur",
+    "reading": "Viman Nagar"
+   },
+   {
+    "t": "3 face murder bid case after assaulting youth in Vimannagar over crackers",
+    "case_area": "Indapur",
+    "reading": "Lohegaon"
+   },
    {
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे चिकनवर ताव मारला; चाकण प्रकरणात परप्रांतीय नराधमांचं धक्कादायक कृत्य समोर",
     "case_area": "Sus / Mahalunge",
@@ -1217,20 +1227,25 @@
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
-   },
-   {
-    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
-   },
-   {
-    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
-    "case_area": "Lonavala / Maval",
-    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
    {
     "source": "pkn",
     "days": 9,
@@ -1248,21 +1263,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1332,6 +1332,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "in front of Ramapir Medical, Kudalwadi",
+    "area": "Chikhali / Moshi",
+    "t": "कंटेनरच्या धडकेत ५ वर्षीय चिमुरड्याचा मृत्यू; वडील गंभीर जखमी, चिखलीच्या कुदळवाडीतील घटना",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "in front of country liquor shop, Anthurne Road, Ratnapuri",
+    "area": "Indapur",
+    "t": "Ratnapuri Crime: इंदापूर तालुक्यात किरकोळ वादातून दुहेरी हत्याकांड; रत्नपुरीत दोघांचा मृत्",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Shinde Vasti",
+    "area": "Wanowrie",
+    "t": "Pune: Four Arrested After 19-Year-Old Dies In Attack Over Old Dispute In Wanowrie",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Survey No. 16/4, Wadachiwadi",
+    "area": "Hadapsar",
+    "t": "Pune: Woman Alleges Assault, Death Threats and Attempt to Run Thar Over Son in Wadachiwadi",
+    "d": "2026-12-12"
+   },
+   {
     "place": "Damodar Colony area of Bhangarwadi",
     "area": "Lonavala / Maval",
     "t": "Lonavala: School Van Used For MD Drug Trafficking; Drugs Worth ₹6 Lakh Seized, Vehicle Wor",
@@ -1362,12 +1386,6 @@
     "d": "2026-12-12"
    },
    {
-    "place": "Shinde Vasti, Wanowrie",
-    "area": "Wanowrie",
-    "t": "Man dies after revenge attack over old dispute in Wanowrie; four arrested",
-    "d": "2026-12-12"
-   },
-   {
     "place": "near Market Yard",
     "area": "Market Yard",
     "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
@@ -1378,12 +1396,6 @@
     "area": "Daund",
     "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
     "d": "2026-12-12"
-   },
-   {
-    "place": "ratnapuri, rangav boundary, near country liquor shop, walchandnagar-junction road",
-    "area": "Indapur",
-    "t": "देशी दारूच्या दुकानासमोर किरकोळ वादातून दुहेरी हत्याकांड; भांडण सोडवायला गेलेल्याचाही हकना",
-    "d": "2026-12-11"
    },
    {
     "place": "Savai Wada, Chavdi Chowk, Talegaon Dabhade",
@@ -1407,18 +1419,6 @@
     "place": "Thoratwadi, Sahajpur",
     "area": "Daund",
     "t": "Daund Crime: दौंडमध्ये दिराकडून भावजयीची हत्या; यवत पोलिसांनी दोन तासांत संशयिताला घेतले त",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Towerline area, Chikhali",
-    "area": "Chikhali / Moshi",
-    "t": "Road Rage in Pune: Three Men Assault Youth, Attack Him With Sickle In Chikhali",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Market Yard branch of Pune Urban Co-operative Bank",
-    "area": "Market Yard",
-    "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
     "d": "2026-12-11"
    }
   ],

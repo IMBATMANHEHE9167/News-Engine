@@ -1,32 +1,12 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "used": {
-  "gemini-3.1-flash-lite": 18,
-  "gemini-3.5-flash-lite": 64,
-  "gemini-3.6-flash": 14,
-  "gemini-flash-lite-latest": 6,
-  "gemini-3-flash-preview": 19,
-  "gemini-flash-latest": 9
+  "gemini-3.5-flash-lite": 6,
+  "gemini-flash-lite-latest": 1,
+  "gemini-3.6-flash": 4
  },
- "rested": {
-  "gemini-3.6-flash": true,
-  "gemini-3-flash-preview": true,
-  "gemini-flash-latest": true
- },
- "errors": [
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: daily limit after 14 requests",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: daily limit after 19 requests",
-  "gemini-flash-latest: daily limit after 9 requests"
- ],
+ "rested": {},
+ "errors": [],
  "models": {
   "readers": [
    "gemini-3.5-flash-lite",
@@ -57,24 +37,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 16834,
+ "triaged": 16850,
  "lx_reset": 1,
- "xx_day": "2026-12-11",
+ "xx_day": "2026-12-12",
  "last_run": {
-  "busy": 0,
+  "busy": 1,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 6227,
+ "read": 6234,
  "older": 0,
  "unread": 0,
  "second": 1,
- "expert": 1,
- "not_incident": 1269,
- "updated": "2026-12-12T07:22:05.697Z",
- "judged": 533,
+ "expert": 0,
+ "not_incident": 1271,
+ "updated": "2026-12-12T08:21:52.506Z",
+ "judged": 535,
  "waiting": 0,
- "audited": 11058,
- "overturned": 4749,
+ "audited": 11118,
+ "overturned": 4756,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -118,7 +98,8 @@
   "7rl56f,wwjc4c,xu04o5",
   "h4qp1y,irpyt6,lrc6a1",
   "124x2g6,169th5r,1e5c0mc,1mpcnl3,1sxmh0n,3tg3xo,5xa2wl,aynfc6,c7ujqk,y4xoo8,yzp6vc,zz3vea",
-  "19z9d3f,1q4gg5k,577ocq,ub03rn"
+  "19z9d3f,1q4gg5k,577ocq,ub03rn",
+  "15jspp3,2pc9ds,j42q37,rpxyod,w7ml28"
  ],
- "clustered": 57
+ "clustered": 58
 }
