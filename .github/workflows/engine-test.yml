@@ -14,6 +14,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  station-evidence-check:
+    if: contains(github.event.head_commit.message, '[station-evidence]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 collector/v4_station_check.py
   seizure-evidence-check:
     if: contains(github.event.head_commit.message, '[seizure-evidence]') && github.run_attempt == 1
     runs-on: ubuntu-latest
