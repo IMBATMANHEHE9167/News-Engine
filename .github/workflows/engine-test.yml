@@ -14,6 +14,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  reported-accident-check:
+    if: contains(github.event.head_commit.message, '[reported-accident]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          from v4_form_probe import body, groq_form, GROQ_MODEL, record, verify
+          verify(groq_form(record, body), GROQ_MODEL)
+          PY
   accident-form-check:
     if: contains(github.event.head_commit.message, '[accident-form]')
     runs-on: ubuntu-latest

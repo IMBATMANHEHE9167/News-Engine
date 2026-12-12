@@ -28,7 +28,14 @@ def verify(form, model):
     if (loaded != saved or not loaded['ok'] or loaded['c'] != 'accident'
             or loaded.get('facts', {}).get('registering_force') != 'pune_rural'):
         raise ValueError('Category, stated force or persistence check failed')
-    print(f'::notice title=Expanded form verified::{model}: accident and Pune Rural survived save and reload')
+    facts = loaded.get('facts', {})
+    if facts.get('vehicle_classes') != ['car']:
+        raise ValueError('Reported vehicle class did not survive save and reload')
+    unstated = set(llm.CATEGORY_FIELDS['accident']) - {'vehicle_classes'}
+    unexpected = sorted(unstated.intersection(facts))
+    if unexpected:
+        raise ValueError('Unstated accident fields recorded: ' + ', '.join(unexpected))
+    print(f'::notice title=Expanded form verified::{model}: accident, force, car and unknown details verified')
 
 
 GROQ_MODEL = 'openai/gpt-oss-20b'
