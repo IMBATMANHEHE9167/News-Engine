@@ -5,6 +5,11 @@ import sqlite3
 from contextlib import closing
 
 
+VEHICLE_MENTION = re.compile(
+    r'\b(?:cars?|trucks?|buses|bus|motorcycles?|scooters?|autorickshaws?|tractors?|vans?|bicycles?|trains?)\b'
+    r'|(?:मोटारसायकल|दुचाकी|चारचाकी|मोटारगाडी|ट्रक|ट्रॅक्टर|रिक्षा|सायकल)', re.I)
+
+
 def archive_view(answer, text):
     """Reapply evidence checks without changing the provider's stored answer."""
     import engine
@@ -12,6 +17,9 @@ def archive_view(answer, text):
     result = dict(answer)
     facts = dict(answer.get('facts', {}))
     result['c'] = engine.fraud_category(answer['c'], text)
+    if result['c'] == 'accident' and not facts.get('vehicle_classes') and VEHICLE_MENTION.search(text):
+        # A mention can concern a bystander or a response vehicle. Flag it for reading, never infer involvement.
+        result['review_fields'] = ['vehicle_classes']
     if result['c'] == 'fraud' and re.search(r'\bonline purchase scam\b', text, re.I):
         result['c'] = 'cyber'
     force = facts.get('registering_force')

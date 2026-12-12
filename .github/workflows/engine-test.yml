@@ -121,6 +121,18 @@ jobs:
               assert not llm.compact(base | stated, 'test').get('facts')
               assert not llm.compact(base | dict.fromkeys(stated, 'not_stated') |
                                      {'type': category}, 'test').get('facts')
+          from v4_archive import archive_view
+          from v4_provider_pilot import REPORTS
+          from v4_form_probe import body
+          truck_summary = next(summary for rid, summary, _ in REPORTS if rid == '106po6z')
+          raw = {'c': 'accident', 'facts': {}}
+          for article in (body, truck_summary, 'दुचाकी घसरली', 'A bus driver witnessed the fall.'):
+              reviewed = archive_view(raw, article)
+              assert reviewed['review_fields'] == ['vehicle_classes'] and not reviewed['facts']
+          assert raw == {'c': 'accident', 'facts': {}}
+          assert 'review_fields' not in archive_view(raw, 'Someone slipped on the stairs.')
+          assert 'review_fields' not in archive_view({'c': 'fire'}, truck_summary)
+          assert 'review_fields' not in archive_view(dict(raw, facts={'vehicle_classes': ['truck']}), truck_summary)
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
