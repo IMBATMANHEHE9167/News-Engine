@@ -127,6 +127,12 @@ jobs:
               assert not llm.compact(base | stated, 'test').get('facts')
               assert not llm.compact(base | dict.fromkeys(stated, 'not_stated') |
                                      {'type': category}, 'test').get('facts')
+          seizure = base | {'type': 'intoxicants', 'reported_substances': ['heroin', 'cannabis', 'heroin']}
+          expected = {'reported_substances': ['cannabis', 'heroin']}
+          assert llm.compact(seizure | {'total_seized_weight_grams': 0.125}, 'test')['facts'] == (
+              expected | {'total_seized_weight_grams': 0.125})
+          for invalid in (None, True, '2 packets', 0, -1, float('inf'), float('nan')):
+              assert llm.compact(seizure | {'total_seized_weight_grams': invalid}, 'test')['facts'] == expected
           from v4_archive import archive_view
           from v4_provider_pilot import REPORTS
           from v4_form_probe import body

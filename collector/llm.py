@@ -13,6 +13,7 @@ Google Gemini, free tier (key in the GEMINI_API_KEY secret). Checks, so no singl
 The form is enforced by a response schema. Daily use is counted per model (resets at midnight Pacific time); on a
 "limit reached" answer the model is rested until then. Progress and errors go to llmstate.json."""
 import json
+import math
 import os
 import re
 import time
@@ -106,6 +107,9 @@ CATEGORY_FIELDS = {
     'violence': {'victim_had_objected': 'yes_no', 'bail_date': 'date', 'hearing_date': 'date',
                  'firearm_misfire_reported': 'yes_no', 'second_weapon_reported': 'yes_no'},
     'intoxicants': {'drug_only_value_rupees': 'count', 'named_enforcement_drive': 'yes_no',
+                    'reported_substances': ('cannabis', 'mephedrone', 'methamphetamine', 'heroin', 'cocaine',
+                                            'mdma', 'lsd', 'illicit_liquor', 'tobacco_or_gutkha', 'other'),
+                    'total_seized_weight_grams': 'mass',
                     'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple'],
                     'reported_legal_regime': ('ndps', 'excise_or_prohibition', 'food_safety', 'other'),
                     'reported_arresting_unit': ['local_police', 'crime_branch', 'anti_narcotics_unit', 'excise',
@@ -260,6 +264,9 @@ For theft, distinguish the time of entry from discovery. Record a reason for abs
 report explicitly links it to an empty home. A camera mentioned in passing does not establish CCTV evidence.
 For a seizure, record only the law and the unit explicitly reported to have made the arrest. A substance name alone
 does not establish which law was applied. For violence, distinguish a reported misfire from a missed shot.
+For total_seized_weight_grams, convert an expressly reported total mass to grams. A weight for the sole
+substance seized is also a total. Omit partial weights in a mixed seizure and never convert volume,
+tablets, packets, plants, or money to mass. Record named substances independently of weight.
 Do not infer premises authorisation from the fact that a fire occurred. Use inside_heavy_vehicle_entry_hours only
 if the report explicitly establishes whether the permitted hours applied. Use YYYY-MM-DD
 for dates. minutes_to_1930 is the reported delay between the loss and calling the Indian cyber helpline.
@@ -281,6 +288,8 @@ for fields in CATEGORY_FIELDS.values():
     for field, spec in fields.items():
         if spec == 'count':
             ITEM['properties'][field] = {'type': 'INTEGER', 'nullable': True}
+        elif spec == 'mass':
+            ITEM['properties'][field] = {'type': 'NUMBER', 'nullable': True}
         elif spec in ('date', 'place_label'):
             ITEM['properties'][field] = {'type': 'STRING'}
         elif isinstance(spec, tuple):
@@ -447,6 +456,9 @@ def compact(f, model):
                         facts[key] = selected
             elif spec == 'count':
                 if type(value) is int and value >= 0:
+                    facts[key] = value
+            elif spec == 'mass':
+                if type(value) in (int, float) and value > 0 and (type(value) is int or math.isfinite(value)):
                     facts[key] = value
             elif value in (['yes', 'no'] if spec == 'yes_no' else spec):
                 facts[key] = value
