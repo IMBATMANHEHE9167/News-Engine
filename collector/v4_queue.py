@@ -173,6 +173,24 @@ def trace_flags(snapshot, candidates, incidents, seen, reports):
     print('::notice title=Flag review::' + json.dumps(counts))
 
 
+def reconcile_situations(snapshot, reports, candidates):
+    by_url = {}
+    for rid, entry in reports.items():
+        if entry.get('situation_archive_review') == 'check_archive':
+            by_url.setdefault(candidates[rid]['u'], []).append(rid)
+    command = ['git', 'log', '--format=', '--no-renames', '-U0', snapshot, '--', 'data/sitreports.json']
+    with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+        for line in process.stdout:
+            if line[:1] != b'+' or not line[1:].lstrip().startswith(b'{'):
+                continue
+            row = json.loads(line[1:].strip().rstrip(b','))
+            for rid in by_url.pop(row.get('u'), []):
+                reports[rid]['situation_archive_review'] = 'previously_stored_url'
+                reports[rid]['situation_archive_id'] = row['id']
+        if process.wait():
+            raise RuntimeError('Could not verify historical Situations URLs')
+
+
 def inventory(snapshot):
     def load(name, revision=snapshot):
         return json.loads(subprocess.check_output(['git', 'show', f'{revision}:data/{name}.json']))
@@ -220,7 +238,6 @@ def inventory(snapshot):
 
     counts = Counter()
     historic_counts = Counter()
-    situation_review = Counter()
     for rid, entry in reports.items():
         decision = triage['seen'].get(rid)
         entry['screened'] = bool(decision)
@@ -248,7 +265,6 @@ def inventory(snapshot):
                 # A report can independently need both a crime reading and a Situations reading.
                 saved = 'situations' in entry['sources']
                 entry['situation_archive_review'] = 'stored_report' if saved else 'check_archive'
-                situation_review[entry['situation_archive_review']] += 1
         counts[state] += 1
         if rid in historical:
             historic_counts[state] += 1
@@ -257,6 +273,8 @@ def inventory(snapshot):
     print(f'::notice title=Historical overlap::{len(historical)} unique historical IDs, '
           f'{active_count + len(historical) - len(reports)} also stored, {len(reports)} combined')
     print('::notice title=Historical reading status::' + json.dumps(historic_counts))
+    reconcile_situations(snapshot, reports, candidates)
+    situation_review = Counter(r['situation_archive_review'] for r in reports.values() if 'situation_archive_review' in r)
     print('::notice title=Historical Situations flags::' + json.dumps(situation_review))
     print('::notice title=Combined reading status::' + json.dumps(counts))
     trace_flags(snapshot, candidates, sources['incidents'], triage['seen'], reports)
