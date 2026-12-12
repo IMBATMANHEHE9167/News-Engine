@@ -44,13 +44,16 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
 GROQ_MODEL = 'openai/gpt-oss-20b'
 
 
-def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM):
+def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False):
     model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
                'response_format': {'type': 'json_object'},
                'messages': [{'role': 'system', 'content': instructions + '\nReturn one JSON object. Form: '
                              + json.dumps(schema, separators=(',', ':'))},
                             {'role': 'user', 'content': json.dumps({**report, 'text': text})}]}
+    if strict:
+        payload['response_format'] = {'type': 'json_schema', 'json_schema': {
+            'name': 'category_reading', 'strict': True, 'schema': schema}}
     request = Request('https://api.groq.com/openai/v1/chat/completions', data=json.dumps(payload).encode(),
                       headers={'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY'],
                                'Content-Type': 'application/json', 'User-Agent': 'VIDRAKSH-provider-check/1.0'})
@@ -66,12 +69,20 @@ def groq_category_form(report, text):
     fields = llm.CATEGORY_FIELDS.get(form.get('type'), {})
     if form.get('kind') == 'not_incident' or not fields:
         return form
-    properties = {'id': {'type': 'STRING', 'enum': [report['id']]},
-                  **{k: llm.ITEM['properties'][k] for k in fields}}
-    details = groq_form(report, text, schema={'type': 'OBJECT', 'properties': properties, 'required': ['id']},
+    properties = {'id': {'type': 'string', 'enum': [report['id']]}}
+    for key in fields:
+        source = llm.ITEM['properties'][key]
+        prop = {'type': source['type'].lower()}
+        if 'enum' in source:
+            prop['enum'] = source['enum']
+        if 'items' in source:
+            prop['items'] = {'type': 'string', 'enum': source['items']['enum']}
+        properties[key] = {'anyOf': [prop, {'type': 'null'}]}
+    schema = {'type': 'object', 'properties': properties, 'required': list(properties), 'additionalProperties': False}
+    details = groq_form(report, text, schema=schema, strict=True,
                         instructions=f'Extract only explicitly stated facts. Your response must have '
                         f'a top-level "id" with the exact value {json.dumps(report["id"])}. '
-                        'Use the field names and allowed values in the form. Omit unstated fields entirely. '
+                        'Use the field names and allowed values in the form. Return null for all unstated fields. '
                         'Use an array for a list even when it contains only one value. '
                         'Do not infer a road name, dates, counts or negative answers from silence.')
     if details.get('id') != report['id']:
