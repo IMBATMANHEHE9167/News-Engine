@@ -84,7 +84,8 @@ def groq_category_form(report, text):
                         f'a top-level "id" with the exact value {json.dumps(report["id"])}. '
                         'Use the field names and allowed values in the form. Return null for all unstated fields. '
                         'Use an array for a list even when it contains only one value. '
-                        'Do not infer a road name, dates, counts or negative answers from silence.')
+                        'Do not infer a road name, dates, counts or negative answers from silence.'
+                        + llm.CATEGORY_INSTRUCTIONS)
     if details.get('id') != report['id']:
         raise ValueError('Category details did not match the original report')
     return {**{k: v for k, v in form.items() if k not in fields},

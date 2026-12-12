@@ -14,6 +14,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  seizure-evidence-check:
+    if: contains(github.event.head_commit.message, '[seizure-evidence]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import llm
+          from v4_form_probe import groq_category_form, GROQ_MODEL
+          from v4_provider_pilot import REPORTS
+          rid = '19v9a9x'
+          text = next(summary for key, summary, _ in REPORTS if key == rid)
+          row = next(r for r in json.loads(Path('../data/incidents.json').read_text()) if r['id'] == rid)
+          record = {'id': rid, 'd': row['d'], 't': 'Pune district police report'}
+          saved = llm.compact(groq_category_form(record, text), GROQ_MODEL)
+          assert saved['ok'] and saved['c'] == 'intoxicants'
+          facts = saved.get('facts', {})
+          assert facts.get('reported_substances') == ['mephedrone'], 'Named substance missing or incorrect'
+          extra = set(llm.CATEGORY_FIELDS['intoxicants']).intersection(facts) - {'reported_substances'}
+          assert not extra, f'Unsupported seizure fields: {sorted(extra)}'
+          PY
   reported-accident-check:
     if: contains(github.event.head_commit.message, '[reported-accident]') && github.run_attempt == 1
     runs-on: ubuntu-latest

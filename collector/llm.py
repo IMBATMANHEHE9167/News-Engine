@@ -252,7 +252,7 @@ for field in COMMON_COUNTS:
 for field, choices in COMMON_LISTS.items():
     ITEM['properties'][field] = {'type': 'ARRAY', 'items': {'type': 'STRING', 'enum': choices}}
 ITEM['properties']['prior_incident_date'] = {'type': 'STRING'}
-SYSTEM += """
+CATEGORY_INSTRUCTIONS = """
 For category-specific questions include only facts explicitly reported for that category. Use YYYY-MM-DD
 for an explicitly dated event. Use initial_registration only when the report identifies the original
 registration before a change in classification. Do not infer retired_from_sector from age, or a
@@ -300,7 +300,8 @@ for fields in CATEGORY_FIELDS.values():
 SCHEMA = {'type': 'ARRAY', 'items': ITEM}
 HOAX_INSTRUCTION = (' Record hoax_channel and hoax_target_type only when the article explicitly '
                     'identifies a hoax. An unconfirmed threat is insufficient. Omit unstated details.')
-SYSTEM += HOAX_INSTRUCTION
+CATEGORY_INSTRUCTIONS += HOAX_INSTRUCTION
+SYSTEM += CATEGORY_INSTRUCTIONS
 
 JUDGE = """You compare pairs of news reports from Pune district. For each pair, decide whether both reports are about the
 SAME single incident or case: the same crime event with the same victims. One may be another newspaper's version (often in
