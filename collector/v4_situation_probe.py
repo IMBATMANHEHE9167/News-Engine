@@ -10,10 +10,13 @@ if __name__ == '__main__':
     record = {'id': '1m5kegc', 'd': '2026-09-22T19:06:45Z',
               't': 'Heavy rain and waterlogging in Pimpri-Chinchwad'}
     text = 'Following a dry spell, heavy rain caused waterlogging in several Pimpri-Chinchwad localities.'
-    form = groq_form(record, text, instructions=llm.SITUATION, schema=llm.SIT_SCHEMA['items'])
-    if (form.get('id') != record['id'] or form.get('is_situation') is not True
-            or form.get('kind') != 'emergency' or form.get('starts') != ''):
-        raise ValueError('Reading disagrees with the reviewed location report on identity, flood classification or unstated start date')
+    instructions = (llm.SITUATION + '\nCopy the supplied report id exactly. The publication timestamp alone '
+                    'does not establish when the event began. Leave starts empty unless the text dates it.')
+    form = groq_form(record, text, instructions=instructions, schema=llm.SIT_SCHEMA['items'])
+    checks = {'id': form.get('id') == record['id'], 'is_situation': form.get('is_situation') is True,
+              'kind': form.get('kind') == 'emergency', 'unstated_start': form.get('starts') == ''}
+    if not all(checks.values()):
+        raise ValueError('Historical reading failed fields: ' + ', '.join(k for k, ok in checks.items() if not ok))
     reading = {'report': record['id'], 'model': GROQ_MODEL, 'version': llm.SIT_VERSION,
                'input': 'reviewed weather paraphrase', 'kind': form['kind'], 'starts': form['starts']}
     path = Path('historical-situation-probe.json')
