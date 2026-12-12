@@ -112,6 +112,15 @@ jobs:
           for category in ('theft', 'burglary'):
               assert llm.compact(base | theft | {'type': category}, 'test')['facts'] == theft
           assert not llm.compact(base | theft, 'test').get('facts')
+          examples = {'intoxicants': {'reported_legal_regime': ['ndps', 'excise_or_prohibition'],
+                                      'reported_arresting_unit': 'crime_branch'},
+                      'violence': {'firearm_misfire_reported': 'no', 'second_weapon_reported': 'yes'},
+                      'burglary': {'entry_method': 'other'}}
+          for category, stated in examples.items():
+              assert llm.compact(base | stated | {'type': category}, 'test')['facts'] == stated
+              assert not llm.compact(base | stated, 'test').get('facts')
+              assert not llm.compact(base | dict.fromkeys(stated, 'not_stated') |
+                                     {'type': category}, 'test').get('facts')
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1

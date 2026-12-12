@@ -66,6 +66,7 @@ THEFT_FIELDS = {
     'home_occupied': 'yes_no',
     'reported_absence_reason': ['travel', 'work', 'medical', 'other'],
     'entry_period': PARTS[:-1],
+    'entry_method': ['forced_entry', 'unsecured_entry', 'key_used', 'other'],
     'cctv_evidence': ['investigators_used_footage', 'interference_reported', 'both'],
     'home_altar_valuables': 'yes_no',
     'farm_theft_near_water': 'yes_no',
@@ -101,9 +102,13 @@ CATEGORY_FIELDS = {
         'venue_type': ['home', 'lodging', 'workplace', 'educational_setting', 'public_space', 'other'],
         'identification_taken': 'yes_no',
     },
-    'violence': {'victim_had_objected': 'yes_no', 'bail_date': 'date', 'hearing_date': 'date'},
+    'violence': {'victim_had_objected': 'yes_no', 'bail_date': 'date', 'hearing_date': 'date',
+                 'firearm_misfire_reported': 'yes_no', 'second_weapon_reported': 'yes_no'},
     'intoxicants': {'drug_only_value_rupees': 'count', 'named_enforcement_drive': 'yes_no',
-                    'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple']},
+                    'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple'],
+                    'reported_legal_regime': ('ndps', 'excise_or_prohibition', 'food_safety', 'other'),
+                    'reported_arresting_unit': ['local_police', 'crime_branch', 'anti_narcotics_unit', 'excise',
+                                              'central_agency', 'food_safety', 'multiple', 'other']},
     'kidnap': {**REGISTRATION_FIELDS, 'person_returned': 'yes_no'},
     'robbery': REGISTRATION_FIELDS,
     'extortion': {**REGISTRATION_FIELDS,
@@ -249,6 +254,8 @@ reported extorter role from the type of threat. A claimed official title is not 
 Use reported_pretext only for a reason given before the incident, not an investigator's account of motive.
 For theft, distinguish the time of entry from discovery. Record a reason for absence only when the
 report explicitly links it to an empty home. A camera mentioned in passing does not establish CCTV evidence.
+For a seizure, record only the law and the unit explicitly reported to have made the arrest. A substance name alone
+does not establish which law was applied. For violence, distinguish a reported misfire from a missed shot.
 Do not infer premises authorisation from the fact that a fire occurred. Use inside_heavy_vehicle_entry_hours only
 if the report explicitly establishes whether the permitted hours applied. Use YYYY-MM-DD
 for dates. minutes_to_1930 is the reported delay between the loss and calling the Indian cyber helpline.
