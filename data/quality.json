@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:25:41.883Z",
+ "updated": "2026-12-12T03:26:39.322Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 11,
-  "judged_same_kept_apart": 40,
+  "judged_same_kept_apart": 41,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20108,
-  "pairs_judged_same": 14340,
+  "pairs_judged": 20174,
+  "pairs_judged_same": 14396,
   "judge_checked_by_expert": 11054,
   "judge_overturned_by_expert": 4747,
   "non_incident_wording": 10,
   "area_disagreement": 95,
   "silent_days": 0,
   "source_gap_days": 65,
-  "placed_spot": 300,
+  "placed_spot": 302,
   "placed_neighbourhood": 418,
-  "placed_area_only": 1476,
+  "placed_area_only": 1477,
   "named_place_not_spotted": 1285,
-  "unverified": 1,
-  "ruled_out_by_ai": 1222,
+  "unverified": 2,
+  "ruled_out_by_ai": 1224,
   "future_times": 0,
-  "reports": 6198,
-  "cases": 2317
+  "reports": 6211,
+  "cases": 2318
  },
  "examples": {
   "split_cases": [
@@ -1114,9 +1114,10 @@
   ],
   "date_spread": [
    {
-    "t": "Electricity bill : एका वीजबिलाने फोडले ड्रग्ज फॅक्टरीचे बिंग! तीन आठवडे नोएडात पोलिसांची गुप्त मोहीम",
+    "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 Crore International Drug Bust",
     "days": [
      "2026-10-28",
+     "2026-12-08",
      "2026-12-09"
     ]
    },
@@ -1231,6 +1232,29 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1278,33 +1302,10 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1331,15 +1332,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Market Yard",
-    "area": "Market Yard",
-    "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
+    "place": "near Jambhulkar Lake, Ambegaon",
+    "area": "Ambegaon / Narhe",
+    "t": "Pune Crime Branch Busts Illegal Arms Possession in Ambegaon; 3 Country-Made Pistols Seized",
     "d": "2026-12-12"
    },
    {
-    "place": "Shinde Vasti in Hadapsar",
-    "area": "Hadapsar",
-    "t": "Four held for bludgeoning 19-year-old to death over old dispute in Hadapsar",
+    "place": "Maharashtra, Uttar Pradesh and Delhi",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 ",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Shinde Vasti, Wanowrie",
+    "area": "Wanowrie",
+    "t": "Man dies after revenge attack over old dispute in Wanowrie; four arrested",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "near Market Yard",
+    "area": "Market Yard",
+    "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
     "d": "2026-12-12"
    },
    {
@@ -1364,12 +1377,6 @@
     "place": "Savai Wada, Chavdi Chowk, Talegaon Dabhade",
     "area": "Talegaon Dabhade",
     "t": "Pune: Domestic Dispute Turns Fatal As Woman Allegedly Kills 64-Year-Old Mother-In-Law",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "S. P. Residency, near Lexicon School, Bhekrainagar, Fursungi",
-    "area": "Manjri / Fursungi",
-    "t": "खून करून पुण्यातून मुंबई गाठली; CCTV ट्रॅकिंगने झारखंडच्या ठेकेदाराला धारावीत अटक",
     "d": "2026-12-11"
    },
    {
@@ -1400,12 +1407,6 @@
     "place": "Market Yard branch of Pune Urban Co-operative Bank",
     "area": "Market Yard",
     "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Noida",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Electricity bill : एका वीजबिलाने फोडले ड्रग्ज फॅक्टरीचे बिंग! तीन आठवडे नोएडात पोलिसांची ग",
     "d": "2026-12-11"
    },
    {
