@@ -16,8 +16,9 @@ def station_key(name):
     return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', ' '.join(name.split()))
 
 
-def coverage(rows, evidence, aliases):
+def coverage(rows, evidence, aliases, mapped_names):
     counts = Counter()
+    unresolved = Counter()
     for row in rows:
         reading = engine.verdict(row)
         if not isinstance(reading, dict) or not reading.get('ok'):
@@ -30,13 +31,15 @@ def coverage(rows, evidence, aliases):
         observations = evidence.get(canonical, [])
         if not observations:
             counts['no exact station match'] += 1
+            if name in mapped_names:
+                unresolved[name] += 1
         elif len({item['force_as_reported'] for item in observations}) > 1:
             counts['different forces in dated evidence'] += 1
         elif canonical != name:
             counts['verified alternate name matches evidence'] += 1
         else:
             counts['station name matches evidence'] += 1
-    return counts
+    return counts, unresolved
 
 
 if __name__ == '__main__':
@@ -65,7 +68,11 @@ if __name__ == '__main__':
     assert station_key('खराडी पोलीस चौकी') not in aliases
     snapshot = '9367548c80ee6f0f30d9b967d260b2906c6b9d4a'
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
-    counts = coverage(rows, evidence, aliases)
+    with path.with_name('station_review_candidates.csv').open(encoding='utf-8-sig', newline='') as stream:
+        mapped_names = {station_key(item['map_label']) for item in csv.DictReader(stream)}
+    counts, unresolved = coverage(rows, evidence, aliases, mapped_names)
     if not counts['station name matches evidence']:
         raise ValueError('No station evidence matched the saved readings')
     print(f'::notice title=Station evidence coverage::{len(evidence)} station names, {json.dumps(counts)}')
+    # Only published map labels may appear in the output. Never print unchecked text from an article.
+    print('::notice title=Unresolved mapped station names::' + json.dumps(unresolved.most_common(10)))
