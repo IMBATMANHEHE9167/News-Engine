@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-12T00:23:40.316Z",
- "total": 6192,
- "added": 0,
+ "updated": "2026-12-12T01:24:27.841Z",
+ "total": 6198,
+ "added": 6,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -65,7 +65,7 @@
    "name": "Times of India",
    "ok": true,
    "found": 4,
-   "added": 0,
+   "added": 4,
    "note": ""
   },
   {
@@ -231,10 +231,10 @@
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtrf",

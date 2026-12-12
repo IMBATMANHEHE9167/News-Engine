@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T00:26:01.069Z",
+ "updated": "2026-12-12T01:26:55.185Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 40,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20063,
-  "pairs_judged_same": 14295,
+  "pairs_judged": 20108,
+  "pairs_judged_same": 14340,
   "judge_checked_by_expert": 11054,
   "judge_overturned_by_expert": 4747,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 65,
   "placed_spot": 300,
   "placed_neighbourhood": 419,
-  "placed_area_only": 1473,
-  "named_place_not_spotted": 1283,
+  "placed_area_only": 1475,
+  "named_place_not_spotted": 1285,
   "unverified": 1,
   "ruled_out_by_ai": 1222,
   "future_times": 0,
-  "reports": 6192,
-  "cases": 2315
+  "reports": 6198,
+  "cases": 2317
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1296,18 +1308,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 13,
     "examples": [
@@ -1330,6 +1330,30 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Market Yard",
+    "area": "Market Yard",
+    "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Shinde Vasti in Hadapsar",
+    "area": "Hadapsar",
+    "t": "Four held for bludgeoning 19-year-old to death over old dispute in Hadapsar",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "Shreyas Nursery, Girmewasti, Kurkumbh",
+    "area": "Daund",
+    "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
+    "d": "2026-12-12"
+   },
+   {
+    "place": "secluded spot near Indapur",
+    "area": "Indapur",
+    "t": "Woman lures farmer into honey trap; 6 men assault him, demand Rs13 lakh in Indapur; 4 held",
+    "d": "2026-12-12"
+   },
    {
     "place": "ratnapuri, rangav boundary, near country liquor shop, walchandnagar-junction road",
     "area": "Indapur",
@@ -1385,12 +1409,6 @@
     "d": "2026-12-11"
    },
    {
-    "place": "near Vetalbaba Temple, Nimgaon Ketki Road, Indapur",
-    "area": "Indapur",
-    "t": "Crime News: फेसबुकवर मैत्री, भेटीच्या बहाण्याने सापळा; १३ लाखांसाठी कार पळवली",
-    "d": "2026-12-11"
-   },
-   {
     "place": "Vehergaon",
     "area": "Lonavala / Maval",
     "t": "Vehergaon MD Drugs Seizure: वेहेरगावात बाप-लेकाला अटक; १०१ ग्रॅम एमडी अमली पदार्थ जप्त, १०",
@@ -1401,24 +1419,6 @@
     "area": "Indapur",
     "t": "Shelgav Kalas Road Accident: शेळगाव-कळस रस्त्यावर पहिला बळी; अपघातात गंभीर जखमी १८ वर्षीय ",
     "d": "2026-12-11"
-   },
-   {
-    "place": "Khulewadi, near Durgamata temple along Pune-Ahmednagar Road",
-    "area": "Viman Nagar",
-    "t": "Pune man gets eight years’ RI for culpable homicide",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "near Sai Sneh Hospital, Katraj",
-    "area": "Katraj",
-    "t": "Drunk driver rams scooter into photo studio in Pune, police initiate licence cancellation ",
-    "d": "2026-12-11"
-   },
-   {
-    "place": "Theur Phata, Pune-Solapur Highway",
-    "area": "Loni Kalbhor",
-    "t": "Theur Accident : थेऊर फाट्यावर अज्ञात वाहनाची पादचाऱ्याला धडक; उपचारादरम्यान मृत्यू; तीन द",
-    "d": "2026-12-10"
    }
   ],
   "future_times": []
