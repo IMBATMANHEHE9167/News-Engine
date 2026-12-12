@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:24:31.501Z",
+ "updated": "2026-12-12T22:25:20.539Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20378,
-  "pairs_judged_same": 14556,
-  "judge_checked_by_expert": 12092,
-  "judge_overturned_by_expert": 5183,
+  "pairs_judged": 20384,
+  "pairs_judged_same": 14560,
+  "judge_checked_by_expert": 12192,
+  "judge_overturned_by_expert": 5205,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1040,7 +1040,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1228,
   "future_times": 0,
-  "reports": 6244,
+  "reports": 6245,
   "cases": 2326
  },
  "examples": {
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lks",
+    "days": 6,
+    "examples": [
+     "2026-11-17",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1333,18 +1345,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 6,
-    "examples": [
-     "2026-11-17",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1364,6 +1364,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bhangarwadi",
+    "area": "Lonavala / Maval",
+    "t": "लोणावळ्यात विद्यार्थी वाहतूक करणाऱ्या व्हॅनमध्ये मेफेड्रोन",
+    "d": "2026-12-12"
+   },
+   {
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Pune crime : राजकीय ओळखीचा धाक दाखवून सराफाची फसवणूक; आरोपीचा अटकपूर्व जामीन अर्ज फेटाळला",
@@ -1379,12 +1385,6 @@
     "place": "Dehu-Dehu Road Palkhi Marg, near Jarebra Hotel, Chincholi",
     "area": "Ravet / Dehu Road",
     "t": "देहूरोडमध्ये हिट अँड रन...! मॉर्निंग वॉकला गेलेल्या ६८ वर्षीय ज्येष्ठ नागरिकाला कारची धडक;",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Damodar Colony, Bhangarwadi, Lonavala",
-    "area": "Lonavala / Maval",
-    "t": "School Van, Secret Drug Consignment: Pune Rural Police Seize MD Worth ₹6 Lakh",
     "d": "2026-12-12"
    },
    {
