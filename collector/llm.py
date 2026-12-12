@@ -53,6 +53,13 @@ REGISTRATION_FIELDS = {
     'initial_registration': ['missing_person', 'kidnap', 'robbery', 'extortion', 'other'],
     'forced_upi_transfer': 'yes_no',
 }
+FIRE_SITUATION_FIELDS = {
+    'cylinder_change': 'yes_no', 'battery_involved': 'yes_no', 'power_cut': 'yes_no',
+    'electric_vehicle_involved': 'yes_no', 'repeat_fire_site': 'yes_no',
+    'premises_authorisation': ['authorised', 'unauthorised', 'under_review'],
+    'hoax_channel': ['phone', 'email', 'social_media', 'messaging_app', 'letter', 'other'],
+    'hoax_target_type': ['educational', 'transport', 'commercial', 'residential', 'public_office', 'other'],
+}
 CATEGORY_FIELDS = {
     'cyber': {
         'first_contact_date': 'date', 'last_transfer_date': 'date', 'complaint_date': 'date',
@@ -88,9 +95,7 @@ CATEGORY_FIELDS = {
     'kidnap': {**REGISTRATION_FIELDS, 'person_returned': 'yes_no'},
     'robbery': REGISTRATION_FIELDS,
     'extortion': REGISTRATION_FIELDS,
-    'fire': {'cylinder_change': 'yes_no', 'battery_involved': 'yes_no', 'power_cut': 'yes_no',
-             'electric_vehicle_involved': 'yes_no', 'repeat_fire_site': 'yes_no',
-             'premises_authorisation': ['authorised', 'unauthorised', 'under_review']},
+    'fire': FIRE_SITUATION_FIELDS,
 }
 COMMON_LISTS = {
     'prior_incidents_between_parties': ['complaint', 'attack', 'threat'],
@@ -252,6 +257,9 @@ for fields in CATEGORY_FIELDS.values():
             choices = ['yes', 'no'] if spec == 'yes_no' else spec
             ITEM['properties'][field] = {'type': 'STRING', 'enum': choices + ['not_stated']}
 SCHEMA = {'type': 'ARRAY', 'items': ITEM}
+HOAX_INSTRUCTION = (' Record hoax_channel and hoax_target_type only when the article explicitly '
+                    'identifies a hoax. An unconfirmed threat is insufficient. Omit unstated details.')
+SYSTEM += HOAX_INSTRUCTION
 
 JUDGE = """You compare pairs of news reports from Pune district. For each pair, decide whether both reports are about the
 SAME single incident or case: the same crime event with the same victims. One may be another newspaper's version (often in
@@ -958,6 +966,12 @@ SIT_SCHEMA = {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'properties': {
     'required': ['id', 'is_situation', 'kind', 'status', 'starts', 'venue', 'area', 'summary']}}
 
 
+SITUATION += (' Record fire and power-cut details only if explicitly stated. Omit unknown answers. '
+              'A reported fire alone does not establish any issue with premises authorisation.') + HOAX_INSTRUCTION
+for field in FIRE_SITUATION_FIELDS:
+    SIT_SCHEMA['items']['properties'][field] = ITEM['properties'][field]
+
+
 def read_situations(rows, get, limit=4, size=6):
     """Give the newest unread situation reports a reading ('S'); changes rows in place. Returns requests made."""
     todo = sorted((r for r in rows if (r.get('S') or {}).get('v') != SIT_VERSION and r.get('Sx', 0) < 3),
@@ -1000,6 +1014,11 @@ def read_situations(rows, get, limit=4, size=6):
                                             st=f.get('status'), w=E.valid_day(f.get('starts')), vn=(f.get('venue') or '')[:120],
                                             a=SIT_AREAS.get(f.get('area')), s=(f.get('summary') or '')[:220]).items()
                       if v not in ('', None) or k in ('ok', 'v')}
+            if f.get('is_situation') is True:
+                facts = {key: f[key] for key, spec in FIRE_SITUATION_FIELDS.items()
+                         if f.get(key) in (['yes', 'no'] if spec == 'yes_no' else spec)}
+                if facts:
+                    r['S']['facts'] = facts
             if r['S'].get('s') and re.search('[ऀ-ॿ]', r['t']) and not r.get('en'):
                 r['en'] = r['S']['s']
     _save(S.state)

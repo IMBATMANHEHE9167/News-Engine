@@ -44,6 +44,21 @@ jobs:
               assert not answers.keys() & llm.compact(form, 'test').get('facts', {}).keys()
           for form in (base, base | dict.fromkeys(fields, 'not_stated'), base | fields | {'type': 'fire'}):
               assert not fields.keys() & llm.compact(form, 'test').get('facts', {}).keys()
+          from unittest.mock import patch
+          rows = [dict(id=str(i), t='Test report', d='2026-12-01', u='https://news.google.com/')
+                  for i in range(4)]
+          sample = {'hoax_channel': 'email', 'hoax_target_type': 'transport', 'power_cut': 'no'}
+          answers = [dict(id='0', is_situation=True, **sample), dict(id='1', is_situation=False, **sample),
+                     dict(id='2', is_situation=True, power_cut='unknown'), dict(id='3', is_situation=True)]
+          with patch.object(llm, 'Session') as session, patch.object(llm, '_save'):
+              session.return_value.ask.return_value = answers
+              session.return_value.take.return_value = 'test'
+              assert llm.read_situations(rows, None) == 1
+          assert rows[0]['S']['facts'] == sample
+          assert all('facts' not in row['S'] for row in rows[1:])
+          assert llm.compact(base | sample | {'type': 'fire'}, 'test')['facts'] == sample
+          for field in llm.FIRE_SITUATION_FIELDS:
+              assert llm.SIT_SCHEMA['items']['properties'][field] == llm.ITEM['properties'][field]
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
