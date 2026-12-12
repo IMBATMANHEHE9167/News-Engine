@@ -51,6 +51,7 @@ def review_pages(candidates, seen, reports, by_title):
     opener = build_opener(SamePublicationRedirect())
     previous = json.loads(Path('previous/archive-inventory.json').read_text())['reports']
     location_only = os.getenv('LOCATION_REVIEW') == 'true'
+    context_only = os.getenv('LOCATION_CONTEXT') == 'true'
     counts = {'retry': Counter(), 'recheck': Counter()}
     def group(rid):
         return 'recheck' if previous[rid].get('page_review') == 'excluded by current rules' else 'retry'
@@ -58,7 +59,10 @@ def review_pages(candidates, seen, reports, by_title):
     for rid, entry in sorted(reports.items(), key=lambda pair: group(pair[0]) == 'recheck'):
         if entry.get('review_reason') != 'requires_page_evidence':
             continue
-        if location_only and previous[rid].get('page_review') != 'no area found, and neither headline nor dateline says Pune':
+        prior = previous[rid].get('page_review')
+        if context_only and prior not in ('station named', 'district named'):
+            continue
+        if location_only and not context_only and prior != 'no area found, and neither headline nor dateline says Pune':
             continue
         row = candidates[rid]
         url = urlsplit(row['u'])
@@ -79,6 +83,21 @@ def review_pages(candidates, seen, reports, by_title):
                     outcome = 'access check'
                 elif not title or len(engine.page_text(html).strip()) < 120:
                     outcome = 'insufficient page evidence'
+                elif context_only:
+                    # Export only fixed grammatical cues and verified place names, never personal names.
+                    pattern = re.compile(r'\b(?:in|at|from|of|near|outside|police|station|district|registered|'
+                                         r'occurred|happened|reported|arrested|resides|resident|case|incident|accident|'
+                                         r'killed|injured|found|lodged|investigation|village|taluka|Pune)\b|'
+                                         r'जिल्ह्यातील|जिल्ह्यात|घटना|घडली|गुन्हा|दाखल|पोलीस|पोलिस|ठाण्यात', re.I)
+                    contexts = []
+                    for field, value in [('headline', title), ('description', engine.meta_of(html, 'og:description') or ''),
+                                         ('article', ' '.join(json.loads(x) for x in re.findall(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html)))]:
+                        for match in list(re.finditer(STATION_MENTION if prior == 'station named' else DISTRICT_MENTION, value))[:2]:
+                            before = ' '.join(pattern.findall(value[max(0, match.start()-90):match.start()]))
+                            after = ' '.join(pattern.findall(value[match.end():match.end()+90]))
+                            contexts.append(f'{field} {before} [{match.group()}] {after}')
+                    print(f'::notice title=Location lead {rid}::{host} ' + ' / '.join(contexts))
+                    outcome = 'context checked'
                 elif location_only:
                     outcome = location_evidence(title, html)
                 elif (row['s'], title) in by_title:
@@ -99,7 +118,7 @@ def review_pages(candidates, seen, reports, by_title):
         entry['page_review'] = outcome
         counts[group(rid)][outcome] += 1
     if location_only:
-        if sum(sum(group_counts.values()) for group_counts in counts.values()) != 154:
+        if sum(sum(group_counts.values()) for group_counts in counts.values()) != (6 if context_only else 154):
             raise ValueError('Location review cohort changed')
     elif sum(counts['retry'].values()) != 14 or sum(counts['recheck'].values()) != 182:
         raise ValueError('Candidate groups changed')

@@ -53,7 +53,7 @@ jobs:
         if: contains(github.event.head_commit.message, '[review-pages]')
         with:
           name: archive-inventory
-          run-id: ${{ contains(github.event.head_commit.message, '[location-review]') && '48832560648' || '48828182908' }}
+          run-id: ${{ contains(github.event.head_commit.message, '[location-context]') && '48934333902' || contains(github.event.head_commit.message, '[location-review]') && '48832560648' || '48828182908' }}
           path: previous
           github-token: ${{ github.token }}
       - run: python3 collector/v4_queue.py
@@ -61,6 +61,7 @@ jobs:
           INVENTORY_REF: 9367548c80ee6f0f30d9b967d260b2906c6b9d4a
           REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
           LOCATION_REVIEW: ${{ contains(github.event.head_commit.message, '[location-review]') }}
+          LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
       - uses: actions/upload-artifact@v4
         with:
           name: archive-inventory
