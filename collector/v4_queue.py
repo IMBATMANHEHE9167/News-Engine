@@ -220,6 +220,7 @@ def inventory(snapshot):
 
     counts = Counter()
     historic_counts = Counter()
+    situation_review = Counter()
     for rid, entry in reports.items():
         decision = triage['seen'].get(rid)
         entry['screened'] = bool(decision)
@@ -243,6 +244,11 @@ def inventory(snapshot):
         if decision:
             entry['incident_flag'] = not decision.startswith('-|')
             entry['situations_flag'] = not decision.endswith('|-')
+            if rid in historical and entry['situations_flag']:
+                # A report can independently need both a crime reading and a Situations reading.
+                saved = 'situations' in entry['sources']
+                entry['situation_archive_review'] = 'stored_report' if saved else 'check_archive'
+                situation_review[entry['situation_archive_review']] += 1
         counts[state] += 1
         if rid in historical:
             historic_counts[state] += 1
@@ -251,6 +257,7 @@ def inventory(snapshot):
     print(f'::notice title=Historical overlap::{len(historical)} unique historical IDs, '
           f'{active_count + len(historical) - len(reports)} also stored, {len(reports)} combined')
     print('::notice title=Historical reading status::' + json.dumps(historic_counts))
+    print('::notice title=Historical Situations flags::' + json.dumps(situation_review))
     print('::notice title=Combined reading status::' + json.dumps(counts))
     trace_flags(snapshot, candidates, sources['incidents'], triage['seen'], reports)
     if os.getenv('REVIEW_PAGES') == 'true':
