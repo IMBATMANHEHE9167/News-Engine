@@ -5,7 +5,8 @@ import re
 import subprocess
 import time
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
+import unicodedata
 from urllib.request import Request, build_opener
 from collections import Counter
 from pathlib import Path
@@ -173,22 +174,43 @@ def trace_flags(snapshot, candidates, incidents, seen, reports):
     print('::notice title=Flag review::' + json.dumps(counts))
 
 
+def archive_keys(row):
+    url = urlsplit(row['u'])
+    query = tuple((k, v) for k, v in parse_qsl(url.query, keep_blank_values=True)
+                  if not k.lower().startswith('utm_') and k.lower() not in ('fbclid', 'gclid'))
+    yield ('link', url.netloc.lower().removeprefix('www.'), url.path.rstrip('/'), query)
+    title = ' '.join(unicodedata.normalize('NFC', row.get('t') or '').casefold().split())
+    if title and row.get('s') and row.get('d'):
+        yield ('headline', row['s'], row['d'][:10], title)
+
+
 def reconcile_situations(snapshot, reports, candidates):
     by_url = {}
+    by_key = {}
+    matches = {}
     for rid, entry in reports.items():
         if entry.get('situation_archive_review') == 'check_archive':
             by_url.setdefault(candidates[rid]['u'], []).append(rid)
+            for key in archive_keys(candidates[rid]):
+                by_key.setdefault(key, []).append(rid)
     command = ['git', 'log', '--format=', '--no-renames', '-U0', snapshot, '--', 'data/sitreports.json']
     with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
         for line in process.stdout:
             if line[:1] != b'+' or not line[1:].lstrip().startswith(b'{'):
                 continue
             row = json.loads(line[1:].strip().rstrip(b','))
+            for key in archive_keys(row):
+                for rid in by_key.get(key, ()):
+                    matches.setdefault(rid, set()).add(row['id'])
             for rid in by_url.pop(row.get('u'), []):
                 reports[rid]['situation_archive_review'] = 'previously_stored_url'
                 reports[rid]['situation_archive_id'] = row['id']
         if process.wait():
             raise RuntimeError('Could not verify historical Situations URLs')
+    for rid, ids in matches.items():
+        if reports[rid]['situation_archive_review'] == 'check_archive':
+            reports[rid]['situation_archive_review'] = 'possible_archive_match'
+            reports[rid]['situation_archive_candidates'] = sorted(ids)
 
 
 def inventory(snapshot):
