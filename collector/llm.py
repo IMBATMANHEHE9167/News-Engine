@@ -52,6 +52,8 @@ COMMON_COUNTS = ('cases_solved', 'items_recovered')
 REGISTRATION_FIELDS = {
     'initial_registration': ['missing_person', 'kidnap', 'robbery', 'extortion', 'other'],
     'forced_upi_transfer': 'yes_no',
+    'reported_pretext': ['official_business', 'employment', 'service_or_sale', 'personal_request', 'other'],
+    'spray_or_chilli_reported': 'yes_no',
 }
 FIRE_SITUATION_FIELDS = {
     'cylinder_change': 'yes_no', 'battery_involved': 'yes_no', 'power_cut': 'yes_no',
@@ -60,7 +62,17 @@ FIRE_SITUATION_FIELDS = {
     'hoax_channel': ['phone', 'email', 'social_media', 'messaging_app', 'letter', 'other'],
     'hoax_target_type': ['educational', 'transport', 'commercial', 'residential', 'public_office', 'other'],
 }
+THEFT_FIELDS = {
+    'home_occupied': 'yes_no',
+    'reported_absence_reason': ['travel', 'work', 'medical', 'other'],
+    'entry_period': PARTS[:-1],
+    'cctv_evidence': ['investigators_used_footage', 'interference_reported', 'both'],
+    'home_altar_valuables': 'yes_no',
+    'farm_theft_near_water': 'yes_no',
+}
 CATEGORY_FIELDS = {
+    'theft': THEFT_FIELDS,
+    'burglary': THEFT_FIELDS,
     'cyber': {
         'first_contact_date': 'date', 'last_transfer_date': 'date', 'complaint_date': 'date',
         'called_1930': 'yes_no', 'minutes_to_1930': 'count',
@@ -94,7 +106,9 @@ CATEGORY_FIELDS = {
                     'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple']},
     'kidnap': {**REGISTRATION_FIELDS, 'person_returned': 'yes_no'},
     'robbery': REGISTRATION_FIELDS,
-    'extortion': REGISTRATION_FIELDS,
+    'extortion': {**REGISTRATION_FIELDS,
+                  'reported_extorter_role': ['public_official', 'impersonator', 'gang_member', 'acquaintance', 'other'],
+                  'reported_threat_type': ['physical_harm', 'disclosure', 'property_damage', 'official_action', 'other']},
     'fire': FIRE_SITUATION_FIELDS,
 }
 COMMON_LISTS = {
@@ -231,7 +245,11 @@ SYSTEM += """
 For category-specific questions include only facts explicitly reported for that category. Use YYYY-MM-DD
 for an explicitly dated event. Use initial_registration only when the report identifies the original
 registration before a change in classification. Do not infer retired_from_sector from age, or a
-premises authorisation from the fact that a fire occurred. Use inside_heavy_vehicle_entry_hours only
+reported extorter role from the type of threat. A claimed official title is not evidence of a public post.
+Use reported_pretext only for a reason given before the incident, not an investigator's account of motive.
+For theft, distinguish the time of entry from discovery. Record a reason for absence only when the
+report explicitly links it to an empty home. A camera mentioned in passing does not establish CCTV evidence.
+Do not infer premises authorisation from the fact that a fire occurred. Use inside_heavy_vehicle_entry_hours only
 if the report explicitly establishes whether the permitted hours applied. Use YYYY-MM-DD
 for dates. minutes_to_1930 is the reported delay between the loss and calling the Indian cyber helpline.
 ambulance_minutes is the reported time between the call and the ambulance arriving. Use whole rupees

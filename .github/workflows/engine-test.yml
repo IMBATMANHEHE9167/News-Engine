@@ -59,6 +59,18 @@ jobs:
           assert llm.compact(base | sample | {'type': 'fire'}, 'test')['facts'] == sample
           for field in llm.FIRE_SITUATION_FIELDS:
               assert llm.SIT_SCHEMA['items']['properties'][field] == llm.ITEM['properties'][field]
+          shared = {'reported_pretext': 'service_or_sale', 'spray_or_chilli_reported': 'no'}
+          extortion = {'reported_extorter_role': 'impersonator', 'reported_threat_type': 'official_action'}
+          for category in ('robbery', 'kidnap', 'extortion', 'accident'):
+              reading = llm.compact(base | shared | extortion | {'type': category}, 'test')
+              expected = (shared | extortion) if category == 'extortion' else {} if category == 'accident' else shared
+              assert reading.get('facts', {}) == expected
+          theft = {'home_occupied': 'no', 'reported_absence_reason': 'travel', 'entry_period': 'evening',
+                   'cctv_evidence': 'investigators_used_footage', 'home_altar_valuables': 'no',
+                   'farm_theft_near_water': 'yes'}
+          for category in ('theft', 'burglary'):
+              assert llm.compact(base | theft | {'type': category}, 'test')['facts'] == theft
+          assert not llm.compact(base | theft, 'test').get('facts')
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
