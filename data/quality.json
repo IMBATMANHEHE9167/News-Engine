@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:25:09.862Z",
+ "updated": "2026-12-13T21:24:19.994Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1023,14 +1023,14 @@
  "detectors": {
   "split_cases": 12,
   "judged_same_kept_apart": 38,
-  "date_spread": 23,
-  "waiting_for_judge": 0,
+  "date_spread": 22,
+  "waiting_for_judge": 1,
   "pairs_judged": 20449,
   "pairs_judged_same": 14591,
-  "judge_checked_by_expert": 13042,
-  "judge_overturned_by_expert": 5412,
+  "judge_checked_by_expert": 13117,
+  "judge_overturned_by_expert": 5415,
   "non_incident_wording": 10,
-  "area_disagreement": 46,
+  "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 85,
   "placed_spot": 305,
@@ -1114,13 +1114,6 @@
   ],
   "date_spread": [
    {
-    "t": "Two killed, one injured in clash outside country liquor shop in Pune district",
-    "days": [
-     "2026-11-08",
-     "2026-12-11"
-    ]
-   },
-   {
     "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 Crore International Drug Bust",
     "days": [
      "2026-10-28",
@@ -1173,6 +1166,13 @@
      "2026-10-17",
      "2026-10-19"
     ]
+   },
+   {
+    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
+    "days": [
+     "2026-10-01",
+     "2026-10-11"
+    ]
    }
   ],
   "non_incident_wording": [
@@ -1188,16 +1188,6 @@
    "Power Infrastructure Theft: भराडीतील घोडनदीकाठी दोन रोहित्र फोडून ४५० लिटर ऑइल चोरी; महावितरणचे दीड लाखांचे नुकसान"
   ],
   "area_disagreement": [
-   {
-    "t": "Pune: 22-Year-Old Youth Dies After Brutal Assault Over Firecracker Dispute in Viman Nagar",
-    "case_area": "Indapur",
-    "reading": "Viman Nagar"
-   },
-   {
-    "t": "3 face murder bid case after assaulting youth in Vimannagar over crackers",
-    "case_area": "Indapur",
-    "reading": "Lohegaon"
-   },
    {
     "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
     "case_area": "Market Yard",
@@ -1227,6 +1217,16 @@
     "t": "10-year-old girl with special needs kidnapped, raped and killed; 3 held: Police",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
+   },
+   {
+    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
+   },
+   {
+    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
    }
   ],
   "silent_days": [],
