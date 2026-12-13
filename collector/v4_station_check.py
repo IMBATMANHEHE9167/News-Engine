@@ -233,13 +233,18 @@ if __name__ == '__main__':
         before, prior_queue = previous.build(deepcopy(inputs), verdicts=pairs)
     rebuilt, queue = cases.build(inputs, verdicts=pairs)
     membership = {report['id']: index for index, event in enumerate(rebuilt) for report in event['reports']}
+    for related in (('1c15867', 'kep4vy', 'ns551u', 'e32nua'), ('akufui', 'yax8rw')):
+        assert len({membership[key] for key in related}) == 1
+    assert membership['1c15867'] != membership['akufui']
+    new_pairs = {key for key, _, _ in queue} - {key for key, _, _ in prior_queue}
+    print('::notice title=New review pairs::' + json.dumps(sorted(new_pairs)))
     splits = []
     for event in before:
         groups = defaultdict(list)
         for report in event['reports']:
             groups[membership[report['id']]].append(report['id'])
         if len(groups) > 1:
-            splits.append([(min(group), len(group)) for group in groups.values()])
+            splits.append([sorted(group) if len(group) <= 6 else [min(group), len(group)] for group in groups.values()])
     print('::notice title=Case split audit::' + json.dumps({
         'counted': [sum(not event.get('uv') for event in batch) for batch in (before, rebuilt)],
         'queue': [len(prior_queue), len(queue)], 'splits': splits}))
