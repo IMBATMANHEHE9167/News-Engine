@@ -39,6 +39,8 @@ def coverage(rows, evidence, aliases, mapped_names, transferred):
                 unresolved[name] += 1
         elif len({item['force_as_reported'] for item in observations}) > 1:
             counts['different forces in dated evidence'] += 1
+        elif observations[0]['force_as_reported'] not in {'Pune City', 'Pimpri Chinchwad', 'Pune Rural'}:
+            counts['documented force outside the three local forces'] += 1
         elif canonical != name:
             counts['verified alternate name matches evidence'] += 1
         else:
