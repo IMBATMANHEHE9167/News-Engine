@@ -186,9 +186,20 @@ jobs:
           python3 - <<'PY'
           import llm
           base = {'kind': 'new_incident', 'type': 'accident'}
-          for generic in ('highway', 'a highway', 'the road', 'National Highway', 'an expressway'):
+          for generic in ('highway', 'a highway', 'the road', 'National Highway', 'an expressway',
+                          'महामार्ग', 'राष्ट्रीय महामार्ग', 'राज्यमार्ग', 'रस्त्यावर', 'द्रुतगती महामार्गावर'):
               assert 'road_stretch' not in llm.compact(base | {'road_stretch': generic}, 'test').get('facts', {})
           assert llm.compact(base | {'road_stretch': 'National Highway 48'}, 'test')['facts']['road_stretch'] == 'National Highway 48'
+          for named in ('राष्ट्रीय महामार्ग ४८', 'पुणे-मुंबई द्रुतगती महामार्ग'):
+              assert llm.compact(base | {'road_stretch': named}, 'test')['facts']['road_stretch'] == named
+          common = {'registering_force': 'pune_rural', 'round_up': 'no', 'cases_solved': 0,
+                    'items_recovered': 2, 'social_media_roles': ['threat']}
+          for category in llm.CATEGORY_FIELDS:
+              sample = base | {'type': category, 'story_stage': 'arrest'} | common
+              reading = llm.compact(sample, 'test')
+              assert reading['stage'] == 'arrest' and reading['facts'] == common, category
+              unknown = llm.compact(sample | dict.fromkeys(common, None), 'test')
+              assert not unknown.get('facts'), category
           fields = {'pedestrian_crossing_reported': 'no', 'traffic_signal_reported': 'yes'}
           for key in fields:
               assert set(llm.ITEM['properties'][key]['enum']) == {'yes', 'no', 'not_stated'}

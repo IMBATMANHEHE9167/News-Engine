@@ -459,7 +459,8 @@ def compact(f, model):
                 if isinstance(value, str):
                     label = value.strip()
                     if key == 'road_stretch' and re.fullmatch(
-                            r'(?:(?:a|an|the) )?(?:(?:national|state) )?(?:road|highway|expressway|street|lane)',
+                            r'(?:(?:a|an|the) )?(?:(?:national|state) )?(?:road|highway|expressway|street|lane)'
+                            r'|(?:(?:राष्ट्रीय|राज्य|द्रुतगती)\s*)?(?:महामार्ग|मार्ग|रस्ता|रस्त्यावर|महामार्गावर)',
                             label, re.I):
                         continue
                     if 0 < len(label) <= 120 and label.casefold() not in ('unknown', 'none', 'not stated', 'not_stated'):
