@@ -48,7 +48,7 @@ jobs:
             git restore --source="$SNAPSHOT" --worktree -- data
             git restore --source="$version" --worktree -- collector/cases.py
             log="$RUNNER_TEMP/$version.log"
-            python collector/selftest.py > "$log" 2>&1 || {
+            V4_SPLIT_AUDIT="$RUNNER_TEMP/$version-splits.json" python collector/selftest.py > "$log" 2>&1 || {
               echo "::error title=Case replay::$version failed"
               grep -E '^(AssertionError|ValueError|RuntimeError|KeyError|TypeError|ImportError)' "$log" | cut -d: -f1
               exit 1
@@ -62,7 +62,12 @@ jobs:
           folder = Path(os.environ['RUNNER_TEMP'])
           def successes(version):
               tests = json.loads((folder / (version + '.json')).read_text())['tests']
+              failed = [index for index, test in enumerate(tests) if not test['ok']]
+              print(f'::notice title=Failed checks::{version} {failed}')
               return {index for index, test in enumerate(tests) if test['ok']}
+          baseline = json.loads((folder / '6fad318ded8384d307c3b0a187494b6fab0cf43e-splits.json').read_text())
+          current = json.loads((folder / 'HEAD-splits.json').read_text())
+          print('::notice title=Additional split flags::' + json.dumps([group for group in current if group not in baseline]))
           lost = successes('6fad318ded8384d307c3b0a187494b6fab0cf43e') - successes('HEAD')
           assert not lost, sorted(lost)
           PY

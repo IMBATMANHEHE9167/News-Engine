@@ -99,6 +99,19 @@ for e in sorted(_merged, key=lambda e: e['last'], reverse=True)[:25]:
 for c in C.CLUSTERS[:10]:
     print('  CONFLICT SET: ' + ' || '.join(next(r['t'][:60] for r in judged if r['id'] == x) for x in c[:4]))
 q = Q.build(items, ev, verdicts, ask)
+if audit := os.environ.get('V4_SPLIT_AUDIT'):
+    owners = {}
+    for event in ev:
+        if event.get('uv'):
+            continue
+        case_id = min(report['id'] for report in event['reports'])
+        for report in event['reports']:
+            for tokens in (E.best_reading(report) or {}).get('vn') or []:
+                if len(tokens) >= 2:
+                    owners.setdefault(tuple(tokens), {}).setdefault(case_id, []).append(report['id'])
+    flags = [sorted(min(ids) for ids in groups.values()) for groups in owners.values() if len(groups) > 1]
+    assert len(flags) == q['detectors']['split_cases']
+    Path(audit).write_text(json.dumps(flags))
 if output and (summary := os.environ.get('GITHUB_STEP_SUMMARY')):
     required = ('weapon_text', 'historical_followup', 'standalone_followup', 'followup_link', 'separate_reports',
                 'merged_reports', 'merge_after_expert', 'outcome_conflict', 'case_date_context', 'excluded_death_text',
