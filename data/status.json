@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13T12:21:27.042Z",
- "total": 6264,
+ "updated": "2026-12-13T13:20:33.086Z",
+ "total": 6265,
  "added": 1,
  "removed": 0,
  "rules": 11,
@@ -80,7 +80,7 @@
    "id": "pkn",
    "name": "Punekar News",
    "ok": true,
-   "found": 3,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 3,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -161,7 +161,7 @@
    "name": "Sakal",
    "ok": true,
    "found": 4,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -207,10 +207,10 @@
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 34,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xcp",
@@ -287,34 +287,34 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }
