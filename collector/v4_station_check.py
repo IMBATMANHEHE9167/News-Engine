@@ -216,7 +216,19 @@ if __name__ == '__main__':
         affected[f'{status}, {precision}'] += 1
     assert sum(all_cases.values()) == sum(not event.get('uv') for event in events)
     print('::notice title=All counted case regions::' + json.dumps(all_cases))
-    print('::notice title=Joined case station review::' + json.dumps(review))
+    import cases
+    pairs = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/pairs4.json']))
+    categories = {category['id'] for category in engine.CATS}
+    inputs = [row for row in rows if row.get('c') in categories and not row.get('nx')]
+    links = []
+    rebuilt, _ = cases.build(inputs, verdicts=pairs, trace=links)
+    membership = {report['id']: index for index, event in enumerate(rebuilt) for report in event['reports']}
+    for _, ids, stations in review:
+        group = set(ids)
+        bridges = [link for link in links if link[0] in group and link[1] in group and link[3] > 7]
+        print('::notice title=Joined case replay::' + json.dumps({
+            'first': ids[0], 'reports': len(ids), 'rebuilt_groups': len({membership.get(key) for key in ids}),
+            'long_links': bridges[:10]}))
     print('::notice title=Case region review directions::' + json.dumps(transitions))
     print('::notice title=Counted cases containing disputed reports::'
           f'{len(covered)} reports in {sum(affected.values())} cases, {json.dumps(affected)}, '
