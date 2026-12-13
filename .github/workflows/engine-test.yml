@@ -186,6 +186,9 @@ jobs:
           python3 - <<'PY'
           import llm
           base = {'kind': 'new_incident', 'type': 'accident'}
+          for generic in ('highway', 'a highway', 'the road', 'National Highway', 'an expressway'):
+              assert 'road_stretch' not in llm.compact(base | {'road_stretch': generic}, 'test').get('facts', {})
+          assert llm.compact(base | {'road_stretch': 'National Highway 48'}, 'test')['facts']['road_stretch'] == 'National Highway 48'
           fields = {'pedestrian_crossing_reported': 'no', 'traffic_signal_reported': 'yes'}
           for key in fields:
               assert set(llm.ITEM['properties'][key]['enum']) == {'yes', 'no', 'not_stated'}

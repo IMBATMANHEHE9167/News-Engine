@@ -458,6 +458,10 @@ def compact(f, model):
             elif spec == 'place_label':
                 if isinstance(value, str):
                     label = value.strip()
+                    if key == 'road_stretch' and re.fullmatch(
+                            r'(?:(?:a|an|the) )?(?:(?:national|state) )?(?:road|highway|expressway|street|lane)',
+                            label, re.I):
+                        continue
                     if 0 < len(label) <= 120 and label.casefold() not in ('unknown', 'none', 'not stated', 'not_stated'):
                         facts[key] = label
             elif isinstance(spec, tuple):
