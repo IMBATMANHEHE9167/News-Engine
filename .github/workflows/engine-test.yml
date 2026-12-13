@@ -203,7 +203,9 @@ jobs:
           form = groq_form(record, text)
           assert form.get('id') == rid, 'Report ID mismatch'
           saved = json.loads(json.dumps(llm.compact(form, GROQ_MODEL)))
-          facts = saved.get('facts', {})
+          from v4_archive import archive_view
+          print('::notice title=Raw force omitted::' + str('registering_force' not in saved.get('facts', {})))
+          facts = archive_view(saved, title + '\n' + text)['facts']
           checks = {'category': saved['c'] == 'theft',
                     'stage': saved.get('stage') == ('arrest' if recovery else 'arrest_multiple'),
                     'solved': facts.get('cases_solved') == (None if recovery else 8),
