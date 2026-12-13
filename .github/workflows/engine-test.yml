@@ -213,6 +213,28 @@ jobs:
           assert 'review_fields' not in archive_view(raw, 'Someone slipped on the stairs.')
           assert 'review_fields' not in archive_view({'c': 'fire'}, truck_summary)
           assert 'review_fields' not in archive_view(dict(raw, facts={'vehicle_classes': ['truck']}), truck_summary)
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from v4_archive import read_archive_report
+          with TemporaryDirectory() as directory:
+              db = Path(directory) / 'readings.sqlite'
+              for rid, extra in [('older-shape', {}), ('stated-origin', {
+                      'story_stage': 'court_or_bail', 'incident_date': '2020-04-09',
+                      'reported_firearm_origin': 'domestic_manufacture', 'hearing_date': 'not_stated'})]:
+                  record = {'id': rid, 't': 'A hearing was reported'}
+                  form = {'id': rid, 'kind': 'development', 'type': 'violence', **extra}
+                  calls = []
+                  def reader(batch):
+                      calls.append(batch)
+                      return {rid: form}
+                  def replay():
+                      return read_archive_report(db, record, '', 'test', reader, checkpoint=None)
+                  state, answer = replay()
+                  assert state == 'saved' and answer['c'] == 'violence' and answer['fu']
+                  assert answer.get('stage') == extra.get('story_stage')
+                  assert answer.get('dt') == extra.get('incident_date')
+                  assert answer['facts'] == ({'reported_firearm_origin': 'domestic_manufacture'} if extra else {})
+                  assert replay() == (state, answer) and len(calls) == 1
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
