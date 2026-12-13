@@ -177,16 +177,18 @@ if __name__ == '__main__':
           f'{sum(disagreements.values())} reports, largest groups {json.dumps(disagreements.most_common(10))}')
     events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
     affected = Counter()
+    all_cases = Counter()
+    transitions = Counter()
     covered = set()
     for event in events:
         if event.get('uv'):
             continue
         ids = {report['id'] for report in event['reports']}
         disputed = ids & disputed_ids
-        if not disputed:
-            continue
-        covered.update(disputed)
         proposals = {report_regions[key] for key in ids if key in report_regions}
+        if not proposals:
+            all_cases['no candidate'] += 1
+            continue
         current = engine.AREA.get(event.get('a'), {}).get('r')
         if len(proposals) > 1:
             status = 'competing forces'
@@ -196,9 +198,18 @@ if __name__ == '__main__':
             status = 'case agrees'
         else:
             status = 'case differs'
+        all_cases[status] += 1
+        if status in ('case differs', 'unplaced'):
+            transitions[f'{current or "unplaced"} to {next(iter(proposals))}'] += 1
+        if not disputed:
+            continue
+        covered.update(disputed)
         point = event.get('p')
         precision = 'exact' if point and point[3] == 'x' else 'no exact point'
         affected[f'{status}, {precision}'] += 1
+    assert sum(all_cases.values()) == sum(not event.get('uv') for event in events)
+    print('::notice title=All counted case regions::' + json.dumps(all_cases))
+    print('::notice title=Case region review directions::' + json.dumps(transitions))
     print('::notice title=Counted cases containing disputed reports::'
           f'{len(covered)} reports in {sum(affected.values())} cases, {json.dumps(affected)}, '
           f'{len(disputed_ids - covered)} reports outside counted cases')
