@@ -148,7 +148,7 @@ def distinctive(t):
     return t.isdigit() and len(t) >= 4 and not t.endswith('00')
 
 
-def build(items, vec=None, verdicts=None, *, trace=None):
+def build(items, vec=None, verdicts=None):
     """items: judged reports (no 'nx'). Returns (events, pairs_to_ask): pairs_to_ask = [(key, rec_a, rec_b)], most
     important first (checks of cases already shown, then the closest open pairs, newest first)."""
     verdicts = {**(verdicts or {}), **REVIEWED_DISTINCT_PAIRS}
@@ -439,12 +439,6 @@ def build(items, vec=None, verdicts=None, *, trace=None):
         if names[ri] and names[rj] and not E.names_meet(names[ri], names[rj], rare) \
                 and not E.same(verdicts.get(pair_key(ids[i], ids[j]))):
             return False
-        if trace is not None:
-            left, right = recs[i], recs[j]
-            decision = verdicts.get(pair_key(ids[i], ids[j]))
-            reason = ('judge' if E.same(decision) else 'victim' if victim_link(left, right)
-                      else 'other')
-            trace.append((ids[i], ids[j], reason, abs(left['pub'] - right['pub'])))
         up[rj] = ri
         members[ri] += members[rj]
         names[ri] += names[rj]

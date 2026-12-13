@@ -220,9 +220,29 @@ if __name__ == '__main__':
     pairs = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/pairs4.json']))
     categories = {category['id'] for category in engine.CATS}
     inputs = [row for row in rows if row.get('c') in categories and not row.get('nx')]
-    links = []
-    rebuilt, _ = cases.build(inputs, verdicts=pairs, trace=links)
+    import importlib.util
+    import tempfile
+    from copy import deepcopy
+    baseline = '6fad318ded8384d307c3b0a187494b6fab0cf43e'
+    with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / 'baseline_cases.py'
+        source.write_bytes(subprocess.check_output(['git', 'show', f'{baseline}:collector/cases.py']))
+        spec = importlib.util.spec_from_file_location('baseline_cases', source)
+        previous = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(previous)
+        before, prior_queue = previous.build(deepcopy(inputs), verdicts=pairs)
+    rebuilt, queue = cases.build(inputs, verdicts=pairs)
     membership = {report['id']: index for index, event in enumerate(rebuilt) for report in event['reports']}
+    splits = []
+    for event in before:
+        groups = defaultdict(list)
+        for report in event['reports']:
+            groups[membership[report['id']]].append(report['id'])
+        if len(groups) > 1:
+            splits.append([(min(group), len(group)) for group in groups.values()])
+    print('::notice title=Case split audit::' + json.dumps({
+        'counted': [sum(not event.get('uv') for event in batch) for batch in (before, rebuilt)],
+        'queue': [len(prior_queue), len(queue)], 'splits': splits}))
     print('::notice title=Joined case replay::' + json.dumps({
         ids[0]: Counter(membership.get(key) for key in ids).most_common()
         for _, ids, _ in review}))
