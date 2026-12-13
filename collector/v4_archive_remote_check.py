@@ -7,7 +7,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from v4_archive import read_archive_report
+from v4_archive import form_revision, read_archive_report
 
 
 def publish(path):
@@ -61,7 +61,9 @@ if __name__ == '__main__':
             fields = ('id', 'kind', 'type', 'registering_force')
             return {report['id']: {key: form.get(key) for key in fields}}
 
-        db = Path('_test/archive-form-probe.sqlite')
+        db = Path('_test') / f'archive-form-probe-{form_revision()}.sqlite'
+        if mode == 'real-resume' and not db.is_file():
+            raise RuntimeError('Missing checkpoint for this reading form')
         reader = read_probe if mode == 'real-save' else unexpected
         matched = 0
         after_rules = 0

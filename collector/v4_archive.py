@@ -1,4 +1,5 @@
 """Archive progress keyed by source report ID and frozen reading-form version."""
+import hashlib
 import json
 import re
 import sqlite3
@@ -8,6 +9,14 @@ from contextlib import closing
 VEHICLE_MENTION = re.compile(
     r'\b(?:cars?|trucks?|buses|bus|motorcycles?|scooters?|autorickshaws?|tractors?|vans?|bicycles?|trains?)\b'
     r'|(?:मोटारसायकल|दुचाकी|चारचाकी|मोटारगाडी|ट्रक|ट्रॅक्टर|रिक्षा|सायकल)', re.I)
+
+
+def form_revision():
+    """Distinguish experimental forms before the production version changes."""
+    import llm
+
+    signature = json.dumps([llm.VERSION, llm.SYSTEM, llm.ITEM], sort_keys=True).encode()
+    return hashlib.sha256(signature).hexdigest()[:16]
 
 
 def archive_view(answer, text):

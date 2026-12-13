@@ -215,7 +215,11 @@ jobs:
           assert 'review_fields' not in archive_view(dict(raw, facts={'vehicle_classes': ['truck']}), truck_summary)
           from pathlib import Path
           from tempfile import TemporaryDirectory
-          from v4_archive import read_archive_report
+          from v4_archive import form_revision, read_archive_report
+          revision = form_revision()
+          with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):
+              assert form_revision() != revision
+          assert form_revision() == revision
           with TemporaryDirectory() as directory:
               db = Path(directory) / 'readings.sqlite'
               for rid, extra in [('older-shape', {}), ('stated-origin', {

@@ -1,13 +1,11 @@
 """Small, fixed cyber sample. Persist only controlled fields, never article text."""
-import hashlib
-import json
 import os
 import sys
 import time
 from pathlib import Path
 
 import llm
-from v4_archive import read_archive_report
+from v4_archive import form_revision, read_archive_report
 from v4_archive_remote_check import publish
 from v4_form_probe import GROQ_MODEL, groq_form
 
@@ -20,8 +18,7 @@ EXAMPLES = [
 
 
 def run(resume):
-    signature = json.dumps([llm.VERSION, llm.SYSTEM, llm.ITEM], sort_keys=True).encode()
-    revision = hashlib.sha256(signature).hexdigest()[:16]
+    revision = form_revision()
     database = Path('_test') / f'fictional-cyber-{revision}.sqlite'
     if resume and not database.exists():
         raise RuntimeError('Missing sample checkpoint')
