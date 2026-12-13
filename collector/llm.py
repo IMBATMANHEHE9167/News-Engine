@@ -154,6 +154,9 @@ For each article:
   When an arrest solves multiple cases, set story_stage to "arrest_multiple" and put the explicit number of
   cases in the top-level cases_solved field as an integer, converting number words to digits. Count cases
   separately from people arrested. Leave items_recovered unset if only the value of property is known.
+  When police recover a stated number of stolen objects, write that number as an integer in items_recovered.
+  Multiple objects, suspects or recovery locations alone do not establish multiple cases. Use arrest for
+  an arrest report unless several distinct cases are explicitly linked to the operation.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
   against women or children; kidnap when an abduction is reported; missing_person when someone is reported missing
