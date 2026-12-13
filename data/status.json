@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T05:20:38.882Z",
+ "updated": "2026-12-13T06:20:12.461Z",
  "total": 6257,
- "added": 2,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 3,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpkn",
