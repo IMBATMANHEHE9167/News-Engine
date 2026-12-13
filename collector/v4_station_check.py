@@ -16,6 +16,32 @@ def station_key(name):
     return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', ' '.join(name.split()))
 
 
+def registration_replay(rows):
+    """Measure evidence availability without treating model summaries as source text."""
+    counts = Counter()
+    for row in rows:
+        reading = engine.verdict(row)
+        if not isinstance(reading, dict) or not reading.get('ok'):
+            continue
+        counts['settled'] += 1
+        saved = (reading.get('facts') or {}).get('registering_force')
+        if saved:
+            counts['saved force'] += 1
+        for source, text in [('headline', row.get('t')), ('summary', reading.get('s'))]:
+            if not text:
+                continue
+            counts[source + ' present'] += 1
+            for force in ('pune_city', 'pune_rural', 'pimpri_chinchwad', 'other'):
+                candidate = {'registering_force': force}
+                engine.check_registering_force(candidate, text)
+                if candidate:
+                    counts[source + ' explicit registration'] += 1
+                    if saved == force:
+                        counts[source + ' supports saved force'] += 1
+                    break
+    return counts
+
+
 def coverage(rows, evidence, aliases, mapped_names, transferred):
     counts = Counter()
     unresolved = Counter()
@@ -88,6 +114,9 @@ if __name__ == '__main__':
                 raise ValueError('Transfer lacks corroborating later force evidence')
             transferred.add(name)
     counts, unresolved, date_review = coverage(rows, evidence, aliases, mapped_names, transferred)
+    replay = registration_replay(rows)
+    assert replay['settled'] == sum(counts.values())
+    print('::notice title=Registration evidence replay::' + json.dumps(replay))
     if not counts['station name matches evidence']:
         raise ValueError('No station evidence matched the saved readings')
     print(f'::notice title=Station evidence coverage::{len(evidence)} station names, {json.dumps(counts)}')
