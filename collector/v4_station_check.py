@@ -141,12 +141,23 @@ if __name__ == '__main__':
     assert candidate(dict(example, facts={'registering_force': 'pune_rural'})) is None
     assert candidate(dict(example, ok=False)) is None
     candidates = Counter()
+    earlier_reports = Counter()
+    first_evidence = {name: min(date.fromisoformat(item['source_date']) for item in observations)
+                      for name, observations in evidence.items() if observations}
     for row in rows:
         reading = engine.verdict(row)
         if isinstance(reading, dict):
             force = candidate(reading)
             if force:
                 candidates[force] += 1
+                name = station_key(reading['ps'])
+                canonical = aliases.get(name, name)
+                published = date.fromisoformat(engine.day_str(engine.day_of(row['d'])))
+                if published < first_evidence[canonical]:
+                    earlier_reports[canonical] += 1
+    print('::notice title=Published before first station force evidence::'
+          f'{sum(earlier_reports.values())} reports, {len(earlier_reports)} stations, '
+          f'largest groups {json.dumps(earlier_reports.most_common(10))}')
     print('::notice title=Station review candidates by force::' + json.dumps(candidates))
     replay = registration_replay(rows)
     assert replay['settled'] == sum(counts.values())
