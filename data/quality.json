@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:24:56.940Z",
+ "updated": "2026-12-13T15:28:05.465Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20444,
+  "pairs_judged": 20447,
   "pairs_judged_same": 14589,
-  "judge_checked_by_expert": 12617,
-  "judge_overturned_by_expert": 5283,
+  "judge_checked_by_expert": 12692,
+  "judge_overturned_by_expert": 5303,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
   "placed_neighbourhood": 420,
-  "placed_area_only": 1486,
-  "named_place_not_spotted": 1297,
+  "placed_area_only": 1488,
+  "named_place_not_spotted": 1299,
   "unverified": 2,
   "ruled_out_by_ai": 1232,
   "future_times": 0,
-  "reports": 6267,
-  "cases": 2332
+  "reports": 6270,
+  "cases": 2334
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1260,14 +1268,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1364,6 +1364,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Navin Canal Parisar, Fursungi",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Accident: फुरसुंगीत भरधाव वाहनाची पादचाऱ्याला धडक; ३९ वर्षीय व्यक्तीचा मृत्यू, मदत न ",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "Pandurang Mandir, Chanhoh",
+    "area": "Shirur",
+    "t": "Religious Ritual Fraud : साधूंच्या वेशात आलेल्या दोघांनी शेतकऱ्याची फसवणूक केली; चांहोह ये",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "near Prashant Gawade's house, Pur",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Khed Road Accident : खेडमध्ये ट्रकच्या धडकेत ६२ वर्षीय दुचाकीस्वाराचा मृत्यू; संतप्त ग्राम",
+    "d": "2026-12-13"
+   },
+   {
     "place": "PDCC Bank, Mandavgan Farata",
     "area": "Shirur",
     "t": "Nhaware News : घोडगंगा कारखान्याच्या वादाचा भडका; माजी आमदार अशोक पवार आणि सुधीर फराटे आमन",
@@ -1379,12 +1397,6 @@
     "place": "Gurunanak Nagar, Lane Number 3, Katraj",
     "area": "Katraj",
     "t": "Pune Fire News : कात्रजमध्ये पत्र्याच्या शेडला आग! शेजारील इमारतीलाही आगीची झळ; अग्निशमन द",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Kanersar to Pabal road",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Rajgurunagar Accident | पूर ते पाबळ रस्त्यावर ट्रकच्या धडकेत दुचाकीस्वाराचा मृत्यू! ग्रामस",
     "d": "2026-12-13"
    },
    {
@@ -1439,18 +1451,6 @@
     "place": "Sixteen Hills Winds Plotting, Survey No. 16/4, Wadachiwadi",
     "area": "Hadapsar",
     "t": "Pune: Woman Alleges Threats, Assault, And Attempt To Run Over Son In Wadachiwadi Plot Disp",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "in front of Ramapir Medical, Kudalwadi",
-    "area": "Chikhali / Moshi",
-    "t": "कंटेनरच्या धडकेत ५ वर्षीय चिमुरड्याचा मृत्यू; वडील गंभीर जखमी, चिखलीच्या कुदळवाडीतील घटना",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Shinde Vasti",
-    "area": "Wanowrie",
-    "t": "Pune: Four Arrested After 19-Year-Old Dies In Attack Over Old Dispute In Wanowrie",
     "d": "2026-12-12"
    }
   ],
