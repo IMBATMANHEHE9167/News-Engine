@@ -144,6 +144,8 @@ if __name__ == '__main__':
     regions = {'pune_city': 'city', 'pimpri_chinchwad': 'pcmc', 'pune_rural': 'rural'}
     comparisons = Counter()
     disagreements = Counter()
+    report_regions = {}
+    disputed_ids = set()
     earlier_reports = Counter()
     first_evidence = {name: min(date.fromisoformat(item['source_date']) for item in observations)
                       for name, observations in evidence.items() if observations}
@@ -157,9 +159,11 @@ if __name__ == '__main__':
                 canonical = aliases.get(name, name)
                 current = engine.AREA.get(row.get('a'), {}).get('r')
                 proposed = regions[force]
+                report_regions[row['id']] = proposed
                 comparisons[f'{current or "unplaced"} to {proposed}'] += 1
                 if current and current != proposed:
                     disagreements[canonical] += 1
+                    disputed_ids.add(row['id'])
                 published = date.fromisoformat(engine.day_str(engine.day_of(row['d'])))
                 if published < first_evidence[canonical]:
                     earlier_reports[canonical] += 1
@@ -171,6 +175,33 @@ if __name__ == '__main__':
     print('::notice title=Report area versus station region::' + json.dumps(comparisons))
     print('::notice title=Station disagreements by report::'
           f'{sum(disagreements.values())} reports, largest groups {json.dumps(disagreements.most_common(10))}')
+    events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
+    affected = Counter()
+    covered = set()
+    for event in events:
+        if event.get('uv'):
+            continue
+        ids = {report['id'] for report in event['reports']}
+        disputed = ids & disputed_ids
+        if not disputed:
+            continue
+        covered.update(disputed)
+        proposals = {report_regions[key] for key in ids if key in report_regions}
+        current = engine.AREA.get(event.get('a'), {}).get('r')
+        if len(proposals) > 1:
+            status = 'competing forces'
+        elif not current:
+            status = 'unplaced'
+        elif current in proposals:
+            status = 'case agrees'
+        else:
+            status = 'case differs'
+        point = event.get('p')
+        precision = 'exact' if point and point[3] == 'x' else 'no exact point'
+        affected[f'{status}, {precision}'] += 1
+    print('::notice title=Counted cases containing disputed reports::'
+          f'{len(covered)} reports in {sum(affected.values())} cases, {json.dumps(affected)}, '
+          f'{len(disputed_ids - covered)} reports outside counted cases')
     replay = registration_replay(rows)
     assert replay['settled'] == sum(counts.values())
     print('::notice title=Registration evidence replay::' + json.dumps(replay))
