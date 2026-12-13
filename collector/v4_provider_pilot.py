@@ -105,6 +105,8 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
         prompt = FOLLOWUP_PROMPT.split('\n\n', 1)[0] + '\n\n' + '\n'.join(
             f'{i}. {summary}' for i, (_, summary) in enumerate(batch, 1))
     completion_limit = 1024 if followup_only else 2048
+    if provider == 'OpenRouter' and followup_only:
+        completion_limit = 3072
     if provider == 'Cloudflare Workers AI':
         completion_limit = 3072
     payload = {
