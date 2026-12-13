@@ -187,7 +187,8 @@ jobs:
           examples = {'intoxicants': {'reported_legal_regime': ['ndps', 'excise_or_prohibition'],
                                       'reported_arresting_unit': 'crime_branch',
                                       'reported_source_region': 'Maharashtra', 'reported_destination_region': 'Goa'},
-                      'violence': {'firearm_misfire_reported': 'no', 'second_weapon_reported': 'yes'},
+                      'violence': {'firearm_misfire_reported': 'no', 'second_weapon_reported': 'yes',
+                                   'reported_firearm_origin': 'domestic_manufacture'},
                       'burglary': {'entry_method': 'other'}}
           for category, stated in examples.items():
               assert llm.compact(base | stated | {'type': category}, 'test')['facts'] == stated

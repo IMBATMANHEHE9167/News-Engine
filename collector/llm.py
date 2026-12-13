@@ -105,6 +105,7 @@ CATEGORY_FIELDS = {
         'identification_taken': 'yes_no',
     },
     'violence': {'victim_had_objected': 'yes_no', 'bail_date': 'date', 'hearing_date': 'date',
+                 'reported_firearm_origin': ['domestic_manufacture', 'foreign_manufacture', 'both'],
                  'firearm_misfire_reported': 'yes_no', 'second_weapon_reported': 'yes_no'},
     'intoxicants': {'drug_only_value_rupees': 'count', 'named_enforcement_drive': 'yes_no',
                     'reported_substances': ('cannabis', 'mephedrone', 'methamphetamine', 'heroin', 'cocaine',
@@ -288,6 +289,11 @@ Give road_stretch as the reported road or section name.
 Give nearest_crossing and nearest_traffic_signal only when identified as nearest in the report.
 Use short public place labels only, without personal details or commentary. Omit unknown labels.
 Record a bail or hearing date only for the corresponding proceeding."""
+CATEGORY_INSTRUCTIONS += (
+    " For violence reports, record firearm origin only when the report explicitly describes domestic"
+    " or foreign manufacture. Use both only for multiple firearms with both origins stated."
+    " A brand, seizure location, or owner's nationality alone does not establish manufacture."
+)
 for fields in CATEGORY_FIELDS.values():
     for field, spec in fields.items():
         if spec == 'count':
