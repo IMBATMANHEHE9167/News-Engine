@@ -235,6 +235,12 @@ jobs:
                   assert answer.get('dt') == extra.get('incident_date')
                   assert answer['facts'] == ({'reported_firearm_origin': 'domestic_manufacture'} if extra else {})
                   assert replay() == (state, answer) and len(calls) == 1
+                  original_version = llm.VERSION
+                  with patch.object(llm, 'VERSION', original_version + 1):
+                      new_state, newer = replay()
+                      assert new_state == 'saved' and newer == dict(answer, v=original_version + 1)
+                      assert replay() == (new_state, newer) and len(calls) == 2
+                  assert replay() == (state, answer) and len(calls) == 2
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
