@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:27:54.537Z",
+ "updated": "2026-12-13T14:24:56.940Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20442,
-  "pairs_judged_same": 14588,
-  "judge_checked_by_expert": 12517,
-  "judge_overturned_by_expert": 5268,
+  "pairs_judged": 20444,
+  "pairs_judged_same": 14589,
+  "judge_checked_by_expert": 12617,
+  "judge_overturned_by_expert": 5283,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
   "placed_neighbourhood": 420,
-  "placed_area_only": 1485,
-  "named_place_not_spotted": 1296,
+  "placed_area_only": 1486,
+  "named_place_not_spotted": 1297,
   "unverified": 2,
   "ruled_out_by_ai": 1232,
   "future_times": 0,
-  "reports": 6265,
-  "cases": 2331
+  "reports": 6267,
+  "cases": 2332
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1278,14 +1297,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1322,17 +1333,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 6,
     "examples": [
@@ -1364,6 +1364,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "PDCC Bank, Mandavgan Farata",
+    "area": "Shirur",
+    "t": "Nhaware News : घोडगंगा कारखान्याच्या वादाचा भडका; माजी आमदार अशोक पवार आणि सुधीर फराटे आमन",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "Pune-Solapur Highway, Pangarkar Vasti, Sahajpur",
+    "area": "Daund",
+    "t": "केमिकल कंटेनरच्या भीषण आगीमुळे उरुळी कांचनमध्ये वाहतूक कोंडीचा विळखा",
+    "d": "2026-12-13"
+   },
+   {
     "place": "Gurunanak Nagar, Lane Number 3, Katraj",
     "area": "Katraj",
     "t": "Pune Fire News : कात्रजमध्ये पत्र्याच्या शेडला आग! शेजारील इमारतीलाही आगीची झळ; अग्निशमन द",
@@ -1379,12 +1391,6 @@
     "place": "Udyam Nagar, Pimpri-Chinchwad",
     "area": "Pimpri",
     "t": "Pune VIDEO: Out On Bail In 2025 Murder Case, Man Attacked By Victim's Relatives In Pimpri-",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Pangarkar Vasti, Sahajpur",
-    "area": "Daund",
-    "t": "Chemical Container Fire : पुणे-सोलापूर महामार्गावर केमिकल कंटेनरला भीषण आग ; चालक गंभीर, ९",
     "d": "2026-12-13"
    },
    {
@@ -1445,12 +1451,6 @@
     "place": "Shinde Vasti",
     "area": "Wanowrie",
     "t": "Pune: Four Arrested After 19-Year-Old Dies In Attack Over Old Dispute In Wanowrie",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "secluded spot near Indapur",
-    "area": "Indapur",
-    "t": "6 lure farmer into honey trap in Pune, demand Rs 13 lakh",
     "d": "2026-12-12"
    }
   ],
