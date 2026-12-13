@@ -343,8 +343,8 @@ jobs:
           assert force_after_review('pune_city', 'पुणे शहर पोलिसांनी गुन्हा दाखल केला') == 'pune_city'
           assert force_after_review('other', 'Government Railway Police registered an FIR.') == 'other'
           assert force_after_review('other', 'Government Railway Police assisted.') is None
-          assert force_after_review('pune_rural', body) == 'pune_rural'
           from v4_form_probe import body
+          assert force_after_review('pune_rural', body) == 'pune_rural'
           truck_summary = next(summary for rid, summary, _ in REPORTS if rid == '106po6z')
           raw = {'c': 'accident', 'facts': {}}
           for article in (body, truck_summary, 'दुचाकी घसरली', 'A bus driver witnessed the fall.'):
