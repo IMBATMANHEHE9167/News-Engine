@@ -223,12 +223,9 @@ if __name__ == '__main__':
     links = []
     rebuilt, _ = cases.build(inputs, verdicts=pairs, trace=links)
     membership = {report['id']: index for index, event in enumerate(rebuilt) for report in event['reports']}
-    for _, ids, stations in review:
-        group = set(ids)
-        bridges = [link for link in links if link[0] in group and link[1] in group and link[3] > 7]
-        print('::notice title=Joined case replay::' + json.dumps({
-            'first': ids[0], 'reports': len(ids), 'rebuilt_groups': len({membership.get(key) for key in ids}),
-            'long_links': bridges[:10]}))
+    print('::notice title=Joined case replay::' + json.dumps({
+        ids[0]: Counter(membership.get(key) for key in ids).most_common()
+        for _, ids, _ in review}))
     print('::notice title=Case region review directions::' + json.dumps(transitions))
     print('::notice title=Counted cases containing disputed reports::'
           f'{len(covered)} reports in {sum(affected.values())} cases, {json.dumps(affected)}, '

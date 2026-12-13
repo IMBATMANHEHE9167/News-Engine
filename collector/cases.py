@@ -198,6 +198,10 @@ def build(items, vec=None, verdicts=None, *, trace=None):
         return x['f'] == y['f'] or (x['c'] in PERSON and y['c'] in PERSON)
 
     def victim_link(x, y):
+        if (x['a'] and y['a'] and x['a'] != y['a'] and not x['dev'] and not y['dev']
+                and abs(x['pub'] - y['pub']) > 7 and abs(x['day'] - y['day']) > 7
+                and not E.names_meet(x['an'], y['an'], rare)):
+            return False
         return bool(x['vn'] and y['vn']) and compatible(x, y) and E.names_meet(x['vn'], y['vn'], rare)
 
     def accused_link(x, y):
