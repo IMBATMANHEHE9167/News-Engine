@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:22:14.103Z",
+ "updated": "2026-12-13T07:23:46.853Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20422,
+  "pairs_judged": 20430,
   "pairs_judged_same": 14583,
   "judge_checked_by_expert": 12267,
   "judge_overturned_by_expert": 5205,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
-  "placed_neighbourhood": 419,
-  "placed_area_only": 1482,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1483,
   "named_place_not_spotted": 1292,
   "unverified": 1,
   "ruled_out_by_ai": 1231,
   "future_times": 0,
-  "reports": 6257,
+  "reports": 6258,
   "cases": 2328
  },
  "examples": {
   "split_cases": [
    [
-    "Pune crime : राजकीय ओळखीचा धाक दाखवून सराफाची फसवणूक; आरोपीचा अटकपूर्व जामीन अर्ज फेटाळला",
+    "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
     "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati"
    ],
    [
@@ -1232,6 +1232,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1318,14 +1326,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1364,6 +1364,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Market Yard",
+    "area": "Market Yard",
+    "t": "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
+    "d": "2026-12-13"
+   },
+   {
     "place": "Damodar Colony, Bhangarwadi, Lonavala",
     "area": "Lonavala / Maval",
     "t": "School Van Driver Held In Lonavala With MD Drug Worth Rs 6 Lakh",
@@ -1386,12 +1392,6 @@
     "area": "Indapur",
     "t": "Two killed, one injured in clash outside country liquor shop in Pune district",
     "d": "2026-12-13"
-   },
-   {
-    "place": "Market Yard",
-    "area": "Market Yard",
-    "t": "Pune crime : राजकीय ओळखीचा धाक दाखवून सराफाची फसवणूक; आरोपीचा अटकपूर्व जामीन अर्ज फेटाळला",
-    "d": "2026-12-12"
    },
    {
     "place": "Market Yard",
