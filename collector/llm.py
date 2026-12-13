@@ -110,6 +110,7 @@ CATEGORY_FIELDS = {
                     'reported_substances': ('cannabis', 'mephedrone', 'methamphetamine', 'heroin', 'cocaine',
                                             'mdma', 'lsd', 'illicit_liquor', 'tobacco_or_gutkha', 'other'),
                     'total_seized_weight_grams': 'mass',
+                    'reported_source_region': 'place_label', 'reported_destination_region': 'place_label',
                     'reported_role': ['courier', 'seller', 'producer', 'user', 'other', 'multiple'],
                     'reported_legal_regime': ('ndps', 'excise_or_prohibition', 'food_safety', 'other'),
                     'reported_arresting_unit': ['local_police', 'crime_branch', 'anti_narcotics_unit', 'excise',
@@ -280,6 +281,9 @@ present or absent at the crash location. Silence about either feature leaves its
 For an accident, put every explicitly identified vehicle class into the top-level vehicle_classes
 array, even if only one vehicle is involved. Use the schema's exact enum spellings.
 Do not leave a stated category-specific answer only in the summary or nest it inside facts.
+For intoxicants, record reported_source_region and reported_destination_region independently.
+Use only a state or country explicitly reported as the shipment origin or intended destination.
+Leave unstated endpoints empty. A seizure site, person's address or arrest location alone does not establish either.
 Give road_stretch as the reported road or section name.
 Give nearest_crossing and nearest_traffic_signal only when identified as nearest in the report.
 Use short public place labels only, without personal details or commentary. Omit unknown labels.
