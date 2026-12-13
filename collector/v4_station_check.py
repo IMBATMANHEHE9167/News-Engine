@@ -141,6 +141,9 @@ if __name__ == '__main__':
     assert candidate(dict(example, facts={'registering_force': 'pune_rural'})) is None
     assert candidate(dict(example, ok=False)) is None
     candidates = Counter()
+    regions = {'pune_city': 'city', 'pimpri_chinchwad': 'pcmc', 'pune_rural': 'rural'}
+    comparisons = Counter()
+    disagreements = Counter()
     earlier_reports = Counter()
     first_evidence = {name: min(date.fromisoformat(item['source_date']) for item in observations)
                       for name, observations in evidence.items() if observations}
@@ -152,6 +155,11 @@ if __name__ == '__main__':
                 candidates[force] += 1
                 name = station_key(reading['ps'])
                 canonical = aliases.get(name, name)
+                current = engine.AREA.get(row.get('a'), {}).get('r')
+                proposed = regions[force]
+                comparisons[f'{current or "unplaced"} to {proposed}'] += 1
+                if current and current != proposed:
+                    disagreements[canonical] += 1
                 published = date.fromisoformat(engine.day_str(engine.day_of(row['d'])))
                 if published < first_evidence[canonical]:
                     earlier_reports[canonical] += 1
@@ -159,6 +167,10 @@ if __name__ == '__main__':
           f'{sum(earlier_reports.values())} reports, {len(earlier_reports)} stations, '
           f'largest groups {json.dumps(earlier_reports.most_common(10))}')
     print('::notice title=Station review candidates by force::' + json.dumps(candidates))
+    assert sum(comparisons.values()) == sum(candidates.values())
+    print('::notice title=Report area versus station region::' + json.dumps(comparisons))
+    print('::notice title=Station disagreements by report::'
+          f'{sum(disagreements.values())} reports, largest groups {json.dumps(disagreements.most_common(10))}')
     replay = registration_replay(rows)
     assert replay['settled'] == sum(counts.values())
     print('::notice title=Registration evidence replay::' + json.dumps(replay))
