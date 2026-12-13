@@ -151,6 +151,9 @@ For each article:
   arrest or operation solves several distinct cases; court_or_bail for hearings, bail and court procedure; verdict for
   acquittal, conviction or sentence; round_up for separate events reported together; other_development for other follow-ups.
   A newly reported crime at a court is a new incident. Report the arrests or other action separately from when the crime happened.
+  When an arrest solves multiple cases, set story_stage to "arrest_multiple" and put the explicit number of
+  cases in the top-level cases_solved field as an integer, converting number words to digits. Count cases
+  separately from people arrested. Leave items_recovered unset if only the value of property is known.
 - type: murder = intentional killing (not a road death, not attempt to murder); women = rape, molestation, dowry
   harassment (including reported suicides linked to dowry or marital harassment), POCSO, stalking, domestic violence
   against women or children; kidnap when an abduction is reported; missing_person when someone is reported missing
