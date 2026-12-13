@@ -1,8 +1,10 @@
 {
- "scanned": "2026-12-13T17:45:30.076Z",
+ "scanned": "2026-12-13T18:00:24.942Z",
  "every": 15,
- "sources_ok": 23,
+ "sources_ok": 21,
  "sources_failed": [
+  "ie",
+  "lks",
   "xcp",
   "xie",
   "xmet",
@@ -10,11 +12,11 @@
   "xpcc",
   "xpcp",
   "xpkn",
-  "xpmp",
   "xppl",
   "xprp",
   "xptm",
   "xtrf",
+  "xtv9",
   "xvb"
  ],
  "reports": 740,
