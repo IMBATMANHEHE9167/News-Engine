@@ -173,6 +173,11 @@ jobs:
                  expected_vehicle=('car', 'truck'), expected_details={'parked_vehicle_involved': 'yes'})
           PY
   solved-cases-check:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        sample: [solved-cases, recovered-items]
     if: (contains(github.event.head_commit.message, '[solved-cases]') || contains(github.event.head_commit.message, '[recovered-items]')) && github.run_attempt == 1
     runs-on: ubuntu-latest
     permissions:
@@ -190,7 +195,12 @@ jobs:
           from pathlib import Path
           import llm
           from v4_form_probe import groq_form, GROQ_MODEL
-          recovery = '${{ contains(github.event.head_commit.message, '[recovered-items]') }}' == 'true'
+          if '${{ contains(github.event.head_commit.message, format('[{0}]', matrix.sample)) }}' != 'true':
+              raise SystemExit(0)
+          recovery = '${{ matrix.sample }}' == 'recovered-items'
+          if recovery and '${{ contains(github.event.head_commit.message, '[solved-cases]') }}' == 'true':
+              import time
+              time.sleep(65)
           rid = '1spf386' if recovery else '8o7ukk'
           row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
           if recovery:
@@ -310,6 +320,12 @@ jobs:
               assert llm.compact(seizure | {'total_seized_weight_grams': invalid}, 'test')['facts'] == expected
           from v4_archive import archive_view
           from v4_provider_pilot import REPORTS
+          for force, evidence in [('pune_rural', 'Pune Rural Police'), ('pune_city', 'पुणे शहर पोलीस'),
+                                  ('pimpri_chinchwad', 'Pimpri-Chinchwad Police')]:
+              candidate = {'c': 'theft', 'facts': {'registering_force': force, 'items_recovered': 9}}
+              assert archive_view(candidate, 'Pune district theft')['facts'] == {'items_recovered': 9}
+              assert candidate['facts']['registering_force'] == force
+              assert archive_view(candidate, 'Registered by ' + evidence)['facts'] == candidate['facts']
           from v4_form_probe import body
           truck_summary = next(summary for rid, summary, _ in REPORTS if rid == '106po6z')
           raw = {'c': 'accident', 'facts': {}}
