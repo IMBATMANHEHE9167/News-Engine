@@ -354,8 +354,15 @@ def check_registering_force(fields, text):
             rf'(?:FIR|case)\b[^.\n]{{0,50}}?\b(?:filed|registered) at [^.\n]{{1,80}}police station'
             rf'(?: under |\.\s+(?:This station is|The report identifies this station as) part of ){agency}'
         )
-        if re.search(registration, text, re.I):
+        for match in re.finditer(registration, text, re.I):
+            prefix = text[max(0, match.start() - 100):match.start()]
+            clause = re.split(r'[.!?;।\n]|\b(?:but|however)\b', prefix, flags=re.I)[-1]
+            if re.search(r"\b(?:not|never|no|denied|denies|without)\b|n['’]t\b", clause + match.group(), re.I):
+                continue
+            if re.match(r'\s*(?:नाही|नसल्याचे|नसल्याचं|नसून)', text[match.end():]):
+                continue
             supported.add(key)
+            break
     if not isinstance(force, str) or supported != {force}:
         fields.pop('registering_force')
 
