@@ -42,6 +42,23 @@ def registration_replay(rows):
     return counts
 
 
+LOCAL_FORCES = {'Pune City': 'pune_city', 'Pune Rural': 'pune_rural', 'Pimpri Chinchwad': 'pimpri_chinchwad'}
+
+
+def station_candidate(reading, evidence, aliases, transferred):
+    """Return a review candidate only. Newspaper dates do not establish registration dates."""
+    if not reading.get('ok') or (reading.get('facts') or {}).get('registering_force'):
+        return None
+    name = station_key(reading.get('ps') or '')
+    canonical = aliases.get(name, name)
+    if not canonical or canonical in transferred:
+        return None
+    forces = {item['force_as_reported'] for item in evidence.get(canonical, [])}
+    if len(forces) == 1:
+        return LOCAL_FORCES.get(next(iter(forces)))
+    return None
+
+
 def coverage(rows, evidence, aliases, mapped_names, transferred):
     counts = Counter()
     unresolved = Counter()
@@ -65,7 +82,7 @@ def coverage(rows, evidence, aliases, mapped_names, transferred):
                 unresolved[name] += 1
         elif len({item['force_as_reported'] for item in observations}) > 1:
             counts['different forces in dated evidence'] += 1
-        elif observations[0]['force_as_reported'] not in {'Pune City', 'Pimpri Chinchwad', 'Pune Rural'}:
+        elif observations[0]['force_as_reported'] not in LOCAL_FORCES:
             counts['documented force outside the three local forces'] += 1
         elif canonical != name:
             counts['verified alternate name matches evidence'] += 1
@@ -114,6 +131,23 @@ if __name__ == '__main__':
                 raise ValueError('Transfer lacks corroborating later force evidence')
             transferred.add(name)
     counts, unresolved, date_review = coverage(rows, evidence, aliases, mapped_names, transferred)
+    def candidate(reading):
+        return station_candidate(reading, evidence, aliases, transferred)
+
+    for station in ('Khed', 'Lonikand', 'Loni Kalbhor', 'Daund Railway', 'Lonavala', ''):
+        assert candidate({'ok': True, 'ps': station}) is None
+    example = {'ok': True, 'ps': 'खराडी पोलीस ठाणे'}
+    assert candidate(example) == 'pune_city'
+    assert candidate(dict(example, facts={'registering_force': 'pune_rural'})) is None
+    assert candidate(dict(example, ok=False)) is None
+    candidates = Counter()
+    for row in rows:
+        reading = engine.verdict(row)
+        if isinstance(reading, dict):
+            force = candidate(reading)
+            if force:
+                candidates[force] += 1
+    print('::notice title=Station review candidates by force::' + json.dumps(candidates))
     replay = registration_replay(rows)
     assert replay['settled'] == sum(counts.values())
     print('::notice title=Registration evidence replay::' + json.dumps(replay))
