@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T15:20:55.000Z",
+ "updated": "2026-12-13T16:20:17.785Z",
  "total": 6270,
- "added": 3,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 4,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -161,7 +161,7 @@
    "name": "Sakal",
    "ok": true,
    "found": 6,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -186,7 +186,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xie",
@@ -207,10 +207,10 @@
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 34,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xcp",
@@ -255,10 +255,10 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmp",
