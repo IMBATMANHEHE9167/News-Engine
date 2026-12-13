@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:26:57.664Z",
+ "updated": "2026-12-13T11:29:30.223Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20432,
+  "pairs_judged": 20437,
   "pairs_judged_same": 14586,
-  "judge_checked_by_expert": 12392,
-  "judge_overturned_by_expert": 5262,
+  "judge_checked_by_expert": 12417,
+  "judge_overturned_by_expert": 5267,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
   "placed_neighbourhood": 419,
-  "placed_area_only": 1483,
-  "named_place_not_spotted": 1293,
+  "placed_area_only": 1485,
+  "named_place_not_spotted": 1295,
   "unverified": 2,
-  "ruled_out_by_ai": 1231,
+  "ruled_out_by_ai": 1232,
   "future_times": 0,
-  "reports": 6260,
-  "cases": 2328
+  "reports": 6263,
+  "cases": 2330
  },
  "examples": {
   "split_cases": [
@@ -1232,14 +1232,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1247,11 +1239,10 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "fpj",
+    "days": 1,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-11-29"
     ]
    },
    {
@@ -1264,6 +1255,22 @@
      "2026-10-10",
      "2026-11-29",
      "2026-12-11"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1326,13 +1333,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 6,
     "examples": [
@@ -1363,6 +1363,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kanersar to Pabal road",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Rajgurunagar Accident | पूर ते पाबळ रस्त्यावर ट्रकच्या धडकेत दुचाकीस्वाराचा मृत्यू! ग्रामस",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "Udyam Nagar, Pimpri-Chinchwad",
+    "area": "Pimpri",
+    "t": "Pune VIDEO: Out On Bail In 2025 Murder Case, Man Attacked By Victim's Relatives In Pimpri-",
+    "d": "2026-12-13"
+   },
    {
     "place": "Pangarkar Vasti, Sahajpur",
     "area": "Daund",
@@ -1439,18 +1451,6 @@
     "place": "Zones 1 to 7, Pune",
     "area": "Ambegaon / Narhe",
     "t": "Pune Police Crack Down on ‘Koyta’ Menace: 386 Illegal Machetes Seized in Massive 6-Day Com",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Maharashtra, Uttar Pradesh and Delhi",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 ",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "near Market Yard",
-    "area": "Market Yard",
-    "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
     "d": "2026-12-12"
    }
   ],
