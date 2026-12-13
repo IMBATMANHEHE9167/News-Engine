@@ -340,7 +340,23 @@ def check_registering_force(fields, text):
     names = {'pune_city': r'Pune City Police|पुणे शहर पोलीस',
              'pune_rural': r'Pune Rural Police|पुणे ग्रामीण पोलीस',
              'pimpri_chinchwad': r'Pimpri[ -]Chinchwad Police|पिंपरी चिंचवड पोलीस'}
-    if force and (not isinstance(force, str) or force not in names or not re.search(names[force], text, re.I)):
+    if not force:
+        return
+    names['other'] = r'Government Railway Police|रेल्वे पोलीस'
+    supported = set()
+    for key, pattern in names.items():
+        pattern = pattern.replace('पोलीस', 'पोल[ीि]स')
+        agency = rf'(?<!\w)(?:{pattern})(?!\w)'
+        registration = (
+            rf'{agency}\s+(?:have |has )?registered (?:an? |the )?(?:case|FIR)\b|'
+            rf'{agency}ांनी\s+गुन्हा\s+दाखल\s+केला|'
+            rf'(?:registered by|FIR lodged with|case registered with)\s+(?:the )?{agency}|'
+            rf'(?:FIR|case)\b[^.\n]{{0,50}}?\b(?:filed|registered) at [^.\n]{{1,80}}police station'
+            rf'(?: under |\.\s+(?:This station is|The report identifies this station as) part of ){agency}'
+        )
+        if re.search(registration, text, re.I):
+            supported.add(key)
+    if not isinstance(force, str) or supported != {force}:
         fields.pop('registering_force')
 
 
