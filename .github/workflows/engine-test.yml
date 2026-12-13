@@ -172,6 +172,38 @@ jobs:
           verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_force=None,
                  expected_vehicle=('car', 'truck'), expected_details={'parked_vehicle_involved': 'yes'})
           PY
+  solved-cases-check:
+    if: contains(github.event.head_commit.message, '[solved-cases]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import llm
+          from v4_form_probe import groq_form, GROQ_MODEL
+          rid = '8o7ukk'
+          row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
+          record = {'id': rid, 'd': row['d'], 't': 'Two arrested in Pune district theft investigation'}
+          text = 'Police arrested two people and solved eight theft cases. Recovered property was valued at Rs 5.5 lakh.'
+          form = groq_form(record, text)
+          assert form.get('id') == rid, 'Report ID mismatch'
+          saved = json.loads(json.dumps(llm.compact(form, GROQ_MODEL)))
+          facts = saved.get('facts', {})
+          checks = {'category': saved['c'] == 'theft', 'stage': saved.get('stage') == 'arrest_multiple',
+                    'solved': facts.get('cases_solved') == 8, 'unknown items': 'items_recovered' not in facts,
+                    'unknown force': 'registering_force' not in facts, 'unknown incident date': not saved.get('dt')}
+          print('::notice title=Theft reading::' + json.dumps(checks))
+          assert all(checks.values()), 'Incorrect common reading fields'
+          PY
   accident-form-check:
     if: contains(github.event.head_commit.message, '[accident-form]')
     runs-on: ubuntu-latest
