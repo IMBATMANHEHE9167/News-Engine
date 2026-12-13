@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T02:24:04.201Z",
+ "updated": "2026-12-13T03:22:58.881Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20398,
-  "pairs_judged_same": 14571,
+  "pairs_judged": 20415,
+  "pairs_judged_same": 14577,
   "judge_checked_by_expert": 12267,
   "judge_overturned_by_expert": 5205,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 80,
-  "placed_spot": 304,
-  "placed_neighbourhood": 419,
-  "placed_area_only": 1482,
+  "placed_spot": 305,
+  "placed_neighbourhood": 418,
+  "placed_area_only": 1483,
   "named_place_not_spotted": 1292,
   "unverified": 1,
-  "ruled_out_by_ai": 1228,
+  "ruled_out_by_ai": 1229,
   "future_times": 0,
-  "reports": 6247,
-  "cases": 2326
+  "reports": 6254,
+  "cases": 2328
  },
  "examples": {
   "split_cases": [
@@ -1114,7 +1114,7 @@
   ],
   "date_spread": [
    {
-    "t": "Ratnapuri Crime: इंदापूर तालुक्यात किरकोळ वादातून दुहेरी हत्याकांड; रत्नपुरीत दोघांचा मृत्यू, एक गंभीर",
+    "t": "Two killed, one injured in clash outside country liquor shop in Pune district",
     "days": [
      "2026-11-08",
      "2026-12-11"
@@ -1189,11 +1189,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
-    "case_area": "Market Yard",
-    "reading": "Baramati"
-   },
-   {
     "t": "Pune: 22-Year-Old Youth Dies After Brutal Assault Over Firecracker Dispute in Viman Nagar",
     "case_area": "Indapur",
     "reading": "Viman Nagar"
@@ -1202,6 +1197,11 @@
     "t": "3 face murder bid case after assaulting youth in Vimannagar over crackers",
     "case_area": "Indapur",
     "reading": "Lohegaon"
+   },
+   {
+    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
+    "case_area": "Market Yard",
+    "reading": "Baramati"
    },
    {
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे चिकनवर ताव मारला; चाकण प्रकरणात परप्रांतीय नराधमांचं धक्कादायक कृत्य समोर",
@@ -1231,6 +1231,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "toi",
     "days": 7,
@@ -1333,18 +1345,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1364,9 +1364,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Bhangarwadi, Lonavla",
+    "place": "near the old Kharadi octroi post, Kharadi",
+    "area": "Kharadi",
+    "t": "MACT awards ₹14.92 lakh to parents of teen killed in Kharadi accident",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "near Bhangarwadi, Lonavla",
     "area": "Lonavala / Maval",
-    "t": "School van driver detained for selling MD using vehicle in Lonavla",
+    "t": "Lonavla police seize MD worth ₹21 lakh from school van; one held",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "near Jambhulkar Talav, close to Wadache Jhad, Wanowrie",
+    "area": "Wanowrie",
+    "t": "Pune police seize three country-made pistols, live cartridges worth ₹1.36 lakh in Wanowrie",
+    "d": "2026-12-13"
+   },
+   {
+    "place": "outside a country liquor shop, Ratnapuri village, Indapur taluka",
+    "area": "Indapur",
+    "t": "Two killed, one injured in clash outside country liquor shop in Pune district",
     "d": "2026-12-13"
    },
    {
@@ -1400,12 +1418,6 @@
     "d": "2026-12-12"
    },
    {
-    "place": "in front of country liquor shop, Anthurne Road, Ratnapuri",
-    "area": "Indapur",
-    "t": "Ratnapuri Crime: इंदापूर तालुक्यात किरकोळ वादातून दुहेरी हत्याकांड; रत्नपुरीत दोघांचा मृत्",
-    "d": "2026-12-12"
-   },
-   {
     "place": "Shinde Vasti",
     "area": "Wanowrie",
     "t": "Pune: Four Arrested After 19-Year-Old Dies In Attack Over Old Dispute In Wanowrie",
@@ -1421,12 +1433,6 @@
     "place": "Zones 1 to 7, Pune",
     "area": "Ambegaon / Narhe",
     "t": "Pune Police Crack Down on ‘Koyta’ Menace: 386 Illegal Machetes Seized in Massive 6-Day Com",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "near Jambhulkar Lake, Ambegaon",
-    "area": "Ambegaon / Narhe",
-    "t": "Pune Crime Branch Busts Illegal Arms Possession in Ambegaon; 3 Country-Made Pistols Seized",
     "d": "2026-12-12"
    },
    {
@@ -1446,12 +1452,6 @@
     "area": "Daund",
     "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
     "d": "2026-12-12"
-   },
-   {
-    "place": "Savai Wada, Chavdi Chowk, Talegaon Dabhade",
-    "area": "Talegaon Dabhade",
-    "t": "Pune: Domestic Dispute Turns Fatal As Woman Allegedly Kills 64-Year-Old Mother-In-Law",
-    "d": "2026-12-11"
    }
   ],
   "future_times": []
