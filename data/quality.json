@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T04:22:17.000Z",
+ "updated": "2026-12-13T05:22:48.059Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20415,
-  "pairs_judged_same": 14577,
+  "pairs_judged": 20422,
+  "pairs_judged_same": 14583,
   "judge_checked_by_expert": 12267,
   "judge_overturned_by_expert": 5205,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
-  "placed_neighbourhood": 418,
-  "placed_area_only": 1483,
+  "placed_neighbourhood": 419,
+  "placed_area_only": 1482,
   "named_place_not_spotted": 1292,
   "unverified": 1,
-  "ruled_out_by_ai": 1230,
+  "ruled_out_by_ai": 1231,
   "future_times": 0,
-  "reports": 6255,
+  "reports": 6257,
   "cases": 2328
  },
  "examples": {
@@ -1232,6 +1232,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 14,
+    "examples": [
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1286,14 +1306,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1303,18 +1315,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 14,
-    "examples": [
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11"
     ]
    },
    {
@@ -1364,15 +1364,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near the old Kharadi octroi post, Kharadi",
-    "area": "Kharadi",
-    "t": "MACT awards ₹14.92 lakh to parents of teen killed in Kharadi accident",
+    "place": "Damodar Colony, Bhangarwadi, Lonavala",
+    "area": "Lonavala / Maval",
+    "t": "School Van Driver Held In Lonavala With MD Drug Worth Rs 6 Lakh",
     "d": "2026-12-13"
    },
    {
-    "place": "near Bhangarwadi, Lonavla",
-    "area": "Lonavala / Maval",
-    "t": "Lonavla police seize MD worth ₹21 lakh from school van; one held",
+    "place": "near the old Kharadi octroi post, Kharadi",
+    "area": "Kharadi",
+    "t": "MACT awards ₹14.92 lakh to parents of teen killed in Kharadi accident",
     "d": "2026-12-13"
    },
    {
