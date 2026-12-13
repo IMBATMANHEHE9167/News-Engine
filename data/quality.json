@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:24:59.865Z",
+ "updated": "2026-12-13T17:23:40.079Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 20447,
+  "pairs_judged": 20449,
   "pairs_judged_same": 14589,
-  "judge_checked_by_expert": 12742,
-  "judge_overturned_by_expert": 5321,
+  "judge_checked_by_expert": 12792,
+  "judge_overturned_by_expert": 5347,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 80,
   "placed_spot": 305,
   "placed_neighbourhood": 420,
-  "placed_area_only": 1488,
-  "named_place_not_spotted": 1299,
+  "placed_area_only": 1489,
+  "named_place_not_spotted": 1300,
   "unverified": 2,
-  "ruled_out_by_ai": 1232,
+  "ruled_out_by_ai": 1234,
   "future_times": 0,
-  "reports": 6270,
-  "cases": 2334
+  "reports": 6273,
+  "cases": 2335
  },
  "examples": {
   "split_cases": [
@@ -1364,6 +1364,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Hotel Kesari, near Ambale village, Shirur-Choufula road",
+    "area": "Shirur",
+    "t": "Shirur Accident: शिरूर-चौफुला रस्त्यावर भरधाव वाहनाची दुचाकीला धडक; ३५ वर्षीय सिद्धराम काक",
+    "d": "2026-12-13"
+   },
+   {
     "place": "Navin Canal Parisar, Fursungi",
     "area": "Manjri / Fursungi",
     "t": "Pune Accident: फुरसुंगीत भरधाव वाहनाची पादचाऱ्याला धडक; ३९ वर्षीय व्यक्तीचा मृत्यू, मदत न ",
@@ -1445,12 +1451,6 @@
     "place": "Dehu-Dehu Road Palkhi Marg, near Jarebra Hotel, Chincholi",
     "area": "Ravet / Dehu Road",
     "t": "देहूरोडमध्ये हिट अँड रन...! मॉर्निंग वॉकला गेलेल्या ६८ वर्षीय ज्येष्ठ नागरिकाला कारची धडक;",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Sixteen Hills Winds Plotting, Survey No. 16/4, Wadachiwadi",
-    "area": "Hadapsar",
-    "t": "Pune: Woman Alleges Threats, Assault, And Attempt To Run Over Son In Wadachiwadi Plot Disp",
     "d": "2026-12-12"
    }
   ],
