@@ -236,6 +236,8 @@ if __name__ == '__main__':
     for related in (('1c15867', 'kep4vy', 'ns551u', 'e32nua'), ('akufui', 'yax8rw')):
         assert len({membership[key] for key in related}) == 1
     assert membership['1c15867'] != membership['akufui']
+    assert membership['13n7m0t'] == membership['p679p7'] != membership['8ax3zx']
+    assert membership['1ld5laz'] == membership['kayfj1'] != membership['10xjpe2']
     new_pairs = {key for key, _, _ in queue} - {key for key, _, _ in prior_queue}
     print('::notice title=New review pairs::' + json.dumps(sorted(new_pairs)))
     splits = []
