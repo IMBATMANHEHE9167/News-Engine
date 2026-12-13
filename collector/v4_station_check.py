@@ -145,6 +145,7 @@ if __name__ == '__main__':
     comparisons = Counter()
     disagreements = Counter()
     report_regions = {}
+    report_stations = {}
     disputed_ids = set()
     earlier_reports = Counter()
     first_evidence = {name: min(date.fromisoformat(item['source_date']) for item in observations)
@@ -160,6 +161,7 @@ if __name__ == '__main__':
                 current = engine.AREA.get(row.get('a'), {}).get('r')
                 proposed = regions[force]
                 report_regions[row['id']] = proposed
+                report_stations[row['id']] = canonical
                 comparisons[f'{current or "unplaced"} to {proposed}'] += 1
                 if current and current != proposed:
                     disagreements[canonical] += 1
@@ -180,6 +182,7 @@ if __name__ == '__main__':
     all_cases = Counter()
     transitions = Counter()
     covered = set()
+    review = []
     for event in events:
         if event.get('uv'):
             continue
@@ -199,6 +202,10 @@ if __name__ == '__main__':
         else:
             status = 'case differs'
         all_cases[status] += 1
+        if status == 'competing forces' or (status == 'case differs' and not disputed):
+            stations = [(key, report_stations[key], report_regions[key]) for key in sorted(ids)
+                        if key in report_stations]
+            review.append((current, sorted(ids), stations))
         if status in ('case differs', 'unplaced'):
             transitions[f'{current or "unplaced"} to {next(iter(proposals))}'] += 1
         if not disputed:
@@ -209,6 +216,7 @@ if __name__ == '__main__':
         affected[f'{status}, {precision}'] += 1
     assert sum(all_cases.values()) == sum(not event.get('uv') for event in events)
     print('::notice title=All counted case regions::' + json.dumps(all_cases))
+    print('::notice title=Joined case station review::' + json.dumps(review))
     print('::notice title=Case region review directions::' + json.dumps(transitions))
     print('::notice title=Counted cases containing disputed reports::'
           f'{len(covered)} reports in {sum(affected.values())} cases, {json.dumps(affected)}, '
