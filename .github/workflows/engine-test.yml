@@ -98,7 +98,8 @@ jobs:
           verify(groq_category_form(record, body), GROQ_MODEL)
           PY
   held-out-accident-check:
-    if: contains(github.event.head_commit.message, '[held-out-accident]') && github.run_attempt == 1
+    needs: [reported-accident-check]
+    if: always() && !cancelled() && contains(github.event.head_commit.message, '[held-out-accident]') && github.run_attempt == 1
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -114,6 +115,9 @@ jobs:
           import json
           from pathlib import Path
           from v4_form_probe import groq_category_form, GROQ_MODEL, verify
+          import time
+          if '${{ needs.reported-accident-check.result }}' in ('success', 'failure'):
+              time.sleep(65)
           from v4_provider_pilot import REPORTS
           rid = '106po6z'
           text = next(summary for key, summary, _ in REPORTS if key == rid)

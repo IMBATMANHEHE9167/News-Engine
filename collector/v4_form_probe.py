@@ -79,13 +79,22 @@ def groq_category_form(report, text):
             prop['items'] = {'type': 'string', 'enum': source['items']['enum']}
         properties[key] = {'anyOf': [prop, {'type': 'null'}]}
     schema = {'type': 'object', 'properties': properties, 'required': list(properties), 'additionalProperties': False}
+    instructions = llm.CATEGORY_INSTRUCTIONS
+    if form['type'] == 'accident':
+        instructions = (
+            ' Read the headline and text for vehicles involved in this crash. Include vehicle nouns '
+            'inside hyphenated compounds and plural phrases. Put each involved class once in vehicle_classes, '
+            'regardless of the number of vehicles. Exclude bystanders and responders. '
+            'Only record crossings, signals, parking, hit and run or entry hours when explicitly stated. '
+            'Use only public place names for road and junction labels.'
+        )
     details = groq_form(report, text, schema=schema, strict=True,
                         instructions=f'Extract only explicitly stated facts. Your response must have '
                         f'a top-level "id" with the exact value {json.dumps(report["id"])}. '
                         'Use the field names and allowed values in the form. Return null for all unstated fields. '
                         'Use an array for a list even when it contains only one value. '
                         'Do not infer a road name, dates, counts or negative answers from silence.'
-                        + llm.CATEGORY_INSTRUCTIONS)
+                        + instructions)
     if details.get('id') != report['id']:
         raise ValueError('Category details did not match the original report')
     return {**{k: v for k, v in form.items() if k not in fields},
