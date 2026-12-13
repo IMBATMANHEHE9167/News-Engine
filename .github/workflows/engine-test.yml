@@ -125,6 +125,29 @@ jobs:
           record = {'id': rid, 'd': row['d'], 't': 'Pune district road crash'}
           verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_vehicle='truck', expected_force=None)
           PY
+  unstated-vehicle-check:
+    if: contains(github.event.head_commit.message, '[unstated-vehicle]') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from v4_form_probe import groq_category_form, GROQ_MODEL, verify
+          rid = '1fxfc4h'
+          row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
+          record = {'id': rid, 'd': row['d'], 't': 'Two deaths during well excavation in Pune district'}
+          text = 'Two people died when a mound of soil collapsed on them during well excavation work.'
+          verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_vehicle=None, expected_force=None)
+          PY
   accident-form-check:
     if: contains(github.event.head_commit.message, '[accident-form]')
     runs-on: ubuntu-latest

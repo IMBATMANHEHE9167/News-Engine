@@ -29,7 +29,8 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
             or loaded.get('facts', {}).get('registering_force') != expected_force):
         raise ValueError('Category, stated force or persistence check failed')
     facts = loaded.get('facts', {})
-    if facts.get('vehicle_classes') != [expected_vehicle]:
+    expected_classes = [] if expected_vehicle is None else [expected_vehicle]
+    if facts.get('vehicle_classes', []) != expected_classes:
         raw_classes = form.get('vehicle_classes')
         shape = type(raw_classes).__name__ if 'vehicle_classes' in form else 'absent'
         raise ValueError(f'Reported vehicle class mismatch: source field {shape}, '
