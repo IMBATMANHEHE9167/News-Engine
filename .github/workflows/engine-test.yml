@@ -326,6 +326,13 @@ jobs:
               assert archive_view(candidate, 'Pune district theft')['facts'] == {'items_recovered': 9}
               assert candidate['facts']['registering_force'] == force
               assert archive_view(candidate, 'Registered by ' + evidence)['facts'] == candidate['facts']
+              batch = [({'id': key, 't': title, 'd': '2026-12-01T00:00:00Z'}, '')
+                       for key, title in [('supported', evidence + ' registered the case'), ('unknown', 'Pune district theft')]]
+              forms = [dict(base, id=report['id'], registering_force=force) for report, _ in batch]
+              with patch.object(llm, 'call', return_value=None), patch.object(llm, 'answer', return_value=forms):
+                  readings = llm.read('test', 'test', batch)
+              assert readings['supported']['registering_force'] == force
+              assert 'registering_force' not in readings['unknown']
           from v4_form_probe import body
           truck_summary = next(summary for rid, summary, _ in REPORTS if rid == '106po6z')
           raw = {'c': 'accident', 'facts': {}}

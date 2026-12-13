@@ -31,12 +31,7 @@ def archive_view(answer, text):
         result['review_fields'] = ['vehicle_classes']
     if result['c'] == 'fraud' and re.search(r'\bonline purchase scam\b', text, re.I):
         result['c'] = 'cyber'
-    force = facts.get('registering_force')
-    names = {'pune_city': r'Pune City Police|पुणे शहर पोलीस',
-             'pune_rural': r'Pune Rural Police|पुणे ग्रामीण पोलीस',
-             'pimpri_chinchwad': r'Pimpri[ -]Chinchwad Police|पिंपरी चिंचवड पोलीस'}
-    if force and (force not in names or not re.search(names[force], text, re.I)):
-        facts.pop('registering_force')
+    engine.check_registering_force(facts, text)
     if result['c'] == 'cyber':
         if re.search(r'\bretired (?:teacher|lecturer)\b', text, re.I):
             facts['retired_from_sector'] = 'education'

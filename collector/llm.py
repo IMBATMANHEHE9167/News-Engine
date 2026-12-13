@@ -419,6 +419,7 @@ def read(key, model, batch):
     for rec, _ in batch:
         form = forms.get(rec['id'])
         if form and form.get('kind') in ('new_incident', 'development'):
+            E.check_registering_force(form, rec['t'] + '\n' + bodies[rec['id']])
             form['weapon'] = E.reported_weapon(rec['t'], form.get('weapon'), bodies[rec['id']])
     return forms
 

@@ -334,6 +334,16 @@ def fraud_channel(*evidence, article_channel=None, include_category_labels=True)
     return None
 
 
+def check_registering_force(fields, text):
+    """Drop unsupported local force claims from a working copy of a reading."""
+    force = fields.get('registering_force')
+    names = {'pune_city': r'Pune City Police|पुणे शहर पोलीस',
+             'pune_rural': r'Pune Rural Police|पुणे ग्रामीण पोलीस',
+             'pimpri_chinchwad': r'Pimpri[ -]Chinchwad Police|पिंपरी चिंचवड पोलीस'}
+    if force and (not isinstance(force, str) or force not in names or not re.search(names[force], text, re.I)):
+        fields.pop('registering_force')
+
+
 def fraud_category(category, *evidence, article_channel=None):
     """Split the legacy combined category using the reported deception method."""
     if category not in FRAUD_CATEGORIES:
