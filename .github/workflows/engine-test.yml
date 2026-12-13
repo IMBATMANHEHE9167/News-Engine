@@ -173,7 +173,7 @@ jobs:
                  expected_vehicle=('car', 'truck'), expected_details={'parked_vehicle_involved': 'yes'})
           PY
   solved-cases-check:
-    if: contains(github.event.head_commit.message, '[solved-cases]') && github.run_attempt == 1
+    if: (contains(github.event.head_commit.message, '[solved-cases]') || contains(github.event.head_commit.message, '[recovered-items]')) && github.run_attempt == 1
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -190,16 +190,24 @@ jobs:
           from pathlib import Path
           import llm
           from v4_form_probe import groq_form, GROQ_MODEL
-          rid = '8o7ukk'
+          recovery = '${{ contains(github.event.head_commit.message, '[recovered-items]') }}' == 'true'
+          rid = '1spf386' if recovery else '8o7ukk'
           row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
-          record = {'id': rid, 'd': row['d'], 't': 'Two arrested in Pune district theft investigation'}
-          text = 'Police arrested two people and solved eight theft cases. Recovered property was valued at Rs 5.5 lakh.'
+          if recovery:
+              title = 'Four arrested in Pune district motorcycle theft investigation'
+              text = 'Police arrested four men and recovered nine stolen motorcycles from various locations in the district.'
+          else:
+              title = 'Two arrested in Pune district theft investigation'
+              text = 'Police arrested two people and solved eight theft cases. Recovered property was valued at Rs 5.5 lakh.'
+          record = {'id': rid, 'd': row['d'], 't': title}
           form = groq_form(record, text)
           assert form.get('id') == rid, 'Report ID mismatch'
           saved = json.loads(json.dumps(llm.compact(form, GROQ_MODEL)))
           facts = saved.get('facts', {})
-          checks = {'category': saved['c'] == 'theft', 'stage': saved.get('stage') == 'arrest_multiple',
-                    'solved': facts.get('cases_solved') == 8, 'unknown items': 'items_recovered' not in facts,
+          checks = {'category': saved['c'] == 'theft',
+                    'stage': saved.get('stage') == ('arrest' if recovery else 'arrest_multiple'),
+                    'solved': facts.get('cases_solved') == (None if recovery else 8),
+                    'items': facts.get('items_recovered') == (9 if recovery else None),
                     'unknown force': 'registering_force' not in facts, 'unknown incident date': not saved.get('dt')}
           print('::notice title=Theft reading::' + json.dumps(checks))
           assert all(checks.values()), 'Incorrect common reading fields'
