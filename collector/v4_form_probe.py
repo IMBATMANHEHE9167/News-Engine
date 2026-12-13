@@ -17,7 +17,8 @@ body = ('A car fell into a canal in Pune district. One person died and three peo
         'The report identifies this station as part of Pune Rural police.')
 
 
-def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural'):
+def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural',
+           expected_details=None):
     if form.get('id') != expected_id:
         raise ValueError('Returned form does not match report ID')
     saved = llm.compact(form, model)
@@ -29,13 +30,17 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
             or loaded.get('facts', {}).get('registering_force') != expected_force):
         raise ValueError('Category, stated force or persistence check failed')
     facts = loaded.get('facts', {})
-    expected_classes = [] if expected_vehicle is None else [expected_vehicle]
+    expected_classes = [expected_vehicle] if isinstance(expected_vehicle, str) else list(expected_vehicle or ())
     if facts.get('vehicle_classes', []) != expected_classes:
         raw_classes = form.get('vehicle_classes')
         shape = type(raw_classes).__name__ if 'vehicle_classes' in form else 'absent'
         raise ValueError(f'Reported vehicle class mismatch: source field {shape}, '
                          f'accepted classes {facts.get("vehicle_classes", [])}')
-    unstated = set(llm.CATEGORY_FIELDS['accident']) - {'vehicle_classes'}
+    expected_details = expected_details or {}
+    for key, expected in expected_details.items():
+        if facts.get(key) != expected:
+            raise ValueError(f'Incorrect accident detail: {key}')
+    unstated = set(llm.CATEGORY_FIELDS['accident']) - {'vehicle_classes'} - expected_details.keys()
     unexpected = sorted(unstated.intersection(facts))
     if unexpected:
         raise ValueError('Unstated accident fields recorded: ' + ', '.join(unexpected))
