@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:25:44.128Z",
+ "updated": "2026-12-13T09:26:30.339Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1024,9 +1024,9 @@
   "split_cases": 12,
   "judged_same_kept_apart": 38,
   "date_spread": 23,
-  "waiting_for_judge": 2,
-  "pairs_judged": 20430,
-  "pairs_judged_same": 14584,
+  "waiting_for_judge": 0,
+  "pairs_judged": 20432,
+  "pairs_judged_same": 14586,
   "judge_checked_by_expert": 12342,
   "judge_overturned_by_expert": 5246,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 80,
   "placed_spot": 305,
   "placed_neighbourhood": 418,
-  "placed_area_only": 1483,
-  "named_place_not_spotted": 1292,
+  "placed_area_only": 1484,
+  "named_place_not_spotted": 1293,
   "unverified": 2,
   "ruled_out_by_ai": 1231,
   "future_times": 0,
-  "reports": 6259,
-  "cases": 2327
+  "reports": 6260,
+  "cases": 2328
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1244,14 +1252,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1364,6 +1364,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pangarkar Vasti, Sahajpur",
+    "area": "Daund",
+    "t": "Chemical Container Fire : पुणे-सोलापूर महामार्गावर केमिकल कंटेनरला भीषण आग ; चालक गंभीर, ९",
+    "d": "2026-12-13"
+   },
+   {
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
@@ -1445,12 +1451,6 @@
     "place": "near Market Yard",
     "area": "Market Yard",
     "t": "Lawyer abuses assistant commissioner of police during nakabandi checking in Pune; case reg",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Shreyas Nursery, Girmewasti, Kurkumbh",
-    "area": "Daund",
-    "t": "Kurkumbh Farmhouse Robbery: कुरकुंभमध्ये फार्महाऊसवर सशस्त्र दरोडा; मॅनेजरसह पाच जणांना मा",
     "d": "2026-12-12"
    }
   ],
