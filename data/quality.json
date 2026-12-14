@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:27:59.742Z",
+ "updated": "2026-12-14T13:32:43.117Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20750,
-  "pairs_judged_same": 14839,
+  "pairs_judged": 20769,
+  "pairs_judged_same": 14851,
   "judge_checked_by_expert": 13735,
   "judge_overturned_by_expert": 5506,
   "non_incident_wording": 10,
@@ -1035,18 +1035,18 @@
   "source_gap_days": 82,
   "placed_spot": 306,
   "placed_neighbourhood": 423,
-  "placed_area_only": 1502,
-  "named_place_not_spotted": 1309,
+  "placed_area_only": 1503,
+  "named_place_not_spotted": 1310,
   "unverified": 1,
   "ruled_out_by_ai": 1248,
   "future_times": 0,
-  "reports": 6331,
-  "cases": 2354
+  "reports": 6335,
+  "cases": 2355
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agrawal Case Ujjwal Nikam: उज्ज्वल निकमांनी केतन अग्रवालची केस ओपन केली, सिया गोयलच्या वकिलांचा नीच शब्दावर आक्षेप, कोर्टात काय-काय युक्तिवाद झाला?",
+    "Ketan Agarwal Murder Case: Ujjwal Nikam Alleges Chetan Pushed Victim, Siya Kicked Him",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,11 +1232,10 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
+    "source": "xlkm",
+    "days": 1,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-12-12"
     ]
    },
    {
@@ -1249,6 +1248,14 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1359,20 +1366,25 @@
      "2026-12-01",
      "2026-12-06"
     ]
-   },
-   {
-    "source": "xlkm",
-    "days": 1,
-    "examples": [
-     "2026-12-12"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Mhasoba temple, Jail Road chowk, Airport Road",
+    "area": "Yerawada",
+    "t": "पुण्यातील येरवडा परिसरात एअरपोर्ट रोडवरील म्हसोबा मंदिर, जेल रोड चौकीजवळ रविवारी (13 डिसें",
+    "d": "2026-12-14"
+   },
+   {
     "place": "Boat Club Road, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Pune Cyber Police Arrest Gujarat Man From Goa For Defrauding 75-Year-Old Yoga Instructor O",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Urse",
+    "area": "Lonavala / Maval",
+    "t": "मावळमध्ये वडिलांवर कोयत्याने वार, रावेतमध्ये मोटारीच्या हप्त्यांवरून सख्ख्या भावांत हाणामा",
     "d": "2026-12-14"
    },
    {
@@ -1385,12 +1397,6 @@
     "place": "Airport Road near Mhasoba Temple and Jail Road Chowki",
     "area": "Viman Nagar",
     "t": "पुण्यात एअरपोर्ट रोडवर पोलीस पायलट वाहनाचा भीषण अपघात; पती-पत्नींसह पोलीस कर्मचारी जखमी",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Saraswatiwadi, Urse",
-    "area": "Lonavala / Maval",
-    "t": "Pune: Man Attempts to Kill Father, Alleges Family Made No Effort to Find Him a Bride",
     "d": "2026-12-14"
    },
    {
@@ -1451,12 +1457,6 @@
     "place": "Navin Canal Parisar, Fursungi",
     "area": "Manjri / Fursungi",
     "t": "Pune Accident: फुरसुंगीत भरधाव वाहनाची पादचाऱ्याला धडक; ३९ वर्षीय व्यक्तीचा मृत्यू, मदत न ",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Pandurang Mandir, Chanhoh",
-    "area": "Shirur",
-    "t": "Religious Ritual Fraud : साधूंच्या वेशात आलेल्या दोघांनी शेतकऱ्याची फसवणूक केली; चांहोह ये",
     "d": "2026-12-13"
    }
   ],
