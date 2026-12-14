@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:29:41.619Z",
+ "updated": "2026-12-14T15:32:06.097Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20775,
-  "pairs_judged_same": 14852,
-  "judge_checked_by_expert": 13735,
-  "judge_overturned_by_expert": 5506,
+  "pairs_judged": 20781,
+  "pairs_judged_same": 14854,
+  "judge_checked_by_expert": 13785,
+  "judge_overturned_by_expert": 5524,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1038,9 +1038,9 @@
   "placed_area_only": 1503,
   "named_place_not_spotted": 1311,
   "unverified": 1,
-  "ruled_out_by_ai": 1248,
+  "ruled_out_by_ai": 1249,
   "future_times": 0,
-  "reports": 6338,
+  "reports": 6341,
   "cases": 2356
  },
  "examples": {
@@ -1232,6 +1232,29 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1263,18 +1286,6 @@
     "days": 1,
     "examples": [
      "2026-12-12"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1350,17 +1361,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1373,6 +1373,12 @@
     "place": "Velu Phata, Pune-Satara Highway",
     "area": "Velhe / Rajgad",
     "t": "Tempo Two Wheeler Accident : पुणे सातारा रस्त्यावर भीषण अपघात! टेम्पोच्या धडकेत दुचाकीवरील",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Veer Smriti Society, near Wanowrie market",
+    "area": "Wanowrie",
+    "t": "70 Year Old Woman : ब्लेडचा वार झेलूनही ७० वर्षीय आजीने चोरट्याचा हात पकडला; वानवडीतील सोन",
     "d": "2026-12-14"
    },
    {
@@ -1397,12 +1403,6 @@
     "place": "Sassoon Hospital emergency ward",
     "area": "Pune Station / Bund Garden",
     "t": "Sassoon Hospital Pune: ससून रुग्णालयाच्या इमर्जन्सी वॉर्डबाहेर रुग्णांच्या नातेवाईकांमध्ये",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Airport Road near Mhasoba Temple and Jail Road Chowki",
-    "area": "Viman Nagar",
-    "t": "पुण्यात एअरपोर्ट रोडवर पोलीस पायलट वाहनाचा भीषण अपघात; पती-पत्नींसह पोलीस कर्मचारी जखमी",
     "d": "2026-12-14"
    },
    {
