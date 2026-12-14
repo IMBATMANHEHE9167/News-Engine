@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:25:09.805Z",
+ "updated": "2026-12-14T09:28:33.151Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1027,21 +1027,21 @@
   "waiting_for_judge": 0,
   "pairs_judged": 20737,
   "pairs_judged_same": 14827,
-  "judge_checked_by_expert": 13546,
-  "judge_overturned_by_expert": 5492,
+  "judge_checked_by_expert": 13571,
+  "judge_overturned_by_expert": 5496,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 82,
   "placed_spot": 306,
   "placed_neighbourhood": 422,
-  "placed_area_only": 1498,
-  "named_place_not_spotted": 1306,
+  "placed_area_only": 1500,
+  "named_place_not_spotted": 1308,
   "unverified": 1,
   "ruled_out_by_ai": 1247,
   "future_times": 0,
-  "reports": 6324,
-  "cases": 2349
+  "reports": 6326,
+  "cases": 2351
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1247,22 +1263,6 @@
     "source": "pud",
     "days": 1,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -1370,6 +1370,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Sassoon Hospital emergency ward",
+    "area": "Pune Station / Bund Garden",
+    "t": "Sassoon Hospital Pune: ससून रुग्णालयाच्या इमर्जन्सी वॉर्डबाहेर रुग्णांच्या नातेवाईकांमध्ये",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Airport Road near Mhasoba Temple and Jail Road Chowki",
+    "area": "Viman Nagar",
+    "t": "पुण्यात एअरपोर्ट रोडवर पोलीस पायलट वाहनाचा भीषण अपघात; पती-पत्नींसह पोलीस कर्मचारी जखमी",
+    "d": "2026-12-14"
+   },
+   {
     "place": "Saraswatiwadi, Urse",
     "area": "Lonavala / Maval",
     "t": "Pune: Man Attempts to Kill Father, Alleges Family Made No Effort to Find Him a Bride",
@@ -1445,18 +1457,6 @@
     "place": "near Prashant Gawade's house, Pur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Khed Road Accident : खेडमध्ये ट्रकच्या धडकेत ६२ वर्षीय दुचाकीस्वाराचा मृत्यू; संतप्त ग्राम",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "PDCC Bank, Mandavgan Farata",
-    "area": "Shirur",
-    "t": "Nhaware News : घोडगंगा कारखान्याच्या वादाचा भडका; माजी आमदार अशोक पवार आणि सुधीर फराटे आमन",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Pune-Solapur Highway, Pangarkar Vasti, Sahajpur",
-    "area": "Daund",
-    "t": "केमिकल कंटेनरच्या भीषण आगीमुळे उरुळी कांचनमध्ये वाहतूक कोंडीचा विळखा",
     "d": "2026-12-13"
    }
   ],
