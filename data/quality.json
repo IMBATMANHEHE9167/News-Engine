@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:32:43.117Z",
+ "updated": "2026-12-14T14:29:41.619Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20769,
-  "pairs_judged_same": 14851,
+  "pairs_judged": 20775,
+  "pairs_judged_same": 14852,
   "judge_checked_by_expert": 13735,
   "judge_overturned_by_expert": 5506,
   "non_incident_wording": 10,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 82,
   "placed_spot": 306,
-  "placed_neighbourhood": 423,
+  "placed_neighbourhood": 424,
   "placed_area_only": 1503,
-  "named_place_not_spotted": 1310,
+  "named_place_not_spotted": 1311,
   "unverified": 1,
   "ruled_out_by_ai": 1248,
   "future_times": 0,
-  "reports": 6335,
-  "cases": 2355
+  "reports": 6338,
+  "cases": 2356
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agarwal Murder Case: Ujjwal Nikam Alleges Chetan Pushed Victim, Siya Kicked Him",
+    "Ketan Agarwal Murder: ‘Even Terrorists Would Not Plan Such A Murder’, Ujjwal Nikam Tells Court",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,6 +1232,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 6,
+    "examples": [
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 1,
     "examples": [
@@ -1248,14 +1275,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1347,28 +1366,15 @@
     "examples": [
      "2026-12-11"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 6,
-    "examples": [
-     "2026-11-19",
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Velu Phata, Pune-Satara Highway",
+    "area": "Velhe / Rajgad",
+    "t": "Tempo Two Wheeler Accident : पुणे सातारा रस्त्यावर भीषण अपघात! टेम्पोच्या धडकेत दुचाकीवरील",
+    "d": "2026-12-14"
+   },
    {
     "place": "near Mhasoba temple, Jail Road chowk, Airport Road",
     "area": "Yerawada",
@@ -1451,12 +1457,6 @@
     "place": "Pune-Mumbai Yashwantrao Chavan Missing Link",
     "area": "Lonavala / Maval",
     "t": "Lonavala: A car suddenly caught fire on the Pune-Mumbai Yashwantrao Chavan Missing Link, l",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Navin Canal Parisar, Fursungi",
-    "area": "Manjri / Fursungi",
-    "t": "Pune Accident: फुरसुंगीत भरधाव वाहनाची पादचाऱ्याला धडक; ३९ वर्षीय व्यक्तीचा मृत्यू, मदत न ",
     "d": "2026-12-13"
    }
   ],
