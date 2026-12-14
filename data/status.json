@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14T16:24:08.561Z",
- "total": 6348,
- "added": 7,
+ "updated": "2026-12-14T17:22:46.100Z",
+ "total": 6351,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -128,8 +128,8 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -145,7 +145,7 @@
    "name": "Pudhari",
    "ok": true,
    "found": 4,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -160,8 +160,8 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 13,
-   "added": 0,
+   "found": 15,
+   "added": 1,
    "note": ""
   },
   {
@@ -183,26 +183,26 @@
   {
    "id": "xpkn",
    "name": "Punekar News on X",
-   "ok": true,
-   "found": 10,
-   "added": 2,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": true,
-   "found": 13,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": true,
-   "found": 15,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
@@ -247,18 +247,18 @@
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmp",
@@ -272,7 +272,7 @@
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
    "ok": true,
-   "found": 0,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
@@ -290,7 +290,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xlks",
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }

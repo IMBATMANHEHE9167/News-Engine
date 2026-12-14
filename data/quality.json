@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:34:58.555Z",
+ "updated": "2026-12-14T17:33:07.281Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,28 +1025,28 @@
   "judged_same_kept_apart": 39,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21007,
-  "pairs_judged_same": 15079,
+  "pairs_judged": 21022,
+  "pairs_judged_same": 15081,
   "judge_checked_by_expert": 13810,
   "judge_overturned_by_expert": 5524,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 82,
-  "placed_spot": 306,
+  "placed_spot": 307,
   "placed_neighbourhood": 423,
   "placed_area_only": 1503,
   "named_place_not_spotted": 1311,
   "unverified": 1,
   "ruled_out_by_ai": 1252,
   "future_times": 0,
-  "reports": 6348,
-  "cases": 2356
+  "reports": 6351,
+  "cases": 2357
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agarwal Murder: ‘Even Terrorists Would Not Plan Such A Murder’, Ujjwal Nikam Tells Court",
+    "'Siya kicked Ketan after Chetan failed to push him': Prosecutor reveals chilling details in Lohagad murder case",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1088,8 +1088,8 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "5 guns on a bed, sword-wielding gangs: 750 Instagram posts on Pune police radar",
+    "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1100,8 +1100,8 @@
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -1232,10 +1232,23 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "toi",
+    "days": 7,
     "examples": [
-     "2026-11-22"
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1247,6 +1260,13 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1268,14 +1288,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1349,18 +1361,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1369,6 +1369,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Mhasoba Mandir, Airport Road, Sanjay Park",
+    "area": "Viman Nagar",
+    "t": "Motor Accident : मोटार अपघातात दोन पोलिस अधिकाऱ्यांसह पाचजण जखमी",
+    "d": "2026-12-14"
+   },
    {
     "place": "Velu Phata, Pune-Satara Road",
     "area": "Velhe / Rajgad",
@@ -1379,12 +1385,6 @@
     "place": "Veer Smriti Society, near Wanowrie market",
     "area": "Wanowrie",
     "t": "70 Year Old Woman : ब्लेडचा वार झेलूनही ७० वर्षीय आजीने चोरट्याचा हात पकडला; वानवडीतील सोन",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "near Mhasoba temple, Jail Road chowk, Airport Road",
-    "area": "Yerawada",
-    "t": "पुण्यातील येरवडा परिसरात एअरपोर्ट रोडवरील म्हसोबा मंदिर, जेल रोड चौकीजवळ रविवारी (13 डिसें",
     "d": "2026-12-14"
    },
    {
