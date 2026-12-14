@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:28:33.151Z",
+ "updated": "2026-12-14T10:28:30.336Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,20 +1022,20 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 42,
+  "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20737,
-  "pairs_judged_same": 14827,
-  "judge_checked_by_expert": 13571,
-  "judge_overturned_by_expert": 5496,
+  "pairs_judged": 20748,
+  "pairs_judged_same": 14839,
+  "judge_checked_by_expert": 13660,
+  "judge_overturned_by_expert": 5503,
   "non_incident_wording": 10,
-  "area_disagreement": 44,
+  "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 82,
   "placed_spot": 306,
-  "placed_neighbourhood": 422,
-  "placed_area_only": 1500,
+  "placed_neighbourhood": 423,
+  "placed_area_only": 1499,
   "named_place_not_spotted": 1308,
   "unverified": 1,
   "ruled_out_by_ai": 1247,
@@ -1088,10 +1088,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
-    "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati"
-   ],
-   [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
@@ -1102,6 +1098,10 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -1189,9 +1189,24 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
-    "case_area": "Market Yard",
-    "reading": "Baramati"
+    "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता गुन्हा",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
    },
    {
     "t": "Chakan MIDC Crime : दहा वर्षीय चिमुकलीवर अत्याचार करून संपवलं, जीव घेतल्यानंतर निर्लज्जपणे चिकनवर ताव मारला; चाकण प्रकरणात परप्रांतीय नराधमांचं धक्कादायक कृत्य समोर",
@@ -1212,21 +1227,6 @@
     "t": "Three held for alleged sexual assault, murder of 10-year-old disable girl in Chakan",
     "case_area": "Sus / Mahalunge",
     "reading": "Chakan"
-   },
-   {
-    "t": "10-year-old girl with special needs kidnapped, raped and killed; 3 held: Police",
-    "case_area": "Sus / Mahalunge",
-    "reading": "Chakan"
-   },
-   {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
-   },
-   {
-    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
    }
   ],
   "silent_days": [],
