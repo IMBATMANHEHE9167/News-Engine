@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:25:18.413Z",
+ "updated": "2026-12-14T00:27:00.373Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1027,21 +1027,21 @@
   "waiting_for_judge": 0,
   "pairs_judged": 20450,
   "pairs_judged_same": 14590,
-  "judge_checked_by_expert": 13317,
-  "judge_overturned_by_expert": 5433,
+  "judge_checked_by_expert": 13417,
+  "judge_overturned_by_expert": 5445,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 85,
   "placed_spot": 305,
-  "placed_neighbourhood": 421,
-  "placed_area_only": 1489,
+  "placed_neighbourhood": 420,
+  "placed_area_only": 1491,
   "named_place_not_spotted": 1301,
   "unverified": 2,
   "ruled_out_by_ai": 1234,
   "future_times": 0,
-  "reports": 6273,
-  "cases": 2336
+  "reports": 6275,
+  "cases": 2337
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1321,18 +1333,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 6,
     "examples": [
@@ -1372,6 +1372,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "outside a liquor shop in Indapur taluka",
+    "area": "Indapur",
+    "t": "Two killed, one injured in knife attack after liquor shop argument in Indapur",
+    "d": "2026-12-13"
+   },
    {
     "place": "near Hotel Kesari, near Ambale village, Shirur-Choufula road",
     "area": "Shirur",
@@ -1442,12 +1448,6 @@
     "place": "near Jambhulkar Talav, close to Wadache Jhad, Wanowrie",
     "area": "Wanowrie",
     "t": "Pune police seize three country-made pistols, live cartridges worth ₹1.36 lakh in Wanowrie",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "outside a country liquor shop, Ratnapuri village, Indapur taluka",
-    "area": "Indapur",
-    "t": "Two killed, one injured in clash outside country liquor shop in Pune district",
     "d": "2026-12-13"
    },
    {
