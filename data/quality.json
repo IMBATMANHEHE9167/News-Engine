@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:28:41.561Z",
+ "updated": "2026-12-14T21:29:34.208Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -838,7 +838,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; revenge murder of an eatery owner over a land dispute",
+   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; same_accused attack on a man outside court premises",
    "bad": []
   },
   {
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21029,
-  "pairs_judged_same": 15082,
-  "judge_checked_by_expert": 13935,
-  "judge_overturned_by_expert": 5544,
+  "pairs_judged": 21068,
+  "pairs_judged_same": 15114,
+  "judge_checked_by_expert": 13960,
+  "judge_overturned_by_expert": 5545,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 307,
   "placed_neighbourhood": 423,
-  "placed_area_only": 1505,
-  "named_place_not_spotted": 1312,
+  "placed_area_only": 1507,
+  "named_place_not_spotted": 1313,
   "unverified": 1,
-  "ruled_out_by_ai": 1252,
+  "ruled_out_by_ai": 1253,
   "future_times": 0,
-  "reports": 6353,
-  "cases": 2359
+  "reports": 6358,
+  "cases": 2361
  },
  "examples": {
   "split_cases": [
@@ -1240,6 +1240,13 @@
     ]
    },
    {
+    "source": "xptm",
+    "days": 1,
+    "examples": [
+     "2026-12-11"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1348,13 +1355,6 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "xptm",
-    "days": 1,
-    "examples": [
-     "2026-12-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
@@ -1383,6 +1383,18 @@
     "d": "2026-12-14"
    },
    {
+    "place": "River View City",
+    "area": "Loni Kalbhor",
+    "t": "The Loni Kalbhor Police have registered a case against a man, identified as Ranjit Ramchan",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Sassoon General Hospital",
+    "area": "Pune Station / Bund Garden",
+    "t": "A clash broke out between patients' relatives outside the emergency ward of Pune's Sassoon",
+    "d": "2026-12-14"
+   },
+   {
     "place": "Boat Club Road, Koregaon Park",
     "area": "Koregaon Park",
     "t": "Pune Cyber Police Arrest Gujarat Man From Goa For Defrauding 75-Year-Old Yoga Instructor O",
@@ -1392,12 +1404,6 @@
     "place": "Urse",
     "area": "Lonavala / Maval",
     "t": "मावळमध्ये वडिलांवर कोयत्याने वार, रावेतमध्ये मोटारीच्या हप्त्यांवरून सख्ख्या भावांत हाणामा",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Sassoon Hospital emergency ward",
-    "area": "Pune Station / Bund Garden",
-    "t": "Sassoon Hospital Pune: ससून रुग्णालयाच्या इमर्जन्सी वॉर्डबाहेर रुग्णांच्या नातेवाईकांमध्ये",
     "d": "2026-12-14"
    },
    {
@@ -1440,12 +1446,6 @@
     "place": "outside a liquor shop in Indapur taluka",
     "area": "Indapur",
     "t": "Two killed, one injured in knife attack after liquor shop argument in Indapur",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "near Hotel Kesari, near Ambale village, Shirur-Choufula road",
-    "area": "Shirur",
-    "t": "Shirur Accident: शिरूर-चौफुला रस्त्यावर भरधाव वाहनाची दुचाकीला धडक; ३५ वर्षीय सिद्धराम काक",
     "d": "2026-12-13"
    }
   ],
