@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:27:00.373Z",
+ "updated": "2026-12-14T01:25:46.309Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20450,
-  "pairs_judged_same": 14590,
-  "judge_checked_by_expert": 13417,
-  "judge_overturned_by_expert": 5445,
+  "pairs_judged": 20458,
+  "pairs_judged_same": 14591,
+  "judge_checked_by_expert": 13467,
+  "judge_overturned_by_expert": 5462,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 85,
   "placed_spot": 305,
-  "placed_neighbourhood": 420,
-  "placed_area_only": 1491,
-  "named_place_not_spotted": 1301,
+  "placed_neighbourhood": 422,
+  "placed_area_only": 1492,
+  "named_place_not_spotted": 1302,
   "unverified": 2,
-  "ruled_out_by_ai": 1234,
+  "ruled_out_by_ai": 1235,
   "future_times": 0,
-  "reports": 6275,
-  "cases": 2337
+  "reports": 6281,
+  "cases": 2340
  },
  "examples": {
   "split_cases": [
@@ -1373,6 +1373,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Umbraj village",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Rural police arrest worker for stealing Rs27 lakh gold jewellery, silver utensils fro",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "salon at Udyamnagar",
+    "area": "Pimpri",
+    "t": "Two brothers attack man accused of killing their sibling",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "house in Urse",
+    "area": "Lonavala / Maval",
+    "t": "Urse man attacks father & uncle with billhook over marriage, gym business disputes",
+    "d": "2026-12-14"
+   },
+   {
     "place": "outside a liquor shop in Indapur taluka",
     "area": "Indapur",
     "t": "Two killed, one injured in knife attack after liquor shop argument in Indapur",
@@ -1421,12 +1439,6 @@
     "d": "2026-12-13"
    },
    {
-    "place": "Udyam Nagar, Pimpri-Chinchwad",
-    "area": "Pimpri",
-    "t": "Pune VIDEO: Out On Bail In 2025 Murder Case, Man Attacked By Victim's Relatives In Pimpri-",
-    "d": "2026-12-13"
-   },
-   {
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
@@ -1449,18 +1461,6 @@
     "area": "Wanowrie",
     "t": "Pune police seize three country-made pistols, live cartridges worth ₹1.36 lakh in Wanowrie",
     "d": "2026-12-13"
-   },
-   {
-    "place": "Market Yard",
-    "area": "Market Yard",
-    "t": "Pune Police Arrest Man in Rs 12 Crore Fraud Case Involving 10 Plots in Baramati",
-    "d": "2026-12-12"
-   },
-   {
-    "place": "Dehu-Dehu Road Palkhi Marg, near Jarebra Hotel, Chincholi",
-    "area": "Ravet / Dehu Road",
-    "t": "देहूरोडमध्ये हिट अँड रन...! मॉर्निंग वॉकला गेलेल्या ६८ वर्षीय ज्येष्ठ नागरिकाला कारची धडक;",
-    "d": "2026-12-12"
    }
   ],
   "future_times": []
