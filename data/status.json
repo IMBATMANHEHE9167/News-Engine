@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14T02:20:10.126Z",
- "total": 6281,
- "added": 0,
+ "updated": "2026-12-14T03:20:41.641Z",
+ "total": 6285,
+ "added": 4,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -56,8 +56,8 @@
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 9,
-   "added": 0,
+   "found": 8,
+   "added": 2,
    "note": ""
   },
   {
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -96,7 +96,7 @@
    "id": "pcl",
    "name": "Pune City Live",
    "ok": true,
-   "found": 2,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",

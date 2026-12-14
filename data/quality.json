@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:22:10.719Z",
+ "updated": "2026-12-14T03:22:49.410Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20458,
-  "pairs_judged_same": 14591,
+  "pairs_judged": 20465,
+  "pairs_judged_same": 14593,
   "judge_checked_by_expert": 13467,
   "judge_overturned_by_expert": 5462,
   "non_incident_wording": 10,
@@ -1034,13 +1034,13 @@
   "silent_days": 0,
   "source_gap_days": 85,
   "placed_spot": 305,
-  "placed_neighbourhood": 422,
-  "placed_area_only": 1492,
-  "named_place_not_spotted": 1302,
+  "placed_neighbourhood": 421,
+  "placed_area_only": 1493,
+  "named_place_not_spotted": 1303,
   "unverified": 2,
-  "ruled_out_by_ai": 1235,
+  "ruled_out_by_ai": 1236,
   "future_times": 0,
-  "reports": 6281,
+  "reports": 6285,
   "cases": 2340
  },
  "examples": {
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1321,18 +1333,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 6,
     "examples": [
@@ -1373,15 +1373,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Umbraj village",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Rural police arrest worker for stealing Rs27 lakh gold jewellery, silver utensils fro",
+    "place": "Gurunanak Nagar, Katraj",
+    "area": "Katraj",
+    "t": "Katraj shed fire causes ₹10lakh loss; adjoining building suffers ₹3 lakh damage",
     "d": "2026-12-14"
    },
    {
-    "place": "salon at Udyamnagar",
+    "place": "Dream City salon near Swapnanagari, Udhyamnagar, Pimpri",
     "area": "Pimpri",
-    "t": "Two brothers attack man accused of killing their sibling",
+    "t": "Man attacked in Pimpri to avenge brother’s murder; two arrested",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Shahu Nagar, Chinchwad",
+    "area": "Chinchwad",
+    "t": "Man gets life imprisonment for repeatedly raping minor daughter",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Umbraj village",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Pune Rural police arrest worker for stealing Rs27 lakh gold jewellery, silver utensils fro",
     "d": "2026-12-14"
    },
    {
@@ -1433,12 +1445,6 @@
     "d": "2026-12-13"
    },
    {
-    "place": "Gurunanak Nagar, Lane Number 3, Katraj",
-    "area": "Katraj",
-    "t": "Pune Fire News : कात्रजमध्ये पत्र्याच्या शेडला आग! शेजारील इमारतीलाही आगीची झळ; अग्निशमन द",
-    "d": "2026-12-13"
-   },
-   {
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
@@ -1454,12 +1460,6 @@
     "place": "near the old Kharadi octroi post, Kharadi",
     "area": "Kharadi",
     "t": "MACT awards ₹14.92 lakh to parents of teen killed in Kharadi accident",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "near Jambhulkar Talav, close to Wadache Jhad, Wanowrie",
-    "area": "Wanowrie",
-    "t": "Pune police seize three country-made pistols, live cartridges worth ₹1.36 lakh in Wanowrie",
     "d": "2026-12-13"
    }
   ],
