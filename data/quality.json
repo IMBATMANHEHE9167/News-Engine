@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:33:07.281Z",
+ "updated": "2026-12-14T18:30:04.784Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,22 +1025,22 @@
   "judged_same_kept_apart": 39,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21022,
-  "pairs_judged_same": 15081,
-  "judge_checked_by_expert": 13810,
+  "pairs_judged": 21027,
+  "pairs_judged_same": 15083,
+  "judge_checked_by_expert": 13835,
   "judge_overturned_by_expert": 5524,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
-  "source_gap_days": 82,
+  "source_gap_days": 76,
   "placed_spot": 307,
-  "placed_neighbourhood": 423,
-  "placed_area_only": 1503,
+  "placed_neighbourhood": 424,
+  "placed_area_only": 1502,
   "named_place_not_spotted": 1311,
   "unverified": 1,
   "ruled_out_by_ai": 1252,
   "future_times": 0,
-  "reports": 6351,
+  "reports": 6352,
   "cases": 2357
  },
  "examples": {
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1279,18 +1291,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1299,33 +1299,22 @@
    },
    {
     "source": "ppl",
-    "days": 6,
+    "days": 7,
     "examples": [
-     "2026-11-19",
      "2026-11-20",
      "2026-11-21",
      "2026-11-22",
      "2026-12-01",
-     "2026-12-06"
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
     "source": "xlkm",
-    "days": 1,
+    "days": 2,
     "examples": [
-     "2026-12-12"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
+     "2026-12-12",
+     "2026-12-13"
     ]
    },
    {
@@ -1370,9 +1359,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Mhasoba Mandir, Airport Road, Sanjay Park",
+    "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
-    "t": "Motor Accident : मोटार अपघातात दोन पोलिस अधिकाऱ्यांसह पाचजण जखमी",
+    "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
     "d": "2026-12-14"
    },
    {
