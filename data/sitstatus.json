@@ -1,5 +1,5 @@
 {
- "scanned": "2026-12-14T15:45:29.751Z",
+ "scanned": "2026-12-14T16:00:27.713Z",
  "every": 15,
  "sources_ok": 23,
  "sources_failed": [
@@ -8,9 +8,9 @@
   "xcp",
   "xie",
   "xmet",
-  "xmt3",
   "xpcc",
   "xpcp",
+  "xpkn",
   "xppl",
   "xprp",
   "xptm",
