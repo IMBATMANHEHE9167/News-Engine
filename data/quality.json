@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:30:04.784Z",
+ "updated": "2026-12-14T19:33:52.456Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 39,
+  "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21027,
-  "pairs_judged_same": 15083,
-  "judge_checked_by_expert": 13835,
-  "judge_overturned_by_expert": 5524,
+  "pairs_judged": 21029,
+  "pairs_judged_same": 15082,
+  "judge_checked_by_expert": 13885,
+  "judge_overturned_by_expert": 5544,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 307,
   "placed_neighbourhood": 424,
-  "placed_area_only": 1502,
-  "named_place_not_spotted": 1311,
+  "placed_area_only": 1504,
+  "named_place_not_spotted": 1312,
   "unverified": 1,
   "ruled_out_by_ai": 1252,
   "future_times": 0,
-  "reports": 6352,
-  "cases": 2357
+  "reports": 6353,
+  "cases": 2359
  },
  "examples": {
   "split_cases": [
@@ -1088,10 +1088,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "5 guns on a bed, sword-wielding gangs: 750 Instagram posts on Pune police radar",
-    "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case"
-   ],
-   [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
    ],
@@ -1102,6 +1098,10 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+   ],
+   [
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -1232,6 +1232,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1253,14 +1261,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1359,6 +1359,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bhosari Dighi road, near Banacha Odha",
+    "area": "Bhosari",
+    "t": "Bhosari Fire : भोसरी-दिघी रस्त्यालगत कचऱ्याला आग लागून चार दिवस उलटले; लाखो लिटर पाणी वापर",
+    "d": "2026-12-14"
+   },
+   {
     "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
     "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
@@ -1440,12 +1446,6 @@
     "place": "near Hotel Kesari, near Ambale village, Shirur-Choufula road",
     "area": "Shirur",
     "t": "Shirur Accident: शिरूर-चौफुला रस्त्यावर भरधाव वाहनाची दुचाकीला धडक; ३५ वर्षीय सिद्धराम काक",
-    "d": "2026-12-13"
-   },
-   {
-    "place": "Pune-Mumbai Yashwantrao Chavan Missing Link",
-    "area": "Lonavala / Maval",
-    "t": "Lonavala: A car suddenly caught fire on the Pune-Mumbai Yashwantrao Chavan Missing Link, l",
     "d": "2026-12-13"
    }
   ],
