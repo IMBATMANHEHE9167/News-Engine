@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T15:32:06.097Z",
+ "updated": "2026-12-14T16:34:58.555Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,25 +1022,25 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 38,
+  "judged_same_kept_apart": 39,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 20781,
-  "pairs_judged_same": 14854,
-  "judge_checked_by_expert": 13785,
+  "pairs_judged": 21007,
+  "pairs_judged_same": 15079,
+  "judge_checked_by_expert": 13810,
   "judge_overturned_by_expert": 5524,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 82,
   "placed_spot": 306,
-  "placed_neighbourhood": 424,
+  "placed_neighbourhood": 423,
   "placed_area_only": 1503,
   "named_place_not_spotted": 1311,
   "unverified": 1,
-  "ruled_out_by_ai": 1249,
+  "ruled_out_by_ai": 1252,
   "future_times": 0,
-  "reports": 6341,
+  "reports": 6348,
   "cases": 2356
  },
  "examples": {
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1240,6 +1247,15 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1321,13 +1337,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1352,15 +1361,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1370,9 +1370,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Velu Phata, Pune-Satara Highway",
+    "place": "Velu Phata, Pune-Satara Road",
     "area": "Velhe / Rajgad",
-    "t": "Tempo Two Wheeler Accident : पुणे सातारा रस्त्यावर भीषण अपघात! टेम्पोच्या धडकेत दुचाकीवरील",
+    "t": "Pune Accident | पुणे सातारा रस्त्यावरील वेळू फाट्यावर भीषण अपघात : तीन जण ठार तर दोन जण गं",
     "d": "2026-12-14"
    },
    {
