@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:22:02.160Z",
+ "updated": "2026-12-15T21:22:48.874Z",
  "total": 6433,
  "added": 0,
  "removed": 0,
@@ -202,13 +202,13 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
    "ok": true,
-   "found": 34,
+   "found": 19,
    "added": 0,
    "note": ""
   },
@@ -263,18 +263,18 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xlkm",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xskl",
@@ -290,23 +290,23 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
