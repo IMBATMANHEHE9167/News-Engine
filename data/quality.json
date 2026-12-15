@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:28:15.421Z",
+ "updated": "2026-12-15T14:30:21.466Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21201,
-  "pairs_judged_same": 15174,
-  "judge_checked_by_expert": 14532,
-  "judge_overturned_by_expert": 5643,
+  "pairs_judged": 21207,
+  "pairs_judged_same": 15176,
+  "judge_checked_by_expert": 14582,
+  "judge_overturned_by_expert": 5665,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 310,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1511,
-  "named_place_not_spotted": 1323,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1513,
+  "named_place_not_spotted": 1325,
   "unverified": 1,
-  "ruled_out_by_ai": 1262,
+  "ruled_out_by_ai": 1263,
   "future_times": 0,
-  "reports": 6416,
-  "cases": 2372
+  "reports": 6421,
+  "cases": 2373
  },
  "examples": {
   "split_cases": [
@@ -1232,11 +1232,14 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
+    "source": "prb",
+    "days": 5,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1244,6 +1247,22 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1271,14 +1290,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1303,17 +1314,6 @@
     "examples": [
      "2026-12-12",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1359,6 +1359,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near a construction site ahead of SwapnSankul building, Siddhivinayak Society, Jambhulwadi",
+    "area": "Ambegaon / Narhe",
+    "t": "Pune Crime News : आंबेगावात गावठी पिस्तूल बाळगणाऱ्या दोघांना अटक; पोलिसांची मोठी कारवाई",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Lohgaon",
+    "area": "Lohegaon",
+    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Kavadipat Toll Plaza, Pune-Solapur Highway",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Crime : कवडीपाट टोलनाक्यावर कोयत्यांसह टोळीचा दहशतीचा डाव उधळला; तिघे जेरबंद,",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "River View City, Kadamwakvasti",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Crime : विभक्त राहणाऱ्या पत्नीच्या अंगावर दोनदा घातली भरधाव कार; पतीविरुद्ध ख",
+    "d": "2026-12-15"
+   },
+   {
     "place": "Venkatesh Joynest Society, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor News : घरकामासाठी येणाऱ्या तरुणीवर चोरीचा संशय, लोणी काळभोरमधील सोसायटीतून २.",
@@ -1401,21 +1425,9 @@
     "d": "2026-12-15"
    },
    {
-    "place": "Lohgaon",
-    "area": "Lohegaon",
-    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
-    "d": "2026-12-15"
-   },
-   {
     "place": "Sai Baba Nagar, Kondhwa Khurd",
     "area": "Kondhwa",
     "t": "Pune: Country-Made Pistol And Live Cartridge Found Hidden In Meter Box; Kondhwa Man Arrest",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "River View City",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Crime: कौटुंबिक वादातून पतीने पत्नीच्या अंगावर दोनदा घातली मोटार; खुनाच्या प्",
     "d": "2026-12-15"
    },
    {
@@ -1435,18 +1447,6 @@
     "area": "Sus / Mahalunge",
     "t": "Gang of 15 men vandalise trucks in Khed near Pune, assault driver over transport contract",
     "d": "2026-12-15"
-   },
-   {
-    "place": "Boat Club Road, Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Pune Cyber Police Arrest Gujarat Man From Goa For Defrauding 75-Year-Old Yoga Instructor O",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Bhosari Dighi road, near Banacha Odha",
-    "area": "Bhosari",
-    "t": "Bhosari Fire : भोसरी-दिघी रस्त्यालगत कचऱ्याला आग लागून चार दिवस उलटले; लाखो लिटर पाणी वापर",
-    "d": "2026-12-14"
    }
   ],
   "future_times": []
