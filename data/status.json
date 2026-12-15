@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T06:22:46.272Z",
- "total": 6386,
- "added": 5,
+ "updated": "2026-12-15T07:22:37.052Z",
+ "total": 6389,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -87,10 +87,10 @@
   {
    "id": "ppl",
    "name": "Pune Pulse",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 522"
+   "ok": true,
+   "found": 2,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "pcl",
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -153,15 +153,15 @@
    "name": "Lokmat",
    "ok": true,
    "found": 5,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 10,
-   "added": 0,
+   "found": 11,
+   "added": 1,
    "note": ""
   },
   {
@@ -199,10 +199,10 @@
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": true,
-   "found": 15,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
@@ -216,7 +216,7 @@
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
    "ok": true,
-   "found": 8,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -263,18 +263,18 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -287,18 +287,18 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": true,
-   "found": 0,
-   "added": 0,
-   "note": ""
-  },
-  {
-   "id": "xlks",
-   "name": "Loksatta on X",
    "ok": false,
    "found": 0,
    "added": 0,
    "note": "HTTP 404"
+  },
+  {
+   "id": "xlks",
+   "name": "Loksatta on X",
+   "ok": true,
+   "found": 0,
+   "added": 0,
+   "note": ""
   },
   {
    "id": "xabp",

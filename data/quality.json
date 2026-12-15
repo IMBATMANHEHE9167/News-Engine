@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:24:08.624Z",
+ "updated": "2026-12-15T07:24:42.956Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21120,
-  "pairs_judged_same": 15137,
+  "pairs_judged": 21124,
+  "pairs_judged_same": 15140,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
-  "placed_spot": 308,
+  "placed_spot": 309,
   "placed_neighbourhood": 425,
-  "placed_area_only": 1507,
-  "named_place_not_spotted": 1317,
+  "placed_area_only": 1508,
+  "named_place_not_spotted": 1318,
   "unverified": 1,
   "ruled_out_by_ai": 1260,
   "future_times": 0,
-  "reports": 6386,
-  "cases": 2364
+  "reports": 6389,
+  "cases": 2366
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1256,18 +1276,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1303,14 +1311,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1358,6 +1358,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Lohgaon",
+    "area": "Lohegaon",
+    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
+    "d": "2026-12-15"
+   },
    {
     "place": "Velu Phata, Pune-Satara Highway",
     "area": "Velhe / Rajgad",
@@ -1440,12 +1446,6 @@
     "place": "Pencil Chowk, Mayur Lodge and Airport area",
     "area": "Baramati",
     "t": "Baramati Extortion Case: इन्स्टाग्रामवर मैत्री, बारामतीत बोलावून अपहरण; बलात्काराच्या गुन्",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Ganesh Mandir to Laitaki Raiwood area",
-    "area": "Lonavala / Maval",
-    "t": "Lonavala Police Assault Case: हळदी समारंभातील ध्वनिप्रदूषण रोखण्यासाठी गेलेल्या पोलिसांना ",
     "d": "2026-12-14"
    }
   ],
