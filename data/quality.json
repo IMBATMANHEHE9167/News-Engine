@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T00:26:45.660Z",
+ "updated": "2026-12-15T01:25:08.254Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21075,
-  "pairs_judged_same": 15119,
+  "pairs_judged": 21084,
+  "pairs_judged_same": 15120,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
@@ -1035,18 +1035,18 @@
   "source_gap_days": 76,
   "placed_spot": 307,
   "placed_neighbourhood": 425,
-  "placed_area_only": 1504,
-  "named_place_not_spotted": 1313,
+  "placed_area_only": 1506,
+  "named_place_not_spotted": 1315,
   "unverified": 1,
   "ruled_out_by_ai": 1253,
   "future_times": 0,
-  "reports": 6360,
-  "cases": 2360
+  "reports": 6365,
+  "cases": 2363
  },
  "examples": {
   "split_cases": [
    [
-    "'Siya kicked Ketan after Chetan failed to push him': Prosecutor reveals chilling details in Lohagad murder case",
+    "Ketan Agarwal murder case: Ujjwal Nikam says accused meticulously planned killing, evidence destruction",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1359,6 +1359,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bagadwadi, Junnar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Wanowrie Bazaar",
+    "area": "Wanowrie",
+    "t": "Elderly woman resists chain snatchers; neighbours, grandsons nab duo",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Khalumbre village",
+    "area": "Sus / Mahalunge",
+    "t": "Gang of 15 men vandalise trucks in Khed near Pune, assault driver over transport contract",
+    "d": "2026-12-15"
+   },
+   {
     "place": "Velu Phata, Pune-Bengaluru highway service road",
     "area": "Velhe / Rajgad",
     "t": "Mini-truck hits two motorcycles on highway service road, killing 3 workers and injuring 2",
@@ -1380,12 +1398,6 @@
     "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
     "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Veer Smriti Society, near Wanowrie market",
-    "area": "Wanowrie",
-    "t": "70 Year Old Woman : ब्लेडचा वार झेलूनही ७० वर्षीय आजीने चोरट्याचा हात पकडला; वानवडीतील सोन",
     "d": "2026-12-14"
    },
    {
@@ -1434,18 +1446,6 @@
     "place": "Dream City salon near Swapnanagari, Udhyamnagar, Pimpri",
     "area": "Pimpri",
     "t": "Man attacked in Pimpri to avenge brother’s murder; two arrested",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Shahu Nagar, Chinchwad",
-    "area": "Chinchwad",
-    "t": "Man gets life imprisonment for repeatedly raping minor daughter",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Umbraj village",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Pune Rural police arrest worker for stealing Rs27 lakh gold jewellery, silver utensils fro",
     "d": "2026-12-14"
    }
   ],
