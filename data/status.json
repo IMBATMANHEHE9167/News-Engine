@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T01:22:49.197Z",
- "total": 6365,
- "added": 5,
+ "updated": "2026-12-15T02:21:49.171Z",
+ "total": 6372,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -47,25 +47,25 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 27,
    "added": 0,
-   "note": "HTTP 403"
+   "note": ""
   },
   {
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 8,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 3,
-   "added": 3,
+   "found": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -129,16 +129,16 @@
    "name": "Dainik Prabhat",
    "ok": true,
    "found": 2,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 403"
+   "note": ""
   },
   {
    "id": "pud",
@@ -162,7 +162,7 @@
    "ok": true,
    "found": 10,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xptm",
@@ -263,50 +263,50 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   }
  ]
 }

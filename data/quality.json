@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T01:25:08.254Z",
+ "updated": "2026-12-15T02:23:25.247Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21084,
-  "pairs_judged_same": 15120,
+  "pairs_judged": 21097,
+  "pairs_judged_same": 15131,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 307,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1506,
-  "named_place_not_spotted": 1315,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1505,
+  "named_place_not_spotted": 1316,
   "unverified": 1,
-  "ruled_out_by_ai": 1253,
+  "ruled_out_by_ai": 1255,
   "future_times": 0,
-  "reports": 6365,
-  "cases": 2363
+  "reports": 6372,
+  "cases": 2362
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agarwal murder case: Ujjwal Nikam says accused meticulously planned killing, evidence destruction",
+    "‘Even terrorists wouldn’t plan murder this way’: Special Public Prosecutor Ujjwal Nikam tells court in Ketan Agarwal case",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,6 +1232,29 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1268,17 +1291,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1343,31 +1355,25 @@
      "2026-11-20",
      "2026-11-22"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Bagadwadi, Junnar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
+    "place": "Ambadvet",
+    "area": "Mulshi / Pirangut",
+    "t": "Pune District : भरधाव कारच्या धडकेत तरुणाचा मृत्यू",
     "d": "2026-12-15"
    },
    {
     "place": "Wanowrie Bazaar",
     "area": "Wanowrie",
     "t": "Elderly woman resists chain snatchers; neighbours, grandsons nab duo",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Bagadwadi, Junnar",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
     "d": "2026-12-15"
    },
    {
@@ -1440,12 +1446,6 @@
     "place": "Gurunanak Nagar, Katraj",
     "area": "Katraj",
     "t": "Katraj shed fire causes ₹10lakh loss; adjoining building suffers ₹3 lakh damage",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Dream City salon near Swapnanagari, Udhyamnagar, Pimpri",
-    "area": "Pimpri",
-    "t": "Man attacked in Pimpri to avenge brother’s murder; two arrested",
     "d": "2026-12-14"
    }
   ],
