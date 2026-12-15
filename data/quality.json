@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:25:34.243Z",
+ "updated": "2026-12-15T09:25:53.330Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1023,12 +1023,12 @@
  "detectors": {
   "split_cases": 12,
   "judged_same_kept_apart": 38,
-  "date_spread": 22,
+  "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21134,
-  "pairs_judged_same": 15149,
-  "judge_checked_by_expert": 14260,
-  "judge_overturned_by_expert": 5590,
+  "pairs_judged": 21139,
+  "pairs_judged_same": 15154,
+  "judge_checked_by_expert": 14360,
+  "judge_overturned_by_expert": 5609,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1037,10 +1037,10 @@
   "placed_neighbourhood": 426,
   "placed_area_only": 1507,
   "named_place_not_spotted": 1319,
-  "unverified": 2,
+  "unverified": 1,
   "ruled_out_by_ai": 1261,
   "future_times": 0,
-  "reports": 6399,
+  "reports": 6401,
   "cases": 2366
  },
  "examples": {
@@ -1114,6 +1114,13 @@
   ],
   "date_spread": [
    {
+    "t": "Pune Accident : बांधकामस्थळावरून सिमेंटचा दगड कारवर;चालक बचावला PuneMetro BanerAccident PuneNews MetroConstruction RoadSafety",
+    "days": [
+     "2026-12-08",
+     "2026-12-15"
+    ]
+   },
+   {
     "t": "‘Drug Cartels Have No Space to Hide’: Amit Shah Hails Pimpri-Chinchwad Police for ₹108.90 Crore International Drug Bust",
     "days": [
      "2026-10-28",
@@ -1165,13 +1172,6 @@
      "2026-09-17",
      "2026-10-17",
      "2026-10-19"
-    ]
-   },
-   {
-    "t": "Pune: Police Register FIR Against Two SPPU Students After Girls Protest Over Hostel Incident",
-    "days": [
-     "2026-10-01",
-     "2026-10-11"
     ]
    }
   ],
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1241,6 +1248,18 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1264,18 +1283,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1348,20 +1355,13 @@
      "2026-12-06",
      "2026-12-09"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Wanowrie Bazaar",
+    "place": "Veersmruti Society, opposite Wanowrie Bazaar, Wanawadi",
     "area": "Wanowrie",
-    "t": "Elderly woman resists chain snatchers; neighbours, grandsons nab duo",
+    "t": "Pune: 70-Year-Old Wanawadi Resident Fights Back Even After Blade Attack By Chain Snatchers",
     "d": "2026-12-15"
    },
    {
