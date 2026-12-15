@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:28:10.138Z",
+ "updated": "2026-12-15T12:28:08.533Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21168,
-  "pairs_judged_same": 15147,
-  "judge_checked_by_expert": 14460,
-  "judge_overturned_by_expert": 5636,
+  "pairs_judged": 21181,
+  "pairs_judged_same": 15154,
+  "judge_checked_by_expert": 14485,
+  "judge_overturned_by_expert": 5638,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 309,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1509,
-  "named_place_not_spotted": 1321,
+  "placed_area_only": 1510,
+  "named_place_not_spotted": 1322,
   "unverified": 1,
-  "ruled_out_by_ai": 1261,
+  "ruled_out_by_ai": 1262,
   "future_times": 0,
-  "reports": 6408,
-  "cases": 2369
+  "reports": 6412,
+  "cases": 2370
  },
  "examples": {
   "split_cases": [
@@ -1244,6 +1244,18 @@
     ]
    },
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1276,18 +1288,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1358,6 +1358,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "on the road outside the entrance to the Panash Flora building in Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Pimpri-Chinchwad: Car EMI Dispute Turns Violent as Brothers Attack Each Other in Ravet; Fa",
+    "d": "2026-12-15"
+   },
    {
     "place": "service road near Bhairavnath Hotel in Velu village",
     "area": "Velhe / Rajgad",
@@ -1440,12 +1446,6 @@
     "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
     "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Sassoon General Hospital",
-    "area": "Pune Station / Bund Garden",
-    "t": "A clash broke out between patients' relatives outside the emergency ward of Pune's Sassoon",
     "d": "2026-12-14"
    }
   ],
