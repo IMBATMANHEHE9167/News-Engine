@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:23:06.701Z",
+ "updated": "2026-12-15T05:22:59.264Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21100,
-  "pairs_judged_same": 15131,
+  "pairs_judged": 21106,
+  "pairs_judged_same": 15132,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
-  "placed_spot": 307,
-  "placed_neighbourhood": 425,
+  "placed_spot": 308,
+  "placed_neighbourhood": 426,
   "placed_area_only": 1506,
-  "named_place_not_spotted": 1316,
+  "named_place_not_spotted": 1317,
   "unverified": 1,
-  "ruled_out_by_ai": 1256,
+  "ruled_out_by_ai": 1258,
   "future_times": 0,
-  "reports": 6376,
-  "cases": 2362
+  "reports": 6381,
+  "cases": 2364
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1241,13 +1256,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1347,17 +1355,15 @@
      "2026-11-29",
      "2026-12-11"
     ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Sai Baba Nagar, Kondhwa Khurd",
+    "area": "Kondhwa",
+    "t": "Pune: Country-Made Pistol And Live Cartridge Found Hidden In Meter Box; Kondhwa Man Arrest",
+    "d": "2026-12-15"
+   },
    {
     "place": "River View City",
     "area": "Loni Kalbhor",
@@ -1440,12 +1446,6 @@
     "place": "Ganesh Mandir to Laitaki Raiwood area",
     "area": "Lonavala / Maval",
     "t": "Lonavala Police Assault Case: हळदी समारंभातील ध्वनिप्रदूषण रोखण्यासाठी गेलेल्या पोलिसांना ",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Gurunanak Nagar, Katraj",
-    "area": "Katraj",
-    "t": "Katraj shed fire causes ₹10lakh loss; adjoining building suffers ₹3 lakh damage",
     "d": "2026-12-14"
    }
   ],

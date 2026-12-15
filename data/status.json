@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T04:21:47.280Z",
- "total": 6376,
- "added": 3,
+ "updated": "2026-12-15T05:21:08.452Z",
+ "total": 6381,
+ "added": 5,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,8 +88,8 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 1,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -145,15 +145,15 @@
    "name": "Pudhari",
    "ok": true,
    "found": 5,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
@@ -303,18 +303,18 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   }
  ]
 }
