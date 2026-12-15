@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:25:53.330Z",
+ "updated": "2026-12-15T10:31:23.838Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 38,
+  "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21139,
-  "pairs_judged_same": 15154,
-  "judge_checked_by_expert": 14360,
-  "judge_overturned_by_expert": 5609,
+  "pairs_judged": 21147,
+  "pairs_judged_same": 15136,
+  "judge_checked_by_expert": 14435,
+  "judge_overturned_by_expert": 5636,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 309,
-  "placed_neighbourhood": 426,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1507,
-  "named_place_not_spotted": 1319,
+  "named_place_not_spotted": 1320,
   "unverified": 1,
   "ruled_out_by_ai": 1261,
   "future_times": 0,
-  "reports": 6401,
-  "cases": 2366
+  "reports": 6403,
+  "cases": 2367
  },
  "examples": {
   "split_cases": [
@@ -1088,8 +1088,20 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+   ],
+   [
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+   ],
+   [
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+   ],
+   [
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1098,18 +1110,6 @@
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
     "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
-   ],
-   [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
-   ],
-   [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
-   ],
-   [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ]
   ],
   "date_spread": [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 14,
+    "examples": [
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1294,18 +1306,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 14,
-    "examples": [
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1359,6 +1359,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "service road within the limits of Velu village, in front of Bhairavnath Hotel",
+    "area": "Velhe / Rajgad",
+    "t": "3 From Katraj Killed As Truck Rams Vehicles On Pune-Satara Highway",
+    "d": "2026-12-15"
+   },
+   {
     "place": "Veersmruti Society, opposite Wanowrie Bazaar, Wanawadi",
     "area": "Wanowrie",
     "t": "Pune: 70-Year-Old Wanawadi Resident Fights Back Even After Blade Attack By Chain Snatchers",
@@ -1380,12 +1386,6 @@
     "place": "Lohgaon",
     "area": "Lohegaon",
     "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Velu Phata, Pune-Satara Highway",
-    "area": "Velhe / Rajgad",
-    "t": "टेम्पोच्या धडकेत तिघांचा मृत्यू; एक महिला गंभीर जखमी",
     "d": "2026-12-15"
    },
    {
