@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:26:52.824Z",
+ "updated": "2026-12-15T00:26:45.660Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,22 +1025,22 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21068,
-  "pairs_judged_same": 15115,
-  "judge_checked_by_expert": 14110,
-  "judge_overturned_by_expert": 5550,
+  "pairs_judged": 21075,
+  "pairs_judged_same": 15119,
+  "judge_checked_by_expert": 14185,
+  "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 307,
-  "placed_neighbourhood": 423,
-  "placed_area_only": 1506,
+  "placed_neighbourhood": 425,
+  "placed_area_only": 1504,
   "named_place_not_spotted": 1313,
   "unverified": 1,
   "ruled_out_by_ai": 1253,
   "future_times": 0,
-  "reports": 6358,
+  "reports": 6360,
   "cases": 2360
  },
  "examples": {
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1256,18 +1268,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -1359,6 +1359,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Velu Phata, Pune-Bengaluru highway service road",
+    "area": "Velhe / Rajgad",
+    "t": "Mini-truck hits two motorcycles on highway service road, killing 3 workers and injuring 2",
+    "d": "2026-12-14"
+   },
+   {
+    "place": "Chandoh village",
+    "area": "Shirur",
+    "t": "Fake sadhus dupe woman of gold rings worth ₹1.5L",
+    "d": "2026-12-14"
+   },
+   {
     "place": "Bhosari Dighi road, near Banacha Odha",
     "area": "Bhosari",
     "t": "Bhosari Fire : भोसरी-दिघी रस्त्यालगत कचऱ्याला आग लागून चार दिवस उलटले; लाखो लिटर पाणी वापर",
@@ -1368,12 +1380,6 @@
     "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
     "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Velu Phata, Pune-Satara Road",
-    "area": "Velhe / Rajgad",
-    "t": "Pune Accident | पुणे सातारा रस्त्यावरील वेळू फाट्यावर भीषण अपघात : तीन जण ठार तर दोन जण गं",
     "d": "2026-12-14"
    },
    {
@@ -1441,12 +1447,6 @@
     "area": "Junnar / Ambegaon taluka",
     "t": "Pune Rural police arrest worker for stealing Rs27 lakh gold jewellery, silver utensils fro",
     "d": "2026-12-14"
-   },
-   {
-    "place": "outside a liquor shop in Indapur taluka",
-    "area": "Indapur",
-    "t": "Two killed, one injured in knife attack after liquor shop argument in Indapur",
-    "d": "2026-12-13"
    }
   ],
   "future_times": []
