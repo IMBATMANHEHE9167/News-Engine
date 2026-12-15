@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:23:48.466Z",
+ "updated": "2026-12-15T04:23:06.701Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21097,
+  "pairs_judged": 21100,
   "pairs_judged_same": 15131,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 307,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1505,
+  "placed_neighbourhood": 425,
+  "placed_area_only": 1506,
   "named_place_not_spotted": 1316,
   "unverified": 1,
   "ruled_out_by_ai": 1256,
   "future_times": 0,
-  "reports": 6373,
+  "reports": 6376,
   "cases": 2362
  },
  "examples": {
   "split_cases": [
    [
-    "‘Even terrorists wouldn’t plan murder this way’: Special Public Prosecutor Ujjwal Nikam tells court in Ketan Agarwal case",
+    "Ketan Agarwal Murder Case: Ujjwal Nikam Alleges Chetan Pushed And Siya Kicked",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1317,18 +1329,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 2,
     "examples": [
@@ -1358,6 +1358,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "River View City",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Crime: कौटुंबिक वादातून पतीने पत्नीच्या अंगावर दोनदा घातली मोटार; खुनाच्या प्",
+    "d": "2026-12-15"
+   },
    {
     "place": "Ambadvet",
     "area": "Mulshi / Pirangut",
@@ -1404,12 +1410,6 @@
     "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
     "area": "Viman Nagar",
     "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "River View City",
-    "area": "Loni Kalbhor",
-    "t": "The Loni Kalbhor Police have registered a case against a man, identified as Ranjit Ramchan",
     "d": "2026-12-14"
    },
    {
