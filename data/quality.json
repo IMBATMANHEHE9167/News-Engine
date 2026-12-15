@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:31:34.008Z",
+ "updated": "2026-12-15T19:30:46.590Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1027,21 +1027,21 @@
   "waiting_for_judge": 0,
   "pairs_judged": 21234,
   "pairs_judged_same": 15200,
-  "judge_checked_by_expert": 14957,
-  "judge_overturned_by_expert": 5703,
+  "judge_checked_by_expert": 14982,
+  "judge_overturned_by_expert": 5704,
   "non_incident_wording": 10,
-  "area_disagreement": 47,
+  "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 310,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1514,
+  "placed_area_only": 1515,
   "named_place_not_spotted": 1326,
   "unverified": 1,
   "ruled_out_by_ai": 1265,
   "future_times": 0,
-  "reports": 6432,
-  "cases": 2375
+  "reports": 6433,
+  "cases": 2376
  },
  "examples": {
   "split_cases": [
@@ -1189,6 +1189,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1222,15 +1227,18 @@
     "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
     "case_area": "Baramati",
     "reading": "Market Yard"
-   },
-   {
-    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता गुन्हा",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
    {
     "source": "pkn",
     "days": 9,
@@ -1276,14 +1284,6 @@
     "days": 1,
     "examples": [
      "2026-11-29"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
