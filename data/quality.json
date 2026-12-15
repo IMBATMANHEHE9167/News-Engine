@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:28:08.533Z",
+ "updated": "2026-12-15T13:28:15.421Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21181,
-  "pairs_judged_same": 15154,
-  "judge_checked_by_expert": 14485,
-  "judge_overturned_by_expert": 5638,
+  "pairs_judged": 21201,
+  "pairs_judged_same": 15174,
+  "judge_checked_by_expert": 14532,
+  "judge_overturned_by_expert": 5643,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
-  "placed_spot": 309,
+  "placed_spot": 310,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1510,
-  "named_place_not_spotted": 1322,
+  "placed_area_only": 1511,
+  "named_place_not_spotted": 1323,
   "unverified": 1,
   "ruled_out_by_ai": 1262,
   "future_times": 0,
-  "reports": 6412,
-  "cases": 2370
+  "reports": 6416,
+  "cases": 2372
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 14,
     "examples": [
@@ -1256,26 +1271,11 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1359,6 +1359,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Venkatesh Joynest Society, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor News : घरकामासाठी येणाऱ्या तरुणीवर चोरीचा संशय, लोणी काळभोरमधील सोसायटीतून २.",
+    "d": "2026-12-15"
+   },
+   {
     "place": "on the road outside the entrance to the Panash Flora building in Ravet",
     "area": "Ravet / Dehu Road",
     "t": "Pimpri-Chinchwad: Car EMI Dispute Turns Violent as Brothers Attack Each Other in Ravet; Fa",
@@ -1440,12 +1446,6 @@
     "place": "Bhosari Dighi road, near Banacha Odha",
     "area": "Bhosari",
     "t": "Bhosari Fire : भोसरी-दिघी रस्त्यालगत कचऱ्याला आग लागून चार दिवस उलटले; लाखो लिटर पाणी वापर",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "near Mhasoba Temple, Pune Airport Road, Sanjay Park area",
-    "area": "Viman Nagar",
-    "t": "Five Injured, Including Two Police Officers, in Head-On Collision on Pune Airport Road",
     "d": "2026-12-14"
    }
   ],
