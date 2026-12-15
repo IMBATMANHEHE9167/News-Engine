@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:24:42.956Z",
+ "updated": "2026-12-15T08:25:34.243Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,28 +1025,28 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21124,
-  "pairs_judged_same": 15140,
-  "judge_checked_by_expert": 14185,
-  "judge_overturned_by_expert": 5558,
+  "pairs_judged": 21134,
+  "pairs_judged_same": 15149,
+  "judge_checked_by_expert": 14260,
+  "judge_overturned_by_expert": 5590,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 309,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1508,
-  "named_place_not_spotted": 1318,
-  "unverified": 1,
-  "ruled_out_by_ai": 1260,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1507,
+  "named_place_not_spotted": 1319,
+  "unverified": 2,
+  "ruled_out_by_ai": 1261,
   "future_times": 0,
-  "reports": 6389,
+  "reports": 6399,
   "cases": 2366
  },
  "examples": {
   "split_cases": [
    [
-    "A Plot That Would Shame Terrorists: Nikam Lays Oetaut Three-Stage Ketan Agarwal Murder Conspiracy",
+    "Ketan Agrawal Pune Lohagad Case Siya Goyal: केतनशी साखरपुडा, पण सियाचे इतरत्रही संबंध; उज्जवल निकमांनी कोर्टात बुरखा फाडला, VIDEO KetanAgrawal SiyaGoyal PuneNews",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,6 +1232,41 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 2,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1252,13 +1287,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 14,
     "examples": [
@@ -1268,14 +1296,6 @@
      "2026-10-10",
      "2026-11-29",
      "2026-12-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1321,18 +1341,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1347,17 +1355,27 @@
     "examples": [
      "2026-11-29"
     ]
-   },
-   {
-    "source": "xlkm",
-    "days": 2,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Wanowrie Bazaar",
+    "area": "Wanowrie",
+    "t": "Elderly woman resists chain snatchers; neighbours, grandsons nab duo",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Ghod River bridge, Nimgaon Dude",
+    "area": "Shirur",
+    "t": "Ghod River Bridge Accident: घोड नदीवरील पुलाचे कठडे तोडून ऊस वाहतुकीचे दोन ट्रेलर नदीपात्र",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Chandoh",
+    "area": "Shirur",
+    "t": "Fake Sadhu Fraud: साधूच्या वेशात आले, धार्मिक विधीचा बनाव केला अन् दीड लाखांचे दागिने घेऊन",
+    "d": "2026-12-15"
+   },
    {
     "place": "Lohgaon",
     "area": "Lohegaon",
@@ -1389,12 +1407,6 @@
     "d": "2026-12-15"
    },
    {
-    "place": "Wanowrie Bazaar",
-    "area": "Wanowrie",
-    "t": "Elderly woman resists chain snatchers; neighbours, grandsons nab duo",
-    "d": "2026-12-15"
-   },
-   {
     "place": "Bagadwadi, Junnar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
@@ -1407,10 +1419,10 @@
     "d": "2026-12-15"
    },
    {
-    "place": "Chandoh village",
-    "area": "Shirur",
-    "t": "Fake sadhus dupe woman of gold rings worth ₹1.5L",
-    "d": "2026-12-14"
+    "place": "Boat Club Road, Koregaon Park",
+    "area": "Koregaon Park",
+    "t": "Pune Cyber Police Arrest Gujarat Man From Goa For Defrauding 75-Year-Old Yoga Instructor O",
+    "d": "2026-12-15"
    },
    {
     "place": "Bhosari Dighi road, near Banacha Odha",
@@ -1431,21 +1443,9 @@
     "d": "2026-12-14"
    },
    {
-    "place": "Boat Club Road, Koregaon Park",
-    "area": "Koregaon Park",
-    "t": "Pune Cyber Police Arrest Gujarat Man From Goa For Defrauding 75-Year-Old Yoga Instructor O",
-    "d": "2026-12-14"
-   },
-   {
     "place": "Urse",
     "area": "Lonavala / Maval",
     "t": "मावळमध्ये वडिलांवर कोयत्याने वार, रावेतमध्ये मोटारीच्या हप्त्यांवरून सख्ख्या भावांत हाणामा",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Pencil Chowk, Mayur Lodge and Airport area",
-    "area": "Baramati",
-    "t": "Baramati Extortion Case: इन्स्टाग्रामवर मैत्री, बारामतीत बोलावून अपहरण; बलात्काराच्या गुन्",
     "d": "2026-12-14"
    }
   ],
