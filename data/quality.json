@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T05:22:59.264Z",
+ "updated": "2026-12-15T06:24:08.624Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 38,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 21106,
-  "pairs_judged_same": 15132,
+  "pairs_judged": 21120,
+  "pairs_judged_same": 15137,
   "judge_checked_by_expert": 14185,
   "judge_overturned_by_expert": 5558,
   "non_incident_wording": 10,
@@ -1034,19 +1034,19 @@
   "silent_days": 0,
   "source_gap_days": 76,
   "placed_spot": 308,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1506,
+  "placed_neighbourhood": 425,
+  "placed_area_only": 1507,
   "named_place_not_spotted": 1317,
   "unverified": 1,
-  "ruled_out_by_ai": 1258,
+  "ruled_out_by_ai": 1260,
   "future_times": 0,
-  "reports": 6381,
+  "reports": 6386,
   "cases": 2364
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agarwal Murder Case: Ujjwal Nikam Alleges Chetan Pushed And Siya Kicked",
+    "A Plot That Would Shame Terrorists: Nikam Lays Oetaut Three-Stage Ketan Agarwal Murder Conspiracy",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1239,6 +1239,18 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 14,
+    "examples": [
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1343,21 +1355,15 @@
      "2026-12-12",
      "2026-12-13"
     ]
-   },
-   {
-    "source": "ptm",
-    "days": 14,
-    "examples": [
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Velu Phata, Pune-Satara Highway",
+    "area": "Velhe / Rajgad",
+    "t": "टेम्पोच्या धडकेत तिघांचा मृत्यू; एक महिला गंभीर जखमी",
+    "d": "2026-12-15"
+   },
    {
     "place": "Sai Baba Nagar, Kondhwa Khurd",
     "area": "Kondhwa",
@@ -1393,12 +1399,6 @@
     "area": "Sus / Mahalunge",
     "t": "Gang of 15 men vandalise trucks in Khed near Pune, assault driver over transport contract",
     "d": "2026-12-15"
-   },
-   {
-    "place": "Velu Phata, Pune-Bengaluru highway service road",
-    "area": "Velhe / Rajgad",
-    "t": "Mini-truck hits two motorcycles on highway service road, killing 3 workers and injuring 2",
-    "d": "2026-12-14"
    },
    {
     "place": "Chandoh village",
