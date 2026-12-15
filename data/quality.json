@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:31:23.838Z",
+ "updated": "2026-12-15T11:28:10.138Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,9 +1025,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21147,
-  "pairs_judged_same": 15136,
-  "judge_checked_by_expert": 14435,
+  "pairs_judged": 21168,
+  "pairs_judged_same": 15147,
+  "judge_checked_by_expert": 14460,
   "judge_overturned_by_expert": 5636,
   "non_incident_wording": 10,
   "area_disagreement": 47,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 76,
   "placed_spot": 309,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1507,
-  "named_place_not_spotted": 1320,
+  "placed_area_only": 1509,
+  "named_place_not_spotted": 1321,
   "unverified": 1,
   "ruled_out_by_ai": 1261,
   "future_times": 0,
-  "reports": 6403,
-  "cases": 2367
+  "reports": 6408,
+  "cases": 2369
  },
  "examples": {
   "split_cases": [
@@ -1244,6 +1244,22 @@
     ]
    },
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1287,22 +1303,6 @@
     "examples": [
      "2026-12-12",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1359,9 +1359,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "service road within the limits of Velu village, in front of Bhairavnath Hotel",
+    "place": "service road near Bhairavnath Hotel in Velu village",
     "area": "Velhe / Rajgad",
-    "t": "3 From Katraj Killed As Truck Rams Vehicles On Pune-Satara Highway",
+    "t": "Three Labourers Returning Home From Work Killed in Multi-Vehicle Crash on Pune–Satara High",
+    "d": "2026-12-15"
+   },
+   {
+    "place": "Takrarwadi toll booth",
+    "area": "Saswad / Jejuri",
+    "t": "Pune Crime :तक्रारवाडी टोलनाक्यावर तरुणाला मारहाण? पोलीस निरीक्षक असल्याचा आरोप; CCTV Vide",
     "d": "2026-12-15"
    },
    {
@@ -1440,12 +1446,6 @@
     "place": "Sassoon General Hospital",
     "area": "Pune Station / Bund Garden",
     "t": "A clash broke out between patients' relatives outside the emergency ward of Pune's Sassoon",
-    "d": "2026-12-14"
-   },
-   {
-    "place": "Urse",
-    "area": "Lonavala / Maval",
-    "t": "मावळमध्ये वडिलांवर कोयत्याने वार, रावेतमध्ये मोटारीच्या हप्त्यांवरून सख्ख्या भावांत हाणामा",
     "d": "2026-12-14"
    }
   ],
