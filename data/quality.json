@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:40:48.384Z",
+ "updated": "2026-12-15T17:27:31.690Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21232,
+  "pairs_judged": 21234,
   "pairs_judged_same": 15200,
   "judge_checked_by_expert": 14907,
   "judge_overturned_by_expert": 5700,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 76,
   "placed_spot": 310,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1512,
-  "named_place_not_spotted": 1325,
+  "placed_area_only": 1513,
+  "named_place_not_spotted": 1326,
   "unverified": 1,
-  "ruled_out_by_ai": 1264,
+  "ruled_out_by_ai": 1265,
   "future_times": 0,
-  "reports": 6429,
-  "cases": 2373
+  "reports": 6432,
+  "cases": 2375
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 2,
     "examples": [
@@ -1245,18 +1257,6 @@
     "examples": [
      "2026-11-29",
      "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
      "2026-12-09"
     ]
    },
@@ -1359,6 +1359,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Manjari-Kolwadi Road, Manjari Khurd",
+    "area": "Wagholi",
+    "t": "Pune: Two Arrested for Selling Mephedrone Worth Rs 1.88 Lakh in Manjari Khurd",
+    "d": "2026-12-15"
+   },
+   {
     "place": "near a construction site ahead of SwapnSankul building, Siddhivinayak Society, Jambhulwadi",
     "area": "Ambegaon / Narhe",
     "t": "Pune Crime News : आंबेगावात गावठी पिस्तूल बाळगणाऱ्या दोघांना अटक; पोलिसांची मोठी कारवाई",
@@ -1440,12 +1446,6 @@
     "place": "Bagadwadi, Junnar",
     "area": "Junnar / Ambegaon taluka",
     "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Khalumbre village",
-    "area": "Sus / Mahalunge",
-    "t": "Gang of 15 men vandalise trucks in Khed near Pune, assault driver over transport contract",
     "d": "2026-12-15"
    }
   ],
