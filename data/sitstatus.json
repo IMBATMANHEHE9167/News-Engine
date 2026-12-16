@@ -1,14 +1,16 @@
 {
- "scanned": "2026-12-16T18:30:23.146Z",
+ "scanned": "2026-12-16T18:45:29.709Z",
  "every": 15,
- "sources_ok": 21,
+ "sources_ok": 19,
  "sources_failed": [
+  "gn",
   "ie",
   "lks",
   "xabp",
   "xcp",
   "xie",
   "xlks",
+  "xmet",
   "xpcc",
   "xpcp",
   "xpkn",
