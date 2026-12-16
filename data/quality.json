@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:30:31.091Z",
+ "updated": "2026-12-16T17:31:46.970Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,9 +1025,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21345,
+  "pairs_judged": 21346,
   "pairs_judged_same": 15260,
-  "judge_checked_by_expert": 15531,
+  "judge_checked_by_expert": 15556,
   "judge_overturned_by_expert": 5757,
   "non_incident_wording": 10,
   "area_disagreement": 50,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 69,
   "placed_spot": 312,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1523,
-  "named_place_not_spotted": 1336,
+  "placed_area_only": 1524,
+  "named_place_not_spotted": 1337,
   "unverified": 2,
   "ruled_out_by_ai": 1274,
   "future_times": 0,
-  "reports": 6472,
-  "cases": 2389
+  "reports": 6473,
+  "cases": 2390
  },
  "examples": {
   "split_cases": [
@@ -1347,6 +1347,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Shindewadi new tunnel, Jambhulwadi, Haveli",
+    "area": "Katraj",
+    "t": "Pune News : अचानक ब्रेक दाबल्याने रुग्णवाहिकेतील तरुणाचा मृत्यू! स्ट्रेचरवरून स्टेपनीवर आद",
+    "d": "2026-12-16"
+   },
+   {
     "place": "Shreemant Lodge, Handewadi Road",
     "area": "Manjri / Fursungi",
     "t": "Pune Police Rescue Woman From Alleged Prostitution Racket At Shreemant Lodge In Handewadi;",
@@ -1428,12 +1434,6 @@
     "place": "Kavadipat Toll Plaza, Pune-Solapur Highway",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor Crime : कवडीपाट टोलनाक्यावर कोयत्यांसह टोळीचा दहशतीचा डाव उधळला; तिघे जेरबंद,",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "River View City, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Crime : विभक्त राहणाऱ्या पत्नीच्या अंगावर दोनदा घातली भरधाव कार; पतीविरुद्ध ख",
     "d": "2026-12-15"
    }
   ],
