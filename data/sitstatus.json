@@ -1,5 +1,5 @@
 {
- "scanned": "2026-12-16T13:15:27.633Z",
+ "scanned": "2026-12-16T13:30:22.951Z",
  "every": 15,
  "sources_ok": 22,
  "sources_failed": [
@@ -11,14 +11,14 @@
   "xmt3",
   "xpcc",
   "xpcp",
-  "xpkn",
   "xppl",
   "xprp",
   "xptm",
   "xtrf",
+  "xtv9",
   "xvb"
  ],
- "reports": 829,
- "situations": 386,
+ "reports": 830,
+ "situations": 387,
  "new": 4
 }
