@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:31:16.209Z",
+ "updated": "2026-12-16T12:28:41.928Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21316,
+  "pairs_judged": 21331,
   "pairs_judged_same": 15247,
-  "judge_checked_by_expert": 15331,
-  "judge_overturned_by_expert": 5741,
+  "judge_checked_by_expert": 15381,
+  "judge_overturned_by_expert": 5756,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 311,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1519,
-  "named_place_not_spotted": 1332,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1520,
+  "named_place_not_spotted": 1334,
   "unverified": 1,
   "ruled_out_by_ai": 1272,
   "future_times": 0,
-  "reports": 6459,
-  "cases": 2382
+  "reports": 6462,
+  "cases": 2385
  },
  "examples": {
   "split_cases": [
@@ -1240,6 +1240,14 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 2,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1291,14 +1299,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 2,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1346,6 +1346,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Annasaheb Magar Mahavidyalaya chowk, Manjari-Mahadevanagar road, Hadapsar",
+    "area": "Hadapsar",
+    "t": "Hyva Dumper Bike Accident : हायवा डंपरच्या धडकेत अजय जाधव या नोकरदार तरुणाचा मृत्यू",
+    "d": "2026-12-16"
+   },
+   {
+    "place": "near Rohini Hardware shop, behind Dattatreya temple, Ganesh Peth",
+    "area": "Old city peths",
+    "t": "Brown Sugar Drugs Seized : गणेश पेठेत ड्रग्ज तस्करास अटक; पावणेतीन लाखांची ‘ब्राऊन शुगर’ ज",
+    "d": "2026-12-16"
+   },
    {
     "place": "an under-construction building opposite Siddhivinayak Society, Jambhulwadi Road, Ambegaon ",
     "area": "Ambegaon / Narhe",
@@ -1422,18 +1434,6 @@
     "place": "on the road outside the entrance to the Panash Flora building in Ravet",
     "area": "Ravet / Dehu Road",
     "t": "Pimpri-Chinchwad: Car EMI Dispute Turns Violent as Brothers Attack Each Other in Ravet; Fa",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "service road near Bhairavnath Hotel in Velu village",
-    "area": "Velhe / Rajgad",
-    "t": "Three Labourers Returning Home From Work Killed in Multi-Vehicle Crash on Pune–Satara High",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Takrarwadi toll booth",
-    "area": "Saswad / Jejuri",
-    "t": "Pune Crime :तक्रारवाडी टोलनाक्यावर तरुणाला मारहाण? पोलीस निरीक्षक असल्याचा आरोप; CCTV Vide",
     "d": "2026-12-15"
    }
   ],
