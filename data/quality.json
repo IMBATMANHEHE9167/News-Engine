@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:30:17.533Z",
+ "updated": "2026-12-16T11:31:16.209Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1023,24 +1023,24 @@
  "detectors": {
   "split_cases": 12,
   "judged_same_kept_apart": 78,
-  "date_spread": 23,
+  "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21311,
-  "pairs_judged_same": 15244,
-  "judge_checked_by_expert": 15231,
-  "judge_overturned_by_expert": 5738,
+  "pairs_judged": 21316,
+  "pairs_judged_same": 15247,
+  "judge_checked_by_expert": 15331,
+  "judge_overturned_by_expert": 5741,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 311,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1520,
+  "placed_neighbourhood": 427,
+  "placed_area_only": 1519,
   "named_place_not_spotted": 1332,
   "unverified": 1,
-  "ruled_out_by_ai": 1269,
+  "ruled_out_by_ai": 1272,
   "future_times": 0,
-  "reports": 6455,
+  "reports": 6459,
   "cases": 2382
  },
  "examples": {
@@ -1114,6 +1114,14 @@
   ],
   "date_spread": [
    {
+    "t": "Pune Crime : आंबेगाव पोलिसांनी गुप्त माहितीच्या आधारे बांधकाम सुरू असलेल्या इमारतीवर छापा टाकला; दोन तरुणांकडून गावठी पिस्तुले हस्तगत करून अटक केली",
+    "days": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-16"
+    ]
+   },
+   {
     "t": "Pune Accident : बांधकामस्थळावरून सिमेंटचा दगड कारवर;चालक बचावला PuneMetro BanerAccident PuneNews MetroConstruction RoadSafety",
     "days": [
      "2026-12-08",
@@ -1164,14 +1172,6 @@
     "days": [
      "2026-10-29",
      "2026-11-07"
-    ]
-   },
-   {
-    "t": "Pune: NCP Corporators Booked for Vandalism at PMC-Run Study Centre",
-    "days": [
-     "2026-09-17",
-     "2026-10-17",
-     "2026-10-19"
     ]
    }
   ],
@@ -1231,6 +1231,14 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
    {
     "source": "lkm",
     "days": 2,
@@ -1318,14 +1326,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 14,
     "examples": [
@@ -1347,9 +1347,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Siddhivinayak Society, Jambhulawadi Road",
+    "place": "an under-construction building opposite Siddhivinayak Society, Jambhulwadi Road, Ambegaon ",
     "area": "Ambegaon / Narhe",
-    "t": "पिस्तूल बाळगणाऱ्या दोघांना अटक! दोन पिस्तूल जप्त, जांभूळवाडी रोडवर पोलिसांची कारवाई",
+    "t": "Pune Crime : आंबेगाव पोलिसांनी गुप्त माहितीच्या आधारे बांधकाम सुरू असलेल्या इमारतीवर छापा ",
     "d": "2026-12-16"
    },
    {
