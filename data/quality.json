@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:27:36.247Z",
+ "updated": "2026-12-16T21:31:04.719Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1027,8 +1027,8 @@
   "waiting_for_judge": 0,
   "pairs_judged": 21346,
   "pairs_judged_same": 15260,
-  "judge_checked_by_expert": 15806,
-  "judge_overturned_by_expert": 5759,
+  "judge_checked_by_expert": 15831,
+  "judge_overturned_by_expert": 5760,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
