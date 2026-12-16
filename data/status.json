@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T22:22:10.960Z",
+ "updated": "2026-12-16T23:23:28.337Z",
  "total": 6476,
- "added": 3,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -65,7 +65,7 @@
    "name": "Times of India",
    "ok": true,
    "found": 7,
-   "added": 3,
+   "added": 0,
    "note": ""
   },
   {
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -247,34 +247,34 @@
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xlkm",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xskl",
@@ -290,7 +290,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
@@ -298,15 +298,15 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
