@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T09:22:09.182Z",
- "total": 6456,
- "added": 2,
- "removed": 0,
+ "updated": "2026-12-16T10:22:02.859Z",
+ "total": 6455,
+ "added": 1,
+ "removed": 2,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -80,7 +80,7 @@
    "id": "pkn",
    "name": "Punekar News",
    "ok": true,
-   "found": 4,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -153,7 +153,7 @@
    "name": "Lokmat",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -272,17 +272,17 @@
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
@@ -290,15 +290,15 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
