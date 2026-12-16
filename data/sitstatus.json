@@ -1,9 +1,8 @@
 {
- "scanned": "2026-12-16T16:15:39.365Z",
+ "scanned": "2026-12-16T16:30:34.465Z",
  "every": 15,
  "sources_ok": 22,
  "sources_failed": [
-  "gn",
   "ppl",
   "xcp",
   "xie",
@@ -16,6 +15,7 @@
   "xprp",
   "xptm",
   "xtrf",
+  "xtv9",
   "xvb"
  ],
  "reports": 833,
