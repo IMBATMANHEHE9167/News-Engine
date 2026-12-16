@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:28:41.928Z",
+ "updated": "2026-12-16T13:27:18.888Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21331,
-  "pairs_judged_same": 15247,
-  "judge_checked_by_expert": 15381,
-  "judge_overturned_by_expert": 5756,
+  "pairs_judged": 21344,
+  "pairs_judged_same": 15259,
+  "judge_checked_by_expert": 15456,
+  "judge_overturned_by_expert": 5757,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 311,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1520,
-  "named_place_not_spotted": 1334,
+  "placed_neighbourhood": 427,
+  "placed_area_only": 1522,
+  "named_place_not_spotted": 1335,
   "unverified": 1,
   "ruled_out_by_ai": 1272,
   "future_times": 0,
-  "reports": 6462,
-  "cases": 2385
+  "reports": 6465,
+  "cases": 2386
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,25 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1245,14 +1264,6 @@
     "examples": [
      "2026-12-12",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1308,17 +1319,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 1,
     "examples": [
@@ -1347,15 +1347,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Annasaheb Magar Mahavidyalaya chowk, Manjari-Mahadevanagar road, Hadapsar",
-    "area": "Hadapsar",
-    "t": "Hyva Dumper Bike Accident : हायवा डंपरच्या धडकेत अजय जाधव या नोकरदार तरुणाचा मृत्यू",
+    "place": "near Rohini Hardware shop, behind Dattatreya temple, Ganesh Peth",
+    "area": "Old city peths",
+    "t": "ड्रग्ज माफियांना दणका; हेरॉइनसह २.७५ लाखांचा मुद्देमाल जप्त, पुण्यात मोठी कारवाई",
     "d": "2026-12-16"
    },
    {
-    "place": "near Rohini Hardware shop, behind Dattatreya temple, Ganesh Peth",
-    "area": "Old city peths",
-    "t": "Brown Sugar Drugs Seized : गणेश पेठेत ड्रग्ज तस्करास अटक; पावणेतीन लाखांची ‘ब्राऊन शुगर’ ज",
+    "place": "near Jagtap Dairy Chowk, near Surbhi weighing scale",
+    "area": "Wagholi",
+    "t": "Crime News : वाहतूक तपासणीदरम्यान पोलिसांच्या शासकीय कामात अडथळा; दोघांविरोधात गुन्हा दाखल",
+    "d": "2026-12-16"
+   },
+   {
+    "place": "Annasaheb Magar Mahavidyalaya chowk, Manjari-Mahadevanagar road, Hadapsar",
+    "area": "Hadapsar",
+    "t": "Hyva Dumper Bike Accident : हायवा डंपरच्या धडकेत अजय जाधव या नोकरदार तरुणाचा मृत्यू",
     "d": "2026-12-16"
    },
    {
@@ -1428,12 +1434,6 @@
     "place": "Venkatesh Joynest Society, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor News : घरकामासाठी येणाऱ्या तरुणीवर चोरीचा संशय, लोणी काळभोरमधील सोसायटीतून २.",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "on the road outside the entrance to the Panash Flora building in Ravet",
-    "area": "Ravet / Dehu Road",
-    "t": "Pimpri-Chinchwad: Car EMI Dispute Turns Violent as Brothers Attack Each Other in Ravet; Fa",
     "d": "2026-12-15"
    }
   ],
