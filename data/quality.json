@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:27:18.888Z",
+ "updated": "2026-12-16T14:30:08.048Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21344,
-  "pairs_judged_same": 15259,
+  "pairs_judged": 21345,
+  "pairs_judged_same": 15260,
   "judge_checked_by_expert": 15456,
   "judge_overturned_by_expert": 5757,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 311,
+  "placed_spot": 312,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1522,
-  "named_place_not_spotted": 1335,
-  "unverified": 1,
-  "ruled_out_by_ai": 1272,
+  "placed_area_only": 1523,
+  "named_place_not_spotted": 1336,
+  "unverified": 2,
+  "ruled_out_by_ai": 1274,
   "future_times": 0,
-  "reports": 6465,
-  "cases": 2386
+  "reports": 6471,
+  "cases": 2388
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1248,14 +1263,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1319,13 +1326,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 14,
     "examples": [
@@ -1347,9 +1347,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Rohini Hardware shop, behind Dattatreya temple, Ganesh Peth",
-    "area": "Old city peths",
-    "t": "ड्रग्ज माफियांना दणका; हेरॉइनसह २.७५ लाखांचा मुद्देमाल जप्त, पुण्यात मोठी कारवाई",
+    "place": "Shreemant Lodge, Handewadi Road",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Police Rescue Woman From Alleged Prostitution Racket At Shreemant Lodge In Handewadi;",
+    "d": "2026-12-16"
+   },
+   {
+    "place": "Kurkumbh and Deulgaon Raje",
+    "area": "Daund",
+    "t": "Armed Robbery : सलग दरोड्यांनंतर पुणे ग्रामीण पोलिसांनी ५० सीसीटीव्ही फुटेज तपासून टोळीचा ",
     "d": "2026-12-16"
    },
    {
@@ -1428,12 +1434,6 @@
     "place": "River View City, Kadamwakvasti",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor Crime : विभक्त राहणाऱ्या पत्नीच्या अंगावर दोनदा घातली भरधाव कार; पतीविरुद्ध ख",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Venkatesh Joynest Society, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor News : घरकामासाठी येणाऱ्या तरुणीवर चोरीचा संशय, लोणी काळभोरमधील सोसायटीतून २.",
     "d": "2026-12-15"
    }
   ],
