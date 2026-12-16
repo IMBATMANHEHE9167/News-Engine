@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:24:41.113Z",
+ "updated": "2026-12-16T01:23:16.294Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21236,
-  "pairs_judged_same": 15200,
+  "pairs_judged": 21252,
+  "pairs_judged_same": 15206,
   "judge_checked_by_expert": 15007,
   "judge_overturned_by_expert": 5704,
   "non_incident_wording": 10,
-  "area_disagreement": 48,
+  "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 69,
   "placed_spot": 310,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1516,
-  "named_place_not_spotted": 1327,
+  "placed_area_only": 1518,
+  "named_place_not_spotted": 1328,
   "unverified": 1,
   "ruled_out_by_ai": 1265,
   "future_times": 0,
-  "reports": 6434,
-  "cases": 2377
+  "reports": 6438,
+  "cases": 2379
  },
  "examples": {
   "split_cases": [
@@ -1189,11 +1189,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1225,6 +1220,11 @@
    },
    {
     "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता गुन्हा",
     "case_area": "Baramati",
     "reading": "Market Yard"
    }
@@ -1347,6 +1347,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Indori, Maval",
+    "area": "Lonavala / Maval",
+    "t": "Man tries to run over sister-in-law’s brother with van, attacks him with billhook; two arr",
+    "d": "2026-12-16"
+   },
+   {
     "place": "Mohannagar, Chinchwad",
     "area": "Pimpri",
     "t": "Trio attack cabby with sharp weapons",
@@ -1428,12 +1434,6 @@
     "place": "Sai Baba Nagar, Kondhwa Khurd",
     "area": "Kondhwa",
     "t": "Pune: Country-Made Pistol And Live Cartridge Found Hidden In Meter Box; Kondhwa Man Arrest",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Ambadvet",
-    "area": "Mulshi / Pirangut",
-    "t": "Pune District : भरधाव कारच्या धडकेत तरुणाचा मृत्यू",
     "d": "2026-12-15"
    }
   ],
