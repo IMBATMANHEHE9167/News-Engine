@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T23:23:29.402Z",
+ "updated": "2026-12-16T00:24:41.113Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21234,
+  "pairs_judged": 21236,
   "pairs_judged_same": 15200,
   "judge_checked_by_expert": 15007,
   "judge_overturned_by_expert": 5704,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 69,
   "placed_spot": 310,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1515,
-  "named_place_not_spotted": 1326,
+  "placed_area_only": 1516,
+  "named_place_not_spotted": 1327,
   "unverified": 1,
   "ruled_out_by_ai": 1265,
   "future_times": 0,
-  "reports": 6433,
-  "cases": 2376
+  "reports": 6434,
+  "cases": 2377
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1326,18 +1338,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1346,6 +1346,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Mohannagar, Chinchwad",
+    "area": "Pimpri",
+    "t": "Trio attack cabby with sharp weapons",
+    "d": "2026-12-15"
+   },
    {
     "place": "Manjari-Kolwadi Road, Manjari Khurd",
     "area": "Wagholi",
@@ -1428,12 +1434,6 @@
     "place": "Ambadvet",
     "area": "Mulshi / Pirangut",
     "t": "Pune District : भरधाव कारच्या धडकेत तरुणाचा मृत्यू",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Bagadwadi, Junnar",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Three men rob farmer’s house of gold jewellery worth Rs3 lakh in Junnar near Pune",
     "d": "2026-12-15"
    }
   ],
