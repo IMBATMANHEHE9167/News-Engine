@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T07:22:32.800Z",
- "total": 6450,
- "added": 0,
+ "updated": "2026-12-16T08:22:18.376Z",
+ "total": 6454,
+ "added": 4,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -145,14 +145,14 @@
    "name": "Pudhari",
    "ok": true,
    "found": 7,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 2,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -199,10 +199,10 @@
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 15,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcp",
@@ -263,18 +263,18 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
@@ -290,7 +290,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xlks",
@@ -303,18 +303,18 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }

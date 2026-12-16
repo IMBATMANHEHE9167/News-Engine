@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:24:21.967Z",
+ "updated": "2026-12-16T08:27:57.966Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21282,
-  "pairs_judged_same": 15224,
-  "judge_checked_by_expert": 15007,
-  "judge_overturned_by_expert": 5704,
+  "pairs_judged": 21303,
+  "pairs_judged_same": 15242,
+  "judge_checked_by_expert": 15107,
+  "judge_overturned_by_expert": 5731,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
@@ -1038,15 +1038,15 @@
   "placed_area_only": 1519,
   "named_place_not_spotted": 1332,
   "unverified": 1,
-  "ruled_out_by_ai": 1268,
+  "ruled_out_by_ai": 1269,
   "future_times": 0,
-  "reports": 6450,
+  "reports": 6454,
   "cases": 2382
  },
  "examples": {
   "split_cases": [
    [
-    "Lohgad Case Ketan Agrawal : हात पाय तोडू मग लग्न होणार नाही; त्यापेक्षा संपवून टाकू, लग्न थांबवण्यासाठी सिया, चेतनने आखलेला भयानक कट पण शेवटी..., विशेष सरकारी वकील उज्ज्वल निकमांनी माहिती देताना पुणे पोलिसांचं केलं कौतुक",
+    "Lohgad Case Ketan Agrawal : हात पाय तोडू मग लग्न होणार नाही; त्यापेक्षा संपवून टाकू, लग्न थांबवण्यासाठी सिया, चेतनने आखलेला भयानक कट पण शेवटी..., विशेष सरकारी वकील उज्ज्वल निकमांनी माहिती देताना पुणे पोलिसांचं केलं…",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1241,13 +1248,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1347,6 +1347,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Amartek company, Viman Nagar",
+    "area": "Viman Nagar",
+    "t": "Pune: Drunk Man Calls Police Control Room With False Gunfire Claim, Booked",
+    "d": "2026-12-16"
+   },
+   {
     "place": "Baramati and Narayangaon",
     "area": "Baramati",
     "t": "Pune: FDA Raids Three Packaged Drinking Water Units, Seizes Stock Worth Rs 2.17 Lakh",
@@ -1356,12 +1362,6 @@
     "place": "Asakhed Budruk",
     "area": "Chakan",
     "t": "Khed Children Death: खेड तालुक्यात एकाच कुटुंबातील दोघा चिमुकल्यांचा मृत्यू; विषबाधेचा संश",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "near Amartek company, Viman Nagar",
-    "area": "Viman Nagar",
-    "t": "Pune False Firing Call: पुण्यात दारूच्या नशेत पोलिस कंट्रोल रूमला गोळीबाराची खोटी माहिती; ",
     "d": "2026-12-16"
    },
    {
