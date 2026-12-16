@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:25:15.342Z",
+ "updated": "2026-12-16T05:23:57.533Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,28 +1025,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 21271,
-  "pairs_judged_same": 15220,
+  "pairs_judged": 21282,
+  "pairs_judged_same": 15224,
   "judge_checked_by_expert": 15007,
   "judge_overturned_by_expert": 5704,
   "non_incident_wording": 10,
-  "area_disagreement": 47,
+  "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 69,
-  "placed_spot": 310,
-  "placed_neighbourhood": 426,
+  "placed_spot": 311,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1519,
-  "named_place_not_spotted": 1329,
+  "named_place_not_spotted": 1332,
   "unverified": 1,
-  "ruled_out_by_ai": 1267,
+  "ruled_out_by_ai": 1268,
   "future_times": 0,
-  "reports": 6444,
-  "cases": 2380
+  "reports": 6450,
+  "cases": 2382
  },
  "examples": {
   "split_cases": [
    [
-    "Ketan Agrawal Pune Lohagad Case Siya Goyal: केतनशी साखरपुडा, पण सियाचे इतरत्रही संबंध; उज्जवल निकमांनी कोर्टात बुरखा फाडला, VIDEO KetanAgrawal SiyaGoyal PuneNews",
+    "Lohgad Case Ketan Agrawal : हात पाय तोडू मग लग्न होणार नाही; त्यापेक्षा संपवून टाकू, लग्न थांबवण्यासाठी सिया, चेतनने आखलेला भयानक कट पण शेवटी..., विशेष सरकारी वकील उज्ज्वल निकमांनी माहिती देताना पुणे पोलिसांचं केलं कौतुक",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1209,28 +1209,40 @@
     "reading": "Wanowrie"
    },
    {
+    "t": "19-year-old woman found murdered at friend’s house; search for accused on",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
+    "t": "Woman’s decomposed body found at friend’s house in Mahalunge, police suspect murder",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
+    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
     "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
-   },
-   {
-    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
-   },
-   {
-    "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
-   },
-   {
-    "t": "Pune News : १२ कोटींच्या फसवणूकप्रकरणी विशाल हिरेमठला अटक; दीड वर्षांपूर्वी दाखल झाला होता गुन्हा",
     "case_area": "Baramati",
     "reading": "Market Yard"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1268,18 +1280,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1347,9 +1347,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Baramati and Narayangaon",
+    "area": "Baramati",
+    "t": "Pune: FDA Raids Three Packaged Drinking Water Units, Seizes Stock Worth Rs 2.17 Lakh",
+    "d": "2026-12-16"
+   },
+   {
+    "place": "Asakhed Budruk",
+    "area": "Chakan",
+    "t": "Khed Children Death: खेड तालुक्यात एकाच कुटुंबातील दोघा चिमुकल्यांचा मृत्यू; विषबाधेचा संश",
+    "d": "2026-12-16"
+   },
+   {
     "place": "near Amartek company, Viman Nagar",
     "area": "Viman Nagar",
     "t": "Pune False Firing Call: पुण्यात दारूच्या नशेत पोलिस कंट्रोल रूमला गोळीबाराची खोटी माहिती; ",
+    "d": "2026-12-16"
+   },
+   {
+    "place": "Varale",
+    "area": "Chakan",
+    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
     "d": "2026-12-16"
    },
    {
@@ -1416,24 +1434,6 @@
     "place": "Takrarwadi toll booth",
     "area": "Saswad / Jejuri",
     "t": "Pune Crime :तक्रारवाडी टोलनाक्यावर तरुणाला मारहाण? पोलीस निरीक्षक असल्याचा आरोप; CCTV Vide",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Veersmruti Society, opposite Wanowrie Bazaar, Wanawadi",
-    "area": "Wanowrie",
-    "t": "Pune: 70-Year-Old Wanawadi Resident Fights Back Even After Blade Attack By Chain Snatchers",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Ghod River bridge, Nimgaon Dude",
-    "area": "Shirur",
-    "t": "Ghod River Bridge Accident: घोड नदीवरील पुलाचे कठडे तोडून ऊस वाहतुकीचे दोन ट्रेलर नदीपात्र",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Chandoh",
-    "area": "Shirur",
-    "t": "Fake Sadhu Fraud: साधूच्या वेशात आले, धार्मिक विधीचा बनाव केला अन् दीड लाखांचे दागिने घेऊन",
     "d": "2026-12-15"
    }
   ],
