@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:22:58.790Z",
+ "updated": "2026-12-16T04:25:15.342Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,13 +1035,13 @@
   "source_gap_days": 69,
   "placed_spot": 310,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1518,
-  "named_place_not_spotted": 1328,
+  "placed_area_only": 1519,
+  "named_place_not_spotted": 1329,
   "unverified": 1,
-  "ruled_out_by_ai": 1266,
+  "ruled_out_by_ai": 1267,
   "future_times": 0,
-  "reports": 6442,
-  "cases": 2379
+  "reports": 6444,
+  "cases": 2380
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1331,13 +1338,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 1,
     "examples": [
@@ -1346,6 +1346,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Amartek company, Viman Nagar",
+    "area": "Viman Nagar",
+    "t": "Pune False Firing Call: पुण्यात दारूच्या नशेत पोलिस कंट्रोल रूमला गोळीबाराची खोटी माहिती; ",
+    "d": "2026-12-16"
+   },
    {
     "place": "Indori, Maval",
     "area": "Lonavala / Maval",
@@ -1428,12 +1434,6 @@
     "place": "Chandoh",
     "area": "Shirur",
     "t": "Fake Sadhu Fraud: साधूच्या वेशात आले, धार्मिक विधीचा बनाव केला अन् दीड लाखांचे दागिने घेऊन",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Sai Baba Nagar, Kondhwa Khurd",
-    "area": "Kondhwa",
-    "t": "Pune: Country-Made Pistol And Live Cartridge Found Hidden In Meter Box; Kondhwa Man Arrest",
     "d": "2026-12-15"
    }
   ],
