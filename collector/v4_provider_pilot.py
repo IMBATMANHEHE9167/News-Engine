@@ -142,10 +142,18 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
                     value = response.headers.get(f'x-ratelimit-{name}', '')
                     if value.isascii() and value.isdecimal():
                         quota[name] = value
+                for name in ('reset-requests', 'reset-tokens'):
+                    value = response.headers.get(f'x-ratelimit-{name}', '')
+                    if len(value) <= 40 and re.fullmatch(r'(?:[0-9]+(?:\.[0-9]+)?(?:ms|s|m|h|d))+', value):
+                        quota[name] = value
     except HTTPError as error:
         return f'HTTP {error.code}'
-    except (OSError, URLError, ValueError):
-        return 'no usable API response'
+    except ValueError:
+        return 'response was not valid JSON'
+    except (OSError, URLError) as error:
+        if isinstance(getattr(error, 'reason', error), TimeoutError):
+            return 'request timed out (60s timeout)'
+        return 'connection failed'
     if not isinstance(result, dict) or result.get('error'):
         return 'endpoint returned an API error'
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
