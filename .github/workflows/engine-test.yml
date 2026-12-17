@@ -480,6 +480,13 @@ jobs:
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
           from v4_queue import stored_fields, archive_plan, link_issue
+          from v4_queue import outside_sources
+          sample = [{'id': key, 's': key} for key in ('xie', 'xcp', 'xmet', 'other', 'unknown', 'ie')]
+          plan = {row['id']: 'outside_news_feeds' for row in sample}
+          plan['ie'] = 'already_read'
+          assert outside_sources(sample + sample, plan, sample[:4]) == {
+              'xie': 'news_social', 'xcp': 'police_social', 'xmet': 'civic_transport_social',
+              'other': 'other_configured', 'unknown': 'unknown_source'}
           for raw, expected in [('https://example.invalid/a', 'missing_www'),
                                 ('https://WWW.example.invalid/a', 'host_case'),
                                 ('https://example.invalid//bad', 'invalid_article_path'),

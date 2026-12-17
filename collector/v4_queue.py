@@ -219,6 +219,20 @@ def reconcile_situations(snapshot, reports, candidates):
 NEWS_IDS = frozenset('ie ht toi ptm pkn ppl pcl fpj tv9 abp prb lks pud lkm skl'.split())
 
 
+def outside_sources(rows, plan, feeds):
+    """Group by recorded source ID only. Never request a social post or log its text."""
+    configured = {feed['id'] for feed in feeds}
+    groups = {
+        'news_social': 'xptm xppl xpkn xie xvb xlkm xskl xlks xabp xtv9'.split(),
+        'police_social': 'xpcp xcp xpcc xprp xtrf'.split(),
+        'civic_transport_social': 'xmet xmt3 xpmp xpmc'.split(),
+    }
+    labels = {key: group for group, keys in groups.items() for key in keys if key in configured}
+    sources = {row['id']: row.get('s') for row in rows}
+    return {rid: labels.get(sources[rid], 'other_configured' if sources[rid] in configured else 'unknown_source')
+            for rid, state in plan.items() if state == 'outside_news_feeds'}
+
+
 def publisher_hosts(feeds):
     # Only the reviewed news feeds. Never infer permission from other configured feeds.
     return {f['id']: urlsplit(f['url']).netloc for f in feeds if f['id'] in NEWS_IDS}
@@ -451,6 +465,13 @@ def inventory(snapshot):
     for rid, status in plan.items():
         reports[rid]['archive_plan'] = status
     coverage['archive_plan'] = dict(Counter(plan.values()))
+    outside = outside_sources(sources['incidents'], plan, feeds)
+    coverage['outside_sources'] = dict(Counter(outside.values()))
+    if sum(coverage['outside_sources'].values()) != coverage['archive_plan'].get('outside_news_feeds', 0):
+        raise ValueError('Outside source totals do not reconcile')
+    for rid, label in outside.items():
+        reports[rid]['outside_source'] = label
+    print('::notice title=Outside news feeds::' + json.dumps(coverage['outside_sources']))
     print('::notice title=Archive planning only::' + json.dumps(coverage['archive_plan']))
     print('::notice title=Recorded fields on accepted readings::' + json.dumps(coverage['stored_fields']['totals']))
     if coverage['total'] != len({row['id'] for row in sources['incidents']}):
