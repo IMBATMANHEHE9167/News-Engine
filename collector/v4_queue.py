@@ -213,6 +213,37 @@ def reconcile_situations(snapshot, reports, candidates):
             reports[rid]['situation_archive_candidates'] = sorted(ids)
 
 
+def stored_fields(rows):
+    """Measure recorded evidence only. A missing answer cannot establish whether it was asked."""
+    import llm
+    unique = {row['id']: row for row in rows}
+    totals = Counter()
+    groups = {}
+    for row in unique.values():
+        reading = row.get('L') or {}
+        if reading.get('ok') is not True:
+            totals['excluded_or_unconfirmed'] += 1
+            continue
+        category = reading.get('c') or 'unclassified'
+        group = groups.setdefault(category, Counter())
+        facts = reading.get('facts') or {}
+        common = set(llm.COMMON_CHOICES) | set(llm.COMMON_LISTS) | set(llm.COMMON_COUNTS) | {'prior_incident_date'}
+        specific = set(llm.CATEGORY_FIELDS.get(category, {}))
+        for metric, present in (
+            ('confirmed', True),
+            ('stage', reading.get('stage') in engine.STORY_STAGES),
+            ('incident_date', bool(engine.valid_day(reading.get('dt') or ''))),
+            ('common_fact', bool(common.intersection(facts))),
+            ('category_fact', bool(specific.intersection(facts))),
+            ('any_form_fact', bool((common | specific).intersection(facts))),
+        ):
+            group[metric] += int(present)
+            totals[metric] += int(present)
+    if totals['confirmed'] + totals['excluded_or_unconfirmed'] != len(unique):
+        raise ValueError('Stored field counts do not reconcile')
+    return {'totals': dict(totals), 'categories': {key: dict(value) for key, value in groups.items()}}
+
+
 def incident_coverage(reports):
     """Count unique stored incident IDs, including those also in live screening."""
     groups = {}
@@ -321,6 +352,8 @@ def inventory(snapshot):
     if os.getenv('REVIEW_PAGES') == 'true':
         review_pages(candidates, triage['seen'], reports, {(r['s'], r['t']) for r in sources['incidents']})
     coverage = incident_coverage(reports)
+    coverage['stored_fields'] = stored_fields(sources['incidents'])
+    print('::notice title=Recorded fields on accepted readings::' + json.dumps(coverage['stored_fields']['totals']))
     if coverage['total'] != len({row['id'] for row in sources['incidents']}):
         raise ValueError('Incident coverage does not reconcile')
     if sum(row['total'] for row in coverage['groups']) != coverage['total']:
