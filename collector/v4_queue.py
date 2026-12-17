@@ -233,7 +233,19 @@ def outside_sources(rows, plan, feeds):
             for rid, state in plan.items() if state == 'outside_news_feeds'}
 
 
-def event_coverage(events, social, articles):
+def reading_basis(row):
+    if row is None:
+        return 'missing_id'
+    chosen = engine.best_reading(row)
+    if not chosen or not chosen.get('ok'):
+        return 'no_positive_reading'
+    for field, label in [('L', 'primary'), ('L2', 'second'), ('X', 'expert')]:
+        if chosen is row.get(field):
+            return label
+    return 'rules' if chosen.get('ro') else 'other'
+
+
+def event_coverage(events, social, articles, *, records=None, gaps=None):
     """Partition stored events by accepted sources without reassigning any reports."""
     seen = set()
     groups = {'counted': Counter(), 'unverified': Counter(), 'development_only': Counter()}
@@ -248,6 +260,9 @@ def event_coverage(events, social, articles):
         has_social = not ids.isdisjoint(social)
         label = ('both' if has_social else 'article') if has_article else ('social' if has_social else 'neither')
         groups[group][label] += 1
+        if label == 'neither' and gaps is not None:
+            reasons = {reading_basis(records.get(rid)) for rid in ids}
+            gaps.setdefault(group, Counter())['+'.join(sorted(reasons)) or 'empty_event'] += 1
     if sum(sum(counts.values()) for counts in groups.values()) != len(events):
         raise ValueError('Event groups do not reconcile')
     return groups
@@ -516,7 +531,14 @@ def inventory(snapshot):
     events = load('events')
     articles = {rid: plan[rid] for rid in news_ids if rid in plan}
     overlap = social_overlap(events, social, articles)
-    coverage['events'] = event_coverage(events, set(social), set(articles))
+    gaps = {}
+    records = {row['id']: row for row in sources['incidents']}
+    coverage['events'] = event_coverage(events, set(social), set(articles), records=records, gaps=gaps)
+    coverage['primary_gaps'] = gaps
+    for group, counts in coverage['events'].items():
+        if sum(gaps.get(group, {}).values()) != counts['neither']:
+            raise ValueError('Primary reading gaps do not reconcile')
+    print('::notice title=Case overlap primary gaps::' + json.dumps(gaps))
     print('::notice title=Case overlap event totals::' + json.dumps(coverage['events']))
     by_source = {}
     for rid, state in overlap.items():

@@ -483,6 +483,11 @@ jobs:
           from v4_queue import outside_sources
           from v4_queue import social_overlap
           from v4_queue import event_coverage
+          from v4_queue import reading_basis
+          assert reading_basis(None) == 'missing_id'
+          assert reading_basis({'Lx': 3, 'c': 'accident'}) == 'rules'
+          assert reading_basis({'c': 'accident', 'L': {'ok': False},
+                                'L2': {'ok': True, 'v': llm.VERSION, 'c': 'accident'}}) == 'second'
           cases = [dict(id='one', reports=[{'id': 'a'}, {'id': 'a'}, {'id': 'b'}]),
                    dict(id='two', reports=[{'id': 'b'}], orphan=True),
                    dict(id='three', reports=[{'id': 'a'}], uv=True, orphan=True),
