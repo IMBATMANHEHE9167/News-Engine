@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:29:08.940Z",
+ "updated": "2026-12-17T17:26:43.311Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21488,
-  "pairs_judged_same": 15303,
+  "pairs_judged": 21489,
+  "pairs_judged_same": 15304,
   "judge_checked_by_expert": 16620,
   "judge_overturned_by_expert": 5860,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 77,
   "placed_spot": 316,
   "placed_neighbourhood": 428,
-  "placed_area_only": 1538,
-  "named_place_not_spotted": 1345,
+  "placed_area_only": 1540,
+  "named_place_not_spotted": 1347,
   "unverified": 1,
   "ruled_out_by_ai": 1294,
   "future_times": 0,
-  "reports": 6534,
-  "cases": 2409
+  "reports": 6537,
+  "cases": 2411
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1256,13 +1263,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1360,6 +1360,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Vaishali Hotel on the Pune-Solapur Highway",
+    "area": "Hadapsar",
+    "t": "Three Held With Chinkara Hides, Horns In Hadapsar; Forest Department Launches Probe",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "near Sanyam Trading Company, Market Yard",
+    "area": "Market Yard",
+    "t": "Pune : पोलिसांनी चोरट्यांचा कट उधळला, 2 लाखांची कॉपर वायर चोरताना रंगेहात पकडलं, चार जण ता",
+    "d": "2026-12-17"
+   },
+   {
     "place": "Ganpir Baba Dongar forest area, Warulwadi",
     "area": "Junnar / Ambegaon taluka",
     "t": "33 KV Power Line : सायंकाळी जीर्ण वीजवाहिनी तुटल्याने वनक्षेत्रात आगीचा भडका; वनरक्षक, आपद",
@@ -1435,18 +1447,6 @@
     "place": "near Silver Leaf Society, Kad Nagar, Undri",
     "area": "NIBM / Undri",
     "t": "Pune: Two Injured In Sickle Attack After Dispute Over Child In Undri",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "rented room",
-    "area": "Chakan",
-    "t": "Pune Crime News: दोघांमध्ये 23 वर्षांचं अंतर; लग्नाची मागणी, तिचा नकार, पुण्यात प्रेमसंबंध",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Rule near Panshet, Pune-Panshet Road",
-    "area": "Velhe / Rajgad",
-    "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
     "d": "2026-12-17"
    }
   ],
