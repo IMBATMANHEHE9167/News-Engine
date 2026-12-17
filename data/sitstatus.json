@@ -1,13 +1,13 @@
 {
- "scanned": "2026-12-17T17:15:33.367Z",
+ "scanned": "2026-12-17T17:30:33.907Z",
  "every": 15,
  "sources_ok": 23,
  "sources_failed": [
-  "ppl",
+  "ie",
+  "lks",
   "xcp",
   "xie",
   "xmet",
-  "xmt3",
   "xpcc",
   "xpcp",
   "xpkn",
