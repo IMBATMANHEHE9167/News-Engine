@@ -240,14 +240,16 @@ def link_issue(raw, expected):
         return 'unexpected_authority'
     if url.scheme != 'https':
         return 'http' if url.scheme == 'http' else 'other_scheme'
+    if not url.path.strip('/') or url.path.startswith('//'):
+        return 'invalid_article_path'
     if url.netloc != expected:
+        if url.hostname == expected:
+            return 'host_case'
         if url.hostname.removeprefix('www.') == expected.removeprefix('www.'):
-            return 'www_or_case_variant'
+            return 'added_www' if url.hostname.startswith('www.') else 'missing_www'
         if url.hostname.endswith('.' + expected.removeprefix('www.')):
             return 'subdomain'
         return 'different_host'
-    if not url.path.strip('/') or url.path.startswith('//'):
-        return 'invalid_article_path'
     return None
 
 
@@ -265,7 +267,8 @@ def archive_plan(rows, live, feeds=None, *, issues=None):
             continue
         host = hosts.get(row.get('s'))
         issue = link_issue(row.get('u'), host) if host else 'unlisted'
-        link = next(archive_keys(row)) if not issue else None
+        # Compare variants offline only. A shared key never authorises a fetch.
+        link = next(archive_keys(row)) if issue in (None, 'host_case', 'added_www', 'missing_www') else None
         if link:
             links.setdefault(link, []).append(rid)
         if rid in live:
@@ -276,7 +279,7 @@ def archive_plan(rows, live, feeds=None, *, issues=None):
             state = 'prior_failures'
         elif row.get('s') not in hosts:
             state = 'outside_news_feeds'
-        elif not link:
+        elif issue:
             state = 'source_review'
             if issues is not None:
                 issues[rid] = issue

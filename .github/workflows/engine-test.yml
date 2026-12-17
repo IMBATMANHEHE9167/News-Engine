@@ -480,7 +480,9 @@ jobs:
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
           from v4_queue import stored_fields, archive_plan, link_issue
-          for raw, expected in [('https://example.invalid/a', 'www_or_case_variant'),
+          for raw, expected in [('https://example.invalid/a', 'missing_www'),
+                                ('https://WWW.example.invalid/a', 'host_case'),
+                                ('https://example.invalid//bad', 'invalid_article_path'),
                                 ('https://sub.example.invalid/a', 'subdomain'),
                                 ('https://badexample.invalid/a', 'different_host'),
                                 ('https://www.example.invalid:443/a', 'unexpected_authority'),
@@ -508,6 +510,14 @@ jobs:
               'other': 'configured_news_match', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
               'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
               'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
+          pair = [dict(id='a', L=legacy, s='ie', u='https://indianexpress.com/item/?id=1'),
+                  dict(id='b', L=legacy, s='ie', u='https://www.indianexpress.com/item?id=1&utm_medium=x#top')]
+          reasons = {}
+          assert archive_plan(pair, set(), issues=reasons) == {'a': 'shared_link_review', 'b': 'source_review'}
+          assert reasons == {'b': 'added_www'}
+          assert archive_plan(pair, {'a'})['a'] == 'live_pending'
+          pair[1]['u'] = 'https://www.indianexpress.com/item?id=2'
+          assert archive_plan(pair, set())['a'] == 'configured_news_match'
           counts = stored_fields(inputs + inputs)['totals']
           assert counts['confirmed'] == 2 and counts['matching_form'] == 1 and counts['any_form_fact'] == 0
           with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):
