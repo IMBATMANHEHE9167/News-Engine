@@ -490,16 +490,17 @@ def inventory(snapshot):
         raise ValueError('Outside source totals do not reconcile')
     for rid, label in outside.items():
         reports[rid]['outside_source'] = label
-    print('::notice title=Outside news feeds::' + json.dumps(coverage['outside_sources']))
+    print('Outside news feeds: ' + json.dumps(coverage['outside_sources']))
     social = {rid: label for rid, label in outside.items() if label.endswith('_social')}
-    overlap = social_overlap(load('events'), social, plan)
+    news_ids = {row['id'] for row in sources['incidents'] if row.get('s') in NEWS_IDS}
+    overlap = social_overlap(load('events'), social, {rid: plan[rid] for rid in news_ids if rid in plan})
     by_source = {}
     for rid, state in overlap.items():
         by_source.setdefault(social[rid], Counter())[state] += 1
     for label, counts in by_source.items():
         if sum(counts.values()) != coverage['outside_sources'][label]:
             raise ValueError('Social overlap counts do not reconcile')
-        print(f'::notice title=Case overlap {label}::' + json.dumps(counts))
+    print('::notice title=Case overlap by source::' + json.dumps(by_source))
     coverage['social_overlap'] = by_source
     print('::notice title=Archive planning only::' + json.dumps(coverage['archive_plan']))
     print('::notice title=Recorded fields on accepted readings::' + json.dumps(coverage['stored_fields']['totals']))
