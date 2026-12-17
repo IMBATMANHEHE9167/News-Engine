@@ -698,6 +698,15 @@ jobs:
           path: archive-inventory.json
           retention-days: 7
           if-no-files-found: error
+      - name: Check one older article per reviewed publisher
+        if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
+        run: python3 collector/v4_article_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('article-status.json') != ''
+        with:
+          name: article-status
+          path: article-status.json
+          retention-days: 30
   archive-cyber:
     if: contains(github.event.head_commit.message, '[archive-cyber]') && github.run_attempt == 1
     runs-on: ubuntu-latest
