@@ -249,6 +249,31 @@ def reading_basis(row):
     return 'rules' if chosen.get('ro') else 'other'
 
 
+def settled_breakdown(rows, states, feeds):
+    """Separate prior collector failures from archive attempts. No network calls."""
+    hosts = publisher_hosts(feeds)
+    sources = outside_sources(rows, states, feeds)
+    records = {row['id']: row for row in rows}
+    groups = {}
+    retries = Counter()
+    held = Counter()
+    for rid, state in states.items():
+        row = records[rid]
+        source = row.get('s')
+        key = source if source in hosts else sources.get(rid, 'other')
+        groups.setdefault(key, Counter())[state] += 1
+        attempts = row.get('Lx', 0)
+        retries['3+' if attempts >= 3 else str(attempts)] += 1
+        if state == 'source_review':
+            held[link_issue(row.get('u'), hosts[source])] += 1
+        if state in ('needs_article_check', 'configured_news_match'):
+            if attempts >= 3 or source not in hosts or link_issue(row.get('u'), hosts[source]):
+                raise ValueError('Ineligible report in article checks')
+    if sum(sum(group.values()) for group in groups.values()) != len(states):
+        raise ValueError('Settled source counts do not reconcile')
+    return {'sources': groups, 'prior_reader_failures': retries, 'link_issues': held}
+
+
 def settled_plan(rows, pending, feeds):
     """Use the deciding reading only in a temporary view. Keep original answers intact."""
     accepted = []
@@ -541,6 +566,11 @@ def inventory(snapshot):
         reports[rid]['settled_plan'] = status
         reports[rid]['decision_basis'] = basis[rid]
     coverage['settled_plan'] = dict(Counter(settled.values()))
+    breakdown = settled_breakdown(sources['incidents'], settled, feeds)
+    coverage['settled_breakdown'] = breakdown
+    print('::notice title=Case overlap settled queue::' + json.dumps({
+        'states': coverage['settled_plan'], 'prior_reader_failures': breakdown['prior_reader_failures'],
+        'link_issues': breakdown['link_issues'], 'outside': dict(Counter(outside_sources(sources['incidents'], settled, feeds).values()))}))
     coverage['decision_basis'] = dict(Counter(basis.values()))
     print('::notice title=Case overlap settled reports::' + json.dumps({
         'total': len(settled), 'added': len(settled.keys() - plan.keys()),
@@ -596,7 +626,13 @@ def inventory(snapshot):
         raise ValueError('Incident year and category totals do not reconcile')
     print('::notice title=Unique stored incident reports::' + json.dumps(coverage['versions']))
     with open(os.getenv('GITHUB_STEP_SUMMARY', os.devnull), 'a', encoding='utf-8') as summary:
-        print('### Stored incident reports by year and category\n', file=summary)
+        print('### Settled reports by source\n', file=summary)
+        print('A publisher match does not establish that the article is available.\n', file=summary)
+        print('| Source | Reports | Queue status |\n|---|---:|---|', file=summary)
+        for key, values in sorted(breakdown['sources'].items()):
+            detail = ', '.join(f'{k} = {v}' for k, v in sorted(values.items()))
+            print(f'| {key} | {sum(values.values())} | {detail} |', file=summary)
+        print('\n### Stored incident reports by year and category\n', file=summary)
         print('A saved version does not establish that all current questions were answered.\n', file=summary)
         print('| Year | Category | Reports | Reading versions |\n|---|---|---:|---|', file=summary)
         for row in coverage['groups']:

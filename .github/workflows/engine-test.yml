@@ -490,6 +490,12 @@ jobs:
           records = [fixture, dict(fixture, id='excluded', nx=1), dict(fixture, id='held', uv=1)]
           assert settled_plan(records, {'second'}, llm.E.R['feeds']) == ({'second': 'live_pending'}, {'second': 'second'})
           assert fixture['L'] == {'ok': False}
+          from v4_queue import settled_breakdown
+          retry_rows = [dict(fixture, id=str(i), Lx=i) for i in range(4)]
+          states, _ = settled_plan(retry_rows, {'0'}, llm.E.R['feeds'])
+          detail = settled_breakdown(retry_rows, states, llm.E.R['feeds'])
+          assert detail['prior_reader_failures'] == {'0': 1, '1': 1, '2': 1, '3+': 1}
+          assert detail['sources']['ie'] == {'live_pending': 1, 'shared_link_review': 2, 'prior_failures': 1}
           assert reading_basis(None) == 'missing_id'
           assert reading_basis({'Lx': 3, 'c': 'accident'}) == 'rules'
           assert reading_basis({'c': 'accident', 'L': {'ok': False},
