@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:25:11.918Z",
+ "updated": "2026-12-17T06:24:03.777Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21391,
-  "pairs_judged_same": 15274,
+  "pairs_judged": 21410,
+  "pairs_judged_same": 15284,
   "judge_checked_by_expert": 16008,
   "judge_overturned_by_expert": 5760,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 77,
-  "placed_spot": 313,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1527,
+  "placed_spot": 314,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1528,
   "named_place_not_spotted": 1337,
-  "unverified": 1,
-  "ruled_out_by_ai": 1279,
+  "unverified": 2,
+  "ruled_out_by_ai": 1280,
   "future_times": 0,
-  "reports": 6490,
-  "cases": 2394
+  "reports": 6496,
+  "cases": 2395
  },
  "examples": {
   "split_cases": [
@@ -1189,6 +1189,21 @@
   ],
   "area_disagreement": [
    {
+    "t": "19-year-old woman found murdered at friend’s house; search for accused on",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
+    "t": "Woman’s decomposed body found at friend’s house in Mahalunge, police suspect murder",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
+    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1209,21 +1224,6 @@
     "reading": "Wanowrie"
    },
    {
-    "t": "19-year-old woman found murdered at friend’s house; search for accused on",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
-    "t": "Woman’s decomposed body found at friend’s house in Mahalunge, police suspect murder",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
-    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
     "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
     "case_area": "Baramati",
     "reading": "Market Yard"
@@ -1232,17 +1232,17 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "pud",
+    "days": 1,
     "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
+    "source": "lkm",
+    "days": 2,
     "examples": [
+     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -1360,15 +1360,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Rule near Panshet, Pune-Panshet Road",
-    "area": "Velhe / Rajgad",
-    "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
+    "place": "Ganesh temple premises, Sayali Hill, Tambenagar",
+    "area": "Baramati",
+    "t": "Baramati Crime: बारामतीत मंदिराच्या पुजाऱ्याविरोधात विनयभंगाचा गुन्हा; ५१ वर्षीय महिलेची त",
     "d": "2026-12-17"
    },
    {
-    "place": "Kurkumbh and Deulgaon Raje",
+    "place": "Aro Vasti, Ambethan",
+    "area": "Chakan",
+    "t": "Pune Crime News: दोघांमध्ये 23 वर्षांचं अंतर; लग्नाची मागणी, तिचा नकार, पुण्यात प्रेमसंबंध",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Deulgaon Raje and Kurkumbh",
     "area": "Daund",
-    "t": "Crime News : कुरकुंभ, देऊळगावराजेतील दरोड्यांचा छडा",
+    "t": "दौंडमध्ये दरोडेखोरांची टोळी जेरबंद",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Rule near Panshet, Pune-Panshet Road",
+    "area": "Velhe / Rajgad",
+    "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
     "d": "2026-12-17"
    },
    {
@@ -1432,22 +1444,10 @@
     "d": "2026-12-16"
    },
    {
-    "place": "Varale",
-    "area": "Chakan",
-    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
-    "d": "2026-12-16"
-   },
-   {
     "place": "Indori, Maval",
     "area": "Lonavala / Maval",
     "t": "Man tries to run over sister-in-law’s brother with van, attacks him with billhook; two arr",
     "d": "2026-12-16"
-   },
-   {
-    "place": "Mohannagar, Chinchwad",
-    "area": "Pimpri",
-    "t": "Trio attack cabby with sharp weapons",
-    "d": "2026-12-15"
    }
   ],
   "future_times": []
