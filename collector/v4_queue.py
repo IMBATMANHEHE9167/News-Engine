@@ -233,6 +233,26 @@ def outside_sources(rows, plan, feeds):
             for rid, state in plan.items() if state == 'outside_news_feeds'}
 
 
+def event_coverage(events, social, articles):
+    """Partition stored events by accepted sources without reassigning any reports."""
+    seen = set()
+    groups = {'counted': Counter(), 'unverified': Counter(), 'development_only': Counter()}
+    for event in events:
+        key = event.get('id')
+        if not key or key in seen:
+            raise ValueError('Missing or repeated event ID')
+        seen.add(key)
+        group = 'unverified' if event.get('uv') else 'development_only' if event.get('orphan') else 'counted'
+        ids = {r.get('id') for r in event['reports']}
+        has_article = not ids.isdisjoint(articles)
+        has_social = not ids.isdisjoint(social)
+        label = ('both' if has_social else 'article') if has_article else ('social' if has_social else 'neither')
+        groups[group][label] += 1
+    if sum(sum(counts.values()) for counts in groups.values()) != len(events):
+        raise ValueError('Event groups do not reconcile')
+    return groups
+
+
 def social_overlap(events, outside, plan):
     """Count each social report once. Shared case membership is not interchangeable evidence."""
     states = {rid: 'unlinked' for rid in outside}
@@ -493,7 +513,11 @@ def inventory(snapshot):
     print('Outside news feeds: ' + json.dumps(coverage['outside_sources']))
     social = {rid: label for rid, label in outside.items() if label.endswith('_social')}
     news_ids = {row['id'] for row in sources['incidents'] if row.get('s') in NEWS_IDS}
-    overlap = social_overlap(load('events'), social, {rid: plan[rid] for rid in news_ids if rid in plan})
+    events = load('events')
+    articles = {rid: plan[rid] for rid in news_ids if rid in plan}
+    overlap = social_overlap(events, social, articles)
+    coverage['events'] = event_coverage(events, set(social), set(articles))
+    print('::notice title=Case overlap event totals::' + json.dumps(coverage['events']))
     by_source = {}
     for rid, state in overlap.items():
         by_source.setdefault(social[rid], Counter())[state] += 1

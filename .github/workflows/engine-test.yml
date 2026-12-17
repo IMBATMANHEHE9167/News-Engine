@@ -482,6 +482,19 @@ jobs:
           from v4_queue import stored_fields, archive_plan, link_issue
           from v4_queue import outside_sources
           from v4_queue import social_overlap
+          from v4_queue import event_coverage
+          cases = [dict(id='one', reports=[{'id': 'a'}, {'id': 'a'}, {'id': 'b'}]),
+                   dict(id='two', reports=[{'id': 'b'}], orphan=True),
+                   dict(id='three', reports=[{'id': 'a'}], uv=True, orphan=True),
+                   dict(id='four', reports=[{}])]
+          assert event_coverage(cases, {'a'}, {'b'}) == {
+              'counted': {'both': 1, 'neither': 1}, 'development_only': {'article': 1}, 'unverified': {'social': 1}}
+          try:
+              event_coverage(cases + cases, {'a'}, {'b'})
+          except ValueError as exc:
+              assert 'repeated' in str(exc)
+          else:
+              raise AssertionError('Repeated event counted')
           events = [{'reports': [{'id': rid} for rid in ids]} for ids in
                     [('a', 'a', 'b'), ('a', 'article'), ('a', 'b'), ('b', 'excluded')]]
           assert social_overlap(events, {'a', 'b', 'c'}, {'article': 'needs_article_check'}) == {
