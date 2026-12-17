@@ -479,7 +479,16 @@ jobs:
           from tempfile import TemporaryDirectory
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
-          from v4_queue import stored_fields, archive_plan
+          from v4_queue import stored_fields, archive_plan, link_issue
+          for raw, expected in [('https://example.invalid/a', 'www_or_case_variant'),
+                                ('https://sub.example.invalid/a', 'subdomain'),
+                                ('https://badexample.invalid/a', 'different_host'),
+                                ('https://www.example.invalid:443/a', 'unexpected_authority'),
+                                ('https://www.example.invalid//a', 'invalid_article_path'),
+                                ('http://www.example.invalid/a', 'http'),
+                                ('https://[bad', 'malformed'),
+                                ('https://www.example.invalid/a', None)]:
+              assert link_issue(raw, 'www.example.invalid') == expected
           blank = llm.compact({'kind': 'new_incident', 'type': 'accident'}, 'test')
           assert 'facts' not in blank
           legacy = dict(blank)

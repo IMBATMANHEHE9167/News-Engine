@@ -224,7 +224,34 @@ def publisher_hosts(feeds):
     return {f['id']: urlsplit(f['url']).netloc for f in feeds if f['id'] in NEWS_IDS}
 
 
-def archive_plan(rows, live, feeds=None):
+def link_issue(raw, expected):
+    """Return only fixed labels. Never expose article URLs in the review log."""
+    if not isinstance(raw, str) or not raw:
+        return 'missing'
+    if '\\' in raw or any(ch.isspace() or ord(ch) < 32 for ch in raw):
+        return 'malformed'
+    try:
+        url = urlsplit(raw)
+    except ValueError:
+        return 'malformed'
+    if not url.hostname:
+        return 'missing_host'
+    if url.username is not None or ':' in url.netloc:
+        return 'unexpected_authority'
+    if url.scheme != 'https':
+        return 'http' if url.scheme == 'http' else 'other_scheme'
+    if url.netloc != expected:
+        if url.hostname.removeprefix('www.') == expected.removeprefix('www.'):
+            return 'www_or_case_variant'
+        if url.hostname.endswith('.' + expected.removeprefix('www.')):
+            return 'subdomain'
+        return 'different_host'
+    if not url.path.strip('/') or url.path.startswith('//'):
+        return 'invalid_article_path'
+    return None
+
+
+def archive_plan(rows, live, feeds=None, *, issues=None):
     """Dry run only. A known publisher URL is not evidence of readable article text."""
     import llm
     hosts = publisher_hosts(engine.R['feeds'] if feeds is None else feeds)
@@ -236,13 +263,9 @@ def archive_plan(rows, live, feeds=None):
         reading = row.get('L') or {}
         if reading.get('ok') is not True:
             continue
-        try:
-            url = urlsplit(row.get('u') or '')
-            eligible = (url.scheme == 'https' and url.netloc == hosts.get(row.get('s'))
-                        and url.path.strip('/') and not url.path.startswith('//'))
-            link = next(archive_keys(row)) if eligible else None
-        except ValueError:
-            link = None
+        host = hosts.get(row.get('s'))
+        issue = link_issue(row.get('u'), host) if host else 'unlisted'
+        link = next(archive_keys(row)) if not issue else None
         if link:
             links.setdefault(link, []).append(rid)
         if rid in live:
@@ -255,7 +278,9 @@ def archive_plan(rows, live, feeds=None):
             state = 'outside_news_feeds'
         elif not link:
             state = 'source_review'
-        elif url.netloc not in REVIEW_HOSTS:
+            if issues is not None:
+                issues[rid] = issue
+        elif host not in REVIEW_HOSTS:
             state = 'configured_news_match'
         else:
             state = 'needs_article_check'
@@ -411,7 +436,13 @@ def inventory(snapshot):
     coverage = incident_coverage(reports)
     coverage['stored_fields'] = stored_fields(sources['incidents'])
     feeds = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:collector/rules.json']))['feeds']
-    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']}, feeds)
+    issues = {}
+    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']}, feeds, issues=issues)
+    if len(issues) != sum(state == 'source_review' for state in plan.values()):
+        raise ValueError('Source review reasons do not reconcile')
+    for rid, reason in issues.items():
+        reports[rid]['source_issue'] = reason
+    print('::notice title=Source review reasons::' + json.dumps(Counter(issues.values())))
     if len(plan) != coverage['stored_fields']['totals'].get('confirmed', 0):
         raise ValueError('Archive plan does not match accepted readings')
     for rid, status in plan.items():
