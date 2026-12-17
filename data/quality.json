@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:27:20.670Z",
+ "updated": "2026-12-17T11:27:46.166Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21450,
-  "pairs_judged_same": 15294,
-  "judge_checked_by_expert": 16220,
-  "judge_overturned_by_expert": 5817,
+  "pairs_judged": 21458,
+  "pairs_judged_same": 15296,
+  "judge_checked_by_expert": 16295,
+  "judge_overturned_by_expert": 5837,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
@@ -1038,9 +1038,9 @@
   "placed_area_only": 1532,
   "named_place_not_spotted": 1342,
   "unverified": 1,
-  "ruled_out_by_ai": 1287,
+  "ruled_out_by_ai": 1288,
   "future_times": 0,
-  "reports": 6514,
+  "reports": 6516,
   "cases": 2400
  },
  "examples": {
@@ -1360,6 +1360,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near VTP Circle, Mahalunge",
+    "area": "Bavdhan",
+    "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
+    "d": "2026-12-17"
+   },
+   {
     "place": "near Baramati airport",
     "area": "Baramati",
     "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
@@ -1441,12 +1447,6 @@
     "place": "Annasaheb Magar Mahavidyalaya chowk, Manjari-Mahadevanagar road, Hadapsar",
     "area": "Hadapsar",
     "t": "Hyva Dumper Bike Accident : हायवा डंपरच्या धडकेत अजय जाधव या नोकरदार तरुणाचा मृत्यू",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "an under-construction building opposite Siddhivinayak Society, Jambhulwadi Road, Ambegaon ",
-    "area": "Ambegaon / Narhe",
-    "t": "Pune Crime : आंबेगाव पोलिसांनी गुप्त माहितीच्या आधारे बांधकाम सुरू असलेल्या इमारतीवर छापा ",
     "d": "2026-12-16"
    }
   ],
