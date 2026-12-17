@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:27:04.864Z",
+ "updated": "2026-12-17T14:34:57.523Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,23 +1025,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21471,
-  "pairs_judged_same": 15296,
-  "judge_checked_by_expert": 16470,
+  "pairs_judged": 21481,
+  "pairs_judged_same": 15302,
+  "judge_checked_by_expert": 16495,
   "judge_overturned_by_expert": 5850,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 77,
-  "placed_spot": 315,
+  "placed_spot": 316,
   "placed_neighbourhood": 428,
-  "placed_area_only": 1534,
-  "named_place_not_spotted": 1342,
+  "placed_area_only": 1536,
+  "named_place_not_spotted": 1344,
   "unverified": 1,
-  "ruled_out_by_ai": 1289,
+  "ruled_out_by_ai": 1290,
   "future_times": 0,
-  "reports": 6521,
-  "cases": 2404
+  "reports": 6527,
+  "cases": 2407
  },
  "examples": {
   "split_cases": [
@@ -1232,18 +1232,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1256,6 +1244,18 @@
     "days": 1,
     "examples": [
      "2026-11-29"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
     ]
    },
    {
@@ -1360,6 +1360,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Ganpir Baba Dongar forest area, Warulwadi",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "33 KV Power Line : सायंकाळी जीर्ण वीजवाहिनी तुटल्याने वनक्षेत्रात आगीचा भडका; वनरक्षक, आपद",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Askhed Budruk village",
+    "area": "Chakan",
+    "t": "Seven of a family fall ill in Pune’s Khed; two siblings, 4 and 8, die",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "near Harnaval Garden, Sarasbaug",
+    "area": "Swargate",
+    "t": "Pune Crime: History-Sheeter Arrested With Illegal Pistol Near Sarasbaug; Swargate Police T",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Girme Vasti, Kurkumbh and Deulgaon Raje",
+    "area": "Daund",
+    "t": "Pune dacoits break into homes, threaten families, then make women cook",
+    "d": "2026-12-17"
+   },
+   {
     "place": "near VTP Circle, Mahalunge",
     "area": "Bavdhan",
     "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
@@ -1378,21 +1402,9 @@
     "d": "2026-12-17"
    },
    {
-    "place": "Aaskhed Budruk village, Khed taluka",
-    "area": "Chakan",
-    "t": "Pune: Two Siblings Die, Three Family Members Hospitalized After Suspected Food Contaminati",
-    "d": "2026-12-17"
-   },
-   {
     "place": "Lonikand police station",
     "area": "Wagholi",
     "t": "Pune: Assistant Police Officer Drops Attempt-to-Murder Charge From Chargesheet Without Sen",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Kurkumbh and Deulgaon Raje villages, Daund taluka",
-    "area": "Daund",
-    "t": "Pune Rural Police Bust Robbery Gang, Arrest 8 Accused & Apprehend Juvenile",
     "d": "2026-12-17"
    },
    {
@@ -1436,18 +1448,6 @@
     "area": "Velhe / Rajgad",
     "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
     "d": "2026-12-17"
-   },
-   {
-    "place": "near Jagtap Dairy Chowk, near Surbhi weighing scale",
-    "area": "Wagholi",
-    "t": "Crime News : वाहतूक तपासणीदरम्यान पोलिसांच्या शासकीय कामात अडथळा; दोघांविरोधात गुन्हा दाखल",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Annasaheb Magar Mahavidyalaya chowk, Manjari-Mahadevanagar road, Hadapsar",
-    "area": "Hadapsar",
-    "t": "Hyva Dumper Bike Accident : हायवा डंपरच्या धडकेत अजय जाधव या नोकरदार तरुणाचा मृत्यू",
-    "d": "2026-12-16"
    }
   ],
   "future_times": []
