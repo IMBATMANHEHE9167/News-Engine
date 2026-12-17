@@ -538,6 +538,7 @@ jobs:
           legacy = dict(blank)
           del legacy['form_revision']
           inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
+          import json
           from v4_article_probe import probe
           from v4_article_probe import classify
           title = 'Bridge repairs divert traffic near market'
