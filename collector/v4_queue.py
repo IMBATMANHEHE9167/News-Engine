@@ -233,6 +233,25 @@ def outside_sources(rows, plan, feeds):
             for rid, state in plan.items() if state == 'outside_news_feeds'}
 
 
+def social_overlap(events, outside, plan):
+    """Count each social report once. Shared case membership is not interchangeable evidence."""
+    states = {rid: 'unlinked' for rid in outside}
+    article_states = {'needs_article_check', 'configured_news_match', 'shared_link_review',
+                      'source_review', 'prior_failures', 'already_read', 'live_pending'}
+    for event in events:
+        ids = {row.get('id') for row in event.get('reports', [])}
+        social = ids.intersection(outside)
+        if not social:
+            continue
+        matched = any(plan.get(rid) in article_states for rid in ids - social)
+        for rid in social:
+            if matched:
+                states[rid] = 'with_article'
+            elif states[rid] == 'unlinked':
+                states[rid] = 'no_accepted_article'
+    return states
+
+
 def publisher_hosts(feeds):
     # Only the reviewed news feeds. Never infer permission from other configured feeds.
     return {f['id']: urlsplit(f['url']).netloc for f in feeds if f['id'] in NEWS_IDS}
@@ -472,6 +491,16 @@ def inventory(snapshot):
     for rid, label in outside.items():
         reports[rid]['outside_source'] = label
     print('::notice title=Outside news feeds::' + json.dumps(coverage['outside_sources']))
+    social = {rid: label for rid, label in outside.items() if label.endswith('_social')}
+    overlap = social_overlap(load('events'), social, plan)
+    by_source = {}
+    for rid, state in overlap.items():
+        by_source.setdefault(social[rid], Counter())[state] += 1
+    for label, counts in by_source.items():
+        if sum(counts.values()) != coverage['outside_sources'][label]:
+            raise ValueError('Social overlap counts do not reconcile')
+        print(f'::notice title=Case overlap {label}::' + json.dumps(counts))
+    coverage['social_overlap'] = by_source
     print('::notice title=Archive planning only::' + json.dumps(coverage['archive_plan']))
     print('::notice title=Recorded fields on accepted readings::' + json.dumps(coverage['stored_fields']['totals']))
     if coverage['total'] != len({row['id'] for row in sources['incidents']}):

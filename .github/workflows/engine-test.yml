@@ -481,6 +481,11 @@ jobs:
           revision = form_revision()
           from v4_queue import stored_fields, archive_plan, link_issue
           from v4_queue import outside_sources
+          from v4_queue import social_overlap
+          events = [{'reports': [{'id': rid} for rid in ids]} for ids in
+                    [('a', 'a', 'b'), ('a', 'article'), ('a', 'b'), ('b', 'excluded')]]
+          assert social_overlap(events, {'a', 'b', 'c'}, {'article': 'needs_article_check'}) == {
+              'a': 'with_article', 'b': 'no_accepted_article', 'c': 'unlinked'}
           sample = [{'id': key, 's': key} for key in ('xie', 'xcp', 'xmet', 'other', 'unknown', 'ie')]
           plan = {row['id']: 'outside_news_feeds' for row in sample}
           plan['ie'] = 'already_read'
