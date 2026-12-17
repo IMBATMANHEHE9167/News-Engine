@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T07:23:50.352Z",
+ "updated": "2026-12-17T08:30:04.518Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 81,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21413,
-  "pairs_judged_same": 15286,
-  "judge_checked_by_expert": 16008,
-  "judge_overturned_by_expert": 5760,
+  "pairs_judged": 21416,
+  "pairs_judged_same": 15288,
+  "judge_checked_by_expert": 16083,
+  "judge_overturned_by_expert": 5802,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 77,
   "placed_spot": 314,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1528,
-  "named_place_not_spotted": 1338,
-  "unverified": 2,
-  "ruled_out_by_ai": 1282,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1530,
+  "named_place_not_spotted": 1339,
+  "unverified": 1,
+  "ruled_out_by_ai": 1283,
   "future_times": 0,
-  "reports": 6501,
-  "cases": 2396
+  "reports": 6504,
+  "cases": 2397
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1265,13 +1272,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1360,6 +1360,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Murum, Baramati",
+    "area": "Baramati",
+    "t": "Baramati Sugarcane Fire: बारामतीतील मुरुम येथे शॉर्टसर्किटने साडेचार एकर ऊस जळून खाक; दीड ",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Kurkumbh and Deulgaon Raje, Daund",
+    "area": "Daund",
+    "t": "Daund Armed Robbery Case: दौंडमधील दोन सशस्त्र दरोड्यांचा छडा; आठ आरोपी अटकेत, दहा गंभीर ग",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Asakhed Budruk, Khed",
+    "area": "Chakan",
+    "t": "Khed Family Food Poisoning: खेड तालुक्यात एकाच कुटुंबातील सात जणांना विषबाधेचा संशय; दोन च",
+    "d": "2026-12-17"
+   },
+   {
     "place": "new Katraj tunnel",
     "area": "Katraj",
     "t": "Pune: Diabetic Patient Dies After Being Thrown Off Stretcher in Ambulance Crash Inside Kat",
@@ -1384,27 +1402,9 @@
     "d": "2026-12-17"
    },
    {
-    "place": "Deulgaon Raje and Kurkumbh",
-    "area": "Daund",
-    "t": "दौंडमध्ये दरोडेखोरांची टोळी जेरबंद",
-    "d": "2026-12-17"
-   },
-   {
     "place": "Rule near Panshet, Pune-Panshet Road",
     "area": "Velhe / Rajgad",
     "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Aaskhed Budruk village",
-    "area": "Chakan",
-    "t": "2 siblings die, 3 hospitalised after suspected pesticide exposure in Pune’s Khed taluka",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Lohgaon",
-    "area": "Lohegaon",
-    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
     "d": "2026-12-17"
    },
    {
