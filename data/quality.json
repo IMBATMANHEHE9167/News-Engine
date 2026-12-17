@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:31:23.285Z",
+ "updated": "2026-12-17T23:30:58.705Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21498,
-  "pairs_judged_same": 15304,
-  "judge_checked_by_expert": 16970,
-  "judge_overturned_by_expert": 5870,
+  "pairs_judged": 21576,
+  "pairs_judged_same": 15342,
+  "judge_checked_by_expert": 17070,
+  "judge_overturned_by_expert": 5910,
   "non_incident_wording": 10,
-  "area_disagreement": 50,
+  "area_disagreement": 48,
   "silent_days": 0,
-  "source_gap_days": 81,
-  "placed_spot": 316,
+  "source_gap_days": 79,
+  "placed_spot": 319,
   "placed_neighbourhood": 428,
-  "placed_area_only": 1542,
-  "named_place_not_spotted": 1347,
+  "placed_area_only": 1543,
+  "named_place_not_spotted": 1346,
   "unverified": 1,
-  "ruled_out_by_ai": 1294,
+  "ruled_out_by_ai": 1303,
   "future_times": 0,
-  "reports": 6540,
-  "cases": 2414
+  "reports": 6571,
+  "cases": 2419
  },
  "examples": {
   "split_cases": [
@@ -1189,19 +1189,9 @@
   ],
   "area_disagreement": [
    {
-    "t": "19-year-old woman found murdered at friend’s house; search for accused on",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
-    "t": "Woman’s decomposed body found at friend’s house in Mahalunge, police suspect murder",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
-    "t": "Pune Crime: बंद खोलीत आढळला तरुणीचा कुजलेला मृतदेह; खून झाल्याचे निष्पन्न, प्रियकर बेपत्ता",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
+    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
    },
    {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
@@ -1225,6 +1215,16 @@
    },
    {
     "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
+    "case_area": "Baramati",
+    "reading": "Market Yard"
+   },
+   {
+    "t": "EOW arrests Pune man for mortgaging plots of Baramati relatives to secure Rs 12-crore loan",
     "case_area": "Baramati",
     "reading": "Market Yard"
    }
@@ -1276,6 +1276,23 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1340,25 +1357,6 @@
      "2026-12-12",
      "2026-12-13"
     ]
-   },
-   {
-    "source": "xpkn",
-    "days": 4,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 3,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15",
-     "2026-12-16"
-    ]
    }
   ],
   "named_place_not_spotted": [
@@ -1399,9 +1397,27 @@
     "d": "2026-12-17"
    },
    {
+    "place": "North Mahalunge MIDC",
+    "area": "Sus / Mahalunge",
+    "t": "A shocking murder case has emerged from North Mahalunge MIDC in Pimpri-Chinchwad, where th",
+    "d": "2026-12-17"
+   },
+   {
     "place": "near VTP Circle, Mahalunge",
     "area": "Bavdhan",
     "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Alandi Road Bharat Mata Nagar connecting road between Bhosari and Dighi",
+    "area": "Bhosari",
+    "t": "A massive fire at a huge garbage dump near the Alandi Road–Bharat Mata Nagar connecting ro",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "new Katraj tunnel",
+    "area": "Katraj",
+    "t": "A 34-year-old patient suffering from severe diabetes and gangrene died after being thrown ",
     "d": "2026-12-17"
    },
    {
@@ -1411,7 +1427,7 @@
     "d": "2026-12-17"
    },
    {
-    "place": "Sukhwani Complex, Vallabhnagar",
+    "place": "Vallabhnagar society toilet",
     "area": "Pimpri",
     "t": "Pune: Newborn Found Dead in Vallabhnagar Society Toilet, Mother Booked",
     "d": "2026-12-17"
@@ -1432,24 +1448,6 @@
     "place": "Murum, Baramati",
     "area": "Baramati",
     "t": "Baramati Sugarcane Fire: बारामतीतील मुरुम येथे शॉर्टसर्किटने साडेचार एकर ऊस जळून खाक; दीड ",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "new Katraj tunnel",
-    "area": "Katraj",
-    "t": "Pune: Diabetic Patient Dies After Being Thrown Off Stretcher in Ambulance Crash Inside Kat",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Ganesh temple premises, Sayali Hill, Tambenagar",
-    "area": "Baramati",
-    "t": "Baramati Crime: बारामतीत मंदिराच्या पुजाऱ्याविरोधात विनयभंगाचा गुन्हा; ५१ वर्षीय महिलेची त",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "near Silver Leaf Society, Kad Nagar, Undri",
-    "area": "NIBM / Undri",
-    "t": "Pune: Two Injured In Sickle Attack After Dispute Over Child In Undri",
     "d": "2026-12-17"
    }
   ],
