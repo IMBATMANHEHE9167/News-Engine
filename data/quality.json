@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:29:27.562Z",
+ "updated": "2026-12-17T10:27:20.670Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,10 +1025,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21435,
-  "pairs_judged_same": 15293,
-  "judge_checked_by_expert": 16170,
-  "judge_overturned_by_expert": 5816,
+  "pairs_judged": 21450,
+  "pairs_judged_same": 15294,
+  "judge_checked_by_expert": 16220,
+  "judge_overturned_by_expert": 5817,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
@@ -1038,9 +1038,9 @@
   "placed_area_only": 1532,
   "named_place_not_spotted": 1342,
   "unverified": 1,
-  "ruled_out_by_ai": 1286,
+  "ruled_out_by_ai": 1287,
   "future_times": 0,
-  "reports": 6512,
+  "reports": 6514,
   "cases": 2400
  },
  "examples": {
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1241,13 +1248,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
     ]
    },
    {
@@ -1360,6 +1360,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Baramati airport",
+    "area": "Baramati",
+    "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
+    "d": "2026-12-17"
+   },
+   {
     "place": "Sukhwani Complex, Vallabhnagar",
     "area": "Pimpri",
     "t": "Pune: Newborn Found Dead in Vallabhnagar Society Toilet, Mother Booked",
@@ -1423,12 +1429,6 @@
     "place": "Rule near Panshet, Pune-Panshet Road",
     "area": "Velhe / Rajgad",
     "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "near Baramati airport",
-    "area": "Baramati",
-    "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
     "d": "2026-12-17"
    },
    {
