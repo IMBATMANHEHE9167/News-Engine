@@ -484,6 +484,31 @@ jobs:
           assert form_revision() == revision
           with TemporaryDirectory() as directory:
               db = Path(directory) / 'readings.sqlite'
+              from v4_archive import process_report
+              old = Path(directory) / 'unknown.sqlite'
+              sample = {'id': 'checkpoint'}
+              def no_call(report):
+                  raise AssertionError('Duplicate provider call')
+              saved = ('saved', {'v': llm.VERSION, 'ok': False})
+              assert process_report(old, sample, llm.VERSION, lambda _: saved[1]) == saved
+              for attempt in range(2):
+                  try:
+                      process_report(old, sample, llm.VERSION, no_call, revision=revision)
+                  except ValueError as exc:
+                      assert 'no verified' in str(exc)
+                  else:
+                      raise AssertionError('Unverified legacy checkpoint accepted')
+              legacy = old.rename(Path(directory) / f'archive-form-probe-{revision}.sqlite')
+              assert process_report(legacy, sample, llm.VERSION, no_call, revision=revision) == saved
+              interrupted = Path(directory) / 'interrupted.sqlite'
+              def stop_after_claim(path):
+                  raise InterruptedError()
+              try:
+                  process_report(interrupted, sample, llm.VERSION, no_call,
+                                 checkpoint=stop_after_claim, revision=revision)
+              except InterruptedError:
+                  pass
+              assert process_report(interrupted, sample, llm.VERSION, no_call, revision=revision) == ('needs_review', None)
               for rid, extra in [('older-shape', {}), ('stated-origin', {
                       'story_stage': 'court_or_bail', 'incident_date': '2020-04-09',
                       'reported_firearm_origin': 'domestic_manufacture', 'hearing_date': 'not_stated'})]:
