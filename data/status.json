@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T08:23:19.388Z",
- "total": 6504,
- "added": 3,
+ "updated": "2026-12-17T09:23:31.952Z",
+ "total": 6512,
+ "added": 8,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -72,7 +72,7 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 4,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -80,15 +80,15 @@
    "id": "pkn",
    "name": "Punekar News",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 5,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -144,8 +144,8 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 7,
-   "added": 2,
+   "found": 8,
+   "added": 1,
    "note": ""
   },
   {
@@ -199,10 +199,10 @@
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 15,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcp",
@@ -255,26 +255,26 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": true,
-   "found": 0,
-   "added": 0,
-   "note": ""
-  },
-  {
-   "id": "xpmp",
-   "name": "PMPML on X",
-   "ok": true,
-   "found": 0,
-   "added": 0,
-   "note": ""
-  },
-  {
-   "id": "xpmc",
-   "name": "Pune Municipal Corporation on X",
    "ok": false,
    "found": 0,
    "added": 0,
    "note": "HTTP 500"
+  },
+  {
+   "id": "xpmp",
+   "name": "PMPML on X",
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
+  },
+  {
+   "id": "xpmc",
+   "name": "Pune Municipal Corporation on X",
+   "ok": true,
+   "found": 0,
+   "added": 0,
+   "note": ""
   },
   {
    "id": "xlkm",

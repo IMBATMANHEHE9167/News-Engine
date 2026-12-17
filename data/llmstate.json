@@ -1,9 +1,9 @@
 {
  "day": "2026-12-17",
  "used": {
-  "gemini-3.5-flash-lite": 4,
-  "gemini-3.1-flash-lite": 1,
-  "gemini-3.6-flash": 4
+  "gemini-3.5-flash-lite": 9,
+  "gemini-3.1-flash-lite": 2,
+  "gemini-3.6-flash": 8
  },
  "rested": {},
  "errors": [],
@@ -37,24 +37,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 18196,
+ "triaged": 18225,
  "lx_reset": 1,
  "xx_day": "2026-12-17",
  "last_run": {
   "busy": 0,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 6504,
+ "read": 6512,
  "older": 0,
  "unread": 0,
  "second": 1,
  "expert": 0,
- "not_incident": 1327,
- "updated": "2026-12-17T08:23:14.532Z",
- "judged": 630,
+ "not_incident": 1330,
+ "updated": "2026-12-17T09:23:29.392Z",
+ "judged": 631,
  "waiting": 0,
- "audited": 16083,
- "overturned": 5802,
+ "audited": 16170,
+ "overturned": 5816,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -104,7 +104,9 @@
   "15sure8,1hx8huj,1lyk5u5,8ttydc",
   "11yenk0,148kze3,1m4mwzc,1nkoop2,1tjth68,2aktyk,9whu7p",
   "13ookoh,1851340,1aws9bp,1m9qc8e,1yqluby,379gb8,5ofcq9,dhz695,mn1h7b,utio4p",
-  "18f4yi4,1bhns4j,whn0pr"
+  "18f4yi4,1bhns4j,whn0pr",
+  "1e00i8h,1fkazlb,c3shzw",
+  "13cf86w,1s3769o,lajlqn,m3ipzt,mewwty,mrdm9m,psm907,t8u43f,ugjh8h"
  ],
- "clustered": 67
+ "clustered": 68
 }

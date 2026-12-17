@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:30:04.518Z",
+ "updated": "2026-12-17T09:29:27.562Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 81,
+  "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21416,
-  "pairs_judged_same": 15288,
-  "judge_checked_by_expert": 16083,
-  "judge_overturned_by_expert": 5802,
+  "pairs_judged": 21435,
+  "pairs_judged_same": 15293,
+  "judge_checked_by_expert": 16170,
+  "judge_overturned_by_expert": 5816,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 77,
   "placed_spot": 314,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1530,
-  "named_place_not_spotted": 1339,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1532,
+  "named_place_not_spotted": 1342,
   "unverified": 1,
-  "ruled_out_by_ai": 1283,
+  "ruled_out_by_ai": 1286,
   "future_times": 0,
-  "reports": 6504,
-  "cases": 2397
+  "reports": 6512,
+  "cases": 2400
  },
  "examples": {
   "split_cases": [
@@ -1232,22 +1232,29 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 1,
+    "examples": [
+     "2026-11-29"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1263,15 +1270,15 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-08-15",
-     "2026-11-01",
      "2026-11-20",
+     "2026-11-21",
      "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1343,13 +1350,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 1,
-    "examples": [
-     "2026-11-29"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1360,21 +1360,39 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Sukhwani Complex, Vallabhnagar",
+    "area": "Pimpri",
+    "t": "Pune: Newborn Found Dead in Vallabhnagar Society Toilet, Mother Booked",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Aaskhed Budruk village, Khed taluka",
+    "area": "Chakan",
+    "t": "Pune: Two Siblings Die, Three Family Members Hospitalized After Suspected Food Contaminati",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Lonikand police station",
+    "area": "Wagholi",
+    "t": "Pune: Assistant Police Officer Drops Attempt-to-Murder Charge From Chargesheet Without Sen",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Kurkumbh and Deulgaon Raje villages, Daund taluka",
+    "area": "Daund",
+    "t": "Pune Rural Police Bust Robbery Gang, Arrest 8 Accused & Apprehend Juvenile",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Shreemant Lodge, Handewadi area, Katraj-Kondhwa Road",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Police Bust Prostitution Racket At Handewadi Lodge, Owner Among 3 Arrested",
+    "d": "2026-12-17"
+   },
+   {
     "place": "Murum, Baramati",
     "area": "Baramati",
     "t": "Baramati Sugarcane Fire: बारामतीतील मुरुम येथे शॉर्टसर्किटने साडेचार एकर ऊस जळून खाक; दीड ",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Kurkumbh and Deulgaon Raje, Daund",
-    "area": "Daund",
-    "t": "Daund Armed Robbery Case: दौंडमधील दोन सशस्त्र दरोड्यांचा छडा; आठ आरोपी अटकेत, दहा गंभीर ग",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Asakhed Budruk, Khed",
-    "area": "Chakan",
-    "t": "Khed Family Food Poisoning: खेड तालुक्यात एकाच कुटुंबातील सात जणांना विषबाधेचा संशय; दोन च",
     "d": "2026-12-17"
    },
    {
@@ -1414,12 +1432,6 @@
     "d": "2026-12-17"
    },
    {
-    "place": "Shreemant Lodge, Handewadi Road",
-    "area": "Manjri / Fursungi",
-    "t": "Pune Police Rescue Woman From Alleged Prostitution Racket At Shreemant Lodge In Handewadi;",
-    "d": "2026-12-16"
-   },
-   {
     "place": "near Jagtap Dairy Chowk, near Surbhi weighing scale",
     "area": "Wagholi",
     "t": "Crime News : वाहतूक तपासणीदरम्यान पोलिसांच्या शासकीय कामात अडथळा; दोघांविरोधात गुन्हा दाखल",
@@ -1435,18 +1447,6 @@
     "place": "an under-construction building opposite Siddhivinayak Society, Jambhulwadi Road, Ambegaon ",
     "area": "Ambegaon / Narhe",
     "t": "Pune Crime : आंबेगाव पोलिसांनी गुप्त माहितीच्या आधारे बांधकाम सुरू असलेल्या इमारतीवर छापा ",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Amartek company, Viman Nagar",
-    "area": "Viman Nagar",
-    "t": "Pune: Drunk Man Calls Police Control Room With False Gunfire Claim, Booked",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Baramati and Narayangaon",
-    "area": "Baramati",
-    "t": "Pune: FDA Raids Three Packaged Drinking Water Units, Seizes Stock Worth Rs 2.17 Lakh",
     "d": "2026-12-16"
    }
   ],
