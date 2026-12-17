@@ -95,6 +95,24 @@ jobs:
               assert payload['model'] == 'openrouter/free'
               assert payload['provider']['max_price'] == {'prompt': 0, 'completion': 0}
               assert send.call_count == 1
+              for error, expected in [(TimeoutError('private'), 'request timed out'),
+                                      (pilot.URLError(TimeoutError('private')), 'request timed out'),
+                                      (ValueError('private'), 'response was not valid JSON'),
+                                      (OSError('private'), 'connection failed')]:
+                  send.side_effect = error
+                  result = pilot.request_test('Cloudflare Workers AI', 'fixture', 'https://example.invalid', 'fixture', followup_only=True)
+                  assert result.startswith(expected) and 'private' not in result
+              assert send.call_count == 5
+              send.side_effect = None
+              response = send.return_value.__enter__.return_value
+              response.headers = {'x-ratelimit-limit-requests': '100', 'x-ratelimit-reset-requests': '14m24.5s',
+                                  'x-ratelimit-reset-tokens': 'private'}
+              content = json.dumps({'stages': [row[2] for row in pilot.FOLLOWUPS],
+                                    'incident_dates': [row[3] for row in pilot.FOLLOWUPS]})
+              response.read.return_value = json.dumps({'choices': [{'message': {'content': content}}]}).encode()
+              stats = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture', followup_only=True)
+              assert 'reset-requests=14m24.5s' in stats and 'limit-requests=100' in stats
+              assert 'private' not in stats and 'reset-tokens' not in stats
           PY
   station-evidence-check:
     if: contains(github.event.head_commit.message, '[station-evidence]')
