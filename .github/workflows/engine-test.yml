@@ -281,6 +281,42 @@ jobs:
           print('::notice title=Theft reading::' + json.dumps(checks))
           assert all(checks.values()), 'Incorrect common reading fields'
           PY
+  place-refresh-check:
+    if: contains(github.event.head_commit.message, '[place-refresh]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: collector
+        run: |
+          python3 - <<'PY'
+          import gzip, json, tempfile
+          from pathlib import Path
+          import gazetteer as g
+          def osm(path, rows, seen, counts):
+              rows.extend([['osm:n1']] * 5001)
+          def partial(path, rows, counts):
+              rows.append(['ovt:partial'])
+              raise ValueError('incomplete')
+          with tempfile.TemporaryDirectory() as d:
+              g.OUT = Path(d) / 'places.gz'
+              g.from_osm = osm
+              g.main(None)
+              assert len(json.loads(gzip.decompress(g.OUT.read_bytes()))['sources']) == 1
+              g.from_overture = lambda path, rows, counts: rows.append(['ovt:ok'])
+              g.main(None, d)
+              saved = g.OUT.read_bytes()
+              assert len(json.loads(gzip.decompress(saved))['sources']) == 2
+              g.main(None)
+              assert g.OUT.read_bytes() == saved
+              for loader in (partial, lambda *args: None):
+                  g.from_overture = loader
+                  g.main(None, d)
+                  assert g.OUT.read_bytes() == saved
+          PY
   accident-form-check:
     if: contains(github.event.head_commit.message, '[accident-form]')
     runs-on: ubuntu-latest
