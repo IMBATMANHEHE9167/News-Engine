@@ -46,8 +46,11 @@ def location_evidence(title, html):
     return 'no match in checked fields'
 
 
+REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
+
+
 def review_pages(candidates, seen, reports, by_title):
-    hosts = {'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'}
+    hosts = REVIEW_HOSTS
     paused = set()
     opener = build_opener(SamePublicationRedirect())
     previous = json.loads(Path('previous/archive-inventory.json').read_text())['reports']
@@ -213,6 +216,43 @@ def reconcile_situations(snapshot, reports, candidates):
             reports[rid]['situation_archive_candidates'] = sorted(ids)
 
 
+def archive_plan(rows, live):
+    """Dry run only. A known publisher URL is not evidence of readable article text."""
+    import llm
+    revision = llm.form_revision()
+    unique = {row['id']: row for row in rows}
+    links = {}
+    states = {}
+    for rid, row in sorted(unique.items()):
+        reading = row.get('L') or {}
+        if reading.get('ok') is not True:
+            continue
+        try:
+            url = urlsplit(row.get('u') or '')
+            link = next(archive_keys(row)) if url.scheme == 'https' and url.netloc in REVIEW_HOSTS and url.path.strip('/') else None
+        except ValueError:
+            link = None
+        if link:
+            links.setdefault(link, []).append(rid)
+        if rid in live:
+            state = 'live_pending'
+        elif reading.get('v') == llm.VERSION and reading.get('form_revision') == revision:
+            state = 'already_read'
+        elif row.get('Lx', 0) >= 3:
+            state = 'prior_failures'
+        elif not link:
+            state = 'source_review'
+        else:
+            state = 'needs_article_check'
+        states[rid] = state
+    for ids in links.values():
+        if len(ids) > 1:
+            for rid in ids:
+                if states[rid] == 'needs_article_check':
+                    states[rid] = 'shared_link_review'
+    return states
+
+
 def stored_fields(rows):
     """Measure recorded evidence only. A missing answer cannot establish whether it was asked."""
     import llm
@@ -355,6 +395,13 @@ def inventory(snapshot):
         review_pages(candidates, triage['seen'], reports, {(r['s'], r['t']) for r in sources['incidents']})
     coverage = incident_coverage(reports)
     coverage['stored_fields'] = stored_fields(sources['incidents'])
+    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']})
+    if len(plan) != coverage['stored_fields']['totals'].get('confirmed', 0):
+        raise ValueError('Archive plan does not match accepted readings')
+    for rid, status in plan.items():
+        reports[rid]['archive_plan'] = status
+    coverage['archive_plan'] = dict(Counter(plan.values()))
+    print('::notice title=Archive planning only::' + json.dumps(coverage['archive_plan']))
     print('::notice title=Recorded fields on accepted readings::' + json.dumps(coverage['stored_fields']['totals']))
     if coverage['total'] != len({row['id'] for row in sources['incidents']}):
         raise ValueError('Incident coverage does not reconcile')

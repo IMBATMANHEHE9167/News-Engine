@@ -479,12 +479,21 @@ jobs:
           from tempfile import TemporaryDirectory
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
-          from v4_queue import stored_fields
+          from v4_queue import stored_fields, archive_plan
           blank = llm.compact({'kind': 'new_incident', 'type': 'accident'}, 'test')
           assert 'facts' not in blank
           legacy = dict(blank)
           del legacy['form_revision']
           inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
+          url = 'https://www.esakal.com/example'
+          rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),
+                  dict(id='held', L=legacy, u=url + '2', Lx=3),
+                  dict(id='waiting', L=legacy, u=url + '3'),
+                  dict(id='review', L=legacy, u='https://www.esakal.com@example.invalid/path'),
+                  dict(id='check', L=legacy, u=url + '4')]
+          assert archive_plan(rows, {'waiting'}) == {
+              'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
+              'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
           counts = stored_fields(inputs + inputs)['totals']
           assert counts['confirmed'] == 2 and counts['matching_form'] == 1 and counts['any_form_fact'] == 0
           with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):
