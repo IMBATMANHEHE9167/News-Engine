@@ -249,6 +249,28 @@ def reading_basis(row):
     return 'rules' if chosen.get('ro') else 'other'
 
 
+def settled_plan(rows, pending, feeds):
+    """Use the deciding reading only in a temporary view. Keep original answers intact."""
+    accepted = []
+    basis = {}
+    for row in rows:
+        if row.get('nx') or row.get('uv'):
+            continue
+        decision = engine.verdict(row)
+        if not isinstance(decision, dict):
+            continue
+        if not decision.get('ok'):
+            decision = engine.recover_excluded_death(row.get('t', ''), decision,
+                                                       (row.get('R0') or row).get('c'))
+        if decision.get('ok') is True:
+            accepted.append(dict(row, L=decision))
+            basis[row['id']] = reading_basis(row)
+    states = archive_plan(accepted, pending, feeds)
+    if states.keys() != basis.keys():
+        raise ValueError('Settled report queue does not reconcile')
+    return states, basis
+
+
 def event_coverage(events, social, articles, *, records=None, gaps=None):
     """Partition stored events by accepted sources without reassigning any reports."""
     seen = set()
@@ -512,7 +534,17 @@ def inventory(snapshot):
     coverage['stored_fields'] = stored_fields(sources['incidents'])
     feeds = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:collector/rules.json']))['feeds']
     issues = {}
-    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']}, feeds, issues=issues)
+    pending = live | {r['id'] for r in sources['history']}
+    plan = archive_plan(sources['incidents'], pending, feeds, issues=issues)
+    settled, basis = settled_plan(sources['incidents'], pending, feeds)
+    for rid, status in settled.items():
+        reports[rid]['settled_plan'] = status
+        reports[rid]['decision_basis'] = basis[rid]
+    coverage['settled_plan'] = dict(Counter(settled.values()))
+    coverage['decision_basis'] = dict(Counter(basis.values()))
+    print('::notice title=Case overlap settled reports::' + json.dumps({
+        'total': len(settled), 'added': len(settled.keys() - plan.keys()),
+        'removed': len(plan.keys() - settled.keys()), 'basis': coverage['decision_basis']}))
     if len(issues) != sum(state == 'source_review' for state in plan.values()):
         raise ValueError('Source review reasons do not reconcile')
     for rid, reason in issues.items():
@@ -533,6 +565,10 @@ def inventory(snapshot):
     social = {rid: label for rid, label in outside.items() if label.endswith('_social')}
     news_ids = {row['id'] for row in sources['incidents'] if row.get('s') in NEWS_IDS}
     events = load('events')
+    settled_social = {rid for rid, label in outside_sources(sources['incidents'], settled, feeds).items()
+                      if label.endswith('_social')}
+    coverage['settled_events'] = event_coverage(events, settled_social, news_ids.intersection(settled))
+    print('::notice title=Case overlap settled events::' + json.dumps(coverage['settled_events']))
     articles = {rid: plan[rid] for rid in news_ids if rid in plan}
     overlap = social_overlap(events, social, articles)
     gaps = {}

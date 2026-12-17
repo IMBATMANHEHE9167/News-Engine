@@ -484,6 +484,12 @@ jobs:
           from v4_queue import social_overlap
           from v4_queue import event_coverage
           from v4_queue import reading_basis
+          from v4_queue import settled_plan
+          fixture = dict(id='second', c='accident', s='ie', u='https://indianexpress.com/example',
+                         L={'ok': False}, L2={'ok': True, 'v': llm.VERSION, 'c': 'accident'})
+          records = [fixture, dict(fixture, id='excluded', nx=1), dict(fixture, id='held', uv=1)]
+          assert settled_plan(records, {'second'}, llm.E.R['feeds']) == ({'second': 'live_pending'}, {'second': 'second'})
+          assert fixture['L'] == {'ok': False}
           assert reading_basis(None) == 'missing_id'
           assert reading_basis({'Lx': 3, 'c': 'accident'}) == 'rules'
           assert reading_basis({'c': 'accident', 'L': {'ok': False},
