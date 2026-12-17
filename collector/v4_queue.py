@@ -213,6 +213,24 @@ def reconcile_situations(snapshot, reports, candidates):
             reports[rid]['situation_archive_candidates'] = sorted(ids)
 
 
+def incident_coverage(reports):
+    """Count unique stored incident IDs, including those also in live screening."""
+    groups = {}
+    totals = Counter()
+    for entry in reports.values():
+        source = entry['sources'].get('incidents')
+        if source is None:
+            continue
+        key = (source['year'], source['bucket'])
+        version = entry.get('reading_version')
+        status = 'missing' if version is None else f'v{version}'
+        groups.setdefault(key, Counter())[status] += 1
+        totals[status] += 1
+    rows = [dict(year=y, category=c, versions=dict(counts), total=sum(counts.values()))
+            for (y, c), counts in sorted(groups.items())]
+    return {'groups': rows, 'versions': dict(totals), 'total': sum(totals.values())}
+
+
 def inventory(snapshot):
     def load(name, revision=snapshot):
         return json.loads(subprocess.check_output(['git', 'show', f'{revision}:data/{name}.json']))
@@ -302,7 +320,21 @@ def inventory(snapshot):
     trace_flags(snapshot, candidates, sources['incidents'], triage['seen'], reports)
     if os.getenv('REVIEW_PAGES') == 'true':
         review_pages(candidates, triage['seen'], reports, {(r['s'], r['t']) for r in sources['incidents']})
-    return {'snapshot': snapshot, 'history_snapshots': list(HISTORY_SNAPSHOTS),
+    coverage = incident_coverage(reports)
+    if coverage['total'] != len({row['id'] for row in sources['incidents']}):
+        raise ValueError('Incident coverage does not reconcile')
+    if sum(row['total'] for row in coverage['groups']) != coverage['total']:
+        raise ValueError('Incident year and category totals do not reconcile')
+    print('::notice title=Unique stored incident reports::' + json.dumps(coverage['versions']))
+    with open(os.getenv('GITHUB_STEP_SUMMARY', os.devnull), 'a', encoding='utf-8') as summary:
+        print('### Stored incident reports by year and category\n', file=summary)
+        print('A saved version does not establish that all current questions were answered.\n', file=summary)
+        print('| Year | Category | Reports | Reading versions |\n|---|---|---:|---|', file=summary)
+        for row in coverage['groups']:
+            category = re.sub(r'[^a-zA-Z0-9_-]', '', row['category'])
+            versions = ', '.join(f'{k} = {v}' for k, v in sorted(row['versions'].items()))
+            print(f"| {row['year']} | {category} | {row['total']} | {versions} |", file=summary)
+    return {'snapshot': snapshot, 'incident_coverage': coverage, 'history_snapshots': list(HISTORY_SNAPSHOTS),
             'counts': dict(counts), 'reports': reports}
 
 
