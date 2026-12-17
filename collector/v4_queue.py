@@ -236,9 +236,13 @@ def outside_sources(rows, plan, feeds):
 def reading_basis(row):
     if row is None:
         return 'missing_id'
-    chosen = engine.best_reading(row)
-    if not chosen or not chosen.get('ok'):
-        return 'no_positive_reading'
+    chosen = engine.verdict(row)
+    if not isinstance(chosen, dict):
+        return 'awaiting_decision'
+    if not chosen.get('ok'):
+        category = (row.get('R0') or row).get('c')
+        recovered = engine.recover_excluded_death(row.get('t', ''), chosen, category)
+        return 'recovered_death' if recovered.get('ok') else 'negative_decision'
     for field, label in [('L', 'primary'), ('L2', 'second'), ('X', 'expert')]:
         if chosen is row.get(field):
             return label
