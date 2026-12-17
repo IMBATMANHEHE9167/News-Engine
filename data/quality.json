@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:22:52.997Z",
+ "updated": "2026-12-17T03:25:00.848Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21374,
-  "pairs_judged_same": 15265,
+  "pairs_judged": 21389,
+  "pairs_judged_same": 15274,
   "judge_checked_by_expert": 16008,
   "judge_overturned_by_expert": 5760,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 77,
   "placed_spot": 313,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1528,
-  "named_place_not_spotted": 1337,
+  "placed_area_only": 1527,
+  "named_place_not_spotted": 1336,
   "unverified": 1,
-  "ruled_out_by_ai": 1277,
+  "ruled_out_by_ai": 1278,
   "future_times": 0,
-  "reports": 6483,
-  "cases": 2394
+  "reports": 6488,
+  "cases": 2393
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,29 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1272,17 +1295,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 2,
     "examples": [
@@ -1307,18 +1319,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1360,6 +1360,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kurkumbh and Deulgaon Raje",
+    "area": "Daund",
+    "t": "Crime News : कुरकुंभ, देऊळगावराजेतील दरोड्यांचा छडा",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Aaskhed Budruk village",
+    "area": "Chakan",
+    "t": "2 siblings die, 3 hospitalised after suspected pesticide exposure in Pune’s Khed taluka",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Lohgaon",
+    "area": "Lohegaon",
+    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
+    "d": "2026-12-17"
+   },
+   {
     "place": "new Katraj tunnel",
     "area": "Katraj",
     "t": "Thrown off stretcher, head hit spare tyre, brother recounts fatal ambulance-SUV crash in P",
@@ -1372,21 +1390,9 @@
     "d": "2026-12-17"
    },
    {
-    "place": "Kurkumbh and Deulgaon Raje",
-    "area": "Daund",
-    "t": "Nine arrested for dacoities at two Daund villages",
-    "d": "2026-12-17"
-   },
-   {
     "place": "Shreemant Lodge, Handewadi Road",
     "area": "Manjri / Fursungi",
     "t": "Pune Police Rescue Woman From Alleged Prostitution Racket At Shreemant Lodge In Handewadi;",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Kurkumbh and Deulgaon Raje",
-    "area": "Daund",
-    "t": "Armed Robbery : सलग दरोड्यांनंतर पुणे ग्रामीण पोलिसांनी ५० सीसीटीव्ही फुटेज तपासून टोळीचा ",
     "d": "2026-12-16"
    },
    {
@@ -1417,12 +1423,6 @@
     "place": "Baramati and Narayangaon",
     "area": "Baramati",
     "t": "Pune: FDA Raids Three Packaged Drinking Water Units, Seizes Stock Worth Rs 2.17 Lakh",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Asakhed Budruk",
-    "area": "Chakan",
-    "t": "Khed Children Death: खेड तालुक्यात एकाच कुटुंबातील दोघा चिमुकल्यांचा मृत्यू; विषबाधेचा संश",
     "d": "2026-12-16"
    },
    {
