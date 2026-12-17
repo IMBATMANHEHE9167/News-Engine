@@ -479,8 +479,17 @@ jobs:
           from tempfile import TemporaryDirectory
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
+          from v4_queue import stored_fields
+          blank = llm.compact({'kind': 'new_incident', 'type': 'accident'}, 'test')
+          assert 'facts' not in blank
+          legacy = dict(blank)
+          del legacy['form_revision']
+          inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
+          counts = stored_fields(inputs + inputs)['totals']
+          assert counts['confirmed'] == 2 and counts['matching_form'] == 1 and counts['any_form_fact'] == 0
           with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):
               assert form_revision() != revision
+              assert stored_fields(inputs)['totals']['matching_form'] == 0
           assert form_revision() == revision
           with TemporaryDirectory() as directory:
               db = Path(directory) / 'readings.sqlite'
@@ -521,6 +530,7 @@ jobs:
                   def replay():
                       return read_archive_report(db, record, '', 'test', reader, checkpoint=None)
                   state, answer = replay()
+                  assert answer['form_revision'] == revision
                   assert state == 'saved' and answer['c'] == 'violence' and answer['fu']
                   assert answer.get('stage') == extra.get('story_stage')
                   assert answer.get('dt') == extra.get('incident_date')
@@ -537,7 +547,8 @@ jobs:
                   assert replay() == (state, answer) and len(calls) == 1
                   with patch.object(llm, 'VERSION', original_version + 1):
                       new_state, newer = replay()
-                      assert new_state == 'saved' and newer == dict(answer, v=original_version + 1)
+                      assert form_revision() != revision
+                      assert new_state == 'saved' and newer == dict(answer, v=original_version + 1, form_revision=form_revision())
                       assert replay() == (new_state, newer) and len(calls) == 2
                   assert replay() == (state, answer) and len(calls) == 2
           PY

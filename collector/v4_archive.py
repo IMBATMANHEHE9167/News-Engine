@@ -1,5 +1,4 @@
 """Archive progress keyed by source report ID and frozen reading-form version."""
-import hashlib
 import json
 import re
 import sqlite3
@@ -15,8 +14,7 @@ def form_revision():
     """Distinguish experimental forms before the production version changes."""
     import llm
 
-    signature = json.dumps([llm.VERSION, llm.SYSTEM, llm.ITEM], sort_keys=True).encode()
-    return hashlib.sha256(signature).hexdigest()[:16]
+    return llm.form_revision()
 
 
 def archive_view(answer, text):

@@ -217,6 +217,7 @@ def stored_fields(rows):
     """Measure recorded evidence only. A missing answer cannot establish whether it was asked."""
     import llm
     unique = {row['id']: row for row in rows}
+    revision = llm.form_revision()
     totals = Counter()
     groups = {}
     for row in unique.values():
@@ -231,6 +232,7 @@ def stored_fields(rows):
         specific = set(llm.CATEGORY_FIELDS.get(category, {}))
         for metric, present in (
             ('confirmed', True),
+            ('matching_form', reading.get('v') == llm.VERSION and reading.get('form_revision') == revision),
             ('stage', reading.get('stage') in engine.STORY_STAGES),
             ('incident_date', bool(engine.valid_day(reading.get('dt') or ''))),
             ('common_fact', bool(common.intersection(facts))),
