@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T03:25:00.848Z",
+ "updated": "2026-12-17T04:24:30.882Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,7 +1025,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21389,
+  "pairs_judged": 21391,
   "pairs_judged_same": 15274,
   "judge_checked_by_expert": 16008,
   "judge_overturned_by_expert": 5760,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 77,
   "placed_spot": 313,
-  "placed_neighbourhood": 426,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1527,
-  "named_place_not_spotted": 1336,
+  "named_place_not_spotted": 1337,
   "unverified": 1,
   "ruled_out_by_ai": 1278,
   "future_times": 0,
-  "reports": 6488,
-  "cases": 2393
+  "reports": 6489,
+  "cases": 2394
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1303,13 +1310,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1359,6 +1359,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Rule near Panshet, Pune-Panshet Road",
+    "area": "Velhe / Rajgad",
+    "t": "Panshet Car Accident: पानशेतजवळ विद्यार्थ्यांना घेऊन जाणारी कार उलटली; शिक्षिकेसह पाच जण ग",
+    "d": "2026-12-17"
+   },
    {
     "place": "Kurkumbh and Deulgaon Raje",
     "area": "Daund",
@@ -1441,12 +1447,6 @@
     "place": "Mohannagar, Chinchwad",
     "area": "Pimpri",
     "t": "Trio attack cabby with sharp weapons",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Manjari-Kolwadi Road, Manjari Khurd",
-    "area": "Wagholi",
-    "t": "Pune: Two Arrested for Selling Mephedrone Worth Rs 1.88 Lakh in Manjari Khurd",
     "d": "2026-12-15"
    }
   ],
