@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:30:56.865Z",
+ "updated": "2026-12-17T01:29:39.184Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1022,26 +1022,26 @@
  ],
  "detectors": {
   "split_cases": 12,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21346,
-  "pairs_judged_same": 15260,
+  "pairs_judged": 21374,
+  "pairs_judged_same": 15264,
   "judge_checked_by_expert": 16006,
   "judge_overturned_by_expert": 5760,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 77,
-  "placed_spot": 312,
+  "placed_spot": 313,
   "placed_neighbourhood": 426,
   "placed_area_only": 1528,
   "named_place_not_spotted": 1337,
   "unverified": 1,
-  "ruled_out_by_ai": 1275,
+  "ruled_out_by_ai": 1277,
   "future_times": 0,
-  "reports": 6476,
-  "cases": 2393
+  "reports": 6483,
+  "cases": 2394
  },
  "examples": {
   "split_cases": [
@@ -1360,10 +1360,22 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Shindewadi new tunnel, Jambhulwadi, Haveli",
+    "place": "new Katraj tunnel",
     "area": "Katraj",
-    "t": "Pune News : अचानक ब्रेक दाबल्याने रुग्णवाहिकेतील तरुणाचा मृत्यू! स्ट्रेचरवरून स्टेपनीवर आद",
-    "d": "2026-12-16"
+    "t": "Thrown off stretcher, head hit spare tyre, brother recounts fatal ambulance-SUV crash in P",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "near Baramati airport",
+    "area": "Baramati",
+    "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "Kurkumbh and Deulgaon Raje",
+    "area": "Daund",
+    "t": "Nine arrested for dacoities at two Daund villages",
+    "d": "2026-12-17"
    },
    {
     "place": "Shreemant Lodge, Handewadi Road",
@@ -1435,18 +1447,6 @@
     "place": "Manjari-Kolwadi Road, Manjari Khurd",
     "area": "Wagholi",
     "t": "Pune: Two Arrested for Selling Mephedrone Worth Rs 1.88 Lakh in Manjari Khurd",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Lohgaon",
-    "area": "Lohegaon",
-    "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
-    "d": "2026-12-15"
-   },
-   {
-    "place": "Kavadipat Toll Plaza, Pune-Solapur Highway",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Crime : कवडीपाट टोलनाक्यावर कोयत्यांसह टोळीचा दहशतीचा डाव उधळला; तिघे जेरबंद,",
     "d": "2026-12-15"
    }
   ],
