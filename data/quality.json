@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:24:03.777Z",
+ "updated": "2026-12-17T07:23:50.352Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21410,
-  "pairs_judged_same": 15284,
+  "pairs_judged": 21413,
+  "pairs_judged_same": 15286,
   "judge_checked_by_expert": 16008,
   "judge_overturned_by_expert": 5760,
   "non_incident_wording": 10,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 77,
   "placed_spot": 314,
-  "placed_neighbourhood": 426,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1528,
-  "named_place_not_spotted": 1337,
+  "named_place_not_spotted": 1338,
   "unverified": 2,
-  "ruled_out_by_ai": 1280,
+  "ruled_out_by_ai": 1282,
   "future_times": 0,
-  "reports": 6496,
-  "cases": 2395
+  "reports": 6501,
+  "cases": 2396
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,42 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 14,
+    "examples": [
+     "2026-07-18",
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1290,35 +1326,11 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 2,
     "examples": [
      "2026-12-12",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1338,18 +1350,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 14,
-    "examples": [
-     "2026-07-18",
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1360,13 +1360,25 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "new Katraj tunnel",
+    "area": "Katraj",
+    "t": "Pune: Diabetic Patient Dies After Being Thrown Off Stretcher in Ambulance Crash Inside Kat",
+    "d": "2026-12-17"
+   },
+   {
     "place": "Ganesh temple premises, Sayali Hill, Tambenagar",
     "area": "Baramati",
     "t": "Baramati Crime: बारामतीत मंदिराच्या पुजाऱ्याविरोधात विनयभंगाचा गुन्हा; ५१ वर्षीय महिलेची त",
     "d": "2026-12-17"
    },
    {
-    "place": "Aro Vasti, Ambethan",
+    "place": "near Silver Leaf Society, Kad Nagar, Undri",
+    "area": "NIBM / Undri",
+    "t": "Pune: Two Injured In Sickle Attack After Dispute Over Child In Undri",
+    "d": "2026-12-17"
+   },
+   {
+    "place": "rented room",
     "area": "Chakan",
     "t": "Pune Crime News: दोघांमध्ये 23 वर्षांचं अंतर; लग्नाची मागणी, तिचा नकार, पुण्यात प्रेमसंबंध",
     "d": "2026-12-17"
@@ -1393,12 +1405,6 @@
     "place": "Lohgaon",
     "area": "Lohegaon",
     "t": "Pune Crime News: अघोरी शक्तींचा धाक दाखवून 61 लाखांची लूट; टेलिग्रामवरील ओळखीतून जाळ्यात ओ",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "new Katraj tunnel",
-    "area": "Katraj",
-    "t": "Thrown off stretcher, head hit spare tyre, brother recounts fatal ambulance-SUV crash in P",
     "d": "2026-12-17"
    },
    {
@@ -1441,12 +1447,6 @@
     "place": "Baramati and Narayangaon",
     "area": "Baramati",
     "t": "Pune: FDA Raids Three Packaged Drinking Water Units, Seizes Stock Worth Rs 2.17 Lakh",
-    "d": "2026-12-16"
-   },
-   {
-    "place": "Indori, Maval",
-    "area": "Lonavala / Maval",
-    "t": "Man tries to run over sister-in-law’s brother with van, attacks him with billhook; two arr",
     "d": "2026-12-16"
    }
   ],
