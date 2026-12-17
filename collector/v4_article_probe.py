@@ -18,19 +18,34 @@ class StopRedirect(HTTPRedirectHandler):
         return None
 
 
-def classify(html):
+def classify(html, headline):
+    title = engine.page_head(html).get('title') or ''
     if re.search(r'captcha|just a moment|verify you are human|access denied|robot check',
-                 engine.page_head(html).get('title') or '', re.I):
+                 title, re.I):
         return 'access_check'
     if re.search(r'cf-chl-|challenge-platform|verify you are human|g-recaptcha-response', html, re.I):
         return 'access_check'
-    if not (engine.page_head(html).get('title') or '').strip():
+    if not title.strip():
         return 'no_title'
-    text = engine.page_text(html).strip()
-    return 'text_present' if len(text) >= 120 else 'insufficient_text'
+    def terms(value):
+        return set(re.findall(r'\w{3,}', value.casefold())) - {'the', 'and', 'for', 'pune', 'news', 'from', 'with'}
+    expected = terms(headline)
+    if len(expected) < 3 or len(terms(title) & expected) < 0.7 * len(expected):
+        return 'headline_review'
+    # Avoid unrelated navigation, recommendations and repeated meta descriptions.
+    match = re.search(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html)
+    if not match:
+        return 'no_structured_body'
+    try:
+        text = engine.strip(json.loads(match.group(1)))
+    except ValueError:
+        return 'invalid_body'
+    if len(text) < 120 or len(terms(text)) < 15:
+        return 'insufficient_text'
+    return 'headline_and_body_match' if len(terms(text) & expected) >= 3 else 'body_review'
 
 
-def probe(url, opener):
+def probe(url, opener, headline=''):
     host = urlsplit(url).netloc
     if host in PAUSED_HOSTS or host not in REVIEW_HOSTS or link_issue(url, host):
         return 'held'
@@ -39,7 +54,7 @@ def probe(url, opener):
             if response.headers.get_content_type() != 'text/html':
                 return 'non_html'
             html = response.read(2_000_000).decode(response.headers.get_content_charset() or 'utf-8', 'replace')
-            return classify(html)
+            return classify(html, headline)
     except HTTPError as exc:
         return 'redirect' if 300 <= exc.code < 400 else f'http_{exc.code}'
     except (OSError, ValueError, LookupError):
@@ -65,7 +80,7 @@ def run():
     opener = build_opener(StopRedirect())
     results = {}
     for row in selected.values():
-        results[row['id']] = probe(row['u'], opener)
+        results[row['id']] = probe(row['u'], opener, row.get('t') or '')
         Path('article-status.json').write_text(json.dumps({'snapshot': snapshot, 'statuses': results}))
     print('::notice title=Article availability::' + json.dumps(Counter(results.values())))
 

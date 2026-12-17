@@ -539,6 +539,15 @@ jobs:
           del legacy['form_revision']
           inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
           from v4_article_probe import probe
+          from v4_article_probe import classify
+          title = 'Bridge repairs divert traffic near market'
+          page = '<title>' + title + '</title>'
+          body = 'Bridge repairs divert traffic near market until Friday while local crews replace damaged concrete barriers along both sides of this busy road.'
+          assert classify(page + '<p>' + body + '</p>', title) == 'no_structured_body'
+          article = page + json.dumps({'articleBody': body})
+          assert classify(article, title) == 'headline_and_body_match'
+          assert classify(article, 'Train services resume near river') == 'headline_review'
+          assert classify(article + ' cf-chl-', title) == 'access_check'
           assert probe('https://www.esakal.com/example', None) == 'held'
           url = 'https://www.hindustantimes.com/example'
           rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),
