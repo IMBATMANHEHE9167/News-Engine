@@ -502,6 +502,14 @@ jobs:
                   assert answer['facts'] == ({'reported_firearm_origin': 'domestic_manufacture'} if extra else {})
                   assert replay() == (state, answer) and len(calls) == 1
                   original_version = llm.VERSION
+                  with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' changed'):
+                      try:
+                          replay()
+                      except ValueError as exc:
+                          assert 'version bump' in str(exc)
+                      else:
+                          raise AssertionError('Stale reading reused')
+                  assert replay() == (state, answer) and len(calls) == 1
                   with patch.object(llm, 'VERSION', original_version + 1):
                       new_state, newer = replay()
                       assert new_state == 'saved' and newer == dict(answer, v=original_version + 1)

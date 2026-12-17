@@ -54,19 +54,34 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
             raise ValueError('Unknown archive category')
         return llm.compact(form, model)
 
-    state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint)
+    state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
+                                  revision=form_revision())
     if saved is None:
         return state, None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
-def process_report(database, record, version, read, *, checkpoint=None):
+def process_report(database, record, version, read, *, checkpoint=None, revision=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
     with closing(sqlite3.connect(database, timeout=30)) as db:
         with db:
             db.execute('CREATE TABLE IF NOT EXISTS readings (report TEXT NOT NULL, '
                        'version INTEGER NOT NULL, answer TEXT, PRIMARY KEY(report, version))')
+            if revision is not None:
+                # Bind each version before claiming anything. A prompt edit without a
+                # version bump must neither reuse stale answers nor spend another call.
+                db.execute('CREATE TABLE IF NOT EXISTS archive_forms '
+                           '(version INTEGER PRIMARY KEY, revision TEXT NOT NULL)')
+                added = db.execute('INSERT OR IGNORE INTO archive_forms VALUES (?, ?)',
+                                   (version, revision)).rowcount
+                if added and db.execute('SELECT 1 FROM readings WHERE version=? LIMIT 1', (version,)).fetchone():
+                    from pathlib import Path
+                    if Path(database).stem not in (f'archive-form-probe-{revision}', f'fictional-cyber-{revision}'):
+                        raise ValueError('Archive checkpoint has no verified form revision')
+                stored, = db.execute('SELECT revision FROM archive_forms WHERE version=?', (version,)).fetchone()
+                if stored != revision:
+                    raise ValueError('Archive form changed without a version bump')
             claimed = db.execute('INSERT INTO readings(report, version) VALUES (?, ?) '
                                  'ON CONFLICT(report, version) DO NOTHING', key).rowcount
             if not claimed:
