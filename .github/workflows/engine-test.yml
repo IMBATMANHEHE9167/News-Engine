@@ -538,13 +538,15 @@ jobs:
           legacy = dict(blank)
           del legacy['form_revision']
           inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
-          url = 'https://www.esakal.com/example'
+          from v4_article_probe import probe
+          assert probe('https://www.esakal.com/example', None) == 'held'
+          url = 'https://www.hindustantimes.com/example'
           rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),
                   dict(id='held', L=legacy, u=url + '2', Lx=3),
                   dict(id='waiting', L=legacy, u=url + '3'),
                   dict(id='review', L=legacy, u='https://www.esakal.com@example.invalid/path'),
                   dict(id='check', L=legacy, u=url + '4')]
-          rows = [dict(row, s='skl') for row in rows]
+          rows = [dict(row, s='ht') for row in rows]
           rows.extend([dict(id='other', L=legacy, s='ie', u='https://indianexpress.com/example'),
                        dict(id='mismatch', L=legacy, s='ie', u=url),
                        dict(id='social', L=legacy, s='xie', u=url)])

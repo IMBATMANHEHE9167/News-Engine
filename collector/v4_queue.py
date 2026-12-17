@@ -47,10 +47,11 @@ def location_evidence(title, html):
 
 
 REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
+PAUSED_HOSTS = frozenset({'www.esakal.com'})  # access check in 50184808479
 
 
 def review_pages(candidates, seen, reports, by_title):
-    hosts = REVIEW_HOSTS
+    hosts = REVIEW_HOSTS - PAUSED_HOSTS
     paused = set()
     opener = build_opener(SamePublicationRedirect())
     previous = json.loads(Path('previous/archive-inventory.json').read_text())['reports']
@@ -402,6 +403,8 @@ def archive_plan(rows, live, feeds=None, *, issues=None):
             state = 'source_review'
             if issues is not None:
                 issues[rid] = issue
+        elif host in PAUSED_HOSTS:
+            state = 'publisher_paused'
         elif host not in REVIEW_HOSTS:
             state = 'configured_news_match'
         else:

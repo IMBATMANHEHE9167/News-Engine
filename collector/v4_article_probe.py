@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
-from v4_queue import REVIEW_HOSTS, link_issue
+from v4_queue import REVIEW_HOSTS, PAUSED_HOSTS, link_issue
 
 
 class StopRedirect(HTTPRedirectHandler):
@@ -32,7 +32,7 @@ def classify(html):
 
 def probe(url, opener):
     host = urlsplit(url).netloc
-    if host not in REVIEW_HOSTS or link_issue(url, host):
+    if host in PAUSED_HOSTS or host not in REVIEW_HOSTS or link_issue(url, host):
         return 'held'
     try:
         with opener.open(Request(url, headers={'User-Agent': 'VIDRAKSH archive availability check'}), timeout=10) as response:
