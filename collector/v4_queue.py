@@ -216,9 +216,18 @@ def reconcile_situations(snapshot, reports, candidates):
             reports[rid]['situation_archive_candidates'] = sorted(ids)
 
 
-def archive_plan(rows, live):
+NEWS_IDS = frozenset('ie ht toi ptm pkn ppl pcl fpj tv9 abp prb lks pud lkm skl'.split())
+
+
+def publisher_hosts(feeds):
+    # Only the reviewed news feeds. Never infer permission from other configured feeds.
+    return {f['id']: urlsplit(f['url']).netloc for f in feeds if f['id'] in NEWS_IDS}
+
+
+def archive_plan(rows, live, feeds=None):
     """Dry run only. A known publisher URL is not evidence of readable article text."""
     import llm
+    hosts = publisher_hosts(engine.R['feeds'] if feeds is None else feeds)
     revision = llm.form_revision()
     unique = {row['id']: row for row in rows}
     links = {}
@@ -229,7 +238,9 @@ def archive_plan(rows, live):
             continue
         try:
             url = urlsplit(row.get('u') or '')
-            link = next(archive_keys(row)) if url.scheme == 'https' and url.netloc in REVIEW_HOSTS and url.path.strip('/') else None
+            eligible = (url.scheme == 'https' and url.netloc == hosts.get(row.get('s'))
+                        and url.path.strip('/') and not url.path.startswith('//'))
+            link = next(archive_keys(row)) if eligible else None
         except ValueError:
             link = None
         if link:
@@ -240,15 +251,19 @@ def archive_plan(rows, live):
             state = 'already_read'
         elif row.get('Lx', 0) >= 3:
             state = 'prior_failures'
+        elif row.get('s') not in hosts:
+            state = 'outside_news_feeds'
         elif not link:
             state = 'source_review'
+        elif url.netloc not in REVIEW_HOSTS:
+            state = 'configured_news_match'
         else:
             state = 'needs_article_check'
         states[rid] = state
     for ids in links.values():
         if len(ids) > 1:
             for rid in ids:
-                if states[rid] == 'needs_article_check':
+                if states[rid] in ('needs_article_check', 'configured_news_match'):
                     states[rid] = 'shared_link_review'
     return states
 
@@ -395,7 +410,8 @@ def inventory(snapshot):
         review_pages(candidates, triage['seen'], reports, {(r['s'], r['t']) for r in sources['incidents']})
     coverage = incident_coverage(reports)
     coverage['stored_fields'] = stored_fields(sources['incidents'])
-    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']})
+    feeds = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:collector/rules.json']))['feeds']
+    plan = archive_plan(sources['incidents'], live | {r['id'] for r in sources['history']}, feeds)
     if len(plan) != coverage['stored_fields']['totals'].get('confirmed', 0):
         raise ValueError('Archive plan does not match accepted readings')
     for rid, status in plan.items():

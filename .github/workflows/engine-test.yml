@@ -491,7 +491,12 @@ jobs:
                   dict(id='waiting', L=legacy, u=url + '3'),
                   dict(id='review', L=legacy, u='https://www.esakal.com@example.invalid/path'),
                   dict(id='check', L=legacy, u=url + '4')]
+          rows = [dict(row, s='skl') for row in rows]
+          rows.extend([dict(id='other', L=legacy, s='ie', u='https://indianexpress.com/example'),
+                       dict(id='mismatch', L=legacy, s='ie', u=url),
+                       dict(id='social', L=legacy, s='xie', u=url)])
           assert archive_plan(rows, {'waiting'}) == {
+              'other': 'configured_news_match', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
               'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
               'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
           counts = stored_fields(inputs + inputs)['totals']
