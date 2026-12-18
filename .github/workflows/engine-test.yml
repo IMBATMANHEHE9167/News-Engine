@@ -399,10 +399,34 @@ jobs:
       - name: Replay the same stored reports through both engines
         env:
           SNAPSHOT: ${{ matrix.snapshot }}
+          ARREST_DATE_TRIAL: ${{ contains(github.event.head_commit.message, '[arrest-date-trial]') }}
         run: |
           set -eu
           echo "::notice title=B1 input::$(git rev-parse "$SNAPSHOT") live $(git rev-parse origin/main)"
-          git restore --source="$SNAPSHOT" --worktree -- data/groups.json data/situations.json
+          git restore --source="$SNAPSHOT" --worktree -- data/groups.json data/situations.json data/places.json.gz
+          if [ "$ARREST_DATE_TRIAL" = true ]; then
+            PYTHONPATH=collector python - <<'PY'
+          import cases
+          from unittest.mock import patch
+          from datetime import date
+          target = (date(2026, 6, 1) - date(1970, 1, 1)).days
+          form = dict(ok=True, dc=True, dt='2026-06-01', stage='arrest')
+          def item(feed, url, title):
+              return dict(pub=target+61, dev=False, stated=False, day=target+61,
+                          r=dict(s=feed, u=url, t=title, stage='arrest', L=form))
+          a = item('ht', 'https://www.hindustantimes.com/a', 'First report')
+          b = item('toi', 'https://timesofindia.indiatimes.com/b', 'Second report')
+          with patch('engine.verdict', side_effect=lambda r: r['L']):
+              assert cases.case_day([a, b], [a, b]) == (target, True)
+              for change in [dict(t='First report'), dict(s='ht'), dict(stage='new_incident'),
+                             dict(uv=1), dict(L=dict(form, dc=False)), dict(L2=dict(form, dt='2026-06-02')),
+                             dict(u='https://timesofindia.indiatimes.com.invalid/b')]:
+                  assert cases.corroborated_arrest_day([a, dict(b, r=dict(b['r'], **change))]) is None
+              assert cases.corroborated_arrest_day([a]) is None
+              for change in [dict(pub=target+60), dict(stated=True), dict(dev=True)]:
+                  assert cases.corroborated_arrest_day([a, dict(b, **change)]) is None
+          PY
+          fi
           PYTHONPATH=collector python - <<'PY'
           from v4_date_check import distinct_score, date_error_profile
           sample = [dict(case_id=k, incident_date='2026-12-' + day, bucket=b)
@@ -418,6 +442,9 @@ jobs:
           PY
           for version in HEAD origin/main; do
             git restore --source="$version" --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
+            if [ "$ARREST_DATE_TRIAL" = true ]; then
+              git restore --source=origin/main --worktree -- collector/engine.py collector/llm.py collector/rules.json
+            fi
             output="$RUNNER_TEMP/${version##*/}.json"
             PYTHONHASHSEED=0 python -B collector/v4_pair_baseline.py "$SNAPSHOT" "$output" > "$RUNNER_TEMP/replay.log" 2>&1 || {
               grep -E '^(AssertionError|ValueError|RuntimeError|KeyError|TypeError|ImportError|CalledProcessError)' "$RUNNER_TEMP/replay.log" | cut -d: -f1

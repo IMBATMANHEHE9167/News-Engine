@@ -624,6 +624,41 @@ def build(items, vec=None, verdicts=None):
     return events, urgent + rest + [(k, a, b) for _, k, a, b in open_ if k not in seen]
 
 
+def corroborated_arrest_day(xs):
+    """Use an older incident date only for agreement across arrest reports."""
+    from urllib.parse import urlsplit
+    if len(xs) < 2 or any(x['dev'] or x['stated'] for x in xs):
+        return None
+    news = {'ie', 'ht', 'toi', 'ptm', 'pkn', 'ppl', 'pcl', 'fpj', 'tv9', 'abp', 'prb', 'lks', 'pud', 'lkm', 'skl'}
+    hosts = {f['id']: urlsplit(f['url']).hostname for f in E.FEEDS if f['id'] in news}
+    days, sources = set(), set()
+    for x in xs:
+        row = x.get('r') or {}
+        if row.get('stage') != 'arrest' or row.get('uv') or row.get('nx'):
+            return None
+        form = E.verdict(row)
+        if (not isinstance(form, dict) or form.get('ok') is not True or form.get('ro')
+                or form.get('dc') is not True or not E.valid_day(form.get('dt'))
+                or E.story_stage(row.get('t') or '', form) != 'arrest'):
+            return None
+        days.add(E.valid_day(form['dt']))
+        for field in ('L', 'L2', 'X'):
+            other = row.get(field)
+            if isinstance(other, dict) and other.get('ok') is True and E.valid_day(other.get('dt')):
+                days.add(E.valid_day(other['dt']))
+        try:
+            link = urlsplit(row.get('u') or '')
+        except ValueError:
+            return None
+        title = ' '.join((row.get('t') or '').casefold().split())
+        if title and link.scheme == 'https' and link.netloc == hosts.get(row.get('s')) and link.path.strip('/'):
+            sources.add((link.netloc, title))
+    if len(days) != 1 or len({host for host, _ in sources}) < 2 or len({t for _, t in sources}) < 2:
+        return None
+    day = (date.fromisoformat(next(iter(days))) - date(1970, 1, 1)).days
+    return day if COVER_FROM <= day < min(x['pub'] for x in xs) - 60 else None
+
+
 def case_day(xs, new):
     """Prefer original reporting, then compatible follow-up evidence, then a publication fallback."""
     first_pub = min(x['pub'] for x in xs)
@@ -636,6 +671,9 @@ def case_day(xs, new):
     if stated:
         best = max(stated.values())
         return min(day for day, votes in stated.items() if votes == best), True
+    older = corroborated_arrest_day(xs)
+    if older is not None:
+        return older, True
     return min(x['pub'] for x in (new or xs)), False
 
 

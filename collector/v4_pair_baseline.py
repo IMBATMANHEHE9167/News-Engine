@@ -106,6 +106,14 @@ def compare(before, after):
                 group = result['dates'][bucket]
                 print(f'| {bucket} | {label} | {group["correct"]} | {group["wrong"]} | '
                       f'{group["unknown"]} | {group["split"]} | {group["missing"]} |', file=output)
+    if os.environ.get('ARREST_DATE_TRIAL') == 'true':
+        if (old.keys() != new.keys() or set(summary['fields']) - {'d', 'stated'}
+                or before['pending'] != after['pending'] or before['tests'] != after['tests']
+                or before['counted'] != after['counted'] or before['followups'] != after['followups']
+                or after['distinct']['wrong'] > before['distinct']['wrong']
+                or after['distinct']['correct'] < before['distinct']['correct']):
+            raise ValueError('Unexpected change in arrest date trial')
+        return
     if before != after:
         raise ValueError('B1 comparison changed, inspect before release')
 
