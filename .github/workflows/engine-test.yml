@@ -1139,6 +1139,47 @@ jobs:
                       checks += 1
                   assert key not in llm.compact(dict(base, type=category) | {key: 'not_stated'}, 'test').get('facts', {})
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
+          from unittest.mock import patch
+          import v4_form_probe as probe
+          shared = {}
+          for key, options in llm.COMMON_CHOICES.items():
+              assert llm.ITEM['properties'][key]['enum'] == options + ['not_stated']
+              shared[key] = options
+          for key, options in llm.COMMON_LISTS.items():
+              assert llm.ITEM['properties'][key]['items']['enum'] == options
+              shared[key] = [[option] for option in options]
+          for key in llm.COMMON_COUNTS:
+              assert llm.ITEM['properties'][key] == {'type': 'INTEGER', 'nullable': True}
+              shared[key] = [0, 5]
+          assert not set(shared).intersection(specs)
+          for key, values in shared.items():
+              for value in values:
+                  assert llm.compact(base | {key: value}, 'test')['facts'][key] == value
+              for value in (None, 'not_stated', -1, True):
+                  assert key not in llm.compact(base | {key: value}, 'test').get('facts', {})
+          prior = dict(base, prior_incident_date='2026-08-01')
+          assert 'prior_incident_date' not in llm.compact(prior, 'test').get('facts', {})
+          prior['prior_incidents_between_parties'] = ['attack']
+          assert llm.compact(prior, 'test')['facts']['prior_incident_date'] == prior['prior_incident_date']
+          for category, fields in llm.CATEGORY_FIELDS.items():
+              initial = dict(base, id='sample', type=category, cases_solved=0)
+              with patch.object(probe, 'groq_form', side_effect=[initial, {'id': 'sample'}]) as reader:
+                  assert probe.groq_category_form({'id': 'sample'}, '') == initial
+                  assert reader.call_count == 2
+                  scope = reader.call_args.kwargs
+                  schema = scope['schema']
+                  assert scope['strict'] and schema['additionalProperties'] is False
+                  assert set(schema['required']) == set(schema['properties']) == set(fields) | {'id'}
+                  for key in fields:
+                      prop = schema['properties'][key]
+                      if key != 'vehicle_classes':
+                          prop, missing = prop['anyOf']
+                          assert missing == {'type': 'null'}
+                      source = llm.ITEM['properties'][key]
+                      assert prop['type'] == source['type'].lower()
+                      assert prop.get('enum') == source.get('enum')
+                      assert prop.get('items', {}).get('enum') == source.get('items', {}).get('enum')
+          print(f'::notice title=Form coverage shared::{len(shared)+1} common fields, {sum(map(len, shared.values()))} values plus conditional prior date, {len(llm.CATEGORY_FIELDS)} simulated scoped schemas')
           for generic in ('highway', 'a highway', 'the road', 'National Highway', 'an expressway',
                           'महामार्ग', 'राष्ट्रीय महामार्ग', 'राज्यमार्ग', 'रस्त्यावर', 'द्रुतगती महामार्गावर'):
               assert 'road_stretch' not in llm.compact(base | {'road_stretch': generic}, 'test').get('facts', {})
