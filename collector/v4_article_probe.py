@@ -7,11 +7,18 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from http.client import IncompleteRead
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
 from v4_queue import REVIEW_HOSTS, PAUSED_HOSTS, link_issue
+
+
+MAX_PAGE_BYTES = 2_000_000
+
+
+def reviewed_host(url):
+    return next((host for host in REVIEW_HOSTS - PAUSED_HOSTS if not link_issue(url, host)), None)
 
 
 class StopRedirect(HTTPRedirectHandler):
@@ -66,8 +73,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
 
     if entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False:
         return 'held', None
-    host = urlsplit(row['u']).netloc
-    if host not in REVIEW_HOSTS - PAUSED_HOSTS or link_issue(row['u'], host):
+    if not reviewed_host(row.get('u')):
         return 'held', None
     evidence = []
     status = classify(html, row.get('t') or '', on_match=evidence.append)
@@ -81,15 +87,26 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
 
 
 def probe(url, opener, headline=''):
-    host = urlsplit(url).netloc
-    if host in PAUSED_HOSTS or host not in REVIEW_HOSTS or link_issue(url, host):
+    if not reviewed_host(url):
         return 'held'
     try:
         with opener.open(Request(url, headers={'User-Agent': 'VIDRAKSH archive availability check'}), timeout=10) as response:
             if response.headers.get_content_type() != 'text/html':
                 return 'non_html'
-            html = response.read(2_000_000).decode(response.headers.get_content_charset() or 'utf-8', 'replace')
-            return classify(html, headline)
+            raw = response.read(MAX_PAGE_BYTES + 1)
+            status = classify(raw.decode(response.headers.get_content_charset() or 'utf-8', 'replace'), headline)
+            if status == 'access_check':
+                return status
+            if len(raw) > MAX_PAGE_BYTES:
+                return 'page_too_large'
+            if response.status != 200 or response.headers.get('Content-Range'):
+                return 'partial_response'
+            size = response.headers.get('Content-Length')
+            if size is not None and int(size) != len(raw):
+                return 'partial_response'
+            return status
+    except IncompleteRead:
+        return 'partial_response'
     except HTTPError as exc:
         return 'redirect' if 300 <= exc.code < 400 else f'http_{exc.code}'
     except (OSError, ValueError, LookupError):
@@ -114,8 +131,8 @@ def run(dry_run=False):
         entry = inventory['reports'][row['id']]
         if row['id'] in results or entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
             continue
-        host = urlsplit(row['u']).netloc
-        if host in REVIEW_HOSTS - blocked and not link_issue(row['u'], host):
+        host = reviewed_host(row.get('u'))
+        if host and host not in blocked:
             selected.setdefault(host, row)
     if dry_run:
         assert not any(row['id'] in results for row in selected.values())

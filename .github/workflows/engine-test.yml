@@ -997,6 +997,30 @@ jobs:
               assert len(sent) == 2 and snapshots == [1, 0, 2]
           assert probe('https://www.esakal.com/example', None) == 'held'
           url = 'https://www.hindustantimes.com/example'
+          from unittest.mock import MagicMock
+          from email.message import Message
+          from http.client import IncompleteRead
+          from v4_article_probe import MAX_PAGE_BYTES
+          for malformed in (None, {}, 'https://[bad/path', 'https://www.hindustantimes.com:443/example'):
+              assert probe(malformed, None) == 'held'
+          opener = MagicMock()
+          response = opener.open.return_value.__enter__.return_value
+          response.headers = Message()
+          response.headers['Content-Type'] = 'text/html'
+          response.status = 200
+          response.read.return_value = article.encode()
+          assert probe(url, opener, title) == 'headline_and_body_match'
+          response.status = 206
+          assert probe(url, opener, title) == 'partial_response'
+          response.status = 200
+          response.headers['Content-Length'] = str(len(article.encode()) + 1)
+          assert probe(url, opener, title) == 'partial_response'
+          response.read.return_value = article.encode().ljust(MAX_PAGE_BYTES + 1)
+          assert probe(url, opener, title) == 'page_too_large'
+          response.read.return_value = b'<title>Access denied</title>'
+          assert probe(url, opener, title) == 'access_check'
+          response.read.side_effect = IncompleteRead(b'')
+          assert probe(url, opener, title) == 'partial_response'
           rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),
                   dict(id='held', L=legacy, u=url + '2', Lx=3),
                   dict(id='waiting', L=legacy, u=url + '3'),
