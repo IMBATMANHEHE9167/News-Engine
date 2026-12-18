@@ -335,11 +335,25 @@ def shared_number_kind(pair):
     return 'sum' if any(engine.is_sum(t) for t in common) else 'other_number'
 
 
+def name_strength(left, right, rare):
+    if engine.names_meet(left, right, set()):
+        return 'multiple_words'
+    if engine.names_meet(left, right, rare):
+        return 'one_rare_word'
+    return 'not_reproduced'
+
+
 def isolated_replay(included, index, verdicts):
     """Counterfactual on two rows only. No vectors, model calls or publication."""
     from copy import deepcopy
     import cases
     counts = Counter()
+    categories = {category['id'] for category in engine.CATS}
+    readings = {key: engine.best_reading(row) or {} for key, row in index.items()
+                if row.get('c') in categories and not row.get('nx')}
+    frequency = Counter(token for reading in readings.values() for role in ('vn', 'an')
+                        for name in reading.get(role) or [] for token in set(name))
+    rare = {token for token, number in frequency.items() if number <= cases.RARE_TOKEN}
     for event in included:
         ids = sorted({row['id'] for row in event['reports']})
         pair = [index[key] for key in ids]
@@ -368,6 +382,12 @@ def isolated_replay(included, index, verdicts):
                     counts['gap_' + ('one' if gap == 1 else 'two' if gap == 2 else 'longer')] += 1
                     if 'figure_link' in signals:
                         counts['number_' + shared_number_kind(pair)] += 1
+                    if 'victim_link' in signals:
+                        left, right = [readings.get(k, {}).get('vn') or [] for k in ids]
+                        strength = name_strength(left, right, rare)
+                        counts['name_' + strength] += 1
+                        if gap > 2:
+                            counts['long_name_' + strength] += 1
                     if gap > 2:
                         counts['long_' + case_date_evidence(pair)] += 1
                         counts['long_' + ('over_week' if gap > 7 else 'within_week')] += 1

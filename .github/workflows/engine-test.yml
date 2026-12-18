@@ -1077,6 +1077,10 @@ jobs:
           from v4_article_probe import case_date_evidence, all_two_report_cases
           from v4_article_probe import observe_links
           from v4_article_probe import shared_number_kind
+          from v4_article_probe import name_strength
+          assert name_strength([['x', 'y']], [['y', 'x']], set()) == 'multiple_words'
+          assert name_strength([['x']], [['x', 'y']], {'x'}) == 'one_rare_word'
+          assert name_strength([['x']], [['x', 'y']], set()) == 'not_reproduced'
           assert shared_number_kind([dict(f=['2026']), dict(f=['2026'])]) == 'year_like_only'
           assert shared_number_kind([dict(f=['90916']), dict(f=['90916'])]) == 'other_number'
           assert shared_number_kind([dict(f=['90916']), dict(f=[])]) == 'none'
