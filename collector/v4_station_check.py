@@ -157,6 +157,7 @@ if __name__ == '__main__':
     assert station_key(' Bhosari  MIDC Police Station ') == 'bhosari midc'
     assert station_key('Bhosari police chowki') not in evidence
     aliases = {}
+    alias_dates = {}
     with path.with_name('station_name_evidence.csv').open(encoding='utf-8-sig', newline='') as stream:
         for item in csv.DictReader(stream):
             date.fromisoformat(item['source_date'])
@@ -166,6 +167,7 @@ if __name__ == '__main__':
                 raise ValueError('Incomplete station name evidence')
             if (name in evidence and canonical != name) or aliases.setdefault(name, canonical) != canonical:
                 raise ValueError('Conflicting station name evidence')
+            alias_dates[name] = min(alias_dates.get(name, date.max), date.fromisoformat(item['source_date']))
     assert aliases.get(station_key('खराडी पोलीस ठाणे')) == 'kharadi'
     assert station_key('खराडी पोलीस चौकी') not in aliases
     snapshot = '9367548c80ee6f0f30d9b967d260b2906c6b9d4a'
@@ -194,6 +196,10 @@ if __name__ == '__main__':
         return station_candidate(reading, evidence, aliases, transferred)
 
     assert candidate({'ok': True, 'ps': 'Police Station Ravet'}) == 'pimpri_chinchwad'
+    for label in ('Chatushrungi', 'Wanowrie', 'Deccan Gymkhana'):
+        assert candidate({'ok': True, 'ps': label + ' Police Station'}) == 'pune_city'
+        assert candidate({'ok': True, 'ps': label + ' chowki'}) is None
+    assert candidate({'ok': True, 'ps': 'Airport'}) is None
     for label in ('Daund', 'Manchar', 'Baramati Taluka', 'Baramati City'):
         assert candidate({'ok': True, 'ps': label + ' Police Station'}) == 'pune_rural'
     for label in ('Baramati', 'Daund Railway', 'Daund GRP'):
@@ -217,6 +223,7 @@ if __name__ == '__main__':
     before_evidence = Counter()
     single_host = Counter()
     later_corroboration = Counter()
+    later_alias = Counter()
     publishers = {name: {urlsplit(item['source']).hostname.removeprefix('www.') for item in observations}
                   for name, observations in evidence.items()}
     earliest = {name: min(date.fromisoformat(item['source_date']) for item in observations)
@@ -232,6 +239,8 @@ if __name__ == '__main__':
                 if len(publishers[canonical]) == 1:
                     single_host[canonical] += 1
                 published = date.fromisoformat(engine.day_str(engine.day_of(record['d'])))
+                if key in alias_dates and published < alias_dates[key]:
+                    later_alias[canonical] += 1
                 if published < earliest[canonical]:
                     before_evidence[canonical] += 1
                 # Later corroboration cannot establish what was known on publication day.
@@ -239,6 +248,8 @@ if __name__ == '__main__':
                          for item in evidence[canonical] if date.fromisoformat(item['source_date']) <= published}
                 if len(known) < 2 and len(publishers[canonical]) >= 2:
                     later_corroboration[canonical] += 1
+    print('::notice title=Current alternate name evidence after report date::' + json.dumps({
+        'reports': sum(later_alias.values()), 'stations': later_alias.most_common(15)}))
     print('::notice title=Current second publisher after report date::' + json.dumps({
         'reports': sum(later_corroboration.values()), 'stations': len(later_corroboration),
         'largest': later_corroboration.most_common(10)}))
