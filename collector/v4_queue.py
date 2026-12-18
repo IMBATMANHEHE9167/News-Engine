@@ -584,6 +584,13 @@ def inventory(snapshot):
     coverage['settled_plan'] = dict(Counter(settled.values()))
     breakdown = settled_breakdown(sources['incidents'], settled, feeds)
     coverage['settled_breakdown'] = breakdown
+    publisher_counts = {}
+    for state in ('configured_news_match', 'needs_article_check', 'publisher_paused', 'source_review'):
+        by_feed = {key: totals[state] for key, totals in breakdown['sources'].items() if totals[state]}
+        if sum(by_feed.values()) != coverage['settled_plan'].get(state, 0):
+            raise ValueError('Publisher totals do not match settled plan')
+        publisher_counts[state] = by_feed
+    print('::notice title=Archive publisher coverage::' + json.dumps(publisher_counts))
     print('::notice title=Case overlap settled queue::' + json.dumps({
         'states': coverage['settled_plan'], 'prior_reader_failures': breakdown['prior_reader_failures'],
         'link_issues': breakdown['link_issues'], 'outside': dict(Counter(outside_sources(sources['incidents'], settled, feeds).values()))}))
