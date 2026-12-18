@@ -13,7 +13,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
 from v4_provider_pilot import collector_idle, current_inventory
-from v4_queue import ARTICLE_HOSTS, PAUSED_HOSTS, link_issue, article_revision
+from v4_queue import ARTICLE_HOSTS, PAUSED_HOSTS, link_issue, article_revision, paused_overlap
 
 
 MAX_PAGE_BYTES = 2_000_000
@@ -155,6 +155,16 @@ def save_checkpoint(path, snapshot, results, blocked):
     temporary.replace(path)
 
 
+def alternate_counts(events, reports, ids):
+    plan = {key: item.get('settled_plan') for key, item in reports.items()
+            if key in ids or item.get('settled_plan') == 'publisher_paused'}
+    counts, linked = paused_overlap(events, plan)
+    if linked != ids:
+        raise ValueError('Unexpected alternate article selection')
+    return dict(articles=len(ids), cases=counts['counted_cases'].get('with_candidate', 0),
+                paused_reports=counts['paused_reports']['with_candidate'])
+
+
 def run(dry_run=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
@@ -166,8 +176,11 @@ def run(dry_run=False):
     prior = json.loads(Path('previous-articles/article-status.json').read_text())
     results, blocked = restore_checkpoint(prior)
     selected = {}
+    alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
         entry = inventory['reports'][row['id']]
+        if alternate and entry.get('shares_counted_case_with_paused') is not True:
+            continue
         if row['id'] in results or entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
             continue
         if entry.get('article_revision') != article_revision(row):
@@ -175,6 +188,10 @@ def run(dry_run=False):
         host = reviewed_host(row.get('u'))
         if host and host not in blocked:
             selected.setdefault(host, row)
+    if alternate:
+        events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
+        counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
+        print('::notice title=Article alternate selections::' + json.dumps(counts))
     if dry_run:
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
@@ -189,6 +206,7 @@ def run(dry_run=False):
     def save():
         save_checkpoint(Path('article-status.json'), snapshot, results, blocked)
     latest = {}
+    matched = set()
     save()
     for host, row in selected.items():
         if not current_inventory(snapshot):
@@ -199,10 +217,15 @@ def run(dry_run=False):
         save()
         status = probe(row['u'], opener, row.get('t') or '')
         results[row['id']] = latest[row['s']] = status
+        if status == 'headline_and_body_match':
+            matched.add(row['id'])
         if status not in ('access_check', 'http_401', 'http_403', 'http_429'):
             blocked.remove(host)
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
+    if alternate:
+        print('::notice title=Article alternate matches::' +
+              json.dumps(alternate_counts(events, inventory['reports'], matched)))
 
 
 if __name__ == '__main__':

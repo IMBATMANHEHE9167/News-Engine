@@ -999,7 +999,14 @@ jobs:
           del legacy['form_revision']
           inputs = [{'id': 'fresh', 'L': blank}, {'id': 'old', 'L': legacy}]
           import json
-          from v4_article_probe import probe
+          from v4_article_probe import probe, alternate_counts
+          sample_reports = {k: dict(settled_plan='publisher_paused' if k in 'pq' else 'needs_article_check')
+                            for k in 'pqab'}
+          sample_events = [dict(reports=[dict(id=k) for k in 'pabp']),
+                           dict(uv=True, reports=[dict(id=k) for k in 'qa']),
+                           dict(orphan=True, reports=[dict(id=k) for k in 'qb'])]
+          assert alternate_counts(sample_events, sample_reports, {'a', 'b'}) == dict(articles=2, cases=1, paused_reports=1)
+          assert alternate_counts(sample_events, sample_reports, set()) == dict(articles=0, cases=0, paused_reports=0)
           from v4_article_probe import classify
           title = 'Bridge repairs divert traffic near market'
           page = '<title>' + title + '</title>'
@@ -1343,11 +1350,13 @@ jobs:
           github-token: ${{ github.token }}
       - name: Verify checkpoint selection without fetching articles
         env:
+          ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
         env:
+          ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py
