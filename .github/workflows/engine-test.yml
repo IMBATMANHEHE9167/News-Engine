@@ -1040,7 +1040,15 @@ jobs:
           with patch('subprocess.check_output', return_value='a' * 40):
               assert current_inventory('a' * 40) and not current_inventory('b' * 40)
               assert not current_inventory('')
-          from v4_article_probe import restore_checkpoint, save_checkpoint
+          from v4_article_probe import restore_checkpoint, save_checkpoint, current_matches
+          sample = dict(shares_counted_case_with_paused=True, settled_plan='needs_article_check',
+                        live_waiting=False, article_revision='a'*64)
+          hits = dict(a='headline_and_body_match', b='redirect', c='headline_and_body_match',
+                      d='headline_and_body_match', e='headline_and_body_match')
+          entries = dict.fromkeys(hits, sample)
+          entries['e'] = dict(sample, live_waiting=True)
+          hashes = dict(a='a'*64, b='a'*64, c='b'*64, e='a'*64)
+          assert current_matches(entries, hits, hashes) == {'a'}
           with TemporaryDirectory() as folder:
               path = Path(folder) / 'article-status.json'
               host = 'www.hindustantimes.com'
@@ -1130,8 +1138,9 @@ jobs:
           from v4_article_probe import reviewed_host
           for host in ('punemirror.com', 'pudhari.news', 'www.freepressjournal.in', 'www.loksatta.com'):
               assert probe('https://' + host + '/example', None) == 'held'
+          assert probe('https://punecitylive.in/example', None) == 'held'
           for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com',
-                       'marathi.abplive.com', 'www.dainikprabhat.com', 'punecitylive.in',
+                       'marathi.abplive.com', 'www.dainikprabhat.com',
                        'www.tv9marathi.com', 'www.mypunepulse.com'):
               assert reviewed_host('https://' + host + '/example') == host
               assert reviewed_host('https://' + host + '.invalid/example') is None

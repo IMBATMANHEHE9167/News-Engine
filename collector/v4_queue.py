@@ -56,9 +56,10 @@ ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
 # access check in 50250717536. Preserve pauses even without the prior artifact.
 # Pune Times Mirror and Pudhari returned access checks in 50291584344.
 # Free Press Journal returned an access check in 50293825554.
-# Loksatta returned HTTP 403 in 50294228656.
+# Loksatta returned HTTP 403 in 50294228656 and Pune City Live in 50297013963.
 PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in',
-                          'punemirror.com', 'pudhari.news', 'www.freepressjournal.in', 'www.loksatta.com'})
+                          'punemirror.com', 'pudhari.news', 'www.freepressjournal.in', 'www.loksatta.com',
+                          'punecitylive.in'})
 
 
 def review_pages(candidates, seen, reports, by_title):

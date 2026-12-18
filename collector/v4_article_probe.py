@@ -147,12 +147,23 @@ def restore_checkpoint(prior):
     return results.copy(), set(PAUSED_HOSTS).union(blocked)
 
 
-def save_checkpoint(path, snapshot, results, blocked):
-    payload = dict(snapshot=snapshot, statuses=results, blocked=sorted(blocked))
+def save_checkpoint(path, snapshot, results, blocked, revisions=None):
+    payload = dict(snapshot=snapshot, statuses=results, blocked=sorted(blocked), revisions=revisions or {})
     restore_checkpoint(payload)
     temporary = path.with_suffix('.tmp')
     temporary.write_text(json.dumps(payload), encoding='utf-8')
     temporary.replace(path)
+
+
+def current_matches(reports, results, revisions):
+    """Exclude legacy samples and changed reports from cumulative coverage."""
+    return {key for key, entry in reports.items()
+            if entry.get('shares_counted_case_with_paused') is True
+            and entry.get('settled_plan') == 'needs_article_check'
+            and entry.get('live_waiting') is False
+            and results.get(key) == 'headline_and_body_match'
+            and entry.get('article_revision')
+            and revisions.get(key) == entry['article_revision']}
 
 
 def alternate_counts(events, reports, ids):
@@ -175,6 +186,11 @@ def run(dry_run=False):
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
     prior = json.loads(Path('previous-articles/article-status.json').read_text())
     results, blocked = restore_checkpoint(prior)
+    revisions = prior.get('revisions', {})
+    if not isinstance(revisions, dict) or any(
+            key not in results or not isinstance(value, str) or not re.fullmatch('[0-9a-f]{64}', value)
+            for key, value in revisions.items()):
+        raise ValueError('Invalid article revisions')
     selected = {}
     alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
@@ -192,6 +208,12 @@ def run(dry_run=False):
         events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
+        def coverage():
+            ids = current_matches(inventory['reports'], results, revisions)
+            print('::notice title=Article verified revisions::' +
+                  json.dumps(alternate_counts(events, inventory['reports'], ids)))
+        if dry_run:
+            coverage()
     if dry_run:
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
@@ -204,7 +226,7 @@ def run(dry_run=False):
         return
     opener = build_opener(StopRedirect())
     def save():
-        save_checkpoint(Path('article-status.json'), snapshot, results, blocked)
+        save_checkpoint(Path('article-status.json'), snapshot, results, blocked, revisions)
     latest = {}
     matched = set()
     save()
@@ -213,6 +235,7 @@ def run(dry_run=False):
             print('::notice title=Article remote revision::deferred until fresh inventory')
             break
         results[row['id']] = 'interrupted_review'
+        revisions[row['id']] = article_revision(row)
         blocked.add(host)
         save()
         status = probe(row['u'], opener, row.get('t') or '')
@@ -224,6 +247,7 @@ def run(dry_run=False):
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
     if alternate:
+        coverage()
         print('::notice title=Article alternate matches::' +
               json.dumps(alternate_counts(events, inventory['reports'], matched)))
 
