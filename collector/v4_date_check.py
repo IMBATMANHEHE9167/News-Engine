@@ -41,6 +41,47 @@ def counts(expected, baseline, events):
     return totals
 
 
+def distinct_dates(expected):
+    """Keep category answers intact. Count a case once only if all its dates agree."""
+    answers = defaultdict(set)
+    for row in expected:
+        answers[row['case_id']].add(row['incident_date'])
+    unique = [dict(case_id=key, bucket='all', incident_date=next(iter(days)))
+              for key, days in answers.items() if len(days) == 1]
+    return unique, len(answers) - len(unique)
+
+
+def distinct_score(expected, original, events):
+    unique, conflicts = distinct_dates(expected)
+    totals = counts(unique, original, events)['all']
+    if sum(totals.values()) != len(unique):
+        raise ValueError('Distinct date totals do not reconcile')
+    return dict(totals, scored=len(unique), conflicting=conflicts,
+                repeat_entries=len(expected) - len(unique) - conflicts)
+
+
+def date_error_profile(expected, original, events):
+    """Separate one-day offsets and cases where the expected day is in the reports."""
+    unique, _ = distinct_dates(expected)
+    index = by_report(events)
+    totals = Counter()
+    for row in unique:
+        matches = set().union(*(index.get(report['id'], set()) for report in original[row['case_id']]['reports']))
+        if len(matches) != 1:
+            continue
+        event = events[matches.pop()]
+        if not event.get('stated') or not event.get('d'):
+            continue
+        day = datetime.fromisoformat(event['d'].replace('Z', '+00:00')).astimezone(IST).date()
+        delta = (day - datetime.fromisoformat(row['incident_date']).date()).days
+        if not delta:
+            continue
+        totals[{-1: 'day_early', 1: 'day_late'}.get(delta, 'larger_gap')] += 1
+        if any(report.get('ip') and report.get('i') == row['incident_date'] for report in event['reports']):
+            totals['expected_in_explicit_reports'] += 1
+    return dict(totals)
+
+
 def headline_counts(baseline, candidate):
     before, after = (
         Counter(event['c'] for event in events if not event.get('orphan') and not event.get('uv'))

@@ -277,6 +277,19 @@ jobs:
           set -eu
           echo "::notice title=B1 input::$(git rev-parse "$SNAPSHOT") live $(git rev-parse origin/main)"
           git restore --source="$SNAPSHOT" --worktree -- data/groups.json data/situations.json
+          PYTHONPATH=collector python - <<'PY'
+          from v4_date_check import distinct_score, date_error_profile
+          sample = [dict(case_id=k, incident_date='2026-12-' + day, bucket=b)
+                    for k, day, b in [('x', '01', 'a'), ('x', '01', 'b'), ('y', '01', 'a'), ('y', '02', 'b')]]
+          original = {'x': dict(reports=[{'id': 'example'}])}
+          event = dict(original['x'], stated=True, d='2026-11-30T19:30:00Z')
+          assert distinct_score(sample, original, [event]) == dict(
+              correct=1, wrong=0, unknown=0, missing=0, split=0, scored=1, conflicting=1, repeat_entries=2)
+          assert distinct_score(sample, original, [])['missing'] == 1
+          assert distinct_score(sample, original, [event, event])['split'] == 1
+          shifted = dict(event, d='2026-12-02T06:30:00Z', reports=[dict(id='example', ip=True, i='2026-12-01')])
+          assert date_error_profile(sample, original, [shifted]) == dict(day_late=1, expected_in_explicit_reports=1)
+          PY
           for version in HEAD origin/main; do
             git restore --source="$version" --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
             output="$RUNNER_TEMP/${version##*/}.json"

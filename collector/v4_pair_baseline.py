@@ -44,7 +44,13 @@ def replay(snapshot):
         ['git', 'show', 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6:data/events.json']))
     with dates.FIXTURE.open(encoding='utf-8', newline='') as source:
         expected = list(csv.DictReader(source, delimiter='\t'))
-    scores = dates.counts(expected, {event['id']: event for event in original}, events)
+    original_index = {event['id']: event for event in original}
+    scores = dates.counts(expected, original_index, events)
+    distinct = dates.distinct_score(expected, original_index, events)
+    offsets = dates.date_error_profile(expected, original_index, events)
+    if sum(offsets.get(k, 0) for k in ('day_early', 'day_late', 'larger_gap')) != distinct['wrong']:
+        raise ValueError('Date differences do not reconcile')
+    distinct.update(offsets)
     if not expected or sum(sum(group.values()) for group in scores.values()) != len(expected):
         raise ValueError('Date answer key did not reconcile')
     outcomes = sorted((fingerprint(test['name']), test['ok']) for test in checks['tests'])
@@ -54,9 +60,13 @@ def replay(snapshot):
         if key in groups:
             raise ValueError('Repeated case membership')
         groups[key] = fingerprint([event.get(field) for field in ('c', 'a', 'd', 'uv', 'orphan', 'o', 'p')])
-    return dict(inputs=inputs, groups=groups, tests=outcomes, reports=len(rows), dates=scores,
+    followups = sum(bool(event.get('orphan')) and not event.get('uv') for event in events)
+    incidents = sum(not event.get('uv') and not event.get('orphan') for event in events)
+    if incidents + followups != checks['detectors']['cases']:
+        raise ValueError('Quality case total does not reconcile')
+    return dict(inputs=inputs, groups=groups, tests=outcomes, reports=len(rows), dates=scores, distinct=distinct,
                 pending=fingerprint(sorted(item[0] for item in pending)),
-                counted=sum(not event.get('uv') and not event.get('orphan') for event in events))
+                counted=incidents, followups=followups, quality_cases=incidents + followups)
 
 
 def compare(before, after):
@@ -64,6 +74,8 @@ def compare(before, after):
         raise ValueError('Missing checks or different inputs')
     old, new = before['groups'], after['groups']
     summary = dict(reports=before['reports'], counted=[before['counted'], after['counted']],
+                   followups=[before['followups'], after['followups']],
+                   quality_cases=[before['quality_cases'], after['quality_cases']],
                    passed=[sum(ok for _, ok in result['tests']) for result in (before, after)],
                    tests=[len(result['tests']) for result in (before, after)],
                    removed=len(old.keys() - new.keys()), added=len(new.keys() - old.keys()),
@@ -73,7 +85,8 @@ def compare(before, after):
     for label, result in [('live', before), ('test', after)]:
         totals = {key: sum(group[key] for group in result['dates'].values())
                   for key in ('correct', 'wrong', 'unknown', 'split', 'missing')}
-        print(f'::notice title=B1 date answers {label}::' + json.dumps(totals))
+        print(f'::notice title=B1 category date entries {label}::' + json.dumps(totals))
+        print(f'::notice title=B1 distinct dates {label}::' + json.dumps(result['distinct']))
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
         print('### Incident date answer key by category\n', file=output)
         print('| Bucket | Engine | Correct | Wrong | Unknown | Split | Missing |', file=output)
