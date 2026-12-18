@@ -7,6 +7,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import engine
 
@@ -156,6 +157,9 @@ if __name__ == '__main__':
     print('::notice title=Current transfer holds::' + json.dumps(dates))
     current_candidates = Counter()
     before_evidence = Counter()
+    single_host = Counter()
+    publishers = {name: {urlsplit(item['source']).hostname.removeprefix('www.') for item in observations}
+                  for name, observations in evidence.items()}
     earliest = {name: min(date.fromisoformat(item['source_date']) for item in observations)
                 for name, observations in evidence.items() if observations}
     for record in current:
@@ -166,6 +170,8 @@ if __name__ == '__main__':
             if proposed:
                 key = station_key(decision['ps'])
                 canonical = aliases.get(key, key)
+                if len(publishers[canonical]) == 1:
+                    single_host[canonical] += 1
                 published = date.fromisoformat(engine.day_str(engine.day_of(record['d'])))
                 if published < earliest[canonical]:
                     before_evidence[canonical] += 1
@@ -174,6 +180,9 @@ if __name__ == '__main__':
         'largest': before_evidence.most_common(10)}))
     assert sum(current_candidates.values()) == sum(current_counts.values())
     print('::notice title=Current review candidates::' + json.dumps(current_candidates))
+    print('::notice title=Current evidence from one publisher host::' + json.dumps({
+        'reports': sum(single_host.values()), 'stations': len(single_host),
+        'largest': single_host.most_common(8)}))
     for station in ('Khed', 'Lonikand', 'Loni Kalbhor', 'Daund Railway', 'Lonavala', ''):
         assert candidate({'ok': True, 'ps': station}) is None
     example = {'ok': True, 'ps': 'खराडी पोलीस ठाणे'}
