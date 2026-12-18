@@ -11,7 +11,7 @@ from http.client import IncompleteRead
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
-from v4_queue import REVIEW_HOSTS, PAUSED_HOSTS, link_issue
+from v4_queue import REVIEW_HOSTS, PAUSED_HOSTS, link_issue, article_revision
 
 
 MAX_PAGE_BYTES = 2_000_000
@@ -71,7 +71,8 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     if can_spend is None or (model == GEMINI_MODEL and not isinstance(can_spend, GeminiBudget)):
         return 'deferred', None
 
-    if entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False:
+    if (entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False
+            or entry.get('article_revision') != article_revision(row)):
         return 'held', None
     if not reviewed_host(row.get('u')):
         return 'held', None
@@ -149,6 +150,8 @@ def run(dry_run=False):
         entry = inventory['reports'][row['id']]
         if row['id'] in results or entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
             continue
+        if entry.get('article_revision') != article_revision(row):
+            raise ValueError('Rebuild inventory before checking a changed report')
         host = reviewed_host(row.get('u'))
         if host and host not in blocked:
             selected.setdefault(host, row)

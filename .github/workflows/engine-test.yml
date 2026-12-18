@@ -975,7 +975,9 @@ jobs:
           with TemporaryDirectory() as folder:
               database = Path(folder) / 'checked.sqlite'
               report = dict(id='checked', t=title, u='https://www.hindustantimes.com/example')
-              entry = dict(live_waiting=False, settled_plan='needs_article_check')
+              from v4_queue import article_revision
+              entry = dict(live_waiting=False, settled_plan='needs_article_check',
+                           article_revision=article_revision(report))
               sent = []
               def fake_reader(batch):
                   sent.append(batch)
@@ -984,6 +986,12 @@ jobs:
                   return read_checked_article(database, report, item, html, 'fixture', fake_reader,
                                               checkpoint=None, can_spend=lambda: allowance)
               assert attempt(article, True, dict(entry, live_waiting=True)) == ('held', None)
+              for changed in (dict(report, id='different'), dict(report, uv=True),
+                              dict(report, Lx=3), dict(report, s='other')):
+                  stale = dict(entry, article_revision=article_revision(changed))
+                  assert attempt(article, True, stale) == ('held', None)
+              assert attempt(article, True, dict(entry, article_revision=None)) == ('held', None)
+              assert article_revision(dict(reversed(list(report.items())))) == entry['article_revision']
               assert attempt(article + json.dumps({'articleBody': 'other'}), True) == ('multiple_bodies', None)
               assert attempt(article, None) == ('deferred', None)
               assert attempt(article, False) == ('deferred', None)
@@ -1012,7 +1020,9 @@ jobs:
                   sent.append(batch)
                   raise TimeoutError('Simulated lost response')
               def uncertain_attempt():
-                  return read_checked_article(database, dict(report, id='uncertain'), entry, article,
+                  changed = dict(report, id='uncertain')
+                  current_entry = dict(entry, article_revision=article_revision(changed))
+                  return read_checked_article(database, changed, current_entry, article,
                                               'fixture', uncertain, checkpoint=checkpoint_claim, can_spend=lambda: True)
               try:
                   uncertain_attempt()

@@ -1,4 +1,5 @@
 """Build a text-free inventory from a single saved snapshot, with no provider calls."""
+import hashlib
 import json
 import os
 import re
@@ -273,6 +274,12 @@ def settled_breakdown(rows, states, feeds):
     if sum(sum(group.values()) for group in groups.values()) != len(states):
         raise ValueError('Settled source counts do not reconcile')
     return {'sources': groups, 'prior_reader_failures': retries, 'link_issues': held}
+
+
+def article_revision(row):
+    """Bind eligibility to the exact saved report without storing its text in the inventory."""
+    encoded = json.dumps(row, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(encoded.encode('ascii')).hexdigest()
 
 
 def settled_plan(rows, pending, feeds):
@@ -565,6 +572,9 @@ def inventory(snapshot):
     pending = live | {r['id'] for r in sources['history']}
     plan = archive_plan(sources['incidents'], pending, feeds, issues=issues)
     settled, basis = settled_plan(sources['incidents'], pending, feeds)
+    for row in sources['incidents']:
+        if settled.get(row['id']) == 'needs_article_check':
+            reports[row['id']]['article_revision'] = article_revision(row)
     for rid, status in settled.items():
         reports[rid]['settled_plan'] = status
         reports[rid]['decision_basis'] = basis[rid]

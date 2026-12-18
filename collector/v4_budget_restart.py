@@ -58,6 +58,7 @@ def replay_forms(folder, budget, state, restoring):
 
 def replay_article(folder, budget, restoring):
     from v4_article_probe import read_checked_article
+    from v4_queue import article_revision
 
     title = 'Bridge repairs divert traffic near market'
     body = (title + ' until Friday while local crews replace damaged concrete '
@@ -73,7 +74,8 @@ def replay_article(folder, budget, restoring):
         return {'bridge': dict(id='bridge', kind='not_incident')}
 
     def attempt(row=report, page=html):
-        return read_checked_article(folder / 'article.sqlite', row, entry, page, GEMINI_MODEL,
+        current = dict(entry, article_revision=article_revision(row))
+        return read_checked_article(folder / 'article.sqlite', row, current, page, GEMINI_MODEL,
                                     fetch, checkpoint=checkpoints.append, can_spend=budget)
 
     if not restoring:
