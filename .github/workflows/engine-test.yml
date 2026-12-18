@@ -245,6 +245,65 @@ jobs:
           path: checkpoint/
           if-no-files-found: error
           retention-days: 2
+  b1-published-date:
+    if: contains(github.event.head_commit.message, '[b1-published-date]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the published date against the original reference without logging content
+        run: |
+          PYTHONPATH=collector python - <<'PY'
+          import csv, json, subprocess
+          from urllib.request import urlopen
+          from v4_date_check import FIXTURE, distinct_dates, distinct_score, by_report
+          def load(ref, name):
+              return json.loads(subprocess.check_output(['git', 'show', f'{ref}:data/{name}.json']))
+          source = '209bf8ebdcbfd4d5e73fa59f97243ed6b9defa65'
+          key = 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6'
+          current = subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip()
+          subprocess.run(['git', 'merge-base', '--is-ancestor', '3132227e4867cc50b08460469f6db4e8d08a2468', current], check=True)
+          old = load(source, 'events')
+          published = load(current, 'events')
+          original = {row['id']: row for row in load(key, 'events')}
+          site = 'https://imbatmanhehe9167.github.io/News-Engine/data/'
+          for name in ('events', 'quality'):
+              with urlopen(site + name + '.json?verify=' + current, timeout=45) as response:
+                  if json.load(response) != load(current, name):
+                      raise RuntimeError('Published data does not yet match the checked snapshot')
+          with FIXTURE.open(encoding='utf-8', newline='') as file:
+              expected = list(csv.DictReader(file, delimiter='\t'))
+          old_index, new_index = by_report(old), by_report(published)
+          improved = unchanged_membership = 0
+          for row in distinct_dates(expected)[0]:
+              ids = {item['id'] for item in original[row['case_id']]['reports']}
+              left = set().union(*(old_index.get(i, set()) for i in ids))
+              right = set().union(*(new_index.get(i, set()) for i in ids))
+              if len(left) != 1 or len(right) != 1:
+                  continue
+              a, b = old[left.pop()], published[right.pop()]
+              if (not a.get('stated') and b.get('stated') and b['d'][:10] == row['incident_date']
+                      and not b.get('uv') and not b.get('orphan')
+                      and len(a['reports']) >= 2 and all(r.get('stage') == 'arrest' for r in a['reports'])):
+                  improved += 1
+                  unchanged_membership += {r['id'] for r in a['reports']} == {r['id'] for r in b['reports']}
+          quality = load(current, 'quality')
+          counts = dict(incidents=sum(not e.get('orphan') and not e.get('uv') for e in published),
+                        followups=sum(bool(e.get('orphan')) and not e.get('uv') for e in published))
+          assert sum(counts.values()) == quality['detectors']['cases']
+          print('::notice title=B1 public release::' + json.dumps(dict(counts, snapshot=current, improved=improved,
+                unchanged_membership=unchanged_membership, passed=quality['passed'], checks=len(quality['tests']))))
+          print('::notice title=B1 public date score::' + json.dumps(distinct_score(expected, original, published)))
+          assert improved >= 1 and unchanged_membership >= 1 and quality['passed'] == len(quality['tests'])
+          PY
   b1-date-evidence:
     if: contains(github.event.head_commit.message, '[b1-evidence]')
     runs-on: ubuntu-latest

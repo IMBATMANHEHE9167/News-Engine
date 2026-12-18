@@ -159,6 +159,51 @@ def replay_prepared(folder, budget, restoring):
     print(f'::notice title=Prepared batch restart::Restoring={restoring}, {len(calls)} simulated calls, two reservations')
 
 
+def stale_writer_test(budget):
+    """Simulate competing writers against an isolated local Git remote on the runner."""
+    from contextlib import chdir
+    from tempfile import TemporaryDirectory
+    import subprocess
+    from v4_archive_remote_check import publish
+    from v4_article_probe import reading_states
+
+    def git(*args):
+        subprocess.run(['git', *args], check=True, stdout=subprocess.DEVNULL)
+
+    with TemporaryDirectory() as directory, chdir(directory):
+        git('init', '--bare', '--initial-branch=engine-test', 'remote.git')
+        git('clone', 'remote.git', 'first')
+        with chdir('first'):
+            Path('start.txt').write_text('fixture')
+            publish(Path('start.txt'))
+        git('clone', 'remote.git', 'second')
+        calls = []
+        def reader(record):
+            calls.append(record['id'])
+            return dict(ok=True, v=1)
+        def issue(key):
+            return process_report(Path('state.sqlite'), dict(id=key), 1, reader,
+                                  checkpoint=publish, can_claim=budget)
+        with chdir('first'):
+            assert issue('first')[0] == 'saved'
+        with chdir('second'):
+            try:
+                issue('second')
+            except subprocess.CalledProcessError as exc:
+                assert exc.cmd[:2] == ['git', 'push']
+            else:
+                raise AssertionError('Stale writer was allowed to dispatch')
+        assert calls == ['first']
+        git('clone', 'remote.git', 'fresh')
+        with chdir('fresh'):
+            assert reading_states('state.sqlite', 1) == {'first': dict(ok=True, v=1)}
+            assert issue('first')[0] == 'saved'
+            assert issue('second')[0] == 'saved'
+            assert issue('third')[0] == 'deferred'
+        assert calls == ['first', 'second']
+        print('::notice title=Archive writer race::Stale writer stopped before dispatch and fresh writer preserved both reservations')
+
+
 def run():
     previous = os.environ.get('PREVIOUS_RUN')
     mode = os.environ.get('INTERRUPTION_TEST')
@@ -176,6 +221,8 @@ def run():
     state = dict(updated=now.isoformat(), day='2026-12-18', unread=0, second=0, expert=0,
                  waiting=0, caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 72}, rested={})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
+    if mode == 'prepare':
+        stale_writer_test(budget)
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch
     with (patch('v4_article_probe.current_inventory', return_value=True) as verify,
