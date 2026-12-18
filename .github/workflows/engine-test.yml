@@ -272,7 +272,11 @@ jobs:
               with patch('engine.verdict', return_value=verdict):
                   return date_evidence(sample, original, [wrong], {'a': record})['wrong']
           assert diagnostic(dict(i='2026-12-01', ip=1)) == {'processed_date': 1}
-          assert diagnostic({}, dict(ok=True, dt='2026-12-01', dc=True)) == {'deciding_certain': 1}
+          certain = dict(ok=True, dt='2026-12-01', dc=True)
+          assert diagnostic(dict(d='2026-11-30T06:30:00Z'), certain) == {'deciding_certain_after_publication': 1}
+          assert diagnostic(dict(d='2027-01-31T06:30:00Z'), certain) == {'deciding_certain_older_than_60_days': 1}
+          assert diagnostic(dict(d='2027-01-31T06:30:00Z', k='f'), certain) == {'deciding_certain_other': 1}
+          assert diagnostic(dict(d='2027-01-30T06:30:00Z'), certain) == {'deciding_certain_other': 1}
           assert diagnostic({}, dict(ok=True, dt='2026-12-01')) == {'deciding_unconfirmed': 1}
           assert diagnostic(dict(L2=dict(dt='2026-12-01'))) == {'other_reading': 1}
           assert diagnostic({}) == {'no_matching_date_field': 1}

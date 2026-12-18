@@ -82,6 +82,22 @@ def date_error_profile(expected, original, events):
     return dict(totals)
 
 
+def date_guard(report, form, target):
+    """Explain the current report-level guard on an otherwise certain date."""
+    import engine
+    day = (datetime.fromisoformat(target).date() - datetime(1970, 1, 1).date()).days
+    gap = engine.day_of(report['d']) - day
+    if form.get('ro'):
+        return 'rules_only'
+    if gap < 0:
+        return 'after_publication'
+    if gap == 0 and not form.get('tm') and engine.FOOTAGE_UPDATE.search(report['t']):
+        return 'footage'
+    if gap > 60 and report.get('k') != 'f':
+        return 'older_than_60_days'
+    return 'other'
+
+
 def date_evidence(expected, original, events, records):
     """Locate date disagreements in stored inputs. Never use the answer key as a correction."""
     import engine
@@ -92,7 +108,10 @@ def date_evidence(expected, original, events, records):
         ids = {report['id'] for report in original[row['case_id']]['reports']}
         hits = set().union(*(index.get(key, set()) for key in ids))
         if not hits:
-            groups['missing']['stored' if ids.intersection(records) else 'absent'] += 1
+            present = [records[key] for key in ids if key in records]
+            reason = ('absent' if not present else 'all_excluded' if all(r.get('nx') for r in present)
+                      else 'unverified' if any(r.get('uv') for r in present) else 'other_stored')
+            groups['missing'][reason] += 1
             continue
         if len(hits) != 1:
             groups['split']['multiple_groups'] += 1
@@ -115,7 +134,10 @@ def date_evidence(expected, original, events, records):
         if any(r.get('ip') and r.get('i') == target for r in reports):
             reason = 'processed_date'
         elif any(form.get('dt') == target and form.get('dc') is True for form in forms):
-            reason = 'deciding_certain'
+            guards = {date_guard(report, form, target) for report, form in zip(reports, readings)
+                      if isinstance(form, dict) and form.get('ok') is True
+                      and form.get('dt') == target and form.get('dc') is True}
+            reason = 'deciding_certain_' + '+'.join(sorted(guards))
         elif any(form.get('dt') == target for form in forms):
             reason = 'deciding_unconfirmed'
         elif any(isinstance(r.get(field), dict) and r[field].get('dt') == target
