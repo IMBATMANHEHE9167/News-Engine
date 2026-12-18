@@ -288,6 +288,15 @@ jobs:
               assert not older_date_trial([unknown_event], {'a': dict(late_row, d='2027-01-30T06:30:00Z')})[1]
           with patch('engine.verdict', return_value=dict(certain, dt='2026-01-01')):
               assert older_date_trial([unknown_event], {'a': late_row})[1] == {'before_coverage': 1}
+          paired = dict(unknown_event, reports=[dict(id='a'), dict(id='b')])
+          with patch('engine.verdict', return_value=certain), patch('engine.FEEDS', [dict(id='paper'), dict(id='other')]):
+              def corroboration(feed, url):
+                  inputs = dict(a=dict(late_row, u='https://example.org/article'),
+                                b=dict(late_row, s=feed, u=url))
+                  return older_date_trial([paired], inputs, corroborated=True)[1]
+              assert corroboration('paper', 'https://example.net/item') == {'insufficient_sources': 1}
+              assert corroboration('other', 'https://www.example.org/item') == {'insufficient_sources': 1}
+              assert corroboration('other', 'https://example.net/item') == {'eligible': 1, 'multiple_feeds': 1}
           assert diagnostic({}, dict(ok=True, dt='2026-12-01')) == {'deciding_unconfirmed': 1}
           assert diagnostic(dict(L2=dict(dt='2026-12-01'))) == {'other_reading': 1}
           assert diagnostic({}) == {'no_matching_date_field': 1}
@@ -308,6 +317,8 @@ jobs:
               if label == 'live':
                   trial, totals = older_date_trial(events, records)
                   print('::notice title=B1 older date trial::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
+                  trial, totals = older_date_trial(events, records, corroborated=True)
+                  print('::notice title=B1 older corroborated::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
           PY
       - name: Check for ordering differences before grouping
         run: |

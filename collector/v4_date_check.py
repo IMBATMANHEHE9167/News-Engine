@@ -152,7 +152,7 @@ def date_evidence(expected, original, events, records):
     return dict(groups)
 
 
-def older_date_trial(events, records):
+def older_date_trial(events, records, *, corroborated=False):
     """Offline only. Keep membership and known dates fixed. Do not consult the answer key."""
     import cases
     import engine
@@ -186,9 +186,23 @@ def older_date_trial(events, records):
         if ordinal < cases.COVER_FROM:
             changes['before_coverage'] += 1
             continue
+        multiple = len({r.get('s') for r in supporting if r.get('s')}) > 1
+        if corroborated:
+            from urllib.parse import urlsplit
+            publishers = set()
+            for report in supporting:
+                try:
+                    link = urlsplit(report.get('u') or '')
+                except ValueError:
+                    continue
+                if (link.scheme == 'https' and link.hostname and not link.username and not link.password
+                        and report.get('s') in {feed['id'] for feed in engine.FEEDS}):
+                    publishers.add((report['s'], link.hostname.removeprefix('www.')))
+            if not any(a != b and x != y for a, x in publishers for b, y in publishers):
+                changes['insufficient_sources'] += 1
+                continue
         changes['eligible'] += 1
-        changes['multiple_feeds' if len({r.get('s') for r in supporting if r.get('s')}) > 1
-                else 'single_feed'] += 1
+        changes['multiple_feeds' if multiple else 'single_feed'] += 1
         trial[-1] = dict(event, d=day + 'T06:30:00.000Z', stated=True)
     return trial, dict(changes)
 
