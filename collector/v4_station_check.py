@@ -69,11 +69,17 @@ def unmatched_summary(rows, evidence, aliases, mapped_names):
     """Aggregate only. Never emit a free-text station field or use guesses for assignment."""
     groups, known_places = Counter(), Counter()
     # Search terms for prioritising newspaper research only, separate from verified aliases.
-    terms = set('शिवाजीनगर हडपसर कोंढवा येरवडा लोणीकंद स्वारगेट खडक फरासखाना कोथरूड '
-                'मुंढवा वानवडी पिंपरी चिंचवड वाकड भोसरी चाकण विश्रांतवाडी विमानतळ '
-                'परवती चतु:शृंगी चतुशृंगी निगडी हिंजवडी खडकी दिघी सांगवी कात्रज '
-                'बारामती शिरूर दौंड इंदापूर जुन्नर आळंदी बिबवेवाडी सहकारनगर'.split())
-    terms.update(('भारती विद्यापीठ', 'सिंहगड रोड', 'लोणी काळभोर', 'बंडगार्डन', 'कोरेगाव पार्क'))
+    terms = set('baramati shirur daund indapur junnar manchar yavat rajgurunagar narayangaon '
+                'alephata bhor rajgad paud mulshi haveli bhigwan walchandnagar shikrapur '
+                'ranjangaon talegaon chakan uruli velha kamshet wada otur supa sasward '
+                'wanowrie wanwadi yerwada yerawda mundhawa airport camp khadaki bundgarden '
+                'chatushrungi chaturshrungi chatushringi sinhgad kharadi kondhawa '
+                'perne lohegaon dhanori katraj vishrambag vishrantwadi'.split())
+    terms.update(('baramati city', 'baramati rural', 'baramati taluka', 'baramati town',
+                  'pune rural', 'pune city', 'pune railway', 'pune cantonment', 'shivaji nagar',
+                  'sinhgad road', 'sinhagad road', 'deccan gymkhana', 'vimaan nagar', 'viman nagar',
+                  'warje malvadi', 'wanavdi', 'talegaon dabhade', 'chakan midc', 'lonikand rural',
+                  'khadki railway', 'sangavi', 'hinjewadi phase 1', 'marketyard', 'pimpri chinchwad'))
     for row in rows:
         reading = engine.verdict(row)
         if not isinstance(reading, dict) or not reading.get('ok'):
@@ -87,6 +93,8 @@ def unmatched_summary(rows, evidence, aliases, mapped_names):
             groups['outpost wording'] += 1
         elif re.search(r'cyber|सायबर|crime branch|गुन्हे शाखा', name):
             groups['special unit wording'] += 1
+        elif re.search(r'railway|\bgrp\b|\brpf\b', name):
+            groups['railway wording'] += 1
         elif re.search(r'[अ-ह]', name):
             groups['Devanagari'] += 1
         else:
