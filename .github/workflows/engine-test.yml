@@ -245,6 +245,46 @@ jobs:
           path: checkpoint/
           if-no-files-found: error
           retention-days: 2
+  b1-baseline:
+    if: contains(github.event.head_commit.message, '[b1-baseline]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        snapshot: [b85908a6d7a547c05ffc04ae3b4437b1bb1effe6, origin/main]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-paraphrase-multilingual-minilm-l12-v2
+      - run: pip install -q -r collector/requirements.txt
+      - name: Replay the same stored reports through both engines
+        env:
+          SNAPSHOT: ${{ matrix.snapshot }}
+        run: |
+          set -eu
+          echo "::notice title=B1 input::$(git rev-parse "$SNAPSHOT") live $(git rev-parse origin/main)"
+          for version in HEAD origin/main; do
+            git restore --source="$version" --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
+            output="$RUNNER_TEMP/${version##*/}.json"
+            python -B collector/v4_pair_baseline.py "$SNAPSHOT" "$output" > "$RUNNER_TEMP/replay.log" 2>&1 || {
+              grep -E '^(AssertionError|ValueError|RuntimeError|KeyError|TypeError|ImportError|CalledProcessError)' "$RUNNER_TEMP/replay.log" | cut -d: -f1
+              exit 1
+            }
+          done
+          python -B collector/v4_pair_baseline.py compare "$RUNNER_TEMP/main.json" "$RUNNER_TEMP/HEAD.json"
   case-release-check:
     if: contains(github.event.head_commit.message, '[case-release]')
     runs-on: ubuntu-latest
