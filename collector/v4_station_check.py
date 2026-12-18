@@ -65,6 +65,37 @@ def station_candidate(reading, evidence, aliases, transferred):
     return None
 
 
+def unmatched_summary(rows, evidence, aliases, mapped_names):
+    """Aggregate only. Never emit a free-text station field or use guesses for assignment."""
+    groups, known_places = Counter(), Counter()
+    # Search terms for prioritising newspaper research only, separate from verified aliases.
+    terms = set('शिवाजीनगर हडपसर कोंढवा येरवडा लोणीकंद स्वारगेट खडक फरासखाना कोथरूड '
+                'मुंढवा वानवडी पिंपरी चिंचवड वाकड भोसरी चाकण विश्रांतवाडी विमानतळ '
+                'परवती चतु:शृंगी चतुशृंगी निगडी हिंजवडी खडकी दिघी सांगवी कात्रज '
+                'बारामती शिरूर दौंड इंदापूर जुन्नर आळंदी बिबवेवाडी सहकारनगर'.split())
+    terms.update(('भारती विद्यापीठ', 'सिंहगड रोड', 'लोणी काळभोर', 'बंडगार्डन', 'कोरेगाव पार्क'))
+    for row in rows:
+        reading = engine.verdict(row)
+        if not isinstance(reading, dict) or not reading.get('ok'):
+            continue
+        name = station_key(reading.get('ps') or '')
+        if not name or aliases.get(name, name) in evidence:
+            continue
+        if name in mapped_names:
+            groups['ambiguous map label'] += 1
+        elif re.search(r'chowk[iy]|outpost|चौकी', name):
+            groups['outpost wording'] += 1
+        elif re.search(r'cyber|सायबर|crime branch|गुन्हे शाखा', name):
+            groups['special unit wording'] += 1
+        elif re.search(r'[अ-ह]', name):
+            groups['Devanagari'] += 1
+        else:
+            groups['other'] += 1
+        if name in terms:
+            known_places[name] += 1
+    return groups, known_places
+
+
 def coverage(rows, evidence, aliases, mapped_names, transferred):
     counts = Counter()
     unresolved = Counter()
@@ -163,6 +194,10 @@ if __name__ == '__main__':
     assert candidate({'ok': True, 'ps': 'Police Station Lonikand'}) is None
     current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/incidents.json']))
     current_counts, mapped, dates = coverage(current, evidence, aliases, mapped_names, transferred)
+    groups, places = unmatched_summary(current, evidence, aliases, mapped_names)
+    assert sum(groups.values()) == current_counts['no exact station match']
+    print('::notice title=Current unmatched station groups::' + json.dumps({
+        'groups': groups, 'research_terms': places.most_common(12)}, ensure_ascii=False))
     print('::notice title=Current station coverage::' + json.dumps(current_counts))
     print('::notice title=Current unresolved map labels::' + json.dumps(mapped))
     print('::notice title=Current transfer holds::' + json.dumps(dates))
