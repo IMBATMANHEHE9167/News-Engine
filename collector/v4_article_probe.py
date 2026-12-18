@@ -113,6 +113,27 @@ def probe(url, opener, headline=''):
         return 'unavailable'
 
 
+def restore_checkpoint(prior):
+    results = prior.get('statuses')
+    blocked = prior.get('blocked')
+    if not isinstance(results, dict) or not results or any(
+            not isinstance(key, str) or not key or not isinstance(status, str) or not status
+            for key, status in results.items()):
+        raise ValueError('Invalid article checkpoint entries')
+    if not isinstance(blocked, list) or any(
+            not isinstance(host, str) or host not in REVIEW_HOSTS for host in blocked):
+        raise ValueError('Invalid publisher pause list')
+    return results.copy(), set(PAUSED_HOSTS).union(blocked)
+
+
+def save_checkpoint(path, snapshot, results, blocked):
+    payload = dict(snapshot=snapshot, statuses=results, blocked=sorted(blocked))
+    restore_checkpoint(payload)
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(payload), encoding='utf-8')
+    temporary.replace(path)
+
+
 def run(dry_run=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
@@ -122,10 +143,7 @@ def run(dry_run=False):
         raise RuntimeError('Stale inventory')
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
     prior = json.loads(Path('previous-articles/article-status.json').read_text())
-    results = prior['statuses'].copy()
-    if not results or not isinstance(results, dict):
-        raise ValueError('Missing article checkpoint entries')
-    blocked = set(PAUSED_HOSTS) | set(prior.get('blocked', []))
+    results, blocked = restore_checkpoint(prior)
     selected = {}
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
         entry = inventory['reports'][row['id']]
@@ -142,8 +160,7 @@ def run(dry_run=False):
         return
     opener = build_opener(StopRedirect())
     def save():
-        Path('article-status.json').write_text(json.dumps({
-            'snapshot': snapshot, 'statuses': results, 'blocked': sorted(blocked)}))
+        save_checkpoint(Path('article-status.json'), snapshot, results, blocked)
     latest = {}
     save()
     for host, row in selected.items():

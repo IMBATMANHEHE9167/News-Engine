@@ -947,6 +947,22 @@ jobs:
           assert classify(article, 'Train services resume near river') == 'headline_review'
           assert classify(article + ' cf-chl-', title) == 'access_check'
           from v4_article_probe import read_checked_article
+          from v4_article_probe import restore_checkpoint, save_checkpoint
+          with TemporaryDirectory() as folder:
+              path = Path(folder) / 'article-status.json'
+              host = 'www.hindustantimes.com'
+              save_checkpoint(path, 'fixture', {'a': 'interrupted_review'}, {host})
+              path.with_suffix('.tmp').write_text('{')
+              saved_status, paused = restore_checkpoint(json.loads(path.read_text()))
+              assert saved_status == {'a': 'interrupted_review'} and host in paused
+              for bad in (None, host, ['unknown.invalid']):
+                  try:
+                      restore_checkpoint(dict(statuses=saved_status, blocked=bad))
+                  except ValueError:
+                      continue
+                  raise AssertionError('Invalid publisher pause list accepted')
+              save_checkpoint(path, 'fixture', {'a': 'access_check'}, paused)
+              assert restore_checkpoint(json.loads(path.read_text())) == ({'a': 'access_check'}, paused)
           with TemporaryDirectory() as folder:
               database = Path(folder) / 'checked.sqlite'
               report = dict(id='checked', t=title, u='https://www.hindustantimes.com/example')
