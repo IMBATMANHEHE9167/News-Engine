@@ -320,6 +320,21 @@ def observe_links(build, pair):
     return events, seen
 
 
+def shared_number_kind(pair):
+    import cases
+    def figures(row):
+        tokens = row.get('f')
+        if tokens is None:
+            tokens = engine.fingerprint(row['t'])
+        return {token for token in tokens if cases.distinctive(token)}
+    common = figures(pair[0]) & figures(pair[1])
+    if not common:
+        return 'none'
+    if all(t.isdigit() and 1900 <= int(t) <= 2099 for t in common):
+        return 'year_like_only'
+    return 'sum' if any(engine.is_sum(t) for t in common) else 'other_number'
+
+
 def isolated_replay(included, index, verdicts):
     """Counterfactual on two rows only. No vectors, model calls or publication."""
     from copy import deepcopy
@@ -351,6 +366,14 @@ def isolated_replay(included, index, verdicts):
                     counts['observed_' + ('+'.join(sorted(signals)) or 'none')] += 1
                     gap = abs(engine.day_of(pair[0]['i']) - engine.day_of(pair[1]['i']))
                     counts['gap_' + ('one' if gap == 1 else 'two' if gap == 2 else 'longer')] += 1
+                    if 'figure_link' in signals:
+                        counts['number_' + shared_number_kind(pair)] += 1
+                    if gap > 2:
+                        counts['long_' + case_date_evidence(pair)] += 1
+                        counts['long_' + ('over_week' if gap > 7 else 'within_week')] += 1
+                        counts['long_' + ('same_category' if pair[0].get('c') == pair[1].get('c')
+                                          else 'different_category')] += 1
+                        counts['long_signal_' + ('+'.join(sorted(signals)) or 'none')] += 1
     assert sum(counts[k] for k in ('both', 'rules_only', 'direct_only', 'neither')) == len(included)
     return counts
 

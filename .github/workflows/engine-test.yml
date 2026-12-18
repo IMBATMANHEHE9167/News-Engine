@@ -1076,6 +1076,10 @@ jobs:
           from v4_article_probe import pair_consistency
           from v4_article_probe import case_date_evidence, all_two_report_cases
           from v4_article_probe import observe_links
+          from v4_article_probe import shared_number_kind
+          assert shared_number_kind([dict(f=['2026']), dict(f=['2026'])]) == 'year_like_only'
+          assert shared_number_kind([dict(f=['90916']), dict(f=['90916'])]) == 'other_number'
+          assert shared_number_kind([dict(f=['90916']), dict(f=[])]) == 'none'
           import sys
           def simulated_build(pair, vec, verdicts):
               def figure_link():
