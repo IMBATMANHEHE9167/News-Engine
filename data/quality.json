@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:21:40.273Z",
+ "updated": "2026-12-18T03:25:46.611Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21576,
-  "pairs_judged_same": 15341,
+  "pairs_judged": 21586,
+  "pairs_judged_same": 15344,
   "judge_checked_by_expert": 17070,
   "judge_overturned_by_expert": 5911,
   "non_incident_wording": 10,
@@ -1035,13 +1035,13 @@
   "source_gap_days": 79,
   "placed_spot": 320,
   "placed_neighbourhood": 428,
-  "placed_area_only": 1544,
-  "named_place_not_spotted": 1347,
-  "unverified": 1,
+  "placed_area_only": 1546,
+  "named_place_not_spotted": 1348,
+  "unverified": 2,
   "ruled_out_by_ai": 1303,
   "future_times": 0,
-  "reports": 6572,
-  "cases": 2421
+  "reports": 6578,
+  "cases": 2424
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1339,18 +1351,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 2,
     "examples": [
@@ -1361,10 +1361,22 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Vaishali Hotel on the Pune-Solapur Highway",
+    "place": "near Vaishali Hotel on the Pune-Solapur highway",
     "area": "Hadapsar",
-    "t": "Three Held With Chinkara Hides, Horns In Hadapsar; Forest Department Launches Probe",
-    "d": "2026-12-17"
+    "t": "Chinkara hunting racket: 3 held in Pune; MCOCA-booked man among accused",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Kolwadi area near Datta Mandir",
+    "area": "Hadapsar",
+    "t": "5 road accidents leave 2 dead, 3 injured in one day",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "near Silver Leaf Society in Kad Nagar, Undri",
+    "area": "NIBM / Undri",
+    "t": "Two senior citizens injured in sickle attack in Undri; four booked",
+    "d": "2026-12-18"
    },
    {
     "place": "near Sanyam Trading Company, Market Yard",
@@ -1436,18 +1448,6 @@
     "place": "Lonikand police station",
     "area": "Wagholi",
     "t": "Pune: Assistant Police Officer Drops Attempt-to-Murder Charge From Chargesheet Without Sen",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Shreemant Lodge, Handewadi area, Katraj-Kondhwa Road",
-    "area": "Manjri / Fursungi",
-    "t": "Pune Police Bust Prostitution Racket At Handewadi Lodge, Owner Among 3 Arrested",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Murum, Baramati",
-    "area": "Baramati",
-    "t": "Baramati Sugarcane Fire: बारामतीतील मुरुम येथे शॉर्टसर्किटने साडेचार एकर ऊस जळून खाक; दीड ",
     "d": "2026-12-17"
    }
   ],
