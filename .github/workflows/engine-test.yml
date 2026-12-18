@@ -1141,6 +1141,20 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          candidate = dict(id=probe.BLIND_ID, u=probe.BLIND_URL)
+          single = dict(reports=[candidate])
+          assert probe.blind_eligible([single], [candidate])
+          assert not probe.blind_eligible([single, single], [candidate])
+          assert not probe.blind_eligible([dict(reports=[candidate, dict(id='other')])], [candidate])
+          assert not probe.blind_eligible([single], [dict(candidate, u='changed')])
+          example = dict(base, id=probe.BLIND_ID, outcome='fatal', vehicle_classes=['motorcycle_or_scooter'],
+                         road_stretch='Sus Road', police_station='Baner Police Station')
+          scores = probe.blind_score(example, 'test', '')
+          assert all(all(group.values()) for group in scores.values())
+          changed = dict(example, vehicle_classes=['car'], registering_force='pune_city', ambulance_minutes=0)
+          scores = probe.blind_score(changed, 'test', '')
+          assert not scores['expected']['vehicle'] and not scores['raw_absent']['registering_force']
+          assert scores['filtered_absent']['registering_force'] and not scores['filtered_absent']['ambulance_minutes']
           shared = {}
           for key, options in llm.COMMON_CHOICES.items():
               assert llm.ITEM['properties'][key]['enum'] == options + ['not_stated']

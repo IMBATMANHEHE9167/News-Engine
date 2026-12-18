@@ -715,6 +715,10 @@ def run(dry_run=False):
         # Keep model answers, article text and links out of the blind review index.
         keys = sorted(row['id'] for row in shortlist if re.fullmatch('[a-z0-9]{1,16}', row['id']))
         print('::notice title=Blind article candidates::' + json.dumps(keys))
+        if alternate:
+            from v4_form_probe import blind_eligible
+            print('::notice title=Blind article membership::' + snapshot[:8] + ' eligible=' +
+                  str(blind_eligible(events, shortlist)))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
         print('Article live collector: ' +

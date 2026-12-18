@@ -17,6 +17,37 @@ body = ('A car fell into a canal in Pune district. One person died and three peo
         'The report identifies this station as part of Pune Rural police.')
 
 
+BLIND_ID = '1i9x5r6'
+BLIND_URL = ('https://www.hindustantimes.com/cities/pune-news/'
+             'student-killed-two-friends-injured-after-speeding-bike-hits-speedbreaker-101779908336112.html')
+
+
+def blind_eligible(events, shortlist):
+    rows = [row for row in shortlist if row['id'] == BLIND_ID]
+    groups = [event for event in events if any(r['id'] == BLIND_ID for r in event['reports'])]
+    return (len(rows) == 1 and rows[0].get('u') == BLIND_URL and len(groups) == 1
+            and len(groups[0]['reports']) == 1 and not groups[0].get('orphan') and not groups[0].get('uv'))
+
+
+def blind_score(form, model, text):
+    """Return field checks only. Keep raw omissions separate from evidence filtering."""
+    from v4_archive import archive_view
+    if form.get('id') != BLIND_ID or form.get('kind') not in llm.KINDS:
+        raise ValueError('Unmatched blind form')
+    saved = llm.compact(form, model)
+    filtered = archive_view(saved, text)
+    def normalized(value):
+        return ' '.join(value.casefold().split()) if isinstance(value, str) else ''
+    expected = dict(category=form.get('type') == 'accident' and saved['ok'],
+                    outcome=form.get('outcome') == 'fatal',
+                    vehicle=form.get('vehicle_classes') == ['motorcycle_or_scooter'],
+                    road=normalized(form.get('road_stretch')) == 'sus road',
+                    station=normalized(form.get('police_station')) in ('baner', 'baner police station'))
+    absent = ('registering_force', 'ambulance_minutes', 'traffic_signal_reported', 'pedestrian_crossing_reported')
+    return dict(expected=expected, raw_absent={k: form.get(k) in (None, '', 'not_stated') for k in absent},
+                filtered_absent={k: k not in filtered['facts'] for k in absent})
+
+
 def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural',
            expected_details=None):
     if form.get('id') != expected_id:
