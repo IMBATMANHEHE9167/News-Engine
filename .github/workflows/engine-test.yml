@@ -756,13 +756,27 @@ jobs:
           path: archive-inventory.json
           retention-days: 7
           if-no-files-found: error
+      - name: Find the latest saved engine-test article checks
+        id: article_checkpoint
+        if: (contains(github.event.head_commit.message, '[article-probe]') || contains(github.event.head_commit.message, '[article-resume]')) && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=article-status&per_page=100" --jq '[.artifacts[] | select(.workflow_run.head_branch == "engine-test" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | select(.expired == false) | .workflow_run.id')
+          [[ "$prior" =~ ^[0-9]+$ && "$prior" -ge 50194030049 ]]
+          echo "prior=$prior" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Article checkpoint::$prior"
       - uses: actions/download-artifact@v4
-        if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
+        if: steps.article_checkpoint.outputs.prior != ''
         with:
           name: article-status
-          run-id: 50184808479
+          run-id: ${{ steps.article_checkpoint.outputs.prior }}
           path: previous-articles
           github-token: ${{ github.token }}
+      - name: Verify checkpoint selection without fetching articles
+        if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
+        run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py

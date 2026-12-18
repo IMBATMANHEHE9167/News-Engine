@@ -3,7 +3,7 @@ import json
 import os
 import re
 import subprocess
-from collections import Counter
+import sys
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -61,7 +61,7 @@ def probe(url, opener, headline=''):
         return 'unavailable'
 
 
-def run():
+def run(dry_run=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
     inventory = json.loads(Path('archive-inventory.json').read_text())
@@ -71,6 +71,8 @@ def run():
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
     prior = json.loads(Path('previous-articles/article-status.json').read_text())
     results = prior['statuses'].copy()
+    if not results or not isinstance(results, dict):
+        raise ValueError('Missing article checkpoint entries')
     blocked = set(PAUSED_HOSTS) | set(prior.get('blocked', []))
     selected = {}
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
@@ -80,6 +82,12 @@ def run():
         host = urlsplit(row['u']).netloc
         if host in REVIEW_HOSTS - blocked and not link_issue(row['u'], host):
             selected.setdefault(host, row)
+    if dry_run:
+        assert not any(row['id'] in results for row in selected.values())
+        assert not blocked.intersection(selected)
+        print(f'::notice title=Article resume::{len(results)} saved, {len(blocked)} blocked publishers, '
+              f'{len(selected)} new selections, zero requests')
+        return
     opener = build_opener(StopRedirect())
     def save():
         Path('article-status.json').write_text(json.dumps({
@@ -99,4 +107,4 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    run(dry_run='--dry-run' in sys.argv)
