@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T06:21:34.375Z",
+ "updated": "2026-12-18T06:48:12.878Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -927,19 +927,15 @@
   },
   {
    "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
-   "ok": false,
-   "detail": "area only",
-   "bad": [
-    "Mahatma Phule Wada in Ganj Peth"
-   ]
+   "ok": true,
+   "detail": "Mahatma Phule Wada (x, alias:phule-wada), 0 m off",
+   "bad": []
   },
   {
    "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
-   "ok": false,
-   "detail": "area only",
-   "bad": [
-    "Harneshwar Multispeciality Hospital, Talegaon Dabhade"
-   ]
+   "ok": true,
+   "detail": "Harneshwar Multispeciality Hospital (x, alias:harneshwar-hospital), 0 m off",
+   "bad": []
   },
   {
    "name": "Place: 'Pune railway station' is the station itself, though it is also an area's name",
@@ -1021,27 +1017,27 @@
   }
  ],
  "detectors": {
-  "split_cases": 12,
+  "split_cases": 14,
   "judged_same_kept_apart": 78,
-  "date_spread": 24,
+  "date_spread": 21,
   "waiting_for_judge": 0,
   "pairs_judged": 21591,
   "pairs_judged_same": 15346,
   "judge_checked_by_expert": 17070,
   "judge_overturned_by_expert": 5911,
   "non_incident_wording": 10,
-  "area_disagreement": 48,
+  "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 320,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1546,
-  "named_place_not_spotted": 1349,
+  "placed_spot": 323,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1552,
+  "named_place_not_spotted": 1351,
   "unverified": 2,
   "ruled_out_by_ai": 1306,
   "future_times": 0,
   "reports": 6583,
-  "cases": 2425
+  "cases": 2433
  },
  "examples": {
   "split_cases": [
@@ -1055,7 +1051,7 @@
    ],
    [
     "Cyber Fraud: Fake ‘MSEB Engineer’ Dupes 74-Year-Old Baner Businessman of ₹2.61 Lakh Using Fake Child Injury Photos",
-    "Five held after firing incident in Ambegaon"
+    "Doc held for allegedly molesting woman patient in Chinchwad"
    ],
    [
     "The prime accused in the Lonavala murder case of Abhay Manik Marathe, his grandfather Motiram Marathe, has died during treatment at Pune's Sassoon General Hospital. According to the allegations, on October 5, 2026,…",
@@ -1074,8 +1070,8 @@
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
    ],
    [
-    "26-Year-Old Rider Killed After Dumper Hits Two-Wheeler in Mhalunge-Balewadi",
-    "Pune: 25-Year-Old Dies in Balewadi-Mahalunge Road Crash; Mud, Dark Stretch Blamed for Accident"
+    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
+    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1453,5 +1449,5 @@
   ],
   "future_times": []
  },
- "passed": 167
+ "passed": 169
 }
