@@ -169,6 +169,7 @@ if __name__ == '__main__':
     current_candidates = Counter()
     before_evidence = Counter()
     single_host = Counter()
+    later_corroboration = Counter()
     publishers = {name: {urlsplit(item['source']).hostname.removeprefix('www.') for item in observations}
                   for name, observations in evidence.items()}
     earliest = {name: min(date.fromisoformat(item['source_date']) for item in observations)
@@ -186,6 +187,14 @@ if __name__ == '__main__':
                 published = date.fromisoformat(engine.day_str(engine.day_of(record['d'])))
                 if published < earliest[canonical]:
                     before_evidence[canonical] += 1
+                # Later corroboration cannot establish what was known on publication day.
+                known = {urlsplit(item['source']).hostname.removeprefix('www.')
+                         for item in evidence[canonical] if date.fromisoformat(item['source_date']) <= published}
+                if len(known) < 2 and len(publishers[canonical]) >= 2:
+                    later_corroboration[canonical] += 1
+    print('::notice title=Current second publisher after report date::' + json.dumps({
+        'reports': sum(later_corroboration.values()), 'stations': len(later_corroboration),
+        'largest': later_corroboration.most_common(10)}))
     print('::notice title=Current publication predates force evidence::' + json.dumps({
         'reports': sum(before_evidence.values()), 'stations': len(before_evidence),
         'largest': before_evidence.most_common(10)}))
