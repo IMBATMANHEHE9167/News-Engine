@@ -737,6 +737,19 @@ jobs:
           records = [fixture, dict(fixture, id='excluded', nx=1), dict(fixture, id='held', uv=1)]
           assert settled_plan(records, {'second'}, llm.E.R['feeds']) == ({'second': 'live_pending'}, {'second': 'second'})
           assert fixture['L'] == {'ok': False}
+          stalled = dict(fixture, Lx=3)
+          del stalled['L2']
+          protected = [dict(fixture, Lx=3), dict(c='accident', Lx=3)]
+          day_state = {'day': '2026-12-18'}
+          llm.reopen_second_readings([stalled] + protected, day_state)
+          assert stalled['Lx'] == 2 and llm.E.verdict(stalled) == 'second'
+          assert all(row['Lx'] == 3 for row in protected)
+          stalled['Lx'] = 3
+          llm.reopen_second_readings([stalled], day_state)
+          assert stalled['Lx'] == 3
+          day_state['day'] = '2026-12-19'
+          llm.reopen_second_readings([stalled], day_state)
+          assert stalled['Lx'] == 2
           from v4_queue import settled_breakdown
           retry_rows = [dict(fixture, id=str(i), Lx=i) for i in range(4)]
           states, _ = settled_plan(retry_rows, {'0'}, llm.E.R['feeds'])

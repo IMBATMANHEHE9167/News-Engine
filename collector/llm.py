@@ -805,6 +805,17 @@ def _read_pass(S, role, field, todo, budget, texts, get, avoid_own=False):
     return used
 
 
+def reopen_second_readings(items, state):
+    """Give stalled disagreements one more attempt per Pacific quota day."""
+    day = state.get('day')
+    if not day or state.get('second_retry_day') == day:
+        return
+    for row in items:
+        if row.get('Lx', 0) >= 3 and E.verdict(row) == 'second':
+            row['Lx'] = 2
+    state['second_retry_day'] = day
+
+
 def run(items, texts, get):
     """Bring every report's readings up to date (changes items in place). Returns the status."""
     S = Session()
@@ -822,6 +833,7 @@ def run(items, texts, get):
         for r in items:
             r.pop('Xx', None)
         S.state['xx_day'] = S.state.get('day')
+    reopen_second_readings(items, S.state)
     fresh = lambda r: r.get('Lx', 0) < 3
     newest = lambda xs: sorted(xs, key=lambda r: r['d'], reverse=True)
     # A reading that ruled a report out only because its page came back empty (a blocked site) is dropped, so the report is
