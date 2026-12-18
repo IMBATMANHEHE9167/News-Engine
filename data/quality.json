@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:31:16.571Z",
+ "updated": "2026-12-18T17:06:46.046Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21661,
-  "pairs_judged_same": 15355,
-  "judge_checked_by_expert": 17570,
-  "judge_overturned_by_expert": 5982,
+  "pairs_judged": 21670,
+  "pairs_judged_same": 15360,
+  "judge_checked_by_expert": 17670,
+  "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 389,
-  "placed_neighbourhood": 424,
-  "placed_area_only": 1505,
-  "named_place_not_spotted": 1298,
+  "placed_spot": 390,
+  "placed_neighbourhood": 425,
+  "placed_area_only": 1506,
+  "named_place_not_spotted": 1299,
   "unverified": 1,
   "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6622,
-  "cases": 2449
+  "reports": 6627,
+  "cases": 2452
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1240,14 +1260,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1256,6 +1268,14 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 2,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13"
     ]
    },
    {
@@ -1302,18 +1322,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1345,17 +1353,15 @@
      "2026-12-06",
      "2026-12-09"
     ]
-   },
-   {
-    "source": "xlkm",
-    "days": 2,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Town Planning and Valuation Department office, Pune",
+    "area": "Pune Station / Bund Garden",
+    "t": "Pune ACB Detains 3 Town Planning Department Officials in Rs 40,000 Bribery Case",
+    "d": "2026-12-18"
+   },
    {
     "place": "West View construction site, opposite post office, Salisbury Park",
     "area": "Market Yard",
@@ -1438,12 +1444,6 @@
     "place": "Shrimant Lodge, Handewadi, Katraj-Kondhwa Road",
     "area": "Manjri / Fursungi",
     "t": "Pune Lodge Prostitution Case: पुण्यातील लॉजमध्ये वेश्याव्यवसाय; मालक, मॅनेजरसह तिघांना अटक",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "outside PJKM School in Upper Bibwewadi",
-    "area": "Bibwewadi",
-    "t": "Man held, four stolen autos recovered by Bibwewadi police",
     "d": "2026-12-18"
    }
   ],
