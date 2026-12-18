@@ -94,6 +94,31 @@ jobs:
               'resolved': sum(before[k][1] and not after[k][1] for k in shared),
               'lost_spots': sum(before[k][0] == 'x' and after[k][0] != 'x' for k in shared)}))
           PY
+  reader-budget-release:
+    if: contains(github.event.head_commit.message, '[reader-budget-release]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare request limits and expert retries on current main
+        run: |
+          set -eu
+          git diff HEAD^ HEAD -- collector/llm.py > "$RUNNER_TEMP/reader.patch"
+          test -s "$RUNNER_TEMP/reader.patch"
+          cp collector/v4_reader_budget_check.py "$RUNNER_TEMP/check.py"
+          git checkout --detach origin/main
+          echo "::notice title=Reader baseline::$(git rev-parse HEAD) $(git hash-object collector/llm.py)"
+          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" before
+          git apply --check "$RUNNER_TEMP/reader.patch"
+          git apply "$RUNNER_TEMP/reader.patch"
+          git diff --check
+          test "$(git diff --name-only)" = collector/llm.py
+          echo "::notice title=Reader candidate::$(git hash-object collector/llm.py)"
+          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" after
   retry-release:
     if: contains(github.event.head_commit.message, '[retry-release]')
     runs-on: ubuntu-latest
