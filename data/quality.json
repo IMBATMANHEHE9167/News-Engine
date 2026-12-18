@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:35:14.845Z",
+ "updated": "2026-12-18T11:34:38.314Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21602,
+  "pairs_judged": 21617,
   "pairs_judged_same": 15351,
-  "judge_checked_by_expert": 17170,
+  "judge_checked_by_expert": 17245,
   "judge_overturned_by_expert": 5927,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 387,
-  "placed_neighbourhood": 421,
-  "placed_area_only": 1498,
-  "named_place_not_spotted": 1291,
+  "placed_spot": 388,
+  "placed_neighbourhood": 422,
+  "placed_area_only": 1500,
+  "named_place_not_spotted": 1293,
   "unverified": 1,
-  "ruled_out_by_ai": 1315,
+  "ruled_out_by_ai": 1314,
   "future_times": 0,
-  "reports": 6600,
-  "cases": 2437
+  "reports": 6603,
+  "cases": 2441
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1243,31 +1259,11 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 2,
     "examples": [
      "2026-11-29",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1306,11 +1302,15 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1356,6 +1356,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shivshakti Chowk, Pune-Solapur Highway, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Truck Two Wheeler Accident : भरधाव ट्रकची दुचाकीला पाठीमागून धडक; पत्नीचा मृत्यू, पती गंभी",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Shirsawadi, Haveli",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Fraud News : ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने गोळ्या घालण्याची धमकी;",
+    "d": "2026-12-18"
+   },
    {
     "place": "Police Communication Information Technology Department Training Center, Pashan",
     "area": "Pashan",
@@ -1432,18 +1444,6 @@
     "place": "near Harnaval Garden, Sarasbaug",
     "area": "Swargate",
     "t": "Pune Crime: History-Sheeter Arrested With Illegal Pistol Near Sarasbaug; Swargate Police T",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Girme Vasti, Kurkumbh and Deulgaon Raje",
-    "area": "Daund",
-    "t": "Pune dacoits break into homes, threaten families, then make women cook",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "North Mahalunge MIDC",
-    "area": "Sus / Mahalunge",
-    "t": "A shocking murder case has emerged from North Mahalunge MIDC in Pimpri-Chinchwad, where th",
     "d": "2026-12-17"
    }
   ],
