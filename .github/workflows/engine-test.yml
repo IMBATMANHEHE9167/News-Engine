@@ -220,6 +220,11 @@ jobs:
           def spare(extra=5, pending=0, **changes):
               return pilot.gemini_headroom(state | changes, now, additional_used=extra, live_pending=pending)
           assert spare() == 1 and spare(extra=6) == 0 and spare(pending=1) == 0
+          from v4_allowance_audit import audit
+          assert audit(state, [], now)['archive_upper_bound'] == 0
+          assert audit(state, [], now)['observation_possible']
+          assert audit(dict(state, used={model: 70}), [], now)['archive_upper_bound'] == 4
+          assert audit(dict(state, used={model: 70}), [{}], now)['archive_upper_bound'] == 0
           from v4_archive import gemini_allowance
           values = iter([(state, [], 5), (state, [{}], 5), (state, [], 6), (state, None, 0), (state, [], None)])
           available = gemini_allowance(lambda: next(values), lambda: now)
@@ -991,6 +996,9 @@ jobs:
           REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
           LOCATION_REVIEW: ${{ contains(github.event.head_commit.message, '[location-review]') }}
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
+      - name: Estimate remaining Gemini allowance without API calls
+        if: contains(github.event.head_commit.message, '[current-inventory]')
+        run: python3 collector/v4_allowance_audit.py
       - uses: actions/upload-artifact@v4
         with:
           name: archive-inventory
