@@ -13,7 +13,8 @@ import engine
 
 def station_key(name):
     name = unicodedata.normalize('NFC', name).casefold()
-    return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', ' '.join(name.split()))
+    name = ' '.join(name.split()).removeprefix('police station ')
+    return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', name)
 
 
 def registration_replay(rows):
@@ -134,6 +135,22 @@ if __name__ == '__main__':
     def candidate(reading):
         return station_candidate(reading, evidence, aliases, transferred)
 
+    assert candidate({'ok': True, 'ps': 'Police Station Ravet'}) == 'pimpri_chinchwad'
+    assert candidate({'ok': True, 'ps': 'Police Chowki Ravet'}) is None
+    assert candidate({'ok': True, 'ps': 'Police Station Khed'}) is None
+    assert candidate({'ok': True, 'ps': 'Police Station Lonikand'}) is None
+    current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/incidents.json']))
+    current_counts, mapped, dates = coverage(current, evidence, aliases, mapped_names, transferred)
+    print('::notice title=Current station coverage::' + json.dumps(current_counts))
+    print('::notice title=Current unresolved map labels::' + json.dumps(mapped))
+    print('::notice title=Current transfer holds::' + json.dumps(dates))
+    current_candidates = Counter()
+    for record in current:
+        decision = engine.verdict(record)
+        if isinstance(decision, dict) and decision.get('ok'):
+            current_candidates[candidate(decision) or 'held_or_already_recorded'] += 1
+    assert sum(current_candidates.values()) == sum(current_counts.values())
+    print('::notice title=Current review candidates::' + json.dumps(current_candidates))
     for station in ('Khed', 'Lonikand', 'Loni Kalbhor', 'Daund Railway', 'Lonavala', ''):
         assert candidate({'ok': True, 'ps': station}) is None
     example = {'ok': True, 'ps': 'खराडी पोलीस ठाणे'}
