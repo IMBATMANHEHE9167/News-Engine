@@ -221,10 +221,28 @@ def archive_availability(reports, results, revisions):
     return groups, totals
 
 
-def write_availability(reports, results, revisions, expected):
+def other_reasons(reports, rows):
+    reasons = Counter()
+    for key, row in rows.items():
+        entry = reports[key]
+        plan = entry.get('settled_plan')
+        if entry.get('live_waiting') or plan in ('publisher_paused', 'needs_article_check'):
+            continue
+        if not plan:
+            plan = ('excluded' if row.get('nx') else 'unverified' if row.get('uv')
+                    else 'no_accepted_decision')
+        reasons[plan] += 1
+    return reasons
+
+
+def write_availability(reports, results, revisions, rows):
+    index = {row['id']: row for row in rows}
+    expected = len(index)
+    reasons = other_reasons(reports, index)
     groups, totals = archive_availability(reports, results, revisions)
     columns = ('live', 'paused', 'unchecked', 'unverified_version', 'matched', 'other_result', 'other')
-    if sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals:
+    if (sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals
+            or sum(reasons.values()) != totals['other']):
         raise ValueError('Article availability does not reconcile')
     with open(os.getenv('GITHUB_STEP_SUMMARY', os.devnull), 'a', encoding='utf-8') as summary:
         print('\n### Archive article availability by publication year and category\n', file=summary)
@@ -236,7 +254,10 @@ def write_availability(reports, results, revisions, expected):
             print(f'| {year} | {category} | ' + ' | '.join(str(counts[k]) for k in columns)
                   + f' | {sum(counts.values())} |', file=summary)
         print('| All | All | ' + ' | '.join(str(totals[k]) for k in columns) + f' | {expected} |', file=summary)
-    print('::notice title=Article inventory totals::' + json.dumps(totals))
+        print('\n### Reports outside the article check\n', file=summary)
+        for reason, count in sorted(reasons.items()):
+            print(f"- {reason.replace('_', ' ').capitalize()} — {count}", file=summary)
+    print('::notice title=Article inventory totals::' + json.dumps(dict(totals, other_plans=reasons)))
 
 
 def sample_summary(rows, results, revisions, candidates):
@@ -562,7 +583,7 @@ def run(dry_run=False):
         if dry_run:
             coverage()
     if dry_run:
-        write_availability(inventory['reports'], results, revisions, len({row['id'] for row in rows}))
+        write_availability(inventory['reports'], results, revisions, rows)
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
         print('Article live collector: ' +
@@ -594,7 +615,7 @@ def run(dry_run=False):
             blocked.remove(host)
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
-    write_availability(inventory['reports'], results, revisions, len({row['id'] for row in rows}))
+    write_availability(inventory['reports'], results, revisions, rows)
     if alternate:
         coverage()
         print('::notice title=Article alternate matches::' +

@@ -1073,6 +1073,10 @@ jobs:
           assert all_counts == dict(live=1, paused=1, other=1, unchecked=1, unverified_version=1,
                                     matched=1, other_result=1)
           assert availability[('2026', 'example')] == all_counts
+          from v4_article_probe import other_reasons
+          assert other_reasons(dict(test_inventory, i={}, j={}, k={}),
+                               dict(a={}, b={}, c={}, d={}, i=dict(nx=True), j=dict(uv=True), k={})) == {
+              'other': 1, 'excluded': 1, 'unverified': 1, 'no_accepted_decision': 1}
           from v4_article_probe import paired_redirect_holds
           assert paired_redirect_holds({
               'all': dict(saved=4, redirects=4, unchanged_redirects=2),
