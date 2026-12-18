@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T18:29:27.525Z",
+ "updated": "2026-12-18T19:28:24.519Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1023,20 +1023,20 @@
   "waiting_for_judge": 0,
   "pairs_judged": 21673,
   "pairs_judged_same": 15363,
-  "judge_checked_by_expert": 17720,
+  "judge_checked_by_expert": 17770,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
-  "source_gap_days": 79,
+  "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 424,
-  "placed_area_only": 1507,
+  "placed_neighbourhood": 425,
+  "placed_area_only": 1506,
   "named_place_not_spotted": 1299,
   "unverified": 1,
   "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6629,
+  "reports": 6630,
   "cases": 2452
  },
  "examples": {
@@ -1228,6 +1228,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1281,18 +1289,11 @@
    },
    {
     "source": "xlkm",
-    "days": 2,
+    "days": 3,
     "examples": [
      "2026-12-12",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1331,6 +1332,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1357,6 +1370,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Juni Elite Chowk, Uruli Kanchan",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Town Planning Department office",
     "area": "Pune Station / Bund Garden",
     "t": "Pune News : रेडी रेकनरचा दर मंजूर करण्यासाठी 40 हजारांची लाच; नगर रचनेचे दोन अधिकारी, ऑपरे",
@@ -1378,12 +1397,6 @@
     "place": "Raywadi, Lonikand",
     "area": "Wagholi",
     "t": "अल्पवयीन मुलीवर अत्याचार करणाऱ्या नराधमाला अटक",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Juni Elite Chowk, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
     "d": "2026-12-18"
    },
    {
