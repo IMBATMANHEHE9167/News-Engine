@@ -633,10 +633,31 @@ jobs:
               assert attempt(article + json.dumps({'articleBody': 'other'}), True) == ('multiple_bodies', None)
               assert attempt(article, None) == ('deferred', None)
               assert attempt(article, False) == ('deferred', None)
+              import sqlite3
+              from contextlib import closing
+              snapshots = []
+              def checkpoint_claim(path):
+                  with closing(sqlite3.connect(path)) as db:
+                      snapshots.append(db.execute('SELECT count(*) FROM readings').fetchone()[0])
+              assert read_checked_article(database, report, entry, article, 'fixture', fake_reader,
+                                          checkpoint=checkpoint_claim, can_spend=lambda: not snapshots) == ('deferred', None)
+              assert snapshots == [1, 0]
               assert not sent
               saved = attempt(article + '<p>unrelated footer</p>', True)
               assert saved[0] == 'saved' and attempt(article, False) == saved
               assert sent == [[(report, body)]]
+              def uncertain(batch):
+                  sent.append(batch)
+                  raise TimeoutError('Simulated lost response')
+              def uncertain_attempt():
+                  return read_checked_article(database, dict(report, id='uncertain'), entry, article,
+                                              'fixture', uncertain, checkpoint=checkpoint_claim, can_spend=lambda: True)
+              try:
+                  uncertain_attempt()
+              except TimeoutError:
+                  pass
+              assert uncertain_attempt() == ('needs_review', None)
+              assert len(sent) == 2 and snapshots == [1, 0, 2]
           assert probe('https://www.esakal.com/example', None) == 'held'
           url = 'https://www.hindustantimes.com/example'
           rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),

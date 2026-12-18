@@ -64,11 +64,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     status = classify(html, row.get('t') or '', on_match=evidence.append)
     if not evidence:
         return status, None
-    def guarded(batch):
-        if can_spend() is not True:
-            raise PermissionError('No verified spare archive allowance')
-        return fetch_forms(batch)
-    return read_archive_report(database, row, evidence[0], model, guarded, checkpoint=checkpoint,
+    return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
                                can_claim=can_spend)
 
 

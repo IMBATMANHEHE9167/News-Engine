@@ -90,6 +90,17 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                 return 'deferred', None
         if checkpoint is not None:
             checkpoint(database)
+        # A live request may have arrived while the claim was being persisted.
+        # Release only before invoking the reader. Later errors remain uncertain.
+        if can_claim is not None and can_claim() is not True:
+            with db:
+                released = db.execute('DELETE FROM readings WHERE report=? AND version=? AND answer IS NULL',
+                                      key).rowcount
+                if released != 1:
+                    raise RuntimeError('Archive claim changed before dispatch')
+            if checkpoint is not None:
+                checkpoint(database)
+            return 'deferred', None
         reading = read(record)
         if not isinstance(reading, dict) or reading.get('v') != version or type(reading.get('ok')) is not bool:
             raise ValueError('Invalid compact reading or wrong form version')
