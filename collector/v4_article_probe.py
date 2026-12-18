@@ -198,6 +198,25 @@ def reading_batch(shortlist, blocked, claimed, limit):
     return selected
 
 
+def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
+                        checkpoint, can_spend, blocked, snapshot):
+    """Use already supplied pages only. Stop the batch when live work takes priority."""
+    hosts = [reviewed_host(row.get('u')) for row in batch]
+    if (checkpoint is None or len(batch) > 5 or None in hosts or len(set(hosts)) != len(batch)
+            or len({row['id'] for row in batch}) != len(batch)):
+        raise ValueError('Invalid prepared article batch')
+    outcomes = {}
+    for row in batch:
+        key = row['id']
+        state, _ = read_checked_article(database, row, reports.get(key, {}), pages.get(key),
+                                        model, fetch_forms, checkpoint=checkpoint, can_spend=can_spend,
+                                        blocked=blocked, snapshot=snapshot)
+        outcomes[key] = state
+        if state == 'deferred':
+            break
+    return outcomes
+
+
 def reading_states(database, version):
     """Distinguish saved answers from held claims without creating a checkpoint."""
     import sqlite3

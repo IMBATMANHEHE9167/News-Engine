@@ -1081,6 +1081,45 @@ jobs:
           from v4_article_probe import rehearse_restart
           assert rehearse_restart(queue_items, set()) == [2, 1]
           assert rehearse_restart([], set()) == []
+          from v4_article_probe import read_prepared_batch
+          with TemporaryDirectory() as fixture_dir:
+              trial_db = Path(fixture_dir) / 'trial.sqlite'
+              trial_rows = [dict(row, t=title) for row in (first_item, third_item)]
+              trial_entries = {row['id']: dict(entry_test, article_revision=article_revision(row)) for row in trial_rows}
+              trial_pages = {row['id']: article for row in trial_rows}
+              trial_calls = []
+              trial_limits = [True]
+              def trial_reader(batch):
+                  (item, content), = batch
+                  assert content == body
+                  trial_calls.append(item['id'])
+                  return {item['id']: dict(id=item['id'], kind='not_incident')}
+              def trial_run(items, checkpoint):
+                  return read_prepared_batch(trial_db, items, trial_entries, trial_pages, 'fixture', trial_reader,
+                                             checkpoint=checkpoint, can_spend=lambda: trial_limits[0],
+                                             blocked=set(), snapshot='a'*40)
+              def trial_save(path):
+                  copyfile(path, Path(fixture_dir) / 'saved.sqlite')
+              from shutil import copyfile
+              with patch('v4_article_probe.collector_idle', return_value=False), patch('v4_article_probe.current_inventory') as head_check:
+                  assert trial_run(trial_rows, trial_save) == {'test': 'deferred'}
+                  head_check.assert_not_called()
+              assert not trial_calls
+              with patch('v4_article_probe.collector_idle', side_effect=[True, False]), patch('v4_article_probe.current_inventory', return_value=True):
+                  assert trial_run(trial_rows, trial_save) == {'test': 'saved', 'third': 'deferred'}
+              assert trial_calls == ['test']
+              copyfile(Path(fixture_dir) / 'saved.sqlite', trial_db)
+              def exhaust_after_claim(path):
+                  trial_save(path)
+                  trial_limits[0] = False
+              with patch('v4_article_probe.collector_idle', return_value=True), patch('v4_article_probe.current_inventory', return_value=True):
+                  assert trial_run(trial_rows, exhaust_after_claim) == {'test': 'saved', 'third': 'deferred'}
+                  assert trial_calls == ['test']
+                  trial_limits[0] = True
+                  assert trial_run(trial_rows, trial_save) == {'test': 'saved', 'third': 'saved'}
+                  trial_pages['test'] = article.replace('Friday', 'Sunday')
+                  assert trial_run(trial_rows, trial_save) == {'test': 'needs_review', 'third': 'saved'}
+              assert trial_calls == ['test', 'third']
           assert reading_batch(queue_items, set(), set(), 0) == []
           assert reading_batch(queue_items, set(), set(), 1) == [first_item]
           assert reading_batch(queue_items, set(), set(), 5) == [first_item, third_item]
