@@ -1056,6 +1056,9 @@ jobs:
           assert uncovered_selection(groups, holds, {'d'}, alternates) == {
               'X': {'id': 'a'}, 'Z': {'id': 'e'}, 'Y': {'id': 'f'}}
           assert uncovered_selection(groups, holds, set(), alternates)['X']['id'] == 'b'
+          from v4_article_probe import selected_profiles
+          assert selected_profiles(groups, holds, [dict(id=k, d='2026-12-18', s='one') for k in 'qrb'], {'b'}) == [
+              dict(paused=2, total=5, indexed=3, publication_days=1, feeds=1)]
           with TemporaryDirectory() as folder:
               path = Path(folder) / 'article-status.json'
               host = 'www.hindustantimes.com'

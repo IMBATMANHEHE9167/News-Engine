@@ -176,6 +176,22 @@ def alternate_counts(events, reports, ids):
                 paused_reports=counts['paused_reports']['with_candidate'])
 
 
+def selected_profiles(events, reports, rows, selected):
+    index = {row['id']: row for row in rows}
+    paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
+    profiles = []
+    for event in events:
+        if event.get('uv') or event.get('orphan'):
+            continue
+        keys = {r['id'] for r in event['reports']}
+        if keys & selected and keys & paused:
+            found = [index[k] for k in keys if k in index]
+            profiles.append(dict(paused=len(keys & paused), total=len(keys), indexed=len(found),
+                                 publication_days=len({r['d'][:10] for r in found if r.get('d')}),
+                                 feeds=len({r['s'] for r in found if r.get('s')})))
+    return sorted(profiles, key=lambda item: -item['paused'])
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -238,6 +254,8 @@ def run(dry_run=False):
         selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
+        profiles = selected_profiles(events, reports, rows, {row['id'] for row in selected.values()})
+        print('::notice title=Article case sizes::' + json.dumps(profiles))
         def coverage():
             ids = current_matches(inventory['reports'], results, revisions)
             print('::notice title=Article verified revisions::' +
