@@ -204,8 +204,10 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
         if not valid_compact(reading, version):
             raise ValueError('Invalid compact reading or wrong form version')
         with db:
-            db.execute('UPDATE readings SET answer=? WHERE report=? AND version=?',
-                       (json.dumps(reading, allow_nan=False), *key))
+            updated = db.execute('UPDATE readings SET answer=? WHERE report=? AND version=? AND answer IS NULL',
+                                 (json.dumps(reading, allow_nan=False), *key)).rowcount
+            if updated != 1:
+                raise RuntimeError('Archive claim changed during reading')
         if checkpoint is not None:
             checkpoint(database)
         return 'saved', reading

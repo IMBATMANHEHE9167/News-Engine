@@ -1122,6 +1122,36 @@ jobs:
                   assert simulate_dispatch(first_item, lambda: True) == 'needs_review'
                   assert reading_states(queue_db, 1) == {'test': None, 'third': None}
                   assert dispatches == ['test']
+          with TemporaryDirectory() as folder:
+              from shutil import copyfile
+              working = Path(folder) / 'working.sqlite'
+              durable = Path(folder) / 'durable.sqlite'
+              dispatches = []
+              def save_claim_only(path):
+                  if durable.exists():
+                      raise OSError('simulated failed answer upload')
+                  copyfile(path, durable)
+              try:
+                  process_report(working, first_item, 1, simulate_read, checkpoint=save_claim_only)
+              except OSError as exc:
+                  assert str(exc) == 'simulated failed answer upload'
+              else:
+                  raise AssertionError('Failed answer upload was ignored')
+              assert reading_states(working, 1) == {'test': dict(ok=True, v=1)}
+              assert reading_states(durable, 1) == {'test': None}
+              assert process_report(durable, first_item, 1, simulate_read) == ('needs_review', None)
+              assert dispatches == ['test']
+              def concurrent_answer(item):
+                  with closing(sqlite3.connect(working)) as conn, conn:
+                      conn.execute('UPDATE readings SET answer=? WHERE report=?', ('{"v":1,"ok":false}', item['id']))
+                  return dict(ok=True, v=1)
+              try:
+                  process_report(working, second_item, 1, concurrent_answer)
+              except RuntimeError as exc:
+                  assert str(exc) == 'Archive claim changed during reading'
+              else:
+                  raise AssertionError('Concurrent answer was overwritten')
+              assert reading_states(working, 1)['second'] == dict(ok=False, v=1)
           from v4_article_probe import archive_availability
           base_entry = dict(sources=dict(incidents=dict(year='2026', bucket='example')),
                             settled_plan='needs_article_check', article_revision='r')
