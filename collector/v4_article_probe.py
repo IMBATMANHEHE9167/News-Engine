@@ -217,15 +217,22 @@ def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
     return outcomes
 
 
-def reading_states(database, version):
+def reading_states(database, version, *, revision=None):
     """Distinguish saved answers from held claims without creating a checkpoint."""
     import sqlite3
     from contextlib import closing
-    from v4_archive import restored_answer
+    from v4_archive import restored_answer, compatible_form
     uri = Path(database).resolve().as_uri() + '?mode=ro'
     with closing(sqlite3.connect(uri, uri=True)) as db:
-        return {key: restored_answer(raw, version)
-                for key, raw in db.execute('SELECT report, answer FROM readings WHERE version=?', (version,))}
+        db.execute('BEGIN')
+        states = {key: restored_answer(raw, version)
+                  for key, raw in db.execute('SELECT report, answer FROM readings WHERE version=?', (version,))}
+        if revision is None:
+            return states
+        bound = (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='archive_forms'").fetchone()
+                 and db.execute('SELECT revision FROM archive_forms WHERE version=?', (version,)).fetchone())
+        return {key: answer if bound == (revision,) and compatible_form(answer, revision) else None
+                for key, answer in states.items()}
 
 
 def reading_claims(database, version):

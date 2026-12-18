@@ -151,7 +151,8 @@ def replay_prepared(folder, budget, restoring):
         checkpoints.clear()
     assert attempt() == dict(complete='saved', timeout='needs_review', later='deferred')
     assert not checkpoints and calls == ([] if restoring else ['complete', 'timeout'])
-    states = reading_states(database, llm.VERSION)
+    states = reading_states(database, llm.VERSION, revision=llm.form_revision())
+    assert reading_states(database, llm.VERSION, revision='unrelated') == {'complete': None, 'timeout': None}
     assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('SELECT report FROM archive_requests ORDER BY report').fetchall() == [('complete',), ('timeout',)]

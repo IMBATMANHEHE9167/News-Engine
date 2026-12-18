@@ -1553,6 +1553,7 @@ jobs:
               import sqlite3
               from contextlib import closing
               assert reading_states(queue_db, 1) == {'test': dict(ok=True, v=1), 'third': None}
+              assert reading_states(queue_db, 1, revision='missing') == {'test': None, 'third': None}
               assert simulate_dispatch(third_item, lambda: True) == 'needs_review'
               assert restored_answer('{"v":1,"ok":false}', 1) == dict(v=1, ok=False)
               for invalid in ('{', 'null', '[]', '{"v":true,"ok":true}', '{"v":2,"ok":true}',
@@ -1899,6 +1900,7 @@ jobs:
                       assert new_state == 'saved' and newer == dict(answer, v=original_version + 1, form_revision=form_revision())
                       assert replay() == (new_state, newer) and len(calls) == 2
                   assert replay() == (state, answer) and len(calls) == 2
+                  assert reading_states(db, original_version, revision=revision)[rid]['c'] == 'violence'
                   import sqlite3, json
                   from contextlib import closing
                   for edit in [dict(form_revision='different'), dict(c=None), dict(facts=[])]:
@@ -1906,6 +1908,7 @@ jobs:
                           conn.execute('UPDATE readings SET answer=? WHERE report=? AND version=?',
                                        (json.dumps(dict(answer, **edit)), rid, original_version))
                       assert replay() == ('needs_review', None) and len(calls) == 2
+                      assert reading_states(db, original_version, revision=revision)[rid] is None
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1

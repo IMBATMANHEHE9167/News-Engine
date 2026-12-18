@@ -126,11 +126,17 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
                                   dispatch_allowed=dispatch_allowed)
     if saved is None:
         return state, None
-    if (saved.get('form_revision') != form_revision()
-            or saved.get('c') not in (llm.TYPES if saved['ok'] else ['none'])
-            or not isinstance(saved.get('facts', {}), dict)):
+    if not compatible_form(saved, form_revision()):
         return 'needs_review', None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
+
+
+def compatible_form(saved, revision):
+    """Apply the same form checks during replay and checkpoint accounting."""
+    import llm
+    return (saved is not None and saved.get('form_revision') == revision
+            and saved.get('c') in (llm.TYPES if saved['ok'] else ['none'])
+            and isinstance(saved.get('facts', {}), dict))
 
 
 def valid_compact(answer, version):
