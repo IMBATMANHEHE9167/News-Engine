@@ -152,6 +152,47 @@ def date_evidence(expected, original, events, records):
     return dict(groups)
 
 
+def older_date_trial(events, records):
+    """Offline only. Keep membership and known dates fixed. Do not consult the answer key."""
+    import cases
+    import engine
+    trial, changes = [], Counter()
+    for event in events:
+        trial.append(event)
+        if event.get('stated') or event.get('uv') or event.get('orphan'):
+            continue
+        reports = [records.get(row['id']) for row in event['reports']]
+        if not reports or not all(reports):
+            continue
+        first = min(engine.day_of(row['d']) for row in reports)
+        certain, supporting = set(), []
+        for row in reports:
+            form = engine.verdict(row)
+            if not isinstance(form, dict) or form.get('ok') is not True or form.get('dc') is not True:
+                continue
+            day = engine.valid_day(form.get('dt'))
+            if not day:
+                continue
+            certain.add(day)
+            if row.get('k') != 'f' and not form.get('ro'):
+                supporting.append(row)
+        if not supporting or len(certain) != 1:
+            continue
+        day = next(iter(certain))
+        ordinal = (datetime.fromisoformat(day).date() - datetime(1970, 1, 1).date()).days
+        gap = first - ordinal
+        if gap <= 60:
+            continue
+        if ordinal < cases.COVER_FROM:
+            changes['before_coverage'] += 1
+            continue
+        changes['eligible'] += 1
+        changes['multiple_feeds' if len({r.get('s') for r in supporting if r.get('s')}) > 1
+                else 'single_feed'] += 1
+        trial[-1] = dict(event, d=day + 'T06:30:00.000Z', stated=True)
+    return trial, dict(changes)
+
+
 def headline_counts(baseline, candidate):
     before, after = (
         Counter(event['c'] for event in events if not event.get('orphan') and not event.get('uv'))

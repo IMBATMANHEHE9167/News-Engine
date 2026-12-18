@@ -265,6 +265,7 @@ jobs:
           import csv, json, subprocess
           from unittest.mock import patch
           from v4_date_check import FIXTURE, date_evidence, distinct_score
+          from v4_date_check import older_date_trial
           sample = [dict(case_id='one', incident_date='2026-12-01', bucket='example')]
           original = {'one': dict(reports=[dict(id='a')])}
           wrong = dict(stated=True, d='2026-12-02T06:30:00Z', reports=[dict(id='a')])
@@ -277,6 +278,16 @@ jobs:
           assert diagnostic(dict(d='2027-01-31T06:30:00Z'), certain) == {'deciding_certain_older_than_60_days': 1}
           assert diagnostic(dict(d='2027-01-31T06:30:00Z', k='f'), certain) == {'deciding_certain_other': 1}
           assert diagnostic(dict(d='2027-01-30T06:30:00Z'), certain) == {'deciding_certain_other': 1}
+          unknown_event = dict(wrong, stated=False)
+          late_row = dict(d='2027-01-31T06:30:00Z', s='paper')
+          with patch('engine.verdict', return_value=certain):
+              trial, totals = older_date_trial([unknown_event, wrong, dict(unknown_event, orphan=True)],
+                                               {'a': late_row})
+              assert totals == {'eligible': 1, 'single_feed': 1} and trial[0]['stated'] and not unknown_event['stated']
+              assert not older_date_trial([unknown_event], {'a': dict(late_row, k='f')})[1]
+              assert not older_date_trial([unknown_event], {'a': dict(late_row, d='2027-01-30T06:30:00Z')})[1]
+          with patch('engine.verdict', return_value=dict(certain, dt='2026-01-01')):
+              assert older_date_trial([unknown_event], {'a': late_row})[1] == {'before_coverage': 1}
           assert diagnostic({}, dict(ok=True, dt='2026-12-01')) == {'deciding_unconfirmed': 1}
           assert diagnostic(dict(L2=dict(dt='2026-12-01'))) == {'other_reading': 1}
           assert diagnostic({}) == {'no_matching_date_field': 1}
@@ -294,6 +305,9 @@ jobs:
               evidence = date_evidence(expected, original, events, records)
               print(f'::notice title=B1 stored {label}::' + json.dumps(evidence))
               print(f'::notice title=B1 score {label}::' + json.dumps(distinct_score(expected, original, events)))
+              if label == 'live':
+                  trial, totals = older_date_trial(events, records)
+                  print('::notice title=B1 older date trial::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
           PY
       - name: Check for ordering differences before grouping
         run: |
