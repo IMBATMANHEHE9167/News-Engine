@@ -324,7 +324,7 @@ jobs:
                       assert key not in seen
                       seen.add(key)
                       keys.append(key)
-              if 20 <= number <= 24:
+              if 25 <= number <= 28:
                   print(f'::notice title=Cohort {number}::' + ','.join(keys))
           os.environ['GITHUB_RUN_NUMBER'] = str(slots + 1)
           try:
