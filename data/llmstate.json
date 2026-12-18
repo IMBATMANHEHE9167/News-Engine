@@ -1,7 +1,7 @@
 {
  "day": "2026-12-17",
  "used": {
-  "gemini-3.5-flash-lite": 53,
+  "gemini-3.5-flash-lite": 54,
   "gemini-3.1-flash-lite": 17,
   "gemini-3.6-flash": 15,
   "gemini-3-flash-preview": 18,
@@ -69,11 +69,11 @@
  "second": 1,
  "expert": 0,
  "not_incident": 1347,
- "updated": "2026-12-17T23:24:35.987Z",
+ "updated": "2026-12-18T00:24:22.019Z",
  "judged": 644,
  "waiting": 0,
  "audited": 17070,
- "overturned": 5910,
+ "overturned": 5911,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -125,7 +125,8 @@
   "13ookoh,1851340,1aws9bp,1m9qc8e,1yqluby,379gb8,5ofcq9,dhz695,mn1h7b,utio4p",
   "18f4yi4,1bhns4j,whn0pr",
   "1e00i8h,1fkazlb,c3shzw",
-  "13cf86w,1s3769o,lajlqn,m3ipzt,mewwty,mrdm9m,psm907,t8u43f,ugjh8h"
+  "13cf86w,1s3769o,lajlqn,m3ipzt,mewwty,mrdm9m,psm907,t8u43f,ugjh8h",
+  "12k6ima,1e00i8h,1fkazlb,c3shzw"
  ],
- "clustered": 68
+ "clustered": 69
 }
