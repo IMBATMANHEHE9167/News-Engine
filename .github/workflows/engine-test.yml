@@ -1109,11 +1109,11 @@ jobs:
           assert probe('https://indianexpress.com/example', None) == 'held'
           assert probe('https://www.punekarnews.in/example', None) == 'held'
           from v4_article_probe import reviewed_host
-          for host in ('punemirror.com', 'pudhari.news', 'www.freepressjournal.in'):
+          for host in ('punemirror.com', 'pudhari.news', 'www.freepressjournal.in', 'www.loksatta.com'):
               assert probe('https://' + host + '/example', None) == 'held'
           for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com',
                        'marathi.abplive.com', 'www.dainikprabhat.com', 'punecitylive.in',
-                       'www.loksatta.com', 'www.tv9marathi.com', 'www.mypunepulse.com'):
+                       'www.tv9marathi.com', 'www.mypunepulse.com'):
               assert reviewed_host('https://' + host + '/example') == host
               assert reviewed_host('https://' + host + '.invalid/example') is None
               assert reviewed_host('https://' + host + '@/example') is None
@@ -1338,7 +1338,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
-        run: python3 collector/v4_article_probe.py ${{ contains(github.event.head_commit.message, '[first-check]') && '--first-check' || '' }}
+        run: python3 collector/v4_article_probe.py
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('article-status.json') != ''
         with:

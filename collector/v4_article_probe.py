@@ -185,10 +185,6 @@ def run(dry_run=False):
         print(f'::notice title=Article resume::{len(results)} saved, {len(blocked)} blocked publishers, '
               f'{len(selected)} new selections, zero requests')
         return
-    if '--first-check' in sys.argv:
-        # Restrict this pilot to the four remaining newspaper feeds.
-        selected = {host: row for host, row in selected.items()
-                    if row['s'] in {'pcl', 'lks', 'tv9', 'ppl'}}
     opener = build_opener(StopRedirect())
     def save():
         save_checkpoint(Path('article-status.json'), snapshot, results, blocked)
