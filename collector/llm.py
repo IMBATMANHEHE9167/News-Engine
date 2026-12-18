@@ -549,22 +549,29 @@ def _read_pass(S, role, field, todo, budget, texts, get, avoid_own=False):
         if forms is None:
             if S.retry:
                 i -= len(batch)                     # the model's failure: the same articles go to the next model
-                used -= 1
                 continue
             # An unusable answer (often a safety block on ONE article): read each article on its own, so the others are
             # not held back; only an article that fails on its own is counted against it.
             for r, t in (pairs if len(pairs) > 1 else []):
+                if used >= budget or not S.time_left() or not S.has(model, role):
+                    break
                 one = S.ask(role, model, lambda: read(S.key, model, [(r, t)]))
                 used += 1
+                if field == 'X' and not S.retry:
+                    r['Xx'] = r.get('Xx', 0) + 1
                 if one and one.get(r['id']):
                     r[field] = compact(one[r['id']], model)
                     r.pop('Lx', None)
                 elif not S.retry:
                     r['Lx'] = r.get('Lx', 0) + 1
             if len(pairs) == 1:
+                if field == 'X':
+                    first['Xx'] = first.get('Xx', 0) + 1
                 batch[0]['Lx'] = batch[0].get('Lx', 0) + 1
             continue
         for r in batch:
+            if field == 'X':
+                r['Xx'] = r.get('Xx', 0) + 1
             f = forms.get(r['id'])
             if f:
                 r[field] = compact(f, model)
@@ -632,8 +639,6 @@ def run(items, texts, get):
                        min(left, CFG['per_run'].get('reread', left), spare), texts, get)
     # 4. Three-way splits: the expert reads.
     split = [r for r in items if E.verdict(r) == 'expert' and r.get('Xx', 0) < 2]
-    for r in split:
-        r['Xx'] = r.get('Xx', 0) + 1
     _read_pass(S, 'experts', 'X', split, CFG['per_run']['experts'], texts, get)
     return finish(S, items)
 
