@@ -1100,7 +1100,9 @@ jobs:
           assert probe('https://indianexpress.com/example', None) == 'held'
           assert probe('https://www.punekarnews.in/example', None) == 'held'
           from v4_article_probe import reviewed_host
-          for host in ('punemirror.com', 'www.lokmat.com', 'pudhari.news'):
+          for host in ('punemirror.com', 'pudhari.news'):
+              assert probe('https://' + host + '/example', None) == 'held'
+          for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com'):
               assert reviewed_host('https://' + host + '/example') == host
               assert reviewed_host('https://' + host + '.invalid/example') is None
               assert reviewed_host('https://' + host + '@/example') is None

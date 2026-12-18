@@ -52,7 +52,9 @@ ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
                                 'punemirror.com', 'www.lokmat.com', 'pudhari.news'}
 # Sakal access check in 50184808479. Indian Express 403 and Punekar News
 # access check in 50250717536. Preserve pauses even without the prior artifact.
-PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in'})
+# Pune Times Mirror and Pudhari returned access checks in 50291584344.
+PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in',
+                          'punemirror.com', 'pudhari.news'})
 
 
 def review_pages(candidates, seen, reports, by_title):
