@@ -241,6 +241,18 @@ def paired_candidates(events, reports, rows, candidates):
     return [(host, row) for host, row in candidates if row['id'] in eligible]
 
 
+def case_date_evidence(pair):
+    """Compare explicit processed dates separately from the saved reader forms."""
+    dates = [engine.valid_day(row.get('i')) if row.get('ip') else '' for row in pair]
+    if not all(dates):
+        return 'unstated'
+    if dates[0] == dates[1]:
+        return 'same'
+    if any(row.get('k') == 'f' or row.get('stage') == 'arrest' for row in pair):
+        return 'different_followup_or_arrest'
+    return 'different_other'
+
+
 def pair_consistency(events, reports, rows, candidates, verdicts=None):
     """Audit saved assertions only. Different station strings can be aliases."""
     index = {row['id']: row for row in rows}
@@ -269,6 +281,7 @@ def pair_consistency(events, reports, rows, candidates, verdicts=None):
             incomplete.update(selected)
         if left[0] and right[0] and left[0] != right[0]:
             from datetime import date
+            counts['processed_' + case_date_evidence([index[key] for key in ids])] += 1
             gap = abs((date.fromisoformat(left[0]) - date.fromisoformat(right[0])).days)
             counts['one_day' if gap == 1 else 'two_to_seven_days' if gap <= 7 else 'over_week'] += 1
         for label, a, b in zip(('date', 'station'), left, right):
@@ -288,6 +301,29 @@ def pair_consistency(events, reports, rows, candidates, verdicts=None):
     counts['incomplete_only'] = len(incomplete - review)
     counts['both_agree'] = len(keys - review - incomplete)
     return counts, review | incomplete
+
+
+def all_two_report_cases(events, rows, verdicts):
+    """Independent of article availability. Count only unique two-report cases."""
+    from v4_queue import reading_basis
+    index = {row['id']: row for row in rows}
+    frequency = Counter(key for event in events for key in {r['id'] for r in event['reports']})
+    included, candidates, basis = [], [], {}
+    excluded = 0
+    for event in events:
+        ids = {row['id'] for row in event['reports']}
+        if len(ids) != 2 or event.get('uv') or event.get('orphan'):
+            continue
+        if any(key not in index or frequency[key] != 1 for key in ids):
+            excluded += 1
+            continue
+        for key in ids:
+            basis[key] = dict(decision_basis=reading_basis(index[key]))
+        included.append(event)
+        candidates.append((None, index[min(ids)]))
+    counts, _ = pair_consistency(included, basis, rows, candidates, verdicts)
+    counts['missing_or_reused'] = excluded
+    return counts
 
 
 def uncovered_selection(events, reports, matched, candidates):
@@ -353,6 +389,8 @@ def run(dry_run=False):
             candidates = paired_candidates(events, reports, rows, candidates)
             print(f'::notice title=Article pair candidates::{len(candidates)}')
             verdicts = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/pairs4.json']))
+            print('::notice title=Article all two-report cases::' +
+                  json.dumps(all_two_report_cases(events, rows, verdicts)))
             matched = current_matches(reports, results, revisions)
             prior_pairs = paired_candidates(events, reports, rows,
                                             [(None, row) for row in rows if row['id'] in matched])

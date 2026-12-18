@@ -1074,6 +1074,14 @@ jobs:
           pair_rows = [dict(id=k, d='2026-12-18', s=k) for k in 'pa']
           assert paired_candidates(groups, holds, pair_rows, alternates) == [('X', {'id': 'a'})]
           from v4_article_probe import pair_consistency
+          from v4_article_probe import case_date_evidence, all_two_report_cases
+          day_a = dict(ip=True, i='2026-12-16')
+          day_b = dict(ip=True, i='2026-12-17')
+          assert case_date_evidence([day_a, day_a]) == 'same'
+          assert case_date_evidence([day_a, day_b]) == 'different_other'
+          assert case_date_evidence([day_a, dict(day_b, k='f')]) == 'different_followup_or_arrest'
+          assert case_date_evidence([day_a, dict(day_b, ip=False)]) == 'unstated'
+          assert all_two_report_cases(groups * 2, pair_rows, {})['pairs'] == 0
           saved = dict(ok=True, dc=True, dt='2026-12-17', ps='  Sample   Station ')
           audit_rows = [dict(id='p', X=saved), dict(id='a', L=saved, L2=dict(saved, ps='sample station', dt='2026-12-16'))]
           audit_basis = dict(p=dict(decision_basis='expert'), a=dict(decision_basis='second'))
