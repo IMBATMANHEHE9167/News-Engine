@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:27:39.663Z",
+ "updated": "2026-12-18T22:26:07.817Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,7 +1021,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21673,
+  "pairs_judged": 21677,
   "pairs_judged_same": 15363,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
@@ -1030,14 +1030,14 @@
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1506,
+  "placed_neighbourhood": 424,
+  "placed_area_only": 1508,
   "named_place_not_spotted": 1299,
   "unverified": 1,
   "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6630,
-  "cases": 2452
+  "reports": 6631,
+  "cases": 2453
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1353,18 +1365,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    }
   ],
