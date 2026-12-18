@@ -314,6 +314,13 @@ jobs:
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
                       assert f'stages={scored}/{scored}' in result and 'withheld=6/6' in result
+                      baseline = score_batch(batch, ['new_incident'] * 6, ['unknown'] * 6)
+                      new_count = labels.count('new_incident')
+                      follow_count = scored - new_count - labels.count('none')
+                      assert f'always-new={new_count}/{scored}' in result
+                      assert baseline.startswith(f'stages={new_count}/{scored},')
+                      assert ('follow-up=' + (f'0/{follow_count}' if follow_count else 'unobserved')) in baseline
+                      assert ('non-incident=' + (f'0/{labels.count("none")}' if 'none' in labels else 'unobserved')) in baseline
                       mismatches = ['none' if label == 'new_incident' else 'new_incident'
                                     for label in labels]
                       wrong = score_batch(batch, mismatches, ['2020-01-01'] * 6)

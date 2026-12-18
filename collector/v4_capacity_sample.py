@@ -47,14 +47,23 @@ REFERENCE = {
 
 def score_batch(batch, stages, days):
     labels = REFERENCE.get(','.join(key for key, _ in batch))
-    if not labels or len(stages) != len(batch) or len(days) != len(batch):
+    if (not labels or len(labels.split(',')) != len(batch)
+            or len(stages) != len(batch) or len(days) != len(batch)):
         return 'accuracy unscored'
     pairs = [(actual, expected) for actual, expected in zip(stages, labels.split(','))
              if expected != 'hold']
     correct = sum(actual == expected for actual, expected in pairs)
     withheld = sum(day == 'unknown' for day in days)
+    # Report the denominators even for one-sided samples. Exclude ambiguous labels
+    # from the baseline and distinguish non-incidents from actual follow-ups.
+    new = [(a, e) for a, e in pairs if e == 'new_incident']
+    follow = [(a, e) for a, e in pairs if e not in ('new_incident', 'none')]
+    neither = [(a, e) for a, e in pairs if e == 'none']
+    def ratio(group):
+        return f'{sum(a == e for a, e in group)}/{len(group)}' if group else 'unobserved'
     return (f'stages={correct}/{len(pairs)}, held={len(batch)-len(pairs)}, '
-            f'unknown dates withheld={withheld}/{len(days)}')
+            f'unknown dates withheld={withheld}/{len(days)}, always-new={len(new)}/{len(pairs)}, '
+            f'new={ratio(new)}, follow-up={ratio(follow)}, non-incident={ratio(neither)}')
 
 
 @lru_cache(maxsize=1)
