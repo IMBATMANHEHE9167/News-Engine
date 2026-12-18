@@ -314,7 +314,9 @@ jobs:
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
                       assert f'stages={scored}/{scored}' in result and 'withheld=6/6' in result
-                      wrong = score_batch(batch, ['arrest_multiple'] * 6, ['2020-01-01'] * 6)
+                      mismatches = ['none' if label == 'new_incident' else 'new_incident'
+                                    for label in labels]
+                      wrong = score_batch(batch, mismatches, ['2020-01-01'] * 6)
                       assert f'stages=0/{scored}' in wrong and 'withheld=0/6' in wrong
                       assert score_batch(batch[::-1], labels, ['unknown'] * 6) == 'accuracy unscored'
                   for key, summary in batch:
