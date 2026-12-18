@@ -155,10 +155,23 @@ if __name__ == '__main__':
     print('::notice title=Current unresolved map labels::' + json.dumps(mapped))
     print('::notice title=Current transfer holds::' + json.dumps(dates))
     current_candidates = Counter()
+    before_evidence = Counter()
+    earliest = {name: min(date.fromisoformat(item['source_date']) for item in observations)
+                for name, observations in evidence.items() if observations}
     for record in current:
         decision = engine.verdict(record)
         if isinstance(decision, dict) and decision.get('ok'):
-            current_candidates[candidate(decision) or 'held_or_already_recorded'] += 1
+            proposed = candidate(decision)
+            current_candidates[proposed or 'held_or_already_recorded'] += 1
+            if proposed:
+                key = station_key(decision['ps'])
+                canonical = aliases.get(key, key)
+                published = date.fromisoformat(engine.day_str(engine.day_of(record['d'])))
+                if published < earliest[canonical]:
+                    before_evidence[canonical] += 1
+    print('::notice title=Current publication predates force evidence::' + json.dumps({
+        'reports': sum(before_evidence.values()), 'stations': len(before_evidence),
+        'largest': before_evidence.most_common(10)}))
     assert sum(current_candidates.values()) == sum(current_counts.values())
     print('::notice title=Current review candidates::' + json.dumps(current_candidates))
     for station in ('Khed', 'Lonikand', 'Loni Kalbhor', 'Daund Railway', 'Lonavala', ''):
@@ -175,8 +188,6 @@ if __name__ == '__main__':
     report_stations = {}
     disputed_ids = set()
     earlier_reports = Counter()
-    first_evidence = {name: min(date.fromisoformat(item['source_date']) for item in observations)
-                      for name, observations in evidence.items() if observations}
     for row in rows:
         reading = engine.verdict(row)
         if isinstance(reading, dict):
@@ -194,7 +205,7 @@ if __name__ == '__main__':
                     disagreements[canonical] += 1
                     disputed_ids.add(row['id'])
                 published = date.fromisoformat(engine.day_str(engine.day_of(row['d'])))
-                if published < first_evidence[canonical]:
+                if published < earliest[canonical]:
                     earlier_reports[canonical] += 1
     print('::notice title=Published before first station force evidence::'
           f'{sum(earlier_reports.values())} reports, {len(earlier_reports)} stations, '
