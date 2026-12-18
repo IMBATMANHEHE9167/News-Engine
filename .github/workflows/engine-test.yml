@@ -913,6 +913,18 @@ jobs:
           assert audit['ps'] == audit['s'] == audit['certain_date'] == 1 and audit['incident_date'] == 2
           from v4_queue import outside_sources
           from v4_queue import social_overlap
+          from v4_queue import paused_overlap
+          def linked_case(keys, **flags):
+              return dict(reports=[dict(id=key) for key in keys], **flags)
+          summary, alternatives = paused_overlap(
+              [linked_case('aaabbc'), linked_case('df'), linked_case('eg', uv=True),
+               linked_case('ag', orphan=True), linked_case('ah')],
+              dict(a='publisher_paused', b='needs_article_check', c='publisher_paused',
+                   d='publisher_paused', e='publisher_paused', f='source_review',
+                   g='needs_article_check', h='outside_news_feeds', i='publisher_paused'))
+          assert alternatives == {'b'} and summary['candidate_articles'] == 1
+          assert summary['counted_cases'] == dict(with_candidate=1, without_candidate=2)
+          assert summary['paused_reports'] == dict(with_candidate=2, without_candidate=1, outside_counted=1, unlinked=1)
           from v4_queue import event_coverage
           from v4_queue import reading_basis
           from v4_queue import settled_plan

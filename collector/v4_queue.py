@@ -337,6 +337,33 @@ def event_coverage(events, social, articles, *, records=None, gaps=None):
     return groups
 
 
+def paused_overlap(events, plan):
+    """Count other eligible articles in the same case. Never transfer a reading between reports."""
+    paused = {key for key, state in plan.items() if state == 'publisher_paused'}
+    eligible = {key for key, state in plan.items() if state == 'needs_article_check'}
+    counted, linked, candidates, other = set(), set(), set(), set()
+    cases = Counter()
+    for event in events:
+        ids = {row['id'] for row in event['reports']}
+        held = paused & ids
+        if not held:
+            continue
+        if event.get('uv') or event.get('orphan'):
+            other.update(held)
+            continue
+        counted.update(held)
+        alternatives = eligible & ids
+        cases['with_candidate' if alternatives else 'without_candidate'] += 1
+        if alternatives:
+            linked.update(held)
+            candidates.update(alternatives)
+    groups = dict(with_candidate=len(linked), without_candidate=len(counted - linked),
+                  outside_counted=len(other - counted), unlinked=len(paused - counted - other))
+    if sum(groups.values()) != len(paused):
+        raise ValueError('Paused reports do not reconcile')
+    return dict(counted_cases=dict(cases), paused_reports=groups, candidate_articles=len(candidates)), candidates
+
+
 def social_overlap(events, outside, plan):
     """Count each social report once. Shared case membership is not interchangeable evidence."""
     states = {rid: 'unlinked' for rid in outside}
@@ -657,6 +684,10 @@ def inventory(snapshot):
     social = {rid: label for rid, label in outside.items() if label.endswith('_social')}
     news_ids = {row['id'] for row in sources['incidents'] if row.get('s') in NEWS_IDS}
     events = load('events')
+    coverage['paused_overlap'], alternatives = paused_overlap(events, settled)
+    for rid in alternatives:
+        reports[rid]['shares_counted_case_with_paused'] = True
+    print('::notice title=Archive paused case overlap::' + json.dumps(coverage['paused_overlap']))
     settled_social = {rid for rid, label in outside_sources(sources['incidents'], settled, feeds).items()
                       if label.endswith('_social')}
     coverage['settled_events'] = event_coverage(events, settled_social, news_ids.intersection(settled))
