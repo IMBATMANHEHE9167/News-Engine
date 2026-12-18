@@ -50,12 +50,14 @@ def location_evidence(title, html):
 REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
 ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
                                 'punemirror.com', 'www.lokmat.com', 'pudhari.news',
-                                'www.freepressjournal.in', 'marathi.abplive.com', 'www.dainikprabhat.com'}
+                                'www.freepressjournal.in', 'marathi.abplive.com', 'www.dainikprabhat.com',
+                                'punecitylive.in', 'www.loksatta.com', 'www.tv9marathi.com', 'www.mypunepulse.com'}
 # Sakal access check in 50184808479. Indian Express 403 and Punekar News
 # access check in 50250717536. Preserve pauses even without the prior artifact.
 # Pune Times Mirror and Pudhari returned access checks in 50291584344.
+# Free Press Journal returned an access check in 50293825554.
 PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in',
-                          'punemirror.com', 'pudhari.news'})
+                          'punemirror.com', 'pudhari.news', 'www.freepressjournal.in'})
 
 
 def review_pages(candidates, seen, reports, by_title):

@@ -1109,10 +1109,11 @@ jobs:
           assert probe('https://indianexpress.com/example', None) == 'held'
           assert probe('https://www.punekarnews.in/example', None) == 'held'
           from v4_article_probe import reviewed_host
-          for host in ('punemirror.com', 'pudhari.news'):
+          for host in ('punemirror.com', 'pudhari.news', 'www.freepressjournal.in'):
               assert probe('https://' + host + '/example', None) == 'held'
           for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com',
-                       'www.freepressjournal.in', 'marathi.abplive.com', 'www.dainikprabhat.com'):
+                       'marathi.abplive.com', 'www.dainikprabhat.com', 'punecitylive.in',
+                       'www.loksatta.com', 'www.tv9marathi.com', 'www.mypunepulse.com'):
               assert reviewed_host('https://' + host + '/example') == host
               assert reviewed_host('https://' + host + '.invalid/example') is None
               assert reviewed_host('https://' + host + '@/example') is None
@@ -1149,12 +1150,13 @@ jobs:
           rows = [dict(row, s='ht') for row in rows]
           rows.extend([dict(id='other', L=legacy, s='ie', u='https://indianexpress.com/example'),
                        dict(id='local', L=legacy, s='pkn', u='https://www.punekarnews.in/story/'),
-                       dict(id='unchecked', L=legacy, s='ppl', u='https://www.mypunepulse.com/story/'),
+                       dict(id='pulse', L=legacy, s='ppl', u='https://www.mypunepulse.com/story/'),
+                       dict(id='alternate', L=legacy, s='ppl', u='https://mypunepulse.com/other-story/'),
                        dict(id='mismatch', L=legacy, s='ie', u=url),
                        dict(id='social', L=legacy, s='xie', u=url)])
           assert archive_plan(rows, {'waiting'}) == {
               'other': 'publisher_paused', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
-              'local': 'publisher_paused', 'unchecked': 'configured_news_match',
+              'local': 'publisher_paused', 'pulse': 'needs_article_check', 'alternate': 'source_review',
               'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
               'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
           pair = [dict(id='a', L=legacy, s='ie', u='https://indianexpress.com/item/?id=1'),
