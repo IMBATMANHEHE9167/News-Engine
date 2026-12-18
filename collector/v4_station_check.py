@@ -101,13 +101,19 @@ def coverage(rows, evidence, aliases, mapped_names, transferred):
 
 if __name__ == '__main__':
     evidence = defaultdict(list)
+    citations = set()
     path = Path(__file__).with_name('station_force_evidence.csv')
     with path.open(encoding='utf-8-sig', newline='') as stream:
         for item in csv.DictReader(stream):
             date.fromisoformat(item['source_date'])
             if not item['source'].startswith(('https://', 'http://')) or not item['force_as_reported']:
                 raise ValueError('Incomplete station evidence')
-            evidence[station_key(item['station'])].append(item)
+            name = station_key(item['station'])
+            citation = (name, item['force_as_reported'], item['source'])
+            if citation in citations:
+                raise ValueError(f'Duplicate station citation for {name}')
+            citations.add(citation)
+            evidence[name].append(item)
     assert 'bhosari' in evidence and 'bhosari midc' in evidence
     assert station_key(' Bhosari  MIDC Police Station ') == 'bhosari midc'
     assert station_key('Bhosari police chowki') not in evidence
@@ -187,7 +193,7 @@ if __name__ == '__main__':
     print('::notice title=Current review candidates::' + json.dumps(current_candidates))
     print('::notice title=Current evidence from one publisher host::' + json.dumps({
         'reports': sum(single_host.values()), 'stations': len(single_host),
-        'largest': single_host.most_common(8)}))
+        'largest': single_host.most_common(20)}))
     for station in ('Khed', 'Lonikand', 'Loni Kalbhor', 'Daund Railway', 'Lonavala', ''):
         assert candidate({'ok': True, 'ps': station}) is None
     example = {'ok': True, 'ps': 'खराडी पोलीस ठाणे'}
