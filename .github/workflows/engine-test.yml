@@ -107,7 +107,7 @@ jobs:
       - name: Compare request limits and expert retries on current main
         run: |
           set -eu
-          git diff HEAD^ HEAD -- collector/llm.py > "$RUNNER_TEMP/reader.patch"
+          git diff 9c06eec8^ 9c06eec8 -- collector/llm.py > "$RUNNER_TEMP/reader.patch"
           test -s "$RUNNER_TEMP/reader.patch"
           cp collector/v4_reader_budget_check.py "$RUNNER_TEMP/check.py"
           git checkout --detach origin/main

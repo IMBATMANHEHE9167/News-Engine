@@ -34,11 +34,28 @@ def no_expert_available():
     return row.get('Xx', 0)
 
 
+def successful_pass():
+    session = MagicMock()
+    session.pick.return_value = 'other'
+    session.retry = False
+    rows = [dict(id=str(i), Lx=1) for i in range(5)]
+    session.ask.side_effect = [{r['id']: {'ok': True} for r in rows[:4]}, {'4': {'ok': True}}]
+    with patch.object(llm, 'compact', side_effect=lambda x, m: x):
+        used = llm._read_pass(session, 'experts', 'X', rows, 3, {r['id']: 'fixture' for r in rows}, None)
+    assert used == session.ask.call_count == 2
+    assert all(r.get('X') == {'ok': True} and 'Lx' not in r for r in rows)
+
+
 if __name__ == '__main__':
+    successful_pass()
+    live_limit = llm.CFG['per_run']['experts']
+    actual = exercise(live_limit)[0]
+    print(f'::notice title=Reader configured {sys.argv[1]}::Expert limit {live_limit}, simulated requests {actual}, five successful readings in two calls')
     calls = exercise(2)[0]
     charged = no_expert_available()
     print(f'::notice title=Reader {sys.argv[1]}::Two-request budget used {calls}, unsent expert attempts {charged}')
     if sys.argv[1] == 'after':
+        assert actual <= live_limit
         assert calls == 2 and charged == 0
         assert exercise(2) == (2, [1, 0, 0, 0], [1, 0, 0, 0])
         assert exercise(1, size=1) == (1, [1], [1])
