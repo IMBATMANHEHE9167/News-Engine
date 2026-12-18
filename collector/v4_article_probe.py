@@ -241,6 +241,41 @@ def paired_candidates(events, reports, rows, candidates):
     return [(host, row) for host, row in candidates if row['id'] in eligible]
 
 
+def pair_consistency(events, reports, rows, candidates):
+    """Audit saved assertions only. Different station strings can be aliases."""
+    index = {row['id']: row for row in rows}
+    keys = {row['id'] for _, row in candidates}
+    def fields(key):
+        field = {'primary': 'L', 'second': 'L2', 'expert': 'X'}.get(reports[key].get('decision_basis'))
+        decision = index[key].get(field) or {}
+        if decision.get('ok') is not True:
+            return '', ''
+        station = decision.get('ps')
+        name = ' '.join(station.casefold().split()) if isinstance(station, str) else ''
+        day = engine.valid_day(decision.get('dt')) if decision.get('dc') is True else ''
+        return day, name
+    counts = Counter()
+    review = set()
+    for event in events:
+        ids = {row['id'] for row in event['reports']}
+        selected = ids & keys
+        if not selected:
+            continue
+        if len(ids) != 2 or len(selected) != 1:
+            raise ValueError('Expected a single paired candidate')
+        left, right = map(fields, ids)
+        counts['pairs'] += 1
+        for label, a, b in zip(('date', 'station'), left, right):
+            outcome = 'missing' if not a or not b else 'same' if a == b else 'different'
+            counts[label + '_' + outcome] += 1
+            if outcome == 'different':
+                review.update(selected)
+    if counts['pairs'] != len(keys):
+        raise ValueError('Unreconciled paired candidates')
+    counts['review'] = len(review)
+    return counts, review
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -303,6 +338,9 @@ def run(dry_run=False):
         if os.environ.get('ARTICLE_PAIRS') == 'true':
             candidates = paired_candidates(events, reports, rows, candidates)
             print(f'::notice title=Article pair candidates::{len(candidates)}')
+            consistency, review = pair_consistency(events, reports, rows, candidates)
+            print('::notice title=Article pair consistency::' + json.dumps(consistency))
+            candidates = [(host, row) for host, row in candidates if row['id'] not in review]
             summary = sample_summary(rows, results, revisions, candidates)
             print('::notice title=Article feed sample::' + json.dumps(summary, sort_keys=True))
             holds = paired_redirect_holds(summary)

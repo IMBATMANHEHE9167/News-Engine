@@ -1073,6 +1073,18 @@ jobs:
               'example': dict(saved=3, redirects=2, unchanged=1, unchanged_redirects=1, remaining=1)}
           pair_rows = [dict(id=k, d='2026-12-18', s=k) for k in 'pa']
           assert paired_candidates(groups, holds, pair_rows, alternates) == [('X', {'id': 'a'})]
+          from v4_article_probe import pair_consistency
+          saved = dict(ok=True, dc=True, dt='2026-12-17', ps='  Sample   Station ')
+          audit_rows = [dict(id='p', X=saved), dict(id='a', L=saved, L2=dict(saved, ps='sample station', dt='2026-12-16'))]
+          audit_basis = dict(p=dict(decision_basis='expert'), a=dict(decision_basis='second'))
+          audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
+          assert audit_counts['date_different'] == audit_counts['station_same'] == 1 and held_ids == {'a'}
+          audit_rows[1]['L2'].update(dc=False, ps='Elsewhere')
+          audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
+          assert audit_counts['date_missing'] == audit_counts['station_different'] == 1 and held_ids == {'a'}
+          audit_rows[1]['L2'].update(ok=False)
+          audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
+          assert audit_counts['date_missing'] == audit_counts['station_missing'] == 1 and not held_ids
           assert not paired_candidates(groups * 2, holds, pair_rows, alternates)
           pair_rows[0]['d'] = '2026-12-17'
           assert not paired_candidates(groups, holds, pair_rows, alternates)
