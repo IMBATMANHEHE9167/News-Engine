@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:30:17.687Z",
+ "updated": "2026-12-18T15:34:09.937Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21660,
+  "pairs_judged": 21661,
   "pairs_judged_same": 15355,
-  "judge_checked_by_expert": 17470,
+  "judge_checked_by_expert": 17520,
   "judge_overturned_by_expert": 5963,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 388,
+  "placed_spot": 389,
   "placed_neighbourhood": 424,
-  "placed_area_only": 1504,
-  "named_place_not_spotted": 1297,
+  "placed_area_only": 1505,
+  "named_place_not_spotted": 1298,
   "unverified": 1,
-  "ruled_out_by_ai": 1317,
+  "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6619,
-  "cases": 2447
+  "reports": 6622,
+  "cases": 2449
  },
  "examples": {
   "split_cases": [
@@ -1228,14 +1228,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "prb",
-    "days": 5,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
+     "2026-11-20",
      "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1244,6 +1245,17 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1302,18 +1314,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1356,6 +1356,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "West View construction site, opposite post office, Salisbury Park",
+    "area": "Market Yard",
+    "t": "35-Year-Old Construction Worker Dies After Falling from 11th Floor in Pune’s Salisbury Par",
+    "d": "2026-12-18"
+   },
    {
     "place": "Kavdi Gaon railway gate, Kadamwakwasti",
     "area": "Loni Kalbhor",
@@ -1438,12 +1444,6 @@
     "place": "outside PJKM School in Upper Bibwewadi",
     "area": "Bibwewadi",
     "t": "Man held, four stolen autos recovered by Bibwewadi police",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Kolwadi area near Datta Mandir",
-    "area": "Hadapsar",
-    "t": "5 road accidents leave 2 dead, 3 injured in one day",
     "d": "2026-12-18"
    }
   ],
