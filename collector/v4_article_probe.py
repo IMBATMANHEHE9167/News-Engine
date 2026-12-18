@@ -303,6 +303,31 @@ def pair_consistency(events, reports, rows, candidates, verdicts=None):
     return counts, review | incomplete
 
 
+def isolated_replay(included, index, verdicts):
+    """Counterfactual on two rows only. No vectors, model calls or publication."""
+    from copy import deepcopy
+    import cases
+    counts = Counter()
+    for event in included:
+        ids = sorted({row['id'] for row in event['reports']})
+        pair = [index[key] for key in ids]
+        key = cases.pair_key(*ids)
+        def together(saved):
+            built, _ = cases.build(deepcopy(pair), vec=None, verdicts=saved)
+            return any({row['id'] for row in item['reports']} == set(ids) for item in built)
+        rules = together({})
+        direct = together({key: verdicts[key]}) if key in verdicts else rules
+        outcome = ('both' if rules and direct else 'rules_only' if rules else
+                   'direct_only' if direct else 'neither')
+        counts[outcome] += 1
+        if case_date_evidence(pair).startswith('different'):
+            counts['date_' + outcome] += 1
+            if key not in verdicts:
+                counts['date_no_verdict_' + outcome] += 1
+    assert sum(counts[k] for k in ('both', 'rules_only', 'direct_only', 'neither')) == len(included)
+    return counts
+
+
 def all_two_report_cases(events, rows, verdicts):
     """Independent of article availability. Count only unique two-report cases."""
     from v4_queue import reading_basis
@@ -322,6 +347,9 @@ def all_two_report_cases(events, rows, verdicts):
         included.append(event)
         candidates.append((None, index[min(ids)]))
     counts, _ = pair_consistency(included, basis, rows, candidates, verdicts)
+    if included:
+        print('::notice title=Article isolated replay::' +
+              json.dumps(isolated_replay(included, index, verdicts)))
     counts['missing_or_reused'] = excluded
     return counts
 
