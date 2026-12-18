@@ -1089,6 +1089,10 @@ jobs:
           audit_rows[1]['L2'] = dict(saved, ps='Sample Station')
           audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
           assert audit_counts['both_agree'] == 1 and not held_ids
+          for value, label in [('same', 'expert_same'), ('diff', 'expert_diff'), (True, 'fast_same'),
+                               (False, 'fast_diff'), (None, 'unknown')]:
+              counts, _ = pair_consistency(groups, audit_basis, audit_rows, alternates[:1], {'a|p': value})
+              assert counts['agree_' + label] == 1
           for day, bucket in [('2026-12-16', 'one_day'), ('2026-12-10', 'two_to_seven_days'), ('2026-12-09', 'over_week')]:
               audit_rows[1]['L2']['dt'] = day
               audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])

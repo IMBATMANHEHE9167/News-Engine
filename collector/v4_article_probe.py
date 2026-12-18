@@ -241,7 +241,7 @@ def paired_candidates(events, reports, rows, candidates):
     return [(host, row) for host, row in candidates if row['id'] in eligible]
 
 
-def pair_consistency(events, reports, rows, candidates):
+def pair_consistency(events, reports, rows, candidates, verdicts=None):
     """Audit saved assertions only. Different station strings can be aliases."""
     index = {row['id']: row for row in rows}
     keys = {row['id'] for _, row in candidates}
@@ -276,6 +276,12 @@ def pair_consistency(events, reports, rows, candidates):
             counts[label + '_' + outcome] += 1
             if outcome == 'different':
                 review.update(selected)
+        if verdicts is not None:
+            verdict = verdicts.get('|'.join(sorted(ids)))
+            label = ('expert_same' if verdict == 'same' else 'expert_diff' if verdict == 'diff'
+                     else 'fast_same' if verdict is True else 'fast_diff' if verdict is False else 'unknown')
+            status = ('review' if selected & review else 'incomplete' if selected & incomplete else 'agree')
+            counts[status + '_' + label] += 1
     if counts['pairs'] != len(keys):
         raise ValueError('Unreconciled paired candidates')
     counts['review'] = len(review)
@@ -346,7 +352,14 @@ def run(dry_run=False):
         if os.environ.get('ARTICLE_PAIRS') == 'true':
             candidates = paired_candidates(events, reports, rows, candidates)
             print(f'::notice title=Article pair candidates::{len(candidates)}')
-            consistency, review = pair_consistency(events, reports, rows, candidates)
+            verdicts = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/pairs4.json']))
+            matched = current_matches(reports, results, revisions)
+            prior_pairs = paired_candidates(events, reports, rows,
+                                            [(None, row) for row in rows if row['id'] in matched])
+            prior_counts, _ = pair_consistency(events, reports, rows, prior_pairs, verdicts)
+            prior_counts['outside_pair_sample'] = len(matched) - len(prior_pairs)
+            print('::notice title=Article prior pairs::' + json.dumps(prior_counts))
+            consistency, review = pair_consistency(events, reports, rows, candidates, verdicts)
             print('::notice title=Article pair consistency::' + json.dumps(consistency))
             candidates = [(host, row) for host, row in candidates if row['id'] not in review]
             summary = sample_summary(rows, results, revisions, candidates)
