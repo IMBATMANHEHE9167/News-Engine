@@ -15,6 +15,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  budget-prepare:
+    if: contains(github.event.head_commit.message, '[budget-interrupt]')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: INTERRUPTION_TEST=prepare python3 collector/v4_budget_restart.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pre-dispatch-budget
+          path: checkpoint/
+          if-no-files-found: error
+          retention-days: 2
+  budget-recover:
+    needs: budget-prepare
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pre-dispatch-budget
+          path: checkpoint
+      - run: INTERRUPTION_TEST=recover python3 collector/v4_budget_restart.py
   budget-restart:
     if: contains(github.event.head_commit.message, '[budget-save]') || contains(github.event.head_commit.message, '[budget-restore]')
     permissions:

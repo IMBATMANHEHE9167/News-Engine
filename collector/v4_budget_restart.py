@@ -9,10 +9,13 @@ from v4_provider_pilot import GEMINI_MODEL
 
 def run():
     previous = os.environ.get('PREVIOUS_RUN')
+    mode = os.environ.get('INTERRUPTION_TEST')
     folder = Path('checkpoint')
     database = folder / 'budget.sqlite'
     marker = folder / 'source.txt'
-    if previous:
+    if mode == 'recover':
+        assert database.is_file() and marker.read_text() == os.environ['GITHUB_RUN_ID']
+    elif previous:
         assert database.is_file() and marker.read_text() == previous != os.environ['GITHUB_RUN_ID']
     else:
         folder.mkdir()
@@ -24,7 +27,7 @@ def run():
     calls = []
 
     def read(row):
-        assert not previous
+        assert not previous and mode != 'recover'
         calls.append(row['id'])
         if row['id'] == 'uncertain':
             raise TimeoutError()
@@ -33,6 +36,23 @@ def run():
     def attempt(key):
         return process_report(database, {'id': key}, 1, read, can_claim=budget)
 
+    if mode:
+        assert mode in ('prepare', 'recover')
+        if mode == 'prepare':
+            assert attempt('complete')[0] == 'saved'
+            def stop_before_dispatch(path):
+                raise InterruptedError()
+            try:
+                process_report(database, {'id': 'pending'}, 1, read,
+                               checkpoint=stop_before_dispatch, can_claim=budget)
+            except InterruptedError:
+                pass
+            assert calls == ['complete']
+        assert attempt('pending') == ('needs_review', None)
+        assert attempt('complete') == ('saved', {'v': 1, 'ok': True})
+        assert attempt('over-budget') == ('deferred', None)
+        print(f'::notice title=Budget interruption::{mode}, {len(calls)} simulated calls')
+        return
     assert attempt('complete') == ('saved', {'v': 1, 'ok': True})
     if not previous:
         try:
