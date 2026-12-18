@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:30:21.268Z",
+ "updated": "2026-12-18T10:35:14.845Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21599,
+  "pairs_judged": 21602,
   "pairs_judged_same": 15351,
-  "judge_checked_by_expert": 17145,
-  "judge_overturned_by_expert": 5922,
+  "judge_checked_by_expert": 17170,
+  "judge_overturned_by_expert": 5927,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 79,
   "placed_spot": 387,
   "placed_neighbourhood": 421,
-  "placed_area_only": 1497,
-  "named_place_not_spotted": 1290,
-  "unverified": 2,
-  "ruled_out_by_ai": 1311,
+  "placed_area_only": 1498,
+  "named_place_not_spotted": 1291,
+  "unverified": 1,
+  "ruled_out_by_ai": 1315,
   "future_times": 0,
-  "reports": 6594,
-  "cases": 2436
+  "reports": 6600,
+  "cases": 2437
  },
  "examples": {
   "split_cases": [
@@ -1236,6 +1236,41 @@
     ]
    },
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1259,13 +1294,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1275,26 +1303,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1330,14 +1338,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1357,9 +1357,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Police Communication Information Technology Department Training Center, Pashan",
+    "area": "Pashan",
+    "t": "चोरांच्या धाडसाला सलाम,पुण्यात पोलिसांच्याच कार्यालयात चोरी",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Ashram Road Chowk, Pune-Solapur Highway, Uruli Kanchan",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan accident: उरुळी कांचन येथे पिकअपच्या धडकेत महावितरणचा वायरमन जागीच ठार",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Max Pet World, Yerwada",
     "area": "Yerawada",
     "t": "येरवड्यात पेट शॉपमधून १५ हजारांचे श्वानाचे पिल्लू चोरीला; ग्राहक बनून आलेल्या व्यक्तीचा प्",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Shri Potoba Maharaj Temple, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Unidentified thieves broke into Vadgaon Maval’s revered Shri Potoba Maharaj Temple early F",
     "d": "2026-12-18"
    },
    {
@@ -1378,12 +1396,6 @@
     "place": "Shrimant Lodge, Handewadi, Katraj-Kondhwa Road",
     "area": "Manjri / Fursungi",
     "t": "Pune Lodge Prostitution Case: पुण्यातील लॉजमध्ये वेश्याव्यवसाय; मालक, मॅनेजरसह तिघांना अटक",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shri Potoba Maharaj Temple, Wadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Silver Theft : मावळचे श्रद्धास्थान पोटोबा महाराज मंदिरात चोरी; साडेसहा किलो चांदीचा ऐवज लं",
     "d": "2026-12-18"
    },
    {
@@ -1432,18 +1444,6 @@
     "place": "North Mahalunge MIDC",
     "area": "Sus / Mahalunge",
     "t": "A shocking murder case has emerged from North Mahalunge MIDC in Pimpri-Chinchwad, where th",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "near VTP Circle, Mahalunge",
-    "area": "Bavdhan",
-    "t": "Bavdhan Police Bust Two-Wheeler Theft Gang, Recover 5 Stolen Bikes . . Bavdhan Police have",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Alandi Road Bharat Mata Nagar connecting road between Bhosari and Dighi",
-    "area": "Bhosari",
-    "t": "A massive fire at a huge garbage dump near the Alandi Road–Bharat Mata Nagar connecting ro",
     "d": "2026-12-17"
    }
   ],
