@@ -98,6 +98,32 @@ def date_guard(report, form, target):
     return 'other'
 
 
+def processed_reason(reports, target):
+    """Explain case_day selection without exposing dates or report identifiers."""
+    import engine
+    first = min(engine.day_of(r['d']) for r in reports)
+    wanted = datetime.fromisoformat(target).date().toordinal() - datetime(1970, 1, 1).date().toordinal()
+    fresh = [r for r in reports if r.get('k') != 'f']
+    if wanted > first:
+        return 'after_first_report'
+    if fresh and wanted < first - 60:
+        return 'outside_window'
+    def votes(rows):
+        days = Counter(r['i'] for r in rows if r.get('ip') and r.get('i'))
+        return Counter({day: n for day, n in days.items()
+                        if (first - 60 if fresh else float('-inf')) <=
+                        (datetime.fromisoformat(day) - datetime(1970, 1, 1)).days <= first})
+    counts = votes(fresh)
+    if counts and target not in counts:
+        return 'followup_overridden'
+    counts = counts or votes(reports)
+    if counts[target] < max(counts.values()):
+        return 'outvoted'
+    if min(day for day in counts if counts[day] == counts[target]) < target:
+        return 'earlier_tie'
+    return 'selection_mismatch'
+
+
 def date_evidence(expected, original, events, records):
     """Locate date disagreements in stored inputs. Never use the answer key as a correction."""
     import engine
@@ -132,7 +158,7 @@ def date_evidence(expected, original, events, records):
         readings = [engine.verdict(report) for report in reports]
         forms = [form for form in readings if isinstance(form, dict) and form.get('ok') is True]
         if any(r.get('ip') and r.get('i') == target for r in reports):
-            reason = 'processed_date'
+            reason = 'processed_' + processed_reason(reports, target)
         elif any(form.get('dt') == target and form.get('dc') is True for form in forms):
             guards = {date_guard(report, form, target) for report, form in zip(reports, readings)
                       if isinstance(form, dict) and form.get('ok') is True
