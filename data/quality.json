@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:30:43.269Z",
+ "updated": "2026-12-18T12:48:33.656Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,10 +1021,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21617,
-  "pairs_judged_same": 15351,
-  "judge_checked_by_expert": 17270,
-  "judge_overturned_by_expert": 5927,
+  "pairs_judged": 21632,
+  "pairs_judged_same": 15352,
+  "judge_checked_by_expert": 17320,
+  "judge_overturned_by_expert": 5956,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
@@ -1036,7 +1036,7 @@
   "unverified": 1,
   "ruled_out_by_ai": 1316,
   "future_times": 0,
-  "reports": 6608,
+  "reports": 6611,
   "cases": 2444
  },
  "examples": {
@@ -1228,6 +1228,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1260,14 +1268,6 @@
     "examples": [
      "2026-11-29",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1357,6 +1357,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shirsawadi",
+    "area": "Loni Kalbhor",
+    "t": "Crime News: जमिनीच्या व्यवहारातून व्यावसायिकाची ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने ",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Indian Petrol Pump, Pune-Ahilyanagar Road",
     "area": "Wagholi",
     "t": "Pune News : रील्स स्टार’ त्रिंबक कांबळेवर दुसराही गुन्हा; पत्रकार असल्याचे सांगून खंडणी मा",
@@ -1378,12 +1384,6 @@
     "place": "Shivshakti Chowk, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Truck Two Wheeler Accident : भरधाव ट्रकची दुचाकीला पाठीमागून धडक; पत्नीचा मृत्यू, पती गंभी",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shirsawadi, Haveli",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Fraud News : ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने गोळ्या घालण्याची धमकी;",
     "d": "2026-12-18"
    },
    {
