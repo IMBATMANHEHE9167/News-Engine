@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:25:24.300Z",
+ "updated": "2026-12-18T06:21:34.375Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1025,8 +1025,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 24,
   "waiting_for_judge": 0,
-  "pairs_judged": 21586,
-  "pairs_judged_same": 15344,
+  "pairs_judged": 21591,
+  "pairs_judged_same": 15346,
   "judge_checked_by_expert": 17070,
   "judge_overturned_by_expert": 5911,
   "non_incident_wording": 10,
@@ -1034,14 +1034,14 @@
   "silent_days": 0,
   "source_gap_days": 79,
   "placed_spot": 320,
-  "placed_neighbourhood": 428,
+  "placed_neighbourhood": 429,
   "placed_area_only": 1546,
-  "named_place_not_spotted": 1348,
+  "named_place_not_spotted": 1349,
   "unverified": 2,
-  "ruled_out_by_ai": 1303,
+  "ruled_out_by_ai": 1306,
   "future_times": 0,
-  "reports": 6578,
-  "cases": 2424
+  "reports": 6583,
+  "cases": 2425
  },
  "examples": {
   "split_cases": [
@@ -1232,6 +1232,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1261,33 +1288,6 @@
     "examples": [
      "2026-11-29",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1360,6 +1360,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shrimant Lodge, Handewadi, Katraj-Kondhwa Road",
+    "area": "Manjri / Fursungi",
+    "t": "Pune Lodge Prostitution Case: पुण्यातील लॉजमध्ये वेश्याव्यवसाय; मालक, मॅनेजरसह तिघांना अटक",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Shri Potoba Maharaj Temple, Wadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Silver Theft : मावळचे श्रद्धास्थान पोटोबा महाराज मंदिरात चोरी; साडेसहा किलो चांदीचा ऐवज लं",
+    "d": "2026-12-18"
+   },
    {
     "place": "near Vaishali Hotel on the Pune-Solapur highway",
     "area": "Hadapsar",
@@ -1436,18 +1448,6 @@
     "place": "near Baramati airport",
     "area": "Baramati",
     "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Vallabhnagar society toilet",
-    "area": "Pimpri",
-    "t": "Pune: Newborn Found Dead in Vallabhnagar Society Toilet, Mother Booked",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "Lonikand police station",
-    "area": "Wagholi",
-    "t": "Pune: Assistant Police Officer Drops Attempt-to-Murder Charge From Chargesheet Without Sen",
     "d": "2026-12-17"
    }
   ],
