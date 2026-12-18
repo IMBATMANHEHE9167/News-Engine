@@ -77,7 +77,8 @@ def replay_article(folder, budget, restoring):
     def attempt(row=report, page=html, checkpoint=checkpoints.append):
         current = dict(entry, article_revision=article_revision(row))
         return read_checked_article(folder / 'article.sqlite', row, current, page, GEMINI_MODEL,
-                                    fetch, checkpoint=checkpoint, can_spend=budget, blocked=blocked)
+                                    fetch, checkpoint=checkpoint, can_spend=budget, blocked=blocked,
+                                    snapshot='a' * 40)
 
     if not restoring:
         def pause(path):
@@ -124,7 +125,13 @@ def run():
                  waiting=0, caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 72}, rested={})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
-    replay_article(folder, budget, bool(previous) or mode == 'recover')
+    from unittest.mock import patch
+    with patch('v4_article_probe.current_inventory', return_value=True) as verify:
+        replay_article(folder, budget, bool(previous) or mode == 'recover')
+        if previous or mode == 'recover':
+            verify.assert_not_called()
+        else:
+            verify.assert_called_with('a' * 40)
     calls = []
 
     def read(row):

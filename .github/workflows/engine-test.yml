@@ -967,7 +967,14 @@ jobs:
           assert classify(page_mr, marathi) == 'headline_and_body_match'
           assert classify(page_mr, 'पुणे येथे रेल्वे गाड्या उशिरा धावणार') == 'headline_review'
           assert classify('<title>' + marathi + '</title>' + json.dumps({'articleBody': body}), marathi) == 'body_review'
-          from v4_article_probe import read_checked_article
+          from v4_article_probe import read_checked_article as checked, current_inventory
+          from functools import partial
+          read_checked_article = partial(checked, snapshot='a' * 40)
+          with patch('subprocess.check_output', side_effect=OSError):
+              assert not current_inventory('a' * 40)
+          with patch('subprocess.check_output', return_value='a' * 40):
+              assert current_inventory('a' * 40) and not current_inventory('b' * 40)
+              assert not current_inventory('')
           from v4_article_probe import restore_checkpoint, save_checkpoint
           with TemporaryDirectory() as folder:
               path = Path(folder) / 'article-status.json'
@@ -1026,7 +1033,10 @@ jobs:
               for damaged in (None, '', article.replace('Friday', '\ufffd'), article[:-5]):
                   assert attempt(damaged, True)[0] in ('invalid_body', 'no_structured_body')
               assert not sent
-              saved = attempt(article + '<p>unrelated footer</p>', True)
+              with patch('v4_article_probe.current_inventory', return_value=False):
+                  assert attempt(article, True) == ('deferred', None) and not sent
+              with patch('v4_article_probe.current_inventory', return_value=True):
+                  saved = attempt(article + '<p>unrelated footer</p>', True)
               assert saved[0] == 'saved' and attempt(article, False) == saved
               assert attempt(article.replace('Friday', 'Sunday'), True) == ('needs_review', None)
               assert attempt(article, True) == saved
@@ -1040,7 +1050,8 @@ jobs:
                   return read_checked_article(database, changed, current_entry, article,
                                               'fixture', uncertain, checkpoint=checkpoint_claim, can_spend=lambda: True, blocked=set())
               try:
-                  uncertain_attempt()
+                  with patch('v4_article_probe.current_inventory', return_value=True):
+                      uncertain_attempt()
               except TimeoutError:
                   pass
               assert uncertain_attempt() == ('needs_review', None)
@@ -1260,9 +1271,13 @@ jobs:
           path: previous-articles
           github-token: ${{ github.token }}
       - name: Verify checkpoint selection without fetching articles
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py
       - uses: actions/upload-artifact@v4

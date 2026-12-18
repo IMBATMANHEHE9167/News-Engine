@@ -72,7 +72,21 @@ def classify(html, headline, *, on_match=None):
     return 'headline_and_body_match'
 
 
-def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend, blocked):
+def current_inventory(snapshot):
+    """Verify the remote live revision without updating the checkout or downloading data."""
+    if not isinstance(snapshot, str) or not re.fullmatch('[0-9a-f]{40}', snapshot):
+        return False
+    try:
+        head = subprocess.check_output(
+            ['gh', 'api', 'repos/{owner}/{repo}/git/ref/heads/main', '--jq', '.object.sha'],
+            text=True, timeout=15, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return head.strip() == snapshot
+
+
+def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend,
+                         blocked, snapshot):
     """Replay saved readings without a new request. Check live priority at dispatch."""
     from v4_archive import read_archive_report, GeminiBudget
     from v4_provider_pilot import GEMINI_MODEL
@@ -101,7 +115,8 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     inputs = json.dumps([row['u'], row.get('t'), row.get('d'), evidence[0]], ensure_ascii=True)
     digest = hashlib.sha256(inputs.encode('ascii')).hexdigest()
     return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
-                               can_claim=can_spend, evidence_digest=digest, dispatch_allowed=eligible)
+                               can_claim=can_spend, evidence_digest=digest,
+                               dispatch_allowed=lambda: current_inventory(snapshot) and eligible())
 
 
 def probe(url, opener, headline=''):
@@ -175,6 +190,8 @@ def run(dry_run=False):
     if dry_run:
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
+        print('::notice title=Article remote revision::' +
+              ('current' if current_inventory(snapshot) else 'deferred until fresh inventory'))
         print(f'::notice title=Article resume::{len(results)} saved, {len(blocked)} blocked publishers, '
               f'{len(selected)} new selections, zero requests')
         return
@@ -184,6 +201,9 @@ def run(dry_run=False):
     latest = {}
     save()
     for host, row in selected.items():
+        if not current_inventory(snapshot):
+            print('::notice title=Article remote revision::deferred until fresh inventory')
+            break
         results[row['id']] = 'interrupted_review'
         blocked.add(host)
         save()
