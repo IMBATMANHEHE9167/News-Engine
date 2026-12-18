@@ -756,6 +756,13 @@ jobs:
           path: archive-inventory.json
           retention-days: 7
           if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
+        with:
+          name: article-status
+          run-id: 50184808479
+          path: previous-articles
+          github-token: ${{ github.token }}
       - name: Check one older article per reviewed publisher
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py

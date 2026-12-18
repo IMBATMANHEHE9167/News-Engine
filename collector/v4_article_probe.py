@@ -69,20 +69,33 @@ def run():
     if snapshot != subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip():
         raise RuntimeError('Stale inventory')
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
+    prior = json.loads(Path('previous-articles/article-status.json').read_text())
+    results = prior['statuses'].copy()
+    blocked = set(PAUSED_HOSTS) | set(prior.get('blocked', []))
     selected = {}
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
         entry = inventory['reports'][row['id']]
-        if entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
+        if row['id'] in results or entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
             continue
         host = urlsplit(row['u']).netloc
-        if host in REVIEW_HOSTS and not link_issue(row['u'], host):
+        if host in REVIEW_HOSTS - blocked and not link_issue(row['u'], host):
             selected.setdefault(host, row)
     opener = build_opener(StopRedirect())
-    results = {}
-    for row in selected.values():
-        results[row['id']] = probe(row['u'], opener, row.get('t') or '')
-        Path('article-status.json').write_text(json.dumps({'snapshot': snapshot, 'statuses': results}))
-    print('::notice title=Article availability::' + json.dumps(Counter(results.values())))
+    def save():
+        Path('article-status.json').write_text(json.dumps({
+            'snapshot': snapshot, 'statuses': results, 'blocked': sorted(blocked)}))
+    latest = {}
+    save()
+    for host, row in selected.items():
+        results[row['id']] = 'interrupted_review'
+        blocked.add(host)
+        save()
+        status = probe(row['u'], opener, row.get('t') or '')
+        results[row['id']] = latest[row['s']] = status
+        if status not in ('access_check', 'http_401', 'http_403', 'http_429'):
+            blocked.remove(host)
+        save()
+    print('::notice title=Article availability::' + json.dumps(latest))
 
 
 if __name__ == '__main__':
