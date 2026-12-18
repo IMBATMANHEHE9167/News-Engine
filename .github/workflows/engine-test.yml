@@ -143,6 +143,24 @@ jobs:
           import json
           from unittest.mock import patch
           import v4_provider_pilot as pilot
+          from datetime import datetime, timezone, timedelta
+          now = datetime(2026, 12, 18, 7, 59, tzinfo=timezone.utc)
+          model = pilot.GEMINI_MODEL
+          state = dict(updated=now.isoformat(), day='2026-12-17', unread=0, second=0, expert=0,
+                       waiting=0, caps={model: 101}, used={model: 74}, rested={})
+          def spare(extra=5, pending=0, **changes):
+              return pilot.gemini_headroom(state | changes, now, additional_used=extra, live_pending=pending)
+          assert spare() == 1 and spare(extra=6) == 0 and spare(pending=1) == 0
+          assert spare(used={model: 75}) == 0 and spare(rested={model: True}) == 0
+          assert spare(day='2026-12-18') == 0 and spare(extra=-1) == 0
+          assert spare(updated=(now - timedelta(minutes=90)).isoformat()) == 1
+          for delta in (-91, 1):
+              assert spare(updated=(now + timedelta(minutes=delta)).isoformat()) == 0
+          for key in ('unread', 'second', 'expert', 'waiting'):
+              assert spare(**{key: 1}) == 0 and spare(**{key: False}) == 0
+          for key in state:
+              assert pilot.gemini_headroom({k:v for k,v in state.items() if k != key}, now,
+                                           additional_used=0, live_pending=0) == 0
           with patch.object(pilot, 'build_opener') as opener:
               send = opener.return_value.open
               send.side_effect = OSError('offline test')

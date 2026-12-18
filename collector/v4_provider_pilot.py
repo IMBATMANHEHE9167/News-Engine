@@ -76,20 +76,43 @@ FOLLOWUP_PROMPT = (
 )
 
 
+def gemini_headroom(state, now, *, additional_used, live_pending):
+    """Remaining requests after live demand, off-ledger calls and the 20% reserve."""
+    try:
+        if now.tzinfo is None or not isinstance(state, dict):
+            return 0
+        update = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
+        if not timedelta(0) <= now - update <= timedelta(minutes=90):
+            return 0
+        if state['day'] != now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat():
+            return 0
+        pending = [state[key] for key in ('unread', 'second', 'expert', 'waiting')] + [live_pending]
+        if any(type(n) is not int or n != 0 for n in pending):
+            return 0
+        if state['rested'].get(GEMINI_MODEL):
+            return 0
+        cap = state['caps'][GEMINI_MODEL]
+        used = state['used'].get(GEMINI_MODEL, 0)
+        if any(type(n) is not int or n < 0 for n in (cap, used, additional_used)):
+            return 0
+        return max(0, cap * 4 // 5 - used - additional_used)
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return 0
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
         raw = subprocess.check_output(['git', 'show', 'refs/remotes/origin/main:data/llmstate.json'], stderr=subprocess.DEVNULL)
         state = json.loads(raw)
         now = datetime.now(timezone.utc)
-        update = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
-        cap = state['caps'][GEMINI_MODEL]
-        used = state.get('used', {}).get(GEMINI_MODEL, 0)
-        return (state['day'] == now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
-                and timedelta(0) <= now - update <= timedelta(minutes=90)
-                and all(state.get(key) == 0 for key in ('unread', 'second', 'expert', 'waiting'))
-                and not state.get('rested', {}).get(GEMINI_MODEL)
-                and used + 1 <= cap * 0.8)
+        triage = json.loads(subprocess.check_output(
+            ['git', 'show', 'refs/remotes/origin/main:data/triage.json'], stderr=subprocess.DEVNULL))
+        if not isinstance(triage['wait'], list):
+            return False
+        # At most six four-hour observations per Pacific day. Reserve the other
+        # five even if their Gemini requests were deferred.
+        return gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) > 0
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
         return False
 
