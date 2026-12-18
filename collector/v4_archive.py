@@ -10,6 +10,21 @@ VEHICLE_MENTION = re.compile(
     r'|(?:मोटारसायकल|दुचाकी|चारचाकी|मोटारगाडी|ट्रक|ट्रॅक्टर|रिक्षा|सायकल)', re.I)
 
 
+def gemini_allowance(snapshot, clock):
+    """Read the live queue and same-day extra usage afresh on each check."""
+    from v4_provider_pilot import gemini_headroom
+
+    def available():
+        try:
+            state, waiting, extra = snapshot()
+            if not isinstance(waiting, list):
+                return False
+            return gemini_headroom(state, clock(), additional_used=extra, live_pending=len(waiting)) > 0
+        except (OSError, ValueError, TypeError, KeyError):
+            return False
+    return available
+
+
 def form_revision():
     """Distinguish experimental forms before the production version changes."""
     import llm

@@ -151,6 +151,16 @@ jobs:
           def spare(extra=5, pending=0, **changes):
               return pilot.gemini_headroom(state | changes, now, additional_used=extra, live_pending=pending)
           assert spare() == 1 and spare(extra=6) == 0 and spare(pending=1) == 0
+          from v4_archive import gemini_allowance
+          values = iter([(state, [], 5), (state, [{}], 5), (state, [], 6), (state, None, 0), (state, [], None)])
+          available = gemini_allowance(lambda: next(values), lambda: now)
+          assert [available() for _ in range(5)] == [True, False, False, False, False]
+          with patch.object(pilot.subprocess, 'check_output') as read:
+              with patch.object(pilot, 'datetime', wraps=datetime) as dt:
+                  dt.now.return_value = now
+                  for waiting, expected in [([], True), ([{}], False), (None, False)]:
+                      read.side_effect = [json.dumps(state), json.dumps({'wait': waiting})]
+                      assert pilot.gemini_spare() is expected
           assert spare(used={model: 75}) == 0 and spare(rested={model: True}) == 0
           assert spare(day='2026-12-18') == 0 and spare(extra=-1) == 0
           assert spare(updated=(now - timedelta(minutes=90)).isoformat()) == 1
