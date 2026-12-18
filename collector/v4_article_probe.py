@@ -716,7 +716,12 @@ def run(dry_run=False):
         keys = sorted(row['id'] for row in shortlist if re.fullmatch('[a-z0-9]{1,16}', row['id']))
         print('::notice title=Blind article candidates::' + json.dumps(keys))
         if alternate:
-            from v4_form_probe import blind_eligible
+            from v4_form_probe import blind_eligible, BLIND_ID, BLIND_URL
+            matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]
+            print('::notice title=Blind article checks::' + json.dumps(dict(
+                link=any(r['id'] == BLIND_ID and r.get('u') == BLIND_URL for r in shortlist),
+                groups=[dict(ids=[r['id'] for r in e['reports']], orphan=bool(e.get('orphan')),
+                             pending=bool(e.get('uv'))) for e in matches])))
             print('::notice title=Blind article membership::' + snapshot[:8] + ' eligible=' +
                   str(blind_eligible(events, shortlist)))
         assert not any(row['id'] in results for row in selected.values())
