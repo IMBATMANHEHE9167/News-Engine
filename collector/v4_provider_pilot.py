@@ -100,6 +100,34 @@ def gemini_headroom(state, now, *, additional_used, live_pending):
         return 0
 
 
+def collector_idle():
+    """An unsaved live collection takes priority even if main has not advanced."""
+    try:
+        raw = subprocess.check_output(
+            ['gh', 'api', 'repos/{owner}/{repo}/actions/workflows/collect.yml/runs?branch=main&per_page=10',
+             '--jq', '[.workflow_runs[] | {status, conclusion}]'],
+            text=True, timeout=15, stderr=subprocess.DEVNULL)
+        runs = json.loads(raw)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+    return (isinstance(runs, list) and bool(runs)
+            and all(isinstance(run, dict) and run.get('status') == 'completed' for run in runs)
+            and runs[0].get('conclusion') == 'success')
+
+
+def current_inventory(snapshot):
+    """Verify the remote live revision without updating the checkout or downloading data."""
+    if not isinstance(snapshot, str) or not re.fullmatch('[0-9a-f]{40}', snapshot):
+        return False
+    try:
+        head = subprocess.check_output(
+            ['gh', 'api', 'repos/{owner}/{repo}/git/ref/heads/main', '--jq', '.object.sha'],
+            text=True, timeout=15, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return head.strip() == snapshot
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
@@ -112,7 +140,10 @@ def gemini_spare():
             return False
         # At most six four-hour observations per Pacific day. Reserve the other
         # five even if their Gemini requests were deferred.
-        return gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) > 0
+        if gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0:
+            return False
+        snapshot = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
+        return collector_idle() and current_inventory(snapshot)
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
         return False
 
