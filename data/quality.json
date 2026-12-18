@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T12:48:33.656Z",
+ "updated": "2026-12-18T13:33:01.423Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21632,
-  "pairs_judged_same": 15352,
-  "judge_checked_by_expert": 17320,
-  "judge_overturned_by_expert": 5956,
+  "pairs_judged": 21640,
+  "pairs_judged_same": 15353,
+  "judge_checked_by_expert": 17395,
+  "judge_overturned_by_expert": 5963,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 388,
+  "placed_spot": 387,
   "placed_neighbourhood": 422,
-  "placed_area_only": 1503,
-  "named_place_not_spotted": 1296,
+  "placed_area_only": 1505,
+  "named_place_not_spotted": 1297,
   "unverified": 1,
-  "ruled_out_by_ai": 1316,
+  "ruled_out_by_ai": 1317,
   "future_times": 0,
-  "reports": 6611,
-  "cases": 2444
+  "reports": 6615,
+  "cases": 2445
  },
  "examples": {
   "split_cases": [
@@ -1228,19 +1228,19 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1357,6 +1357,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Raywadi, Lonikand",
+    "area": "Wagholi",
+    "t": "अल्पवयीन मुलीवर अत्याचार करणाऱ्या नराधमाला अटक",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Juni Elite Chowk, Uruli Kanchan",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Shirsawadi",
     "area": "Loni Kalbhor",
     "t": "Crime News: जमिनीच्या व्यवहारातून व्यावसायिकाची ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने ",
@@ -1390,12 +1402,6 @@
     "place": "Police Communication Information Technology Department Training Center, Pashan",
     "area": "Pashan",
     "t": "चोरांच्या धाडसाला सलाम,पुण्यात पोलिसांच्याच कार्यालयात चोरी",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Ashram Road Chowk, Pune-Solapur Highway, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan accident: उरुळी कांचन येथे पिकअपच्या धडकेत महावितरणचा वायरमन जागीच ठार",
     "d": "2026-12-18"
    },
    {
@@ -1438,12 +1444,6 @@
     "place": "Kolwadi area near Datta Mandir",
     "area": "Hadapsar",
     "t": "5 road accidents leave 2 dead, 3 injured in one day",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "near Silver Leaf Society in Kad Nagar, Undri",
-    "area": "NIBM / Undri",
-    "t": "Two senior citizens injured in sickle attack in Undri; four booked",
     "d": "2026-12-18"
    }
   ],
