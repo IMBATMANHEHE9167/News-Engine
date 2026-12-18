@@ -107,6 +107,58 @@ def replay_article(folder, budget, restoring):
     print(f'::notice title=Budget article replay::Four changes held, {len(calls)} simulated calls')
 
 
+def replay_prepared(folder, budget, restoring):
+    """Carry a completed answer and an interrupted second dispatch across runners."""
+    from contextlib import closing
+    import sqlite3
+    import llm
+    from v4_article_probe import read_prepared_batch, reading_states
+    from v4_queue import article_revision
+    database = folder / 'prepared.sqlite'
+    if restoring and not database.is_file():
+        raise RuntimeError('Missing prepared batch checkpoint')
+    title = 'Bridge repairs divert traffic near market'
+    body = title + ' until Friday while local crews replace damaged concrete barriers along both sides of this busy road.'
+    page = '<title>' + title + '</title>' + json.dumps({'articleBody': body})
+    batch = [dict(id=key, t=title, d='2026-12-17', u=f'https://{host}/example')
+             for key, host in [('complete', 'www.hindustantimes.com'), ('timeout', 'www.lokmat.com'),
+                               ('later', 'timesofindia.indiatimes.com')]]
+    entries = {row['id']: dict(live_waiting=False, settled_plan='needs_article_check',
+                               article_revision=article_revision(row)) for row in batch}
+    pages = {row['id']: page for row in batch}
+    calls, checkpoints = [], []
+
+    def fetch(items):
+        (row, text), = items
+        assert not restoring and text == body
+        calls.append(row['id'])
+        if row['id'] == 'timeout':
+            raise TimeoutError('Synthetic timeout')
+        return {row['id']: dict(id=row['id'], kind='not_incident')}
+
+    def attempt():
+        return read_prepared_batch(database, batch, entries, pages, GEMINI_MODEL, fetch,
+                                   checkpoint=checkpoints.append, can_spend=budget,
+                                   blocked=set(), snapshot='a' * 40)
+
+    if not restoring:
+        try:
+            attempt()
+        except TimeoutError:
+            assert calls == ['complete', 'timeout'] and len(checkpoints) == 3
+        else:
+            raise AssertionError('Missing simulated timeout')
+        checkpoints.clear()
+    assert attempt() == dict(complete='saved', timeout='needs_review', later='deferred')
+    assert not checkpoints and calls == ([] if restoring else ['complete', 'timeout'])
+    states = reading_states(database, llm.VERSION)
+    assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute('SELECT report FROM archive_requests ORDER BY report').fetchall() == [('complete',), ('timeout',)]
+        assert db.execute('SELECT count(*) FROM archive_evidence').fetchone() == (2,)
+    print(f'::notice title=Prepared batch restart::Restoring={restoring}, {len(calls)} simulated calls, two reservations')
+
+
 def run():
     previous = os.environ.get('PREVIOUS_RUN')
     mode = os.environ.get('INTERRUPTION_TEST')
@@ -129,6 +181,7 @@ def run():
     with (patch('v4_article_probe.current_inventory', return_value=True) as verify,
           patch('v4_article_probe.collector_idle', return_value=True) as idle):
         replay_article(folder, budget, bool(previous) or mode == 'recover')
+        replay_prepared(folder, budget, bool(previous) or mode == 'recover')
         if previous or mode == 'recover':
             verify.assert_not_called()
             idle.assert_not_called()
