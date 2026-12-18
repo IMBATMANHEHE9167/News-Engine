@@ -128,6 +128,30 @@ def current_inventory(snapshot):
     return head.strip() == snapshot
 
 
+def held_second_room(state, rows, now, waiting):
+    """Observation only. Reserve an extra request for a single retry already closed today."""
+    import engine
+    if (type(state.get('second')) is not int or state['second'] != 1
+            or not state.get('day') or state.get('second_retry_day') != state['day']
+            or not isinstance(rows, list) or not rows or waiting != []):
+        return 0
+    capacity = gemini_headroom(dict(state, second=0), now, additional_used=6, live_pending=0)
+    if not capacity or (now + timedelta(minutes=5)).astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat() != state['day']:
+        return 0
+    pending = []
+    for row in rows:
+        if not isinstance(row, dict) or not row.get('L'):
+            return 0
+        decision = engine.verdict(row)
+        if decision == 'second':
+            pending.append(row)
+        elif not isinstance(decision, dict):
+            return 0
+    if len(pending) != 1 or type(pending[0].get('Lx')) is not int or pending[0]['Lx'] < 3:
+        return 0
+    return capacity
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:

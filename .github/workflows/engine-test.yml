@@ -657,6 +657,24 @@ jobs:
           def spare(extra=5, pending=0, **changes):
               return pilot.gemini_headroom(state | changes, now, additional_used=extra, live_pending=pending)
           assert spare() == 1 and spare(extra=6) == 0 and spare(pending=1) == 0
+          held_now = now - timedelta(minutes=20)
+          pending_state = dict(state, second=1, second_retry_day=state['day'], used={model: 73},
+                               updated=held_now.isoformat())
+          pending_row = dict(L={'m': model}, Lx=3)
+          with patch('engine.verdict', side_effect=lambda row: row.get('decision', 'second')):
+              def held(rows=None, clock=held_now, queue=None, **changes):
+                  return pilot.held_second_room(pending_state | changes, [pending_row] if rows is None else rows,
+                                                clock, [] if queue is None else queue)
+              assert held() == 1 and held(clock=now) == 0
+              assert held(used={model: 74}) == 0 and held(rested={model: True}) == 0
+              assert held(second_retry_day='2026-12-16') == 0 and held(second=True) == 0
+              assert held([pending_row, pending_row]) == 0 and held([]) == 0
+              assert held([dict(pending_row, Lx=2)]) == 0 and held(queue=[{}]) == 0
+              assert held([pending_row, dict(pending_row, decision='expert')]) == 0
+              assert held([pending_row, {}]) == 0 and held([pending_row, dict(pending_row, decision={})]) == 1
+              for key in ('unread', 'expert', 'waiting'):
+                  assert held(**{key: 1}) == 0
+              assert pilot.gemini_headroom(pending_state, held_now, additional_used=5, live_pending=0) == 0
           from v4_allowance_audit import audit
           assert audit(state, [], now)['archive_upper_bound'] == 0
           assert audit(state, [], now)['observation_possible']
