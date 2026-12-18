@@ -124,6 +124,28 @@ def processed_reason(reports, target):
     return 'selection_mismatch'
 
 
+def later_tie_trial(events, records):
+    """Test the opposite tie break on all stated cases, independently of labels."""
+    import engine
+    result = list(events)
+    changed = 0
+    for idx, event in enumerate(events):
+        if not event.get('stated'):
+            continue
+        reports = [records[r['id']] for r in event['reports']]
+        days = {r['i'] for r in reports if r.get('ip') and r.get('i')}
+        if len(days) < 2:
+            continue
+        actual = datetime.fromisoformat(event['d'].replace('Z', '+00:00')).astimezone(IST).date().isoformat()
+        if actual not in days or processed_reason(reports, actual) != 'selection_mismatch':
+            continue
+        tied = [day for day in days if processed_reason(reports, day) == 'earlier_tie']
+        if tied:
+            result[idx] = dict(event, d=max(tied) + 'T06:30:00Z')
+            changed += 1
+    return result, changed
+
+
 def date_evidence(expected, original, events, records):
     """Locate date disagreements in stored inputs. Never use the answer key as a correction."""
     import engine

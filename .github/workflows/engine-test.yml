@@ -336,6 +336,11 @@ jobs:
           earlier = dict(base, i='2026-11-30')
           assert diagnostic(base) == {'processed_selection_mismatch': 1}
           assert processed_reason([base, earlier], base['i']) == 'earlier_tie'
+          from v4_date_check import later_tie_trial
+          pair = dict(wrong, d='2026-11-30T06:30:00Z', reports=[dict(id='a'), dict(id='b')])
+          test, changed = later_tie_trial([pair], dict(a=earlier, b=base))
+          assert changed == 1 and test[0]['d'].startswith(base['i']) and pair['d'].startswith(earlier['i'])
+          assert later_tie_trial([pair], dict(a=earlier, b=dict(base, k='f')))[1] == 0
           assert processed_reason([base, earlier, earlier], base['i']) == 'outvoted'
           assert processed_reason([dict(base, k='f'), earlier], base['i']) == 'followup_overridden'
           assert processed_reason([dict(base, d='2026-11-30T06:30:00Z')], base['i']) == 'after_first_report'
@@ -382,6 +387,19 @@ jobs:
               print(f'::notice title=B1 stored {label}::' + json.dumps(evidence))
               print(f'::notice title=B1 score {label}::' + json.dumps(distinct_score(expected, original, events)))
               if label == 'live':
+                  trial, changed = later_tie_trial(events, records)
+                  from v4_date_check import distinct_dates, by_report
+                  index = by_report(events)
+                  impact = dict(gains=0, losses=0)
+                  for row in distinct_dates(expected)[0]:
+                      hits = set().union(*(index.get(r['id'], set()) for r in original[row['case_id']]['reports']))
+                      if len(hits) == 1:
+                          i = hits.pop()
+                          if events[i] is not trial[i]:
+                              impact['gains'] += int(trial[i]['d'][:10] == row['incident_date'])
+                              impact['losses'] += int(events[i]['d'][:10] == row['incident_date'])
+                  assert distinct_score(expected, original, trial)['correct'] == distinct_score(expected, original, events)['correct'] + impact['gains'] - impact['losses']
+                  print('::notice title=B1 score tie trial::' + json.dumps(dict(changed=changed, score=distinct_score(expected, original, trial), **impact)))
                   trial, totals = older_date_trial(events, records)
                   print('::notice title=B1 older date trial::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
                   trial, totals = older_date_trial(events, records, corroborated=True)
