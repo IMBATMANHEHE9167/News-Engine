@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:33:01.423Z",
+ "updated": "2026-12-18T14:30:17.687Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21640,
-  "pairs_judged_same": 15353,
-  "judge_checked_by_expert": 17395,
+  "pairs_judged": 21660,
+  "pairs_judged_same": 15355,
+  "judge_checked_by_expert": 17470,
   "judge_overturned_by_expert": 5963,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 387,
-  "placed_neighbourhood": 422,
-  "placed_area_only": 1505,
+  "placed_spot": 388,
+  "placed_neighbourhood": 424,
+  "placed_area_only": 1504,
   "named_place_not_spotted": 1297,
   "unverified": 1,
   "ruled_out_by_ai": 1317,
   "future_times": 0,
-  "reports": 6615,
-  "cases": 2445
+  "reports": 6619,
+  "cases": 2447
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,17 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1249,17 +1260,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1357,6 +1357,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kavdi Gaon railway gate, Kadamwakwasti",
+    "area": "Loni Kalbhor",
+    "t": "मुलीच्या अंगावर थुंकल्याच्या संशयावरून मारहाण",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Raywadi, Lonikand",
     "area": "Wagholi",
     "t": "अल्पवयीन मुलीवर अत्याचार करणाऱ्या नराधमाला अटक",
@@ -1396,12 +1402,6 @@
     "place": "Shivshakti Chowk, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Truck Two Wheeler Accident : भरधाव ट्रकची दुचाकीला पाठीमागून धडक; पत्नीचा मृत्यू, पती गंभी",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Police Communication Information Technology Department Training Center, Pashan",
-    "area": "Pashan",
-    "t": "चोरांच्या धाडसाला सलाम,पुण्यात पोलिसांच्याच कार्यालयात चोरी",
     "d": "2026-12-18"
    },
    {
