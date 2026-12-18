@@ -1464,6 +1464,27 @@ jobs:
               with closing(sqlite3.connect(Path(fixture_dir) / 'saved.sqlite')) as ledger:
                   assert ledger.execute('SELECT report, day FROM archive_requests ORDER BY day').fetchall() == [
                       ('test', '2026-12-17'), ('third', '2026-12-18')]
+              from v4_archive import process_report
+              for index, damage in enumerate((
+                      'DROP TABLE archive_requests',
+                      "DELETE FROM archive_requests WHERE report='third'",
+                      "UPDATE archive_requests SET model='other' WHERE report='third'",
+                      "UPDATE archive_requests SET day='2026-12-19' WHERE report='third'",
+                      "UPDATE archive_requests SET day='unknown' WHERE report='third'",
+                      "DELETE FROM readings WHERE report='third'")):
+                  broken = Path(fixture_dir) / f'damaged-{index}.sqlite'
+                  copyfile(trial_db, broken)
+                  with closing(sqlite3.connect(broken)) as ledger, ledger:
+                      ledger.execute(damage)
+                  try:
+                      process_report(broken, dict(id='new'), 1, trial_reader, can_claim=trial_budget)
+                  except ValueError as exc:
+                      assert 'quota reservation' in str(exc)
+                  else:
+                      raise AssertionError('Damaged budget was allowed to reserve')
+                  with closing(sqlite3.connect(broken)) as ledger:
+                      assert not ledger.execute("SELECT 1 FROM readings WHERE report='new'").fetchone()
+              assert trial_calls == ['test', 'third']
           assert reading_batch(queue_items, set(), set(), 0) == []
           assert reading_batch(queue_items, set(), set(), 1) == [first_item]
           assert reading_batch(queue_items, set(), set(), 5) == [first_item, third_item]
