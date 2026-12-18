@@ -531,7 +531,7 @@ def run(dry_run=False):
         reports = inventory['reports']
         if os.environ.get('ARTICLE_PAIRS') == 'true':
             candidates = paired_candidates(events, reports, rows, candidates)
-            print(f'::notice title=Article pair candidates::{len(candidates)}')
+            print(f'Article pair candidates: {len(candidates)}')
             verdicts = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/pairs4.json']))
             print('::notice title=Article all two-report cases::' +
                   json.dumps(all_two_report_cases(events, rows, verdicts)))
@@ -545,16 +545,16 @@ def run(dry_run=False):
             print('::notice title=Article pair consistency::' + json.dumps(consistency))
             candidates = [(host, row) for host, row in candidates if row['id'] not in review]
             summary = sample_summary(rows, results, revisions, candidates)
-            print('::notice title=Article feed sample::' + json.dumps(summary, sort_keys=True))
+            print('Article feed sample: ' + json.dumps(summary, sort_keys=True))
             holds = paired_redirect_holds(summary)
-            print('::notice title=Article paired redirect holds::' +
+            print('Article paired redirect holds: ' +
                   json.dumps({feed: summary[feed].get('remaining', 0) for feed in sorted(holds)}))
             candidates = [(host, row) for host, row in candidates if row['s'] not in holds]
         selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
         profiles = selected_profiles(events, reports, rows, {row['id'] for row in selected.values()})
-        print('::notice title=Article case sizes::' + json.dumps(profiles))
+        print('Article case sizes: ' + json.dumps(profiles))
         def coverage():
             ids = current_matches(inventory['reports'], results, revisions)
             print('::notice title=Article verified revisions::' +
@@ -565,7 +565,7 @@ def run(dry_run=False):
         write_availability(inventory['reports'], results, revisions, len({row['id'] for row in rows}))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
-        print('::notice title=Article live collector::' +
+        print('Article live collector: ' +
               ('idle' if collector_idle() else 'defer AI until live collector is clear'))
         print('::notice title=Article remote revision::' +
               ('current' if current_inventory(snapshot) else 'deferred until fresh inventory'))
