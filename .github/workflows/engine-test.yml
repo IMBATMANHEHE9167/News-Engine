@@ -1084,7 +1084,15 @@ jobs:
           assert audit_counts['date_missing'] == audit_counts['station_different'] == 1 and held_ids == {'a'}
           audit_rows[1]['L2'].update(ok=False)
           audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
-          assert audit_counts['date_missing'] == audit_counts['station_missing'] == 1 and not held_ids
+          assert audit_counts['date_missing'] == audit_counts['station_missing'] == 1 and held_ids == {'a'}
+          assert audit_counts['incomplete_only'] == 1 and not audit_counts['review']
+          audit_rows[1]['L2'] = dict(saved, ps='Sample Station')
+          audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
+          assert audit_counts['both_agree'] == 1 and not held_ids
+          for day, bucket in [('2026-12-16', 'one_day'), ('2026-12-10', 'two_to_seven_days'), ('2026-12-09', 'over_week')]:
+              audit_rows[1]['L2']['dt'] = day
+              audit_counts, held_ids = pair_consistency(groups, audit_basis, audit_rows, alternates[:1])
+              assert audit_counts[bucket] == 1 and held_ids == {'a'}
           assert not paired_candidates(groups * 2, holds, pair_rows, alternates)
           pair_rows[0]['d'] = '2026-12-17'
           assert not paired_candidates(groups, holds, pair_rows, alternates)

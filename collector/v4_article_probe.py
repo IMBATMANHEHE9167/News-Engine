@@ -255,7 +255,7 @@ def pair_consistency(events, reports, rows, candidates):
         day = engine.valid_day(decision.get('dt')) if decision.get('dc') is True else ''
         return day, name
     counts = Counter()
-    review = set()
+    review, incomplete = set(), set()
     for event in events:
         ids = {row['id'] for row in event['reports']}
         selected = ids & keys
@@ -265,6 +265,12 @@ def pair_consistency(events, reports, rows, candidates):
             raise ValueError('Expected a single paired candidate')
         left, right = map(fields, ids)
         counts['pairs'] += 1
+        if not all(left + right):
+            incomplete.update(selected)
+        if left[0] and right[0] and left[0] != right[0]:
+            from datetime import date
+            gap = abs((date.fromisoformat(left[0]) - date.fromisoformat(right[0])).days)
+            counts['one_day' if gap == 1 else 'two_to_seven_days' if gap <= 7 else 'over_week'] += 1
         for label, a, b in zip(('date', 'station'), left, right):
             outcome = 'missing' if not a or not b else 'same' if a == b else 'different'
             counts[label + '_' + outcome] += 1
@@ -273,7 +279,9 @@ def pair_consistency(events, reports, rows, candidates):
     if counts['pairs'] != len(keys):
         raise ValueError('Unreconciled paired candidates')
     counts['review'] = len(review)
-    return counts, review
+    counts['incomplete_only'] = len(incomplete - review)
+    counts['both_agree'] = len(keys - review - incomplete)
+    return counts, review | incomplete
 
 
 def uncovered_selection(events, reports, matched, candidates):
