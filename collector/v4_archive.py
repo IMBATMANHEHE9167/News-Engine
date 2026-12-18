@@ -126,6 +126,10 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
                                   dispatch_allowed=dispatch_allowed)
     if saved is None:
         return state, None
+    if (saved.get('form_revision') != form_revision()
+            or saved.get('c') not in (llm.TYPES if saved['ok'] else ['none'])
+            or not isinstance(saved.get('facts', {}), dict)):
+        return 'needs_review', None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
@@ -139,7 +143,12 @@ def restored_answer(raw, version):
     if not isinstance(raw, str):
         return None
     try:
-        answer = json.loads(raw)
+        def unique_fields(pairs):
+            fields = dict(pairs)
+            if len(fields) != len(pairs):
+                raise ValueError('Duplicate field in saved reading')
+            return fields
+        answer = json.loads(raw, object_pairs_hook=unique_fields)
         if not valid_compact(answer, version):
             return None
         json.dumps(answer, allow_nan=False)

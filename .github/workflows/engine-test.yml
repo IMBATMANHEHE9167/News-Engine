@@ -1556,6 +1556,7 @@ jobs:
               assert simulate_dispatch(third_item, lambda: True) == 'needs_review'
               assert restored_answer('{"v":1,"ok":false}', 1) == dict(v=1, ok=False)
               for invalid in ('{', 'null', '[]', '{"v":true,"ok":true}', '{"v":2,"ok":true}',
+                              '{"v":1,"ok":true,"ok":false}', '{"v":1,"ok":true,"facts":{"a":1,"a":2}}',
                               '{"v":1,"ok":1}', '{"v":1,"ok":true,"score":NaN}'):
                   with closing(sqlite3.connect(queue_db)) as conn, conn:
                       conn.execute('UPDATE readings SET answer=? WHERE report=?', (invalid, 'test'))
@@ -1898,6 +1899,13 @@ jobs:
                       assert new_state == 'saved' and newer == dict(answer, v=original_version + 1, form_revision=form_revision())
                       assert replay() == (new_state, newer) and len(calls) == 2
                   assert replay() == (state, answer) and len(calls) == 2
+                  import sqlite3, json
+                  from contextlib import closing
+                  for edit in [dict(form_revision='different'), dict(c=None), dict(facts=[])]:
+                      with closing(sqlite3.connect(db)) as conn, conn:
+                          conn.execute('UPDATE readings SET answer=? WHERE report=? AND version=?',
+                                       (json.dumps(dict(answer, **edit)), rid, original_version))
+                      assert replay() == ('needs_review', None) and len(calls) == 2
           PY
   historical-situation-probe:
     if: contains(github.event.head_commit.message, '[situation-probe]') && github.run_attempt == 1
