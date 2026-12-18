@@ -49,7 +49,8 @@ def location_evidence(title, html):
 
 REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
 ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
-                                'punemirror.com', 'www.lokmat.com', 'pudhari.news'}
+                                'punemirror.com', 'www.lokmat.com', 'pudhari.news',
+                                'www.freepressjournal.in', 'marathi.abplive.com', 'www.dainikprabhat.com'}
 # Sakal access check in 50184808479. Indian Express 403 and Punekar News
 # access check in 50250717536. Preserve pauses even without the prior artifact.
 # Pune Times Mirror and Pudhari returned access checks in 50291584344.
@@ -464,6 +465,36 @@ def stored_fields(rows):
     return {'totals': dict(totals), 'categories': {key: dict(value) for key, value in groups.items()}}
 
 
+def paused_readings(rows, states, basis):
+    """Measure saved decisions only. Never promote a summary to article evidence."""
+    fields = {'primary': 'L', 'second': 'L2', 'expert': 'X'}
+    selected = []
+    totals = Counter()
+    for row in rows:
+        rid = row['id']
+        if states.get(rid) != 'publisher_paused':
+            continue
+        totals['paused'] += 1
+        field = fields.get(basis[rid])
+        if not field:
+            totals['other_decision'] += 1
+            continue
+        decision = row[field]
+        if decision.get('ok') is not True:
+            raise ValueError('Invalid saved decision')
+        selected.append({'id': rid, 'L': decision})
+        for key in ('ps', 's', 'pl', 'lo'):
+            if isinstance(decision.get(key), str) and decision[key].strip():
+                totals[key] += 1
+        if decision.get('dc') is True and engine.valid_day(decision.get('dt') or ''):
+            totals['certain_date'] += 1
+    saved = stored_fields(selected)['totals']
+    if (totals['paused'] != sum(state == 'publisher_paused' for state in states.values())
+            or saved.get('confirmed', 0) + totals['other_decision'] != totals['paused']):
+        raise ValueError('Paused publisher decisions do not reconcile')
+    return {**totals, **saved}
+
+
 def incident_coverage(reports):
     """Count unique stored incident IDs, including those also in live screening."""
     groups = {}
@@ -594,6 +625,8 @@ def inventory(snapshot):
             raise ValueError('Publisher totals do not match settled plan')
         publisher_counts[state] = by_feed
     print('::notice title=Archive publisher coverage::' + json.dumps(publisher_counts))
+    coverage['paused_readings'] = paused_readings(sources['incidents'], settled, basis)
+    print('::notice title=Archive paused readings::' + json.dumps(coverage['paused_readings']))
     print('::notice title=Case overlap settled queue::' + json.dumps({
         'states': coverage['settled_plan'], 'prior_reader_failures': breakdown['prior_reader_failures'],
         'link_issues': breakdown['link_issues'], 'outside': dict(Counter(outside_sources(sources['incidents'], settled, feeds).values()))}))

@@ -902,6 +902,15 @@ jobs:
           from v4_archive import form_revision, read_archive_report
           revision = form_revision()
           from v4_queue import stored_fields, archive_plan, link_issue
+          from v4_queue import paused_readings
+          paused_rows = [dict(id='a', L=dict(ok=False, ps='ignored'),
+                              L2=dict(ok=True, dt='2026-01-02', dc=True, s='fixture')),
+                         dict(id='b', L=dict(ok=True, ps='ignored')),
+                         dict(id='c', X=dict(ok=True, ps='station', dt='2026-01-03'))]
+          audit = paused_readings(paused_rows, dict.fromkeys('abc', 'publisher_paused'),
+                                  dict(a='second', b='rules', c='expert'))
+          assert audit['paused'] == 3 and audit['confirmed'] == 2 and audit['other_decision'] == 1
+          assert audit['ps'] == audit['s'] == audit['certain_date'] == 1 and audit['incident_date'] == 2
           from v4_queue import outside_sources
           from v4_queue import social_overlap
           from v4_queue import event_coverage
@@ -1102,7 +1111,8 @@ jobs:
           from v4_article_probe import reviewed_host
           for host in ('punemirror.com', 'pudhari.news'):
               assert probe('https://' + host + '/example', None) == 'held'
-          for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com'):
+          for host in ('timesofindia.indiatimes.com', 'www.lokmat.com', 'www.hindustantimes.com',
+                       'www.freepressjournal.in', 'marathi.abplive.com', 'www.dainikprabhat.com'):
               assert reviewed_host('https://' + host + '/example') == host
               assert reviewed_host('https://' + host + '.invalid/example') is None
               assert reviewed_host('https://' + host + '@/example') is None
