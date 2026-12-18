@@ -1075,6 +1075,18 @@ jobs:
           assert paired_candidates(groups, holds, pair_rows, alternates) == [('X', {'id': 'a'})]
           from v4_article_probe import pair_consistency
           from v4_article_probe import case_date_evidence, all_two_report_cases
+          from v4_article_probe import observe_links
+          import sys
+          def simulated_build(pair, vec, verdicts):
+              def figure_link():
+                  return True
+              def event_link():
+                  return False
+              assert figure_link() and not event_link()
+              return [], []
+          original_profile = sys.getprofile()
+          assert observe_links(simulated_build, []) == ([], {'figure_link'})
+          assert sys.getprofile() is original_profile
           day_a = dict(ip=True, i='2026-12-16')
           day_b = dict(ip=True, i='2026-12-17')
           assert case_date_evidence([day_a, day_a]) == 'same'

@@ -303,6 +303,23 @@ def pair_consistency(events, reports, rows, candidates, verdicts=None):
     return counts, review | incomplete
 
 
+def observe_links(build, pair):
+    """Record positive predicate names only, never arguments or report text."""
+    names = {'victim_link', 'accused_link', 'figure_link', 'event_link', 'recovery_link'}
+    seen = set()
+    def record(frame, event, result):
+        if (event == 'return' and frame.f_code.co_name in names
+                and frame.f_code.co_filename == build.__code__.co_filename and result):
+            seen.add(frame.f_code.co_name)
+    previous = sys.getprofile()
+    try:
+        sys.setprofile(record)
+        events, _ = build(pair, vec=None, verdicts={})
+    finally:
+        sys.setprofile(previous)
+    return events, seen
+
+
 def isolated_replay(included, index, verdicts):
     """Counterfactual on two rows only. No vectors, model calls or publication."""
     from copy import deepcopy
@@ -312,8 +329,14 @@ def isolated_replay(included, index, verdicts):
         ids = sorted({row['id'] for row in event['reports']})
         pair = [index[key] for key in ids]
         key = cases.pair_key(*ids)
+        inspect_pair = key not in verdicts and case_date_evidence(pair).startswith('different')
+        signals = set()
         def together(saved):
-            built, _ = cases.build(deepcopy(pair), vec=None, verdicts=saved)
+            if inspect_pair:
+                built, positive = observe_links(cases.build, deepcopy(pair))
+                signals.update(positive)
+            else:
+                built, _ = cases.build(deepcopy(pair), vec=None, verdicts=saved)
             return any({row['id'] for row in item['reports']} == set(ids) for item in built)
         rules = together({})
         direct = together({key: verdicts[key]}) if key in verdicts else rules
@@ -324,6 +347,10 @@ def isolated_replay(included, index, verdicts):
             counts['date_' + outcome] += 1
             if key not in verdicts:
                 counts['date_no_verdict_' + outcome] += 1
+                if rules:
+                    counts['observed_' + ('+'.join(sorted(signals)) or 'none')] += 1
+                    gap = abs(engine.day_of(pair[0]['i']) - engine.day_of(pair[1]['i']))
+                    counts['gap_' + ('one' if gap == 1 else 'two' if gap == 2 else 'longer')] += 1
     assert sum(counts[k] for k in ('both', 'rules_only', 'direct_only', 'neither')) == len(included)
     return counts
 
