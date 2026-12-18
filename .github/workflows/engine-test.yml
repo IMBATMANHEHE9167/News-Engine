@@ -245,6 +245,31 @@ jobs:
           path: checkpoint/
           if-no-files-found: error
           retention-days: 2
+  b1-repeat:
+    if: contains(github.event.head_commit.message, '[b1-repeat]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check historical output for ordering effects without embeddings
+        run: |
+          set -eu
+          snapshot=b85908a6d7a547c05ffc04ae3b4437b1bb1effe6
+          git restore --source="$snapshot" --worktree -- data/groups.json data/situations.json
+          for seed in 0 1 2 3; do
+            PYTHONHASHSEED=$seed python -B collector/v4_pair_baseline.py "$snapshot" "$RUNNER_TEMP/$seed.json" --no-vectors > "$RUNNER_TEMP/repeat.log" 2>&1
+            if [ "$seed" != 0 ]; then
+              python -B collector/v4_pair_baseline.py variation "$RUNNER_TEMP/0.json" "$RUNNER_TEMP/$seed.json"
+            fi
+          done
   b1-baseline:
     if: contains(github.event.head_commit.message, '[b1-baseline]')
     runs-on: ubuntu-latest
@@ -293,7 +318,7 @@ jobs:
           for version in HEAD origin/main; do
             git restore --source="$version" --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
             output="$RUNNER_TEMP/${version##*/}.json"
-            python -B collector/v4_pair_baseline.py "$SNAPSHOT" "$output" > "$RUNNER_TEMP/replay.log" 2>&1 || {
+            PYTHONHASHSEED=0 python -B collector/v4_pair_baseline.py "$SNAPSHOT" "$output" > "$RUNNER_TEMP/replay.log" 2>&1 || {
               grep -E '^(AssertionError|ValueError|RuntimeError|KeyError|TypeError|ImportError|CalledProcessError)' "$RUNNER_TEMP/replay.log" | cut -d: -f1
               exit 1
             }
