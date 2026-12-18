@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T06:48:12.878Z",
+ "updated": "2026-12-18T07:25:28.199Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -928,13 +928,13 @@
   {
    "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
    "ok": true,
-   "detail": "Mahatma Phule Wada (x, alias:phule-wada), 0 m off",
+   "detail": "Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530), 0 m off",
    "bad": []
   },
   {
    "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
    "ok": true,
-   "detail": "Harneshwar Multispeciality Hospital (x, alias:harneshwar-hospital), 0 m off",
+   "detail": "Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f), 0 m off",
    "bad": []
   },
   {
@@ -1021,22 +1021,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21591,
-  "pairs_judged_same": 15346,
+  "pairs_judged": 21592,
+  "pairs_judged_same": 15347,
   "judge_checked_by_expert": 17070,
   "judge_overturned_by_expert": 5911,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 79,
-  "placed_spot": 323,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1552,
-  "named_place_not_spotted": 1351,
+  "placed_spot": 387,
+  "placed_neighbourhood": 421,
+  "placed_area_only": 1494,
+  "named_place_not_spotted": 1287,
   "unverified": 2,
   "ruled_out_by_ai": 1306,
   "future_times": 0,
-  "reports": 6583,
+  "reports": 6584,
   "cases": 2433
  },
  "examples": {
@@ -1228,6 +1228,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1296,14 +1304,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1369,9 +1369,9 @@
     "d": "2026-12-18"
    },
    {
-    "place": "near Vaishali Hotel on the Pune-Solapur highway",
-    "area": "Hadapsar",
-    "t": "Chinkara hunting racket: 3 held in Pune; MCOCA-booked man among accused",
+    "place": "outside PJKM School in Upper Bibwewadi",
+    "area": "Bibwewadi",
+    "t": "Man held, four stolen autos recovered by Bibwewadi police",
     "d": "2026-12-18"
    },
    {
