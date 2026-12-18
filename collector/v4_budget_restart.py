@@ -3,8 +3,56 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from v4_archive import GeminiBudget, process_report
+from v4_archive import GeminiBudget, process_report, read_archive_report
 from v4_provider_pilot import GEMINI_MODEL
+
+
+def replay_forms(folder, budget, state, restoring):
+    """Exercise the actual compact form and evidence rules across runners."""
+    database = folder / 'forms.sqlite'
+    calls = []
+    checkpoints = []
+
+    def fetch(batch):
+        assert not restoring
+        (row, _), = batch
+        key = row['id']
+        calls.append(key)
+        if key == 'timeout':
+            raise TimeoutError()
+        return {key: dict(id=key, kind='new_incident', type='accident',
+                          registering_force='pune_rural', ambulance_minutes=0)}
+
+    def attempt(key, text=''):
+        return read_archive_report(database, {'id': key}, text, GEMINI_MODEL, fetch,
+                                   checkpoint=checkpoints.append, can_claim=budget)
+
+    evidence = 'Report registered by Pune Rural Police'
+    if not restoring:
+        state['unread'] = 1
+        try:
+            assert attempt('complete', evidence) == ('deferred', None)
+            assert not checkpoints and not calls
+        finally:
+            state['unread'] = 0
+        assert attempt('complete', evidence)[0] == 'saved'
+        try:
+            attempt('timeout')
+        except TimeoutError:
+            pass
+        assert calls == ['complete', 'timeout'] and checkpoints == [database] * 3
+
+    checkpoints.clear()
+    assert attempt('timeout') == ('needs_review', None)
+    assert attempt('overflow') == ('deferred', None)
+    # A replay may remove unsupported facts but must never edit the stored form.
+    for text, supported in [(evidence, True), ('', False), (evidence, True)]:
+        status, answer = attempt('complete', text)
+        assert status == 'saved' and answer['c'] == 'accident'
+        assert answer['facts']['ambulance_minutes'] == 0
+        assert answer['facts'].get('registering_force') == ('pune_rural' if supported else None)
+    assert not checkpoints and calls == ([] if restoring else ['complete', 'timeout'])
+    print(f'::notice title=Budget form replay::Restoring={restoring}, {len(calls)} simulated calls')
 
 
 def run():
@@ -24,6 +72,7 @@ def run():
     state = dict(updated=now.isoformat(), day='2026-12-18', unread=0, second=0, expert=0,
                  waiting=0, caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 72}, rested={})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
+    replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     calls = []
 
     def read(row):
