@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 from functools import lru_cache
 
 
-# Fixed before observations 21–24. Never included in the model input.
-# No complete dates survive redaction in these four cohorts.
+# Fixed before observations 21–28. Never included in the model input.
+# No complete dates survive redaction in these cohorts.
 REFERENCE = {
     '17l4utx,17lrkyn,17s2hgl,17tmf1e,17w3dz5,1803n8i': 'new_incident,new_incident,new_incident,new_incident,arrest,hold',
     'nht1qj,nil2c2,nj9pvu,nlqzk1,nmtd28,nrju7j': 'new_incident,new_incident,none,new_incident,new_incident,new_incident',
@@ -26,6 +26,22 @@ REFERENCE = {
     'qxyfx9,qycf7a,1y559ol,r9767w,ra3bd8,rdvdq5': 'new_incident,new_incident,new_incident,new_incident,hold,hold',
     'rf38jg,rhvqaq,rhycj1,rj3ay3,rk1fvy,rk1u9d': 'new_incident,new_incident,round_up,new_incident,new_incident,new_incident',
     'rm772v,ruu6js,rwzu1o,rxwxp3,rztdpe,s0w4bb': 'new_incident,other_development,new_incident,new_incident,new_incident,new_incident',
+    '1931jsi,195b37c,197z1ce,19a83or,19af9m5,19dm0ku': 'hold,new_incident,new_incident,hold,hold,hold',
+    's15dnq,s3rg43,s6z1ca,s70bxi,sa6o8r,sb8ruk': 'new_incident,new_incident,none,round_up,new_incident,other_development',
+    'sbo8t5,scweog,sdna9y,siz99c,skbs68,sl9opg': 'hold,new_incident,new_incident,new_incident,new_incident,new_incident',
+    'slq4lu,sr9ug2,srv9b6,svjvha,sw0itv,sw6wrn': 'new_incident,new_incident,new_incident,new_incident,new_incident,new_incident',
+    '19glzl7,19ig5gu,19o28wf,19qyaqb,19r9heb,19s0d39': 'none,new_incident,new_incident,new_incident,new_incident,new_incident',
+    'sxuvze,t3f1eb,t3nswm,t52g10,t7fyfv,t93f8c': 'new_incident,other_development,new_incident,other_development,new_incident,new_incident',
+    't9rweb,taq848,tj6yn2,tjeenv,tl02af,tlfrhe': 'new_incident,new_incident,new_incident,hold,new_incident,new_incident',
+    'tn7ned,tpukkf,tvsbpw,twn4qh,twyzc6,ty0j2v': 'new_incident,new_incident,new_incident,new_incident,new_incident,new_incident',
+    '19ux0d4,1a2gtco,1a31xp0,1a39vnl,1aapw4s,1abzmzo': 'new_incident,new_incident,new_incident,new_incident,new_incident,new_incident',
+    'tycn7b,u45qav,u5kxye,ubyx7x,udh0fi,ueuz3q': 'new_incident,new_incident,hold,new_incident,new_incident,new_incident',
+    'ufc2t7,ugiwsw,ui7t3l,uizdxa,um3kfh,uq10u4': 'new_incident,new_incident,new_incident,new_incident,new_incident,other_development',
+    'utri5,utxu1s,uwvqg3,v0wf2j,v6gbk8,vafylb': 'new_incident,new_incident,none,hold,arrest_multiple,new_incident',
+    '1ak2ae,1apbcnj,1asm242,1auv9ir,1awk4y7,1axc0pq': 'new_incident,new_incident,round_up,new_incident,new_incident,round_up',
+    'vcpmqy,veqlnd,vh4k50,vhipzq,vir07u,vjgnu7': 'new_incident,new_incident,new_incident,new_incident,round_up,new_incident',
+    'vjnwp8,vjrj2j,vmp5cp,vvqseg,vvyn6f,vwbgth': 'new_incident,round_up,new_incident,other_development,new_incident,new_incident',
+    'w0akre,w1fc4j,w3dqlv,w76219,w7u9h2,w9oacr': 'hold,new_incident,new_incident,court_or_bail,new_incident,new_incident',
 }
 
 
