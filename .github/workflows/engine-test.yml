@@ -180,6 +180,48 @@ jobs:
               assert run('lost') == 'needs_review'
               assert run('third') == 'deferred'
               assert sent == ['first', 'lost']
+              from concurrent.futures import ThreadPoolExecutor
+              from threading import Barrier
+              import sqlite3
+              from contextlib import closing
+              next_day = now + timedelta(minutes=1)
+              clock = [now]
+              def snapshot():
+                  day = '2026-12-17' if clock[0] == now else '2026-12-18'
+                  return dict(state, day=day, updated=clock[0].isoformat(), used={model: 73}), [], 0
+              budget = GeminiBudget(snapshot, lambda: clock[0])
+              rollover_db = Path(folder) / 'rollover.sqlite'
+              def reserve(rid, checkpoint=None):
+                  return process_report(rollover_db, {'id': rid}, 1, reader,
+                                        checkpoint=checkpoint, can_claim=budget)[0]
+              def midnight(_):
+                  clock[0] = next_day
+              assert reserve('boundary', midnight) == 'deferred'
+              assert sent == ['first', 'lost']
+              assert reserve('boundary') == 'saved'
+              assert reserve('another') == 'deferred'
+              with closing(sqlite3.connect(rollover_db)) as conn:
+                  assert conn.execute('SELECT report, day FROM archive_requests').fetchall() == [
+                      ('boundary', '2026-12-18')]
+              assert process_report(db, {'id': 'third'}, 1, reader, can_claim=budget)[0] == 'saved'
+              assert process_report(db, {'id': 'lost'}, 1, reader, can_claim=budget)[0] == 'needs_review'
+              for same_report in (False, True):
+                  rollover_db = Path(folder) / f'parallel-{same_report}.sqlite'
+                  barrier = Barrier(4, timeout=10)
+                  before = len(sent)
+                  def compete(index):
+                      barrier.wait()
+                      return reserve('shared' if same_report else str(index))
+                  with ThreadPoolExecutor(max_workers=4) as pool:
+                      outcomes = list(pool.map(compete, range(4)))
+                  assert len(sent) == before + 1
+                  if same_report:
+                      assert set(outcomes) <= {'saved', 'needs_review'} and 'saved' in outcomes
+                  else:
+                      assert sorted(outcomes) == ['deferred'] * 3 + ['saved']
+                  with closing(sqlite3.connect(rollover_db)) as conn:
+                      assert conn.execute('SELECT count(*) FROM archive_requests').fetchone() == (1,)
+                      assert conn.execute('SELECT count(*) FROM readings WHERE answer IS NOT NULL').fetchone() == (1,)
           with patch.object(pilot.subprocess, 'check_output') as read:
               with patch.object(pilot, 'datetime', wraps=datetime) as dt:
                   dt.now.return_value = now
