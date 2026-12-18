@@ -15,6 +15,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  combined-release:
+    if: contains(github.event.head_commit.message, '[combined-release]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git checkout --detach origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-paraphrase-multilingual-minilm-l12-v2
+      - run: pip install -q -r collector/requirements.txt
+      - name: Replay the four release changes on the current collector
+        run: |
+          set -eu
+          echo "::notice title=Baseline::$(git rev-parse HEAD)"
+          test "$(git hash-object collector/cases.py)" = a24dd63ff4e1f38841cdd073af547d9e67fab70e
+          test "$(git hash-object collector/placealias.json)" = c3821c2a09a00bbf6f5ce6f01ce857c7fd99859f
+          test "$(git hash-object collector/gazetteer.py)" = f25ca4ab46c0737a209aff35a54192c28c0cb492
+          for version in before after; do
+            if [ "$version" = after ]; then
+              git restore --source=HEAD --worktree -- data
+              git restore --source=f6238114 --worktree -- collector/cases.py collector/placealias.json collector/gazetteer.py
+              git diff 9674d371^ 9674d371 -- collector/llm.py | git apply
+              test "$(git hash-object collector/llm.py)" = 1472ea0de315c9ef6a78bf7d858149df8cb04160
+              test "$(git diff --name-only -- collector)" = "$(printf '%s\n' collector/cases.py collector/gazetteer.py collector/llm.py collector/placealias.json)"
+              git diff --check -- collector
+            fi
+            log="$RUNNER_TEMP/$version.log"
+            python collector/selftest.py > "$log" 2>&1
+            grep -E '^(quality:|cases [0-9])' "$log" | sed "s/^/::notice title=$version::/"
+          done
+          python - <<'PY'
+          import re, os, pathlib
+          log = pathlib.Path(os.environ['RUNNER_TEMP'], 'after.log').read_text()
+          passed, total = map(int, re.search(r'quality: (\d+)/(\d+)', log).groups())
+          assert passed == total and total > 0
+          PY
   retry-release:
     if: contains(github.event.head_commit.message, '[retry-release]')
     runs-on: ubuntu-latest
