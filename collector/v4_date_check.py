@@ -124,9 +124,32 @@ def processed_reason(reports, target):
     return 'selection_mismatch'
 
 
-def later_tie_trial(events, records):
-    """Test the opposite tie break on all stated cases, independently of labels."""
+def source_backed_day(reports, days):
+    """Require distinct news hosts and headlines on exactly one tied day."""
+    from urllib.parse import urlsplit
     import engine
+    news = {'ie', 'ht', 'toi', 'ptm', 'pkn', 'ppl', 'pcl', 'fpj', 'tv9', 'abp', 'prb', 'lks', 'pud', 'lkm', 'skl'}
+    hosts = {f['id']: urlsplit(f['url']).hostname for f in engine.FEEDS if f['id'] in news}
+    votes = [r for r in reports if r.get('ip') and r.get('i') in days]
+    fresh = [r for r in votes if r.get('k') != 'f']
+    support = defaultdict(set)
+    for r in fresh or votes:
+        try:
+            link = urlsplit(r.get('u') or '')
+        except ValueError:
+            return None
+        title = ' '.join((r.get('t') or '').casefold().split())
+        if (not title or link.scheme != 'https' or link.netloc != hosts.get(r.get('s'))
+                or not link.path.strip('/') or r.get('uv') or r.get('nx')):
+            return None
+        support[r['i']].add((link.netloc, title))
+    backed = [day for day, pairs in support.items()
+              if any(a != b and x != y for a, x in pairs for b, y in pairs)]
+    return backed[0] if len(backed) == 1 else None
+
+
+def later_tie_trial(events, records, *, sources=False):
+    """Test the opposite tie break on all stated cases, independently of labels."""
     result = list(events)
     changed = 0
     for idx, event in enumerate(events):
@@ -141,7 +164,10 @@ def later_tie_trial(events, records):
             continue
         tied = [day for day in days if processed_reason(reports, day) == 'earlier_tie']
         if tied:
-            result[idx] = dict(event, d=max(tied) + 'T06:30:00Z')
+            chosen = source_backed_day(reports, [actual, *tied]) if sources else max(tied)
+            if chosen not in tied:
+                continue
+            result[idx] = dict(event, d=chosen + 'T06:30:00Z')
             changed += 1
     return result, changed
 
