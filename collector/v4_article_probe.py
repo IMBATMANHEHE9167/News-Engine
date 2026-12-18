@@ -180,6 +180,33 @@ def reading_candidates(rows, reports, results, revisions, blocked):
     return eligible, counts
 
 
+def reading_batch(shortlist, blocked, claimed, limit):
+    """One report per publisher. Both saved and unresolved claims stay out."""
+    if type(limit) is not int or limit < 0:
+        raise ValueError('Invalid reading limit')
+    selected = []
+    hosts = set(blocked)
+    seen = set(claimed)
+    for row in sorted(shortlist, key=lambda item: (item['d'], item['id'])):
+        if len(selected) >= limit:
+            break
+        host = reviewed_host(row.get('u'))
+        if host and host not in hosts and row['id'] not in seen:
+            selected.append(row)
+            hosts.add(host)
+            seen.add(row['id'])
+    return selected
+
+
+def reading_claims(database, version):
+    """Read existing claims without creating a missing checkpoint."""
+    import sqlite3
+    from contextlib import closing
+    uri = Path(database).resolve().as_uri() + '?mode=ro'
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        return {key for key, in db.execute('SELECT report FROM readings WHERE version=?', (version,))}
+
+
 def current_matches(reports, results, revisions):
     """Exclude legacy samples and changed reports from cumulative coverage."""
     return {key for key, entry in reports.items()
@@ -612,6 +639,15 @@ def run(dry_run=False):
         if len({row['id'] for row in shortlist}) != len(shortlist):
             raise ValueError('Duplicate article reading candidate')
         reasons['publishers'] = len({reviewed_host(row['u']) for row in shortlist})
+        pending = set()
+        rounds = []
+        while len(pending) < len(shortlist):
+            batch = reading_batch(shortlist, blocked, pending, 5)
+            if not batch or any(row['id'] in pending for row in batch):
+                raise ValueError('Simulated reading queue did not advance')
+            pending.update(row['id'] for row in batch)
+            rounds.append(len(batch))
+        reasons['simulated_batches'] = rounds
         print('::notice title=Article reading shortlist::' + json.dumps(reasons))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)

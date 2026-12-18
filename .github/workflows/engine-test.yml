@@ -1072,6 +1072,39 @@ jobs:
           assert not eligible_test(entry=dict(entry_test, live_waiting=True))
           assert not eligible_test(entry=dict(entry_test, settled_plan='source_review'))
           assert not eligible_test(revisions={})
+          from v4_article_probe import reading_batch, reading_claims
+          from v4_archive import process_report
+          first_item = dict(candidate, d='2026-12-01')
+          second_item = dict(first_item, id='second', d='2026-12-02')
+          third_item = dict(first_item, id='third', d='2026-12-03', u='https://www.lokmat.com/example')
+          queue_items = [third_item, second_item, first_item]
+          assert reading_batch(queue_items, set(), set(), 0) == []
+          assert reading_batch(queue_items, set(), set(), 1) == [first_item]
+          assert reading_batch(queue_items, set(), set(), 5) == [first_item, third_item]
+          assert reading_batch(queue_items, {'www.hindustantimes.com'}, set(), 5) == [third_item]
+          with TemporaryDirectory() as queue_dir:
+              queue_db = Path(queue_dir) / 'queue.sqlite'
+              dispatches = []
+              def simulate_read(item):
+                  dispatches.append(item['id'])
+                  return dict(ok=True, v=1)
+              def simulate_dispatch(item, idle):
+                  return process_report(queue_db, item, 1, simulate_read, dispatch_allowed=idle)[0]
+              assert simulate_dispatch(first_item, lambda: False) == 'deferred'
+              assert not dispatches and not reading_claims(queue_db, 1)
+              assert simulate_dispatch(first_item, lambda: True) == 'saved'
+              assert simulate_dispatch(first_item, lambda: True) == 'saved' and dispatches == ['test']
+              def interrupted(item):
+                  raise TimeoutError('simulated interruption')
+              try:
+                  process_report(queue_db, third_item, 1, interrupted)
+              except TimeoutError:
+                  pass
+              else:
+                  raise AssertionError('Missing interruption')
+              assert reading_claims(queue_db, 1) == {'test', 'third'}
+              assert not reading_claims(queue_db, 2)
+              assert reading_batch(queue_items, set(), reading_claims(queue_db, 1), 5) == [second_item]
           from v4_article_probe import archive_availability
           base_entry = dict(sources=dict(incidents=dict(year='2026', bucket='example')),
                             settled_plan='needs_article_check', article_revision='r')
