@@ -689,6 +689,15 @@ jobs:
                                           json.dumps([pending_row]), 'a' * 40,
                                           json.dumps([dict(status=status, conclusion='success')]), remote * 40]
                       assert pilot.gemini_spare() is allowed
+                  for status, remote, reason in [('queued', 'a', 'collector busy or status unavailable'),
+                                                  ('completed', 'b', 'live revision changed or unavailable'),
+                                                  ('completed', 'a', 'ready')]:
+                      read.side_effect = [json.dumps(pending_state), json.dumps({'wait': []}), blobs,
+                                          json.dumps([pending_row]), 'a' * 40,
+                                          json.dumps([dict(status=status, conclusion='success')]), remote * 40]
+                      assert pilot.gemini_gate() == reason
+                  read.side_effect = [json.dumps(pending_state), json.dumps({'wait': [1]})]
+                  assert pilot.gemini_gate() == 'pending triage'
           from v4_allowance_audit import audit
           assert audit(state, [], now)['archive_upper_bound'] == 0
           assert audit(state, [], now)['observation_possible']

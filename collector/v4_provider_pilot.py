@@ -171,7 +171,7 @@ def verified_retry_hold(state, now, waiting):
     return held_second_room(state, rows, now, waiting) > 0
 
 
-def gemini_spare():
+def gemini_gate():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
         raw = subprocess.check_output(['git', 'show', 'refs/remotes/origin/main:data/llmstate.json'], stderr=subprocess.DEVNULL)
@@ -180,16 +180,26 @@ def gemini_spare():
         triage = json.loads(subprocess.check_output(
             ['git', 'show', 'refs/remotes/origin/main:data/triage.json'], stderr=subprocess.DEVNULL))
         if not isinstance(triage['wait'], list):
-            return False
+            return 'invalid live queue'
+        if triage['wait']:
+            return 'pending triage'
         # At most six four-hour observations per Pacific day. Reserve the other
         # five even if their Gemini requests were deferred.
         if (gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0
                 and not verified_retry_hold(state, now, triage['wait'])):
-            return False
+            return 'live demand, quota or retry policy'
         snapshot = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
-        return collector_idle() and current_inventory(snapshot)
+        if not collector_idle():
+            return 'collector busy or status unavailable'
+        if not current_inventory(snapshot):
+            return 'live revision changed or unavailable'
+        return 'ready'
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, AttributeError, OverflowError):
-        return False
+        return 'unverified snapshot'
+
+
+def gemini_spare():
+    return gemini_gate() == 'ready'
 
 
 def valid_pilot_day(value):
@@ -358,8 +368,9 @@ if __name__ == '__main__':
             url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
             results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
                                                              accounts.get('CLOUDFARE_API_KEY'), followup_only=followups, batch=batch)
-        results['Gemini'] = 'deferred to protect live news; no request sent'
-        if gemini_spare():
+        gate = gemini_gate()
+        results['Gemini'] = f'deferred ({gate}); no request sent'
+        if gate == 'ready':
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
             results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
                                              followup_only=followups, batch=batch)
