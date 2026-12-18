@@ -1031,6 +1031,8 @@ jobs:
               assert uncertain_attempt() == ('needs_review', None)
               assert len(sent) == 2 and snapshots == [1, 0, 2]
           assert probe('https://www.esakal.com/example', None) == 'held'
+          assert probe('https://indianexpress.com/example', None) == 'held'
+          assert probe('https://www.punekarnews.in/example', None) == 'held'
           url = 'https://www.hindustantimes.com/example'
           from unittest.mock import MagicMock
           from email.message import Message
@@ -1068,18 +1070,21 @@ jobs:
                        dict(id='mismatch', L=legacy, s='ie', u=url),
                        dict(id='social', L=legacy, s='xie', u=url)])
           assert archive_plan(rows, {'waiting'}) == {
-              'other': 'needs_article_check', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
-              'local': 'needs_article_check', 'unchecked': 'configured_news_match',
+              'other': 'publisher_paused', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
+              'local': 'publisher_paused', 'unchecked': 'configured_news_match',
               'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
               'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
           pair = [dict(id='a', L=legacy, s='ie', u='https://indianexpress.com/item/?id=1'),
                   dict(id='b', L=legacy, s='ie', u='https://www.indianexpress.com/item?id=1&utm_medium=x#top')]
           reasons = {}
-          assert archive_plan(pair, set(), issues=reasons) == {'a': 'shared_link_review', 'b': 'source_review'}
+          assert archive_plan(pair, set(), issues=reasons) == {'a': 'publisher_paused', 'b': 'source_review'}
           assert reasons == {'b': 'added_www'}
           assert archive_plan(pair, {'a'})['a'] == 'live_pending'
           pair[1]['u'] = 'https://www.indianexpress.com/item?id=2'
-          assert archive_plan(pair, set())['a'] == 'needs_article_check'
+          assert archive_plan(pair, set())['a'] == 'publisher_paused'
+          active = [dict(pair[0], s='ht', u='https://www.hindustantimes.com/item/?id=2'),
+                    dict(pair[1], s='ht', u='https://hindustantimes.com/item?id=2&utm_medium=x#top')]
+          assert archive_plan(active, set()) == {'a': 'shared_link_review', 'b': 'source_review'}
           counts = stored_fields(inputs + inputs)['totals']
           assert counts['confirmed'] == 2 and counts['matching_form'] == 1 and counts['any_form_fact'] == 0
           with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):
