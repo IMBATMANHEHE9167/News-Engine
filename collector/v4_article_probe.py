@@ -207,6 +207,44 @@ def reading_claims(database, version):
         return {key for key, in db.execute('SELECT report FROM readings WHERE version=?', (version,))}
 
 
+def rehearse_restart(shortlist, blocked):
+    """Offline only. Use disposable claims and synthetic answers, with no article text."""
+    from tempfile import TemporaryDirectory
+    from shutil import copyfile
+    from v4_archive import process_report
+    calls = set()
+    rounds = []
+    with TemporaryDirectory() as folder:
+        active = Path(folder) / 'simulation.sqlite'
+        saved = Path(folder) / 'simulation-checkpoint.sqlite'
+        def checkpoint(path):
+            copyfile(path, saved)
+        def simulate(row):
+            if row['id'] in calls:
+                raise ValueError('Repeated simulated reading')
+            calls.add(row['id'])
+            return dict(ok=True, v=1)
+        while len(calls) < len(shortlist):
+            if rounds:
+                copyfile(saved, active)
+                claimed = reading_claims(active, 1)
+                if claimed != calls:
+                    raise ValueError('Saved reading claims do not reconcile')
+            else:
+                claimed = set()
+            batch = reading_batch(shortlist, blocked, claimed, 5)
+            if not batch:
+                raise ValueError('Simulated reading queue did not advance')
+            for row in batch:
+                outcome, _ = process_report(active, {'id': row['id']}, 1, simulate, checkpoint=checkpoint)
+                if outcome != 'saved':
+                    raise ValueError('Simulated reading failed')
+            rounds.append(len(batch))
+        if calls and reading_claims(saved, 1) != calls:
+            raise ValueError('Final simulated checkpoint did not reconcile')
+    return rounds
+
+
 def current_matches(reports, results, revisions):
     """Exclude legacy samples and changed reports from cumulative coverage."""
     return {key for key, entry in reports.items()
@@ -639,15 +677,7 @@ def run(dry_run=False):
         if len({row['id'] for row in shortlist}) != len(shortlist):
             raise ValueError('Duplicate article reading candidate')
         reasons['publishers'] = len({reviewed_host(row['u']) for row in shortlist})
-        pending = set()
-        rounds = []
-        while len(pending) < len(shortlist):
-            batch = reading_batch(shortlist, blocked, pending, 5)
-            if not batch or any(row['id'] in pending for row in batch):
-                raise ValueError('Simulated reading queue did not advance')
-            pending.update(row['id'] for row in batch)
-            rounds.append(len(batch))
-        reasons['simulated_batches'] = rounds
+        reasons['simulated_batches'] = rehearse_restart(shortlist, blocked)
         print('::notice title=Article reading shortlist::' + json.dumps(reasons))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
