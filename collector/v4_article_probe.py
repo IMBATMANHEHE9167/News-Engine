@@ -192,6 +192,27 @@ def selected_profiles(events, reports, rows, selected):
     return sorted(profiles, key=lambda item: -item['paused'])
 
 
+def paired_candidates(events, reports, rows, candidates):
+    """Narrow diagnostic sample only. Publication day does not establish incident day."""
+    index = {row['id']: row for row in rows}
+    paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
+    eligible, excluded = set(), set()
+    for event in events:
+        keys = {r['id'] for r in event['reports']}
+        if event.get('uv') or event.get('orphan') or len(keys) != 2 or len(keys & paused) != 1:
+            excluded.update(keys)
+            continue
+        pair = [index.get(key, {}) for key in keys]
+        if (all(r.get('s') and r.get('d') for r in pair)
+                and pair[0]['s'] != pair[1]['s'] and pair[0]['d'][:10] == pair[1]['d'][:10]):
+            excluded.update(eligible & keys)
+            eligible.update(keys)
+        else:
+            excluded.update(keys)
+    eligible.difference_update(excluded)
+    return [(host, row) for host, row in candidates if row['id'] in eligible]
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -251,6 +272,9 @@ def run(dry_run=False):
     if alternate:
         events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
         reports = inventory['reports']
+        if os.environ.get('ARTICLE_PAIRS') == 'true':
+            candidates = paired_candidates(events, reports, rows, candidates)
+            print(f'::notice title=Article pair candidates::{len(candidates)}')
         selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))

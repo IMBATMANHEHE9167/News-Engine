@@ -1057,6 +1057,14 @@ jobs:
               'X': {'id': 'a'}, 'Z': {'id': 'e'}, 'Y': {'id': 'f'}}
           assert uncovered_selection(groups, holds, set(), alternates)['X']['id'] == 'b'
           from v4_article_probe import selected_profiles
+          from v4_article_probe import paired_candidates
+          pair_rows = [dict(id=k, d='2026-12-18', s=k) for k in 'pa']
+          assert paired_candidates(groups, holds, pair_rows, alternates) == [('X', {'id': 'a'})]
+          assert not paired_candidates(groups * 2, holds, pair_rows, alternates)
+          pair_rows[0]['d'] = '2026-12-17'
+          assert not paired_candidates(groups, holds, pair_rows, alternates)
+          pair_rows[0].update(s='a', d='2026-12-18')
+          assert not paired_candidates(groups, holds, pair_rows, alternates)
           assert selected_profiles(groups, holds, [dict(id=k, d='2026-12-18', s='one') for k in 'qrb'], {'b'}) == [
               dict(paused=2, total=5, indexed=3, publication_days=1, feeds=1)]
           with TemporaryDirectory() as folder:
@@ -1369,12 +1377,14 @@ jobs:
           github-token: ${{ github.token }}
       - name: Verify checkpoint selection without fetching articles
         env:
+          ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
         env:
+          ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
