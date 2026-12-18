@@ -128,6 +128,49 @@ def current_inventory(snapshot):
     return head.strip() == snapshot
 
 
+def held_second_room(state, rows, now, waiting):
+    """Observation only. Reserve an extra request for a single retry already closed today."""
+    import engine
+    if (type(state.get('second')) is not int or state['second'] != 1
+            or not state.get('day') or state.get('second_retry_day') != state['day']
+            or not isinstance(rows, list) or not rows or waiting != []):
+        return 0
+    capacity = gemini_headroom(dict(state, second=0), now, additional_used=6, live_pending=0)
+    if not capacity or (now + timedelta(minutes=5)).astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat() != state['day']:
+        return 0
+    pending = []
+    for row in rows:
+        if not isinstance(row, dict) or not row.get('L'):
+            return 0
+        decision = engine.verdict(row)
+        if decision == 'second':
+            pending.append(row)
+        elif not isinstance(decision, dict):
+            return 0
+    if len(pending) != 1 or type(pending[0].get('Lx')) is not int or pending[0]['Lx'] < 3:
+        return 0
+    return capacity
+
+
+def verified_retry_hold(state, now, waiting):
+    """A held second reading is safe only under the verified live retry policy."""
+    if state.get('second') != 1 or waiting != []:
+        return False
+    ref = 'refs/remotes/origin/main:'
+    expected = {
+        'collector/llm.py': '6ea20aff53ef0033226bb48131aeb16198e6f2da',
+        'collector/engine.py': 'dc7b212e13a2aea13e3526fe3c537483244fca2e',
+        'collector/rules.json': '89cb51e41055aa156b7ad04a401003714a3d51fe',
+    }
+    hashes = subprocess.check_output(['git', 'rev-parse', *(ref + path for path in expected)],
+                                     text=True, stderr=subprocess.DEVNULL).splitlines()
+    if hashes != list(expected.values()):
+        return False
+    rows = json.loads(subprocess.check_output(['git', 'show', ref + 'data/incidents.json'],
+                                              stderr=subprocess.DEVNULL))
+    return held_second_room(state, rows, now, waiting) > 0
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
@@ -140,11 +183,12 @@ def gemini_spare():
             return False
         # At most six four-hour observations per Pacific day. Reserve the other
         # five even if their Gemini requests were deferred.
-        if gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0:
+        if (gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0
+                and not verified_retry_hold(state, now, triage['wait'])):
             return False
         snapshot = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
         return collector_idle() and current_inventory(snapshot)
-    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, AttributeError, OverflowError):
         return False
 
 
