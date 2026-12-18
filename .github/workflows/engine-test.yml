@@ -1059,6 +1059,20 @@ jobs:
           from v4_article_probe import selected_profiles
           from v4_article_probe import paired_candidates
           from v4_article_probe import sample_summary
+          from v4_article_probe import archive_availability
+          base_entry = dict(sources=dict(incidents=dict(year='2026', bucket='example')),
+                            settled_plan='needs_article_check', article_revision='r')
+          test_inventory = dict.fromkeys('abcdefg', base_entry)
+          test_inventory['a'] = dict(base_entry, live_waiting=True)
+          test_inventory['b'] = dict(base_entry, settled_plan='publisher_paused')
+          test_inventory['c'] = dict(base_entry, settled_plan='other')
+          test_inventory['h'] = dict(sources={})
+          availability, all_counts = archive_availability(test_inventory,
+              dict(e='headline_and_body_match', f='headline_and_body_match', g='redirect'),
+              dict(e='old', f='r', g='r'))
+          assert all_counts == dict(live=1, paused=1, other=1, unchecked=1, unverified_version=1,
+                                    matched=1, other_result=1)
+          assert availability[('2026', 'example')] == all_counts
           from v4_article_probe import paired_redirect_holds
           assert paired_redirect_holds({
               'all': dict(saved=4, redirects=4, unchanged_redirects=2),

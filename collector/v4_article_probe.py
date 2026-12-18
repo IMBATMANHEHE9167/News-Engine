@@ -193,6 +193,52 @@ def selected_profiles(events, reports, rows, selected):
     return sorted(profiles, key=lambda item: -item['paused'])
 
 
+def archive_availability(reports, results, revisions):
+    """Report availability only, never infer a completed reading from a body match."""
+    groups = {}
+    totals = Counter()
+    for key, entry in reports.items():
+        source = entry['sources'].get('incidents')
+        if not source:
+            continue
+        plan = entry.get('settled_plan')
+        if entry.get('live_waiting'):
+            status = 'live'
+        elif plan == 'publisher_paused':
+            status = 'paused'
+        elif plan != 'needs_article_check':
+            status = 'other'
+        elif key not in results:
+            status = 'unchecked'
+        elif not revisions.get(key) or revisions[key] != entry.get('article_revision'):
+            status = 'unverified_version'
+        elif results[key] == 'headline_and_body_match':
+            status = 'matched'
+        else:
+            status = 'other_result'
+        groups.setdefault((source['year'], source['bucket']), Counter())[status] += 1
+        totals[status] += 1
+    return groups, totals
+
+
+def write_availability(reports, results, revisions, expected):
+    groups, totals = archive_availability(reports, results, revisions)
+    columns = ('live', 'paused', 'unchecked', 'unverified_version', 'matched', 'other_result', 'other')
+    if sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals:
+        raise ValueError('Article availability does not reconcile')
+    with open(os.getenv('GITHUB_STEP_SUMMARY', os.devnull), 'a', encoding='utf-8') as summary:
+        print('\n### Archive article availability by publication year and category\n', file=summary)
+        print('A match records article availability only. Other plans include reports outside this check.\n', file=summary)
+        print('| Year | Category | Live queue | Paused | Unchecked | Unverified version | Matched | Other result | Other plan | Total |', file=summary)
+        print('|---|---|' + '---:|' * 8, file=summary)
+        for (year, bucket), counts in sorted(groups.items()):
+            category = re.sub(r'[^a-zA-Z0-9_-]', '', bucket)
+            print(f'| {year} | {category} | ' + ' | '.join(str(counts[k]) for k in columns)
+                  + f' | {sum(counts.values())} |', file=summary)
+        print('| All | All | ' + ' | '.join(str(totals[k]) for k in columns) + f' | {expected} |', file=summary)
+    print('::notice title=Article inventory totals::' + json.dumps(totals))
+
+
 def sample_summary(rows, results, revisions, candidates):
     """Count saved outcomes by feed without treating older samples as verified."""
     counts = {}
@@ -516,6 +562,7 @@ def run(dry_run=False):
         if dry_run:
             coverage()
     if dry_run:
+        write_availability(inventory['reports'], results, revisions, len({row['id'] for row in rows}))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
         print('::notice title=Article live collector::' +
@@ -547,6 +594,7 @@ def run(dry_run=False):
             blocked.remove(host)
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
+    write_availability(inventory['reports'], results, revisions, len({row['id'] for row in rows}))
     if alternate:
         coverage()
         print('::notice title=Article alternate matches::' +
