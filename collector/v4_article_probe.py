@@ -53,7 +53,11 @@ def classify(html, headline, *, on_match=None):
 
 def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend):
     """Replay saved readings without a new request. Check live priority at dispatch."""
-    from v4_archive import read_archive_report
+    from v4_archive import read_archive_report, GeminiBudget
+    from v4_provider_pilot import GEMINI_MODEL
+
+    if can_spend is None or (model == GEMINI_MODEL and not isinstance(can_spend, GeminiBudget)):
+        return 'deferred', None
 
     if entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False:
         return 'held', None

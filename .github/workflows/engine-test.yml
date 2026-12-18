@@ -686,6 +686,10 @@ jobs:
               assert attempt(article + json.dumps({'articleBody': 'other'}), True) == ('multiple_bodies', None)
               assert attempt(article, None) == ('deferred', None)
               assert attempt(article, False) == ('deferred', None)
+              from v4_provider_pilot import GEMINI_MODEL
+              for missing in (None, lambda: True):
+                  assert read_checked_article(database, report, entry, article, GEMINI_MODEL, fake_reader,
+                                              checkpoint=None, can_spend=missing) == ('deferred', None)
               import sqlite3
               from contextlib import closing
               snapshots = []
