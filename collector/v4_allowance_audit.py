@@ -1,7 +1,8 @@
 """Read-only estimate from the same Git snapshot as the current archive inventory."""
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from v4_archive import GeminiBudget
@@ -25,6 +26,39 @@ def audit(state, waiting, now):
                 observation_possible=pilot > 0)
 
 
+def daily_history(snapshot, now):
+    """Replay saved live counters. No estimate here is a provider-side quota measurement."""
+    zone = ZoneInfo('America/Los_Angeles')
+    today = now.astimezone(zone).date()
+    days = {(today - timedelta(days=i)).isoformat(): {} for i in (2, 1)}
+    commits = subprocess.check_output(['git', 'log', '--first-parent', '--format=%H',
+                                       '--since=4 days ago', snapshot, '--', 'data/llmstate.json'],
+                                      text=True).splitlines()
+    for commit in commits:
+        state = json.loads(subprocess.check_output(['git', 'show', f'{commit}:data/llmstate.json']))
+        day = state.get('day')
+        if day not in days:
+            continue
+        stamp = datetime.fromisoformat(state['updated'].replace('Z', '+00:00')).astimezone(zone)
+        if stamp.date().isoformat() == day:
+            days[day].setdefault(stamp, state)
+    for day, states in days.items():
+        if not states:
+            print(f'::notice title=Gemini history {day}::No live snapshots')
+            continue
+        times = sorted(states)
+        start = datetime.fromisoformat(day).replace(tzinfo=zone)
+        edges = [start, *times, start + timedelta(days=1)]
+        gap = max(b.timestamp() - a.timestamp() for a, b in zip(edges, edges[1:]))
+        used = [states[t]['used'].get(GEMINI_MODEL, 0) for t in times]
+        clear = sum(all(states[t].get(k) == 0 for k in ('unread', 'second', 'expert', 'waiting')) for t in times)
+        summary = dict(snapshots=len(times), first=times[0].strftime('%H:%M'), last=times[-1].strftime('%H:%M'),
+                       max_gap_minutes=round(gap / 60, 1), peak_used=max(used), final_cap=states[times[-1]]['caps'].get(GEMINI_MODEL),
+                       counter_decreases=sum(b < a for a, b in zip(used, used[1:])), clear_reader_queue=clear,
+                       rested_snapshots=sum(bool(states[t]['rested'].get(GEMINI_MODEL)) for t in times))
+        print(f'::notice title=Gemini history {day}::' + json.dumps(summary))
+
+
 if __name__ == '__main__':
     snapshot = json.loads(Path('archive-inventory.json').read_text())['snapshot']
     if snapshot != subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip():
@@ -33,3 +67,4 @@ if __name__ == '__main__':
         return json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/{name}.json']))
     result = audit(load('llmstate'), load('triage')['wait'], datetime.now(timezone.utc))
     print('::notice title=Archive allowance estimate::' + json.dumps(result))
+    daily_history(snapshot, datetime.now(timezone.utc))
