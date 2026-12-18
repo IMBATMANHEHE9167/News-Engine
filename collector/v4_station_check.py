@@ -81,6 +81,8 @@ def coverage(rows, evidence, aliases, mapped_names, transferred):
         if canonical in transferred:
             # Neither publication day nor crime day establishes the original registration day.
             date_review[canonical] += 1
+            counts['registration date required after transfer'] += 1
+            continue
         observations = evidence.get(canonical, [])
         if not observations:
             counts['no exact station match'] += 1
@@ -135,6 +137,9 @@ if __name__ == '__main__':
             name = station_key(item['station'])
             if not item['source'] or item['previous_force'] == item['new_force']:
                 raise ValueError('Incomplete transfer evidence')
+            if not any(e['force_as_reported'] == item['previous_force'] and date.fromisoformat(e['source_date']) < day
+                       for e in evidence[name]):
+                raise ValueError('Transfer lacks pre-transfer evidence')
             if not any(e['force_as_reported'] == item['new_force'] and date.fromisoformat(e['source_date']) >= day
                        for e in evidence[name]):
                 raise ValueError('Transfer lacks corroborating later force evidence')
