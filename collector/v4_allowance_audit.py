@@ -108,7 +108,8 @@ if __name__ == '__main__':
     result = audit(load('llmstate'), load('triage')['wait'], datetime.now(timezone.utc))
     print('::notice title=Archive allowance estimate::' + json.dumps(result))
     print('::notice title=Live reading holds::' + json.dumps(live_blockers(load('incidents'), load('llmstate'))))
-    from v4_provider_pilot import held_second_room
-    room = held_second_room(load('llmstate'), load('incidents'), datetime.now(timezone.utc), load('triage')['wait'])
-    print('::notice title=Held second simulation::' + json.dumps(dict(upper_bound=room, sent=0)))
+    from v4_provider_pilot import collector_idle, gemini_spare, verified_retry_hold
+    verified = verified_retry_hold(load('llmstate'), datetime.now(timezone.utc), load('triage')['wait'])
+    print('::notice title=Held second simulation::' + json.dumps(dict(
+        verified_retry_hold=verified, collector_idle=collector_idle(), pilot_ready=gemini_spare(), sent=0)))
     daily_history(snapshot, datetime.now(timezone.utc))

@@ -1900,6 +1900,8 @@ jobs:
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
       - name: Estimate remaining Gemini allowance without API calls
         if: contains(github.event.head_commit.message, '[current-inventory]')
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           PYTHONPATH=collector python3 - <<'PY'
           from unittest.mock import patch
