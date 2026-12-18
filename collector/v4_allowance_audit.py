@@ -31,6 +31,7 @@ def daily_history(snapshot, now):
     zone = ZoneInfo('America/Los_Angeles')
     today = now.astimezone(zone).date()
     days = {(today - timedelta(days=i)).isoformat(): {} for i in (2, 1)}
+    revisions = {}
     commits = subprocess.check_output(['git', 'log', '--first-parent', '--format=%H',
                                        '--since=4 days ago', snapshot, '--', 'data/llmstate.json'],
                                       text=True).splitlines()
@@ -42,6 +43,19 @@ def daily_history(snapshot, now):
         stamp = datetime.fromisoformat(state['updated'].replace('Z', '+00:00')).astimezone(zone)
         if stamp.date().isoformat() == day:
             days[day].setdefault(stamp, state)
+            revisions.setdefault(stamp, commit)
+    import engine
+    earlier = [revisions[max(states)] for states in days.values() if states]
+    queues = []
+    for commit in [*earlier, snapshot]:
+        rows = json.loads(subprocess.check_output(['git', 'show', f'{commit}:data/incidents.json']))
+        queues.append({r['id']: (v, r.get('Lx', 0), r.get('Xx', 0)) for r in rows
+                       if isinstance((v := engine.verdict(r)), str)})
+    shared = set.intersection(*(set(q) for q in queues))
+    print('::notice title=Gemini history unresolved reports::' + json.dumps({
+        'queue_sizes': [len(q) for q in queues], 'common_ids': len(shared),
+        'same_role': sum(len({q[key][0] for q in queues}) == 1 for key in shared),
+        'latest_retry_counts': sorted((v, x, y) for v, x, y in queues[-1].values())[:10]}))
     for day, states in days.items():
         if not states:
             print(f'::notice title=Gemini history {day}::No live snapshots')
