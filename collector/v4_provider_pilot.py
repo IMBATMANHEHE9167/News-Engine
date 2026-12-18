@@ -152,6 +152,25 @@ def held_second_room(state, rows, now, waiting):
     return capacity
 
 
+def verified_retry_hold(state, now, waiting):
+    """A held second reading is safe only under the verified live retry policy."""
+    if state.get('second') != 1 or waiting != []:
+        return False
+    ref = 'refs/remotes/origin/main:'
+    expected = {
+        'collector/llm.py': '6ea20aff53ef0033226bb48131aeb16198e6f2da',
+        'collector/engine.py': 'dc7b212e13a2aea13e3526fe3c537483244fca2e',
+        'collector/rules.json': '89cb51e41055aa156b7ad04a401003714a3d51fe',
+    }
+    hashes = subprocess.check_output(['git', 'rev-parse', *(ref + path for path in expected)],
+                                     text=True, stderr=subprocess.DEVNULL).splitlines()
+    if hashes != list(expected.values()):
+        return False
+    rows = json.loads(subprocess.check_output(['git', 'show', ref + 'data/incidents.json'],
+                                              stderr=subprocess.DEVNULL))
+    return held_second_room(state, rows, now, waiting) > 0
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
@@ -164,11 +183,12 @@ def gemini_spare():
             return False
         # At most six four-hour observations per Pacific day. Reserve the other
         # five even if their Gemini requests were deferred.
-        if gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0:
+        if (gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0
+                and not verified_retry_hold(state, now, triage['wait'])):
             return False
         snapshot = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
         return collector_idle() and current_inventory(snapshot)
-    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, AttributeError, OverflowError):
         return False
 
 
