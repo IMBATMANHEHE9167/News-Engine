@@ -712,6 +712,9 @@ def run(dry_run=False):
         reasons['publishers'] = len({reviewed_host(row['u']) for row in shortlist})
         reasons['simulated_batches'] = rehearse_restart(shortlist, blocked)
         print('::notice title=Article reading shortlist::' + json.dumps(reasons))
+        # Keep model answers, article text and links out of the blind review index.
+        keys = sorted(row['id'] for row in shortlist if re.fullmatch('[a-z0-9]{1,16}', row['id']))
+        print('::notice title=Blind article candidates::' + json.dumps(keys))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
         print('Article live collector: ' +
