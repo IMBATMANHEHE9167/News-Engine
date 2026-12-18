@@ -15,6 +15,64 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  retry-release:
+    if: contains(github.event.head_commit.message, '[retry-release]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test only the retry patch against current main
+        run: |
+          set -eu
+          patch=9674d371b58ae68b5e1644572c23175401161c15
+          git diff "$patch^" "$patch" -- collector/llm.py > "$RUNNER_TEMP/retry.patch"
+          git checkout --detach origin/main
+          echo "::notice title=Baseline::$(git rev-parse HEAD) $(git hash-object collector/llm.py)"
+          git apply --check "$RUNNER_TEMP/retry.patch"
+          git apply "$RUNNER_TEMP/retry.patch"
+          test "$(git diff --name-only)" = collector/llm.py
+          git diff --check
+          echo "::notice title=Candidate::$(git hash-object collector/llm.py)"
+          cd collector
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from unittest.mock import patch
+          import llm
+          rows = json.loads(Path('../data/incidents.json').read_text())
+          original = {r['id']: dict(r) for r in rows}
+          state = json.loads(Path('../data/llmstate.json').read_text())
+          expected = {r['id'] for r in rows if r.get('Lx', 0) >= 3 and llm.E.verdict(r) == 'second'}
+          llm.reopen_second_readings(rows, state)
+          changed = {r['id'] for r in rows if r != original[r['id']]}
+          assert changed == expected
+          for r in rows:
+              if r['id'] in changed:
+                  assert r == dict(original[r['id']], Lx=2)
+                  assert llm.E.verdict(r) == 'second'
+          print(f'::notice title=Live snapshot::{len(rows)} reports, {len(changed)} eligible for a second reading')
+          row = dict(id='fixture', t='Test report', d='2026-12-17', c='accident', Lx=3,
+                     L=dict(ok=False, v=llm.VERSION, m='first'))
+          attempts = []
+          def simulate(session, role, field, todo, limit, texts, get, avoid_own=False):
+              if todo:
+                  assert field == 'L2' and avoid_own and limit > 0
+                  attempts.append(field)
+                  row['Lx'] += 1
+              return len(todo)
+          with patch.object(llm, 'Session') as session, patch.object(llm, '_read_pass', simulate), patch.object(llm, 'finish'):
+              s = session.return_value
+              s.state = dict(day='2026-12-18', lx_reset=1)
+              s.pace.return_value = 10
+              for day in ('2026-12-18', '2026-12-18', '2026-12-19'):
+                  s.state['day'] = day
+                  llm.run([row], {}, None)
+              assert attempts == ['L2', 'L2'] and row['Lx'] == 3
+          PY
   budget-prepare:
     if: contains(github.event.head_commit.message, '[budget-interrupt]')
     permissions:
