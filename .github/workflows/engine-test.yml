@@ -1058,6 +1058,13 @@ jobs:
           assert uncovered_selection(groups, holds, set(), alternates)['X']['id'] == 'b'
           from v4_article_probe import selected_profiles
           from v4_article_probe import paired_candidates
+          from v4_article_probe import sample_summary
+          from v4_queue import article_revision
+          example_rows = [dict(id=k, s='example') for k in 'abcd']
+          assert sample_summary(example_rows, dict(a='redirect', b='redirect', c='headline_review'),
+                                dict(a=article_revision(example_rows[0]), b='0'*64),
+                                [('host', example_rows[3])]) == {
+              'example': dict(saved=3, redirects=2, unchanged=1, unchanged_redirects=1, remaining=1)}
           pair_rows = [dict(id=k, d='2026-12-18', s=k) for k in 'pa']
           assert paired_candidates(groups, holds, pair_rows, alternates) == [('X', {'id': 'a'})]
           assert not paired_candidates(groups * 2, holds, pair_rows, alternates)

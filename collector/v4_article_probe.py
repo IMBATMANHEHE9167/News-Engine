@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 from urllib.error import HTTPError
 from http.client import IncompleteRead
@@ -192,6 +193,26 @@ def selected_profiles(events, reports, rows, selected):
     return sorted(profiles, key=lambda item: -item['paused'])
 
 
+def sample_summary(rows, results, revisions, candidates):
+    """Count saved outcomes by feed without treating older samples as verified."""
+    counts = {}
+    for row in rows:
+        key = row['id']
+        if key not in results:
+            continue
+        feed = counts.setdefault(row['s'], Counter())
+        feed['saved'] += 1
+        if results[key] == 'redirect':
+            feed['redirects'] += 1
+        if revisions.get(key) == article_revision(row):
+            feed['unchanged'] += 1
+            if results[key] == 'redirect':
+                feed['unchanged_redirects'] += 1
+    for _, row in candidates:
+        counts.setdefault(row['s'], Counter())['remaining'] += 1
+    return counts
+
+
 def paired_candidates(events, reports, rows, candidates):
     """Narrow diagnostic sample only. Publication day does not establish incident day."""
     index = {row['id']: row for row in rows}
@@ -275,6 +296,8 @@ def run(dry_run=False):
         if os.environ.get('ARTICLE_PAIRS') == 'true':
             candidates = paired_candidates(events, reports, rows, candidates)
             print(f'::notice title=Article pair candidates::{len(candidates)}')
+            print('::notice title=Article feed sample::' +
+                  json.dumps(sample_summary(rows, results, revisions, candidates), sort_keys=True))
         selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
