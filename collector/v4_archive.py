@@ -118,6 +118,25 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
+def valid_compact(answer, version):
+    return (isinstance(answer, dict) and type(answer.get('v')) is type(version)
+            and answer['v'] == version and type(answer.get('ok')) is bool)
+
+
+def restored_answer(raw, version):
+    """Invalid or unfinished claims remain held, never sent to the reader again."""
+    if not isinstance(raw, str):
+        return None
+    try:
+        answer = json.loads(raw)
+        if not valid_compact(answer, version):
+            return None
+        json.dumps(answer, allow_nan=False)
+        return answer
+    except (ValueError, RecursionError):
+        return None
+
+
 def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None,
                    evidence_digest=None, dispatch_allowed=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
@@ -152,7 +171,8 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                 if (prior[0] if prior else None) != evidence_digest:
                     return 'needs_review', None
                 answer, = db.execute('SELECT answer FROM readings WHERE report=? AND version=?', key).fetchone()
-                return ('saved', json.loads(answer)) if answer is not None else ('needs_review', None)
+                restored = restored_answer(answer, version)
+                return ('saved', restored) if restored is not None else ('needs_review', None)
             if isinstance(can_claim, GeminiBudget):
                 allowed = can_claim.check(db, key, reserve=True)
             else:
@@ -181,7 +201,7 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                 checkpoint(database)
             return 'deferred', None
         reading = read(record)
-        if not isinstance(reading, dict) or reading.get('v') != version or type(reading.get('ok')) is not bool:
+        if not valid_compact(reading, version):
             raise ValueError('Invalid compact reading or wrong form version')
         with db:
             db.execute('UPDATE readings SET answer=? WHERE report=? AND version=?',

@@ -1108,6 +1108,20 @@ jobs:
               assert reading_claims(queue_db, 1) == {'test', 'third'}
               assert not reading_claims(queue_db, 2)
               assert reading_batch(queue_items, set(), reading_claims(queue_db, 1), 5) == [second_item]
+              from v4_article_probe import reading_states
+              from v4_archive import restored_answer
+              import sqlite3
+              from contextlib import closing
+              assert reading_states(queue_db, 1) == {'test': dict(ok=True, v=1), 'third': None}
+              assert simulate_dispatch(third_item, lambda: True) == 'needs_review'
+              assert restored_answer('{"v":1,"ok":false}', 1) == dict(v=1, ok=False)
+              for invalid in ('{', 'null', '[]', '{"v":true,"ok":true}', '{"v":2,"ok":true}',
+                              '{"v":1,"ok":1}', '{"v":1,"ok":true,"score":NaN}'):
+                  with closing(sqlite3.connect(queue_db)) as conn, conn:
+                      conn.execute('UPDATE readings SET answer=? WHERE report=?', (invalid, 'test'))
+                  assert simulate_dispatch(first_item, lambda: True) == 'needs_review'
+                  assert reading_states(queue_db, 1) == {'test': None, 'third': None}
+                  assert dispatches == ['test']
           from v4_article_probe import archive_availability
           base_entry = dict(sources=dict(incidents=dict(year='2026', bucket='example')),
                             settled_plan='needs_article_check', article_revision='r')

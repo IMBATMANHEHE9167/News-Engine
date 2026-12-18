@@ -198,13 +198,19 @@ def reading_batch(shortlist, blocked, claimed, limit):
     return selected
 
 
-def reading_claims(database, version):
-    """Read existing claims without creating a missing checkpoint."""
+def reading_states(database, version):
+    """Distinguish saved answers from held claims without creating a checkpoint."""
     import sqlite3
     from contextlib import closing
+    from v4_archive import restored_answer
     uri = Path(database).resolve().as_uri() + '?mode=ro'
     with closing(sqlite3.connect(uri, uri=True)) as db:
-        return {key for key, in db.execute('SELECT report FROM readings WHERE version=?', (version,))}
+        return {key: restored_answer(raw, version)
+                for key, raw in db.execute('SELECT report, answer FROM readings WHERE version=?', (version,))}
+
+
+def reading_claims(database, version):
+    return set(reading_states(database, version))
 
 
 def rehearse_restart(shortlist, blocked):
@@ -227,8 +233,9 @@ def rehearse_restart(shortlist, blocked):
         while len(calls) < len(shortlist):
             if rounds:
                 copyfile(saved, active)
-                claimed = reading_claims(active, 1)
-                if claimed != calls:
+                states = reading_states(active, 1)
+                claimed = set(states)
+                if claimed != calls or any(answer != dict(ok=True, v=1) for answer in states.values()):
                     raise ValueError('Saved reading claims do not reconcile')
             else:
                 claimed = set()
@@ -240,7 +247,7 @@ def rehearse_restart(shortlist, blocked):
                 if outcome != 'saved':
                     raise ValueError('Simulated reading failed')
             rounds.append(len(batch))
-        if calls and reading_claims(saved, 1) != calls:
+        if calls and reading_states(saved, 1) != {key: dict(ok=True, v=1) for key in calls}:
             raise ValueError('Final simulated checkpoint did not reconcile')
     return rounds
 
