@@ -4,9 +4,45 @@ import os
 import re
 import subprocess
 from datetime import datetime, timezone
+from functools import lru_cache
 
 
-def select_batch(extra=0):
+# Fixed before observations 21–24. Never included in the model input.
+# No complete dates survive redaction in these four cohorts.
+REFERENCE = {
+    '17l4utx,17lrkyn,17s2hgl,17tmf1e,17w3dz5,1803n8i': 'new_incident,new_incident,new_incident,new_incident,arrest,hold',
+    'nht1qj,nil2c2,nj9pvu,nlqzk1,nmtd28,nrju7j': 'new_incident,new_incident,none,new_incident,new_incident,new_incident',
+    'nsvge2,nwbyjz,nykbbf,nzjhc4,o0d3mn,o3bcpc': 'new_incident,new_incident,hold,new_incident,none,new_incident',
+    'o7zwj6,of3w5a,ofrn8i,ogbtjx,oiiph5,oiyo7f': 'hold,new_incident,new_incident,new_incident,round_up,new_incident',
+    '182ek46,186eay4,18c1tmu,18dakdd,18e5375,18e9aub': 'new_incident,new_incident,new_incident,hold,new_incident,new_incident',
+    'okoxh,olshow,ooojoa,orcesi,ow4lnd,p2lzuz': 'new_incident,new_incident,other_development,hold,new_incident,new_incident',
+    'p5i1y0,p5njlr,p779fw,p7de4f,pd1gi,peqyp9': 'new_incident,hold,none,hold,new_incident,new_incident',
+    'piwys1,pjdx7v,pk6t62,pr2fxz,ptciv6,ptv5ao': 'new_incident,new_incident,new_incident,new_incident,new_incident,hold',
+    '18eyusm,18eyvul,18f3xw3,18gykjw,18htu4n,18hwev': 'new_incident,new_incident,new_incident,new_incident,hold,new_incident',
+    'pzbdjh,q0k508,q1i78m,q5gevi,q63hyd,q7pdgq': 'new_incident,new_incident,other_development,new_incident,none,new_incident',
+    'qb25oq,qcl03e,qf4tbx,qfpzio,qg1b41,qgno5t': 'new_incident,new_incident,new_incident,hold,other_development,hold',
+    'qm4d37,qoxapo,qspkge,qt7lsy,qvpzbp,qx065i': 'new_incident,none,new_incident,hold,new_incident,none',
+    '18q5nqa,18qdao7,18uu40h,18ww9xe,18yyo9y,190jbyo': 'new_incident,new_incident,hold,new_incident,new_incident,hold',
+    'qxyfx9,qycf7a,1y559ol,r9767w,ra3bd8,rdvdq5': 'new_incident,new_incident,new_incident,new_incident,hold,hold',
+    'rf38jg,rhvqaq,rhycj1,rj3ay3,rk1fvy,rk1u9d': 'new_incident,new_incident,round_up,new_incident,new_incident,new_incident',
+    'rm772v,ruu6js,rwzu1o,rxwxp3,rztdpe,s0w4bb': 'new_incident,other_development,new_incident,new_incident,new_incident,new_incident',
+}
+
+
+def score_batch(batch, stages, days):
+    labels = REFERENCE.get(','.join(key for key, _ in batch))
+    if not labels or len(stages) != len(batch) or len(days) != len(batch):
+        return 'accuracy unscored'
+    pairs = [(actual, expected) for actual, expected in zip(stages, labels.split(','))
+             if expected != 'hold']
+    correct = sum(actual == expected for actual, expected in pairs)
+    withheld = sum(day == 'unknown' for day in days)
+    return (f'stages={correct}/{len(pairs)}, held={len(batch)-len(pairs)}, '
+            f'unknown dates withheld={withheld}/{len(days)}')
+
+
+@lru_cache(maxsize=1)
+def ordered_reports():
     snapshot = '0c9847a217587007889acd0e115e39c94c4db844'
     raw = subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json'])
     reports = {}
@@ -21,13 +57,61 @@ def select_batch(extra=0):
         # Remove capitalised tokens, including personal and place names. Keep only the account of the event.
         summary = re.sub(r"\b[A-Z][\w'.-]*", '[redacted]', summary)
         reports[report['id']] = summary
+    return sorted(reports.items())
+
+
+@lru_cache(maxsize=1)
+def distinct_schedule():
+    ordered = ordered_reports()
+    midpoint = len(ordered) // 12 * 6
+    # Preserve the first 20 allocations. Reserve the end of the first half
+    # for replacements, beyond all shared batches the second half supports.
+    windows = min(midpoint // 6, (len(ordered) - midpoint) // 18)
+    reserve = iter(reversed(ordered[windows * 6:midpoint]))
+    seen = set()
+    schedule = {}
+    for index in range(windows):
+        for offset in range(4):
+            start = index * 6 if not offset else midpoint + index * 18 + (offset - 1) * 6
+            batch = []
+            for item in ordered[start:start+6]:
+                while True:
+                    text = ' '.join(item[1].casefold().split())
+                    if index < 20 or text not in seen:
+                        break
+                    item = next(reserve, None)
+                    if item is None:
+                        raise ValueError('No distinct replacement reports')
+                seen.add(text)
+                batch.append(item)
+            schedule[index, offset] = batch
+    # After the original four-batch slots, use the remaining disjoint reserve.
+    # Only allocate whole observations. Previously selected IDs never move.
+    unused = []
+    for item in reserve:
+        text = ' '.join(item[1].casefold().split())
+        if text not in seen:
+            seen.add(text)
+            unused.append(item)
+    for slot in range(len(unused) // 24):
+        for offset in range(4):
+            pos = slot * 24 + offset * 6
+            schedule[windows + slot, offset] = unused[pos:pos + 6]
+    return schedule
+
+
+def select_batch(extra=0):
     # GitHub run numbers are stable across retries and advance once per workflow run.
     start = (int(os.environ['GITHUB_RUN_NUMBER']) - int(os.environ['PHASE_A_FIRST_RUN'])) * 6
-    ordered = sorted(reports.items())
+    ordered = ordered_reports()
     midpoint = len(ordered) // 12 * 6
-    if extra:
+    if start >= 120:
+        selected = distinct_schedule().get((start // 6, extra), [])
+    elif extra:
         start = midpoint + start * 3 + (extra - 1) * 6
-    selected = ordered[start:start + 6]
+        selected = ordered[start:start + 6]
+    else:
+        selected = ordered[start:start + 6]
     if start < 0 or len(selected) != 6 or (not extra and start + 6 > midpoint):
         raise ValueError('No unused six-report cohort at this offset')
     print('::notice title=Phase A cohort::' + datetime.now(timezone.utc).isoformat()

@@ -76,21 +76,57 @@ FOLLOWUP_PROMPT = (
 )
 
 
+def gemini_headroom(state, now, *, additional_used, live_pending):
+    """Remaining requests after live demand, off-ledger calls and the 20% reserve."""
+    try:
+        if now.tzinfo is None or not isinstance(state, dict):
+            return 0
+        update = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
+        if not timedelta(0) <= now - update <= timedelta(minutes=90):
+            return 0
+        if state['day'] != now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat():
+            return 0
+        pending = [state[key] for key in ('unread', 'second', 'expert', 'waiting')] + [live_pending]
+        if any(type(n) is not int or n != 0 for n in pending):
+            return 0
+        if state['rested'].get(GEMINI_MODEL):
+            return 0
+        cap = state['caps'][GEMINI_MODEL]
+        used = state['used'].get(GEMINI_MODEL, 0)
+        if any(type(n) is not int or n < 0 for n in (cap, used, additional_used)):
+            return 0
+        return max(0, cap * 4 // 5 - used - additional_used)
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return 0
+
+
 def gemini_spare():
     """Keep live processing first and use at most one spare request in a healthy window."""
     try:
         raw = subprocess.check_output(['git', 'show', 'refs/remotes/origin/main:data/llmstate.json'], stderr=subprocess.DEVNULL)
         state = json.loads(raw)
         now = datetime.now(timezone.utc)
-        update = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
-        cap = state['caps'][GEMINI_MODEL]
-        used = state.get('used', {}).get(GEMINI_MODEL, 0)
-        return (state['day'] == now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
-                and timedelta(0) <= now - update <= timedelta(minutes=90)
-                and all(state.get(key) == 0 for key in ('unread', 'second', 'expert', 'waiting'))
-                and not state.get('rested', {}).get(GEMINI_MODEL)
-                and used + 1 <= cap * 0.8)
+        triage = json.loads(subprocess.check_output(
+            ['git', 'show', 'refs/remotes/origin/main:data/triage.json'], stderr=subprocess.DEVNULL))
+        if not isinstance(triage['wait'], list):
+            return False
+        # At most six four-hour observations per Pacific day. Reserve the other
+        # five even if their Gemini requests were deferred.
+        return gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) > 0
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError):
+        return False
+
+
+def valid_pilot_day(value):
+    from datetime import date
+    if value == 'unknown':
+        return True
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
         return False
 
 
@@ -159,6 +195,21 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
     if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
         model = reported
+    usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
+    def with_usage(*details):
+        stats = list(details)
+        if isinstance(usage, dict):
+            names = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
+            incoming, outgoing = (usage.get(name) for name in names)
+            if all(type(n) is int and 0 <= n < 10**9 for n in (incoming, outgoing)):
+                stats.append(f'{incoming} input, {outgoing} output tokens')
+                if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
+                    neurons = (incoming * 9091 + outgoing * 27273) / 1_000_000
+                    stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
+        if quota:
+            stats.append(', '.join(f'{k}={v}' for k, v in quota.items()))
+        return '; '.join(stats)
+
     reason = None
     try:
         if provider == 'Gemini':
@@ -175,36 +226,29 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
         days = reading['incident_dates']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         status = reason if reason in ('stop', 'length', 'STOP', 'MAX_TOKENS', 'SAFETY', 'content_filter') else 'unreported'
-        return f'{model}, unusable JSON response (finish: {status})'
+        return with_usage(f'{model}, unusable JSON response (finish: {status})')
     if (not followup_only and (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels))
             or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
             or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
-            or any(not isinstance(day, str) or not re.fullmatch(r'(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)', day) for day in days)):
+            or any(not valid_pilot_day(day) for day in days)):
         sizes = ', '.join(str(len(field)) if isinstance(field, list) else 'invalid' for field in (labels, stages, days))
-        return f'{model}, invalid pilot fields (categories, stages, dates: {sizes})'
+        return with_usage(f'{model}, invalid pilot fields (categories, stages, dates: {sizes})')
     score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
     stage_score = sum(stage == want for stage, (_, _, want, _) in zip(stages, FOLLOWUPS))
     known_dates = [(got, want) for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want != 'unknown']
     unknown_dates = [got for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want == 'unknown']
     date_score = sum(got == want for got, want in known_dates)
     withheld = sum(got == 'unknown' for got in unknown_dates)
-    usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
     category_stat = '' if followup_only else f'{score}/{len(REPORTS)} categories, '
     stats = [f'{model}, {category_stat}{stage_score}/{len(FOLLOWUPS)} stages, '
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
     if batch is not None:
-        stats = [f'{model}, {len(batch)} structurally valid report readings in one request; accuracy unscored']
-    if isinstance(usage, dict):
-        input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
-        in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
-        if type(in_tokens) is int and type(out_tokens) is int:
-            stats.append(f'{in_tokens} input, {out_tokens} output tokens')
-            if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
-                neurons = (in_tokens * 9091 + out_tokens * 27273) / 1_000_000
-                stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
-    if quota:
-        stats.append(', '.join(f'{k}={v}' for k, v in quota.items()))
-    return '; '.join(stats)
+        from v4_capacity_sample import score_batch
+        stats = [f'{model}, {len(batch)} structurally valid report readings in one request; '
+                 + score_batch(batch, stages, days)]
+        # Retain only validated outputs in cohort order for independent scoring.
+        stats.append('stage/day=' + ','.join(f'{stage}/{day}' for stage, day in zip(stages, days)))
+    return with_usage(*stats)
 
 
 if __name__ == '__main__':
@@ -244,7 +288,12 @@ if __name__ == '__main__':
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
             results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
                                              followup_only=followups, batch=batch)
+    # Four cohort notices leave six provider notices before GitHub's display limit.
+    if 'Gemini' in results:
+        print(f"::notice title=Cloudflare and Gemini::Cloudflare {results['Cloudflare Workers AI']} | Gemini {results['Gemini']}")
     for provider, outcome in results.items():
+        if provider in ('Cloudflare Workers AI', 'Gemini'):
+            continue
         print(f'::notice title={provider} real-report category pilot::{outcome}')
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with Path(summary).open('a', encoding='utf-8') as stream:
