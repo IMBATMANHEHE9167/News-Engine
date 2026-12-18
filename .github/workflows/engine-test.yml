@@ -901,7 +901,11 @@ jobs:
           states, _ = settled_plan(retry_rows, {'0'}, llm.E.R['feeds'])
           detail = settled_breakdown(retry_rows, states, llm.E.R['feeds'])
           assert detail['prior_reader_failures'] == {'0': 1, '1': 1, '2': 1, '3+': 1}
-          assert detail['sources']['ie'] == {'live_pending': 1, 'shared_link_review': 2, 'prior_failures': 1}
+          assert detail['sources']['ie'] == {'live_pending': 1, 'publisher_paused': 2, 'prior_failures': 1}
+          active_rows = [dict(row, s='ht', u='https://www.hindustantimes.com/example') for row in retry_rows]
+          active_states, _ = settled_plan(active_rows, {'0'}, llm.E.R['feeds'])
+          active_detail = settled_breakdown(active_rows, active_states, llm.E.R['feeds'])
+          assert active_detail['sources']['ht'] == {'live_pending': 1, 'shared_link_review': 2, 'prior_failures': 1}
           assert reading_basis(None) == 'missing_id'
           assert reading_basis({'Lx': 3, 'c': 'accident'}) == 'rules'
           assert reading_basis({'c': 'accident', 'L': {'ok': False},
@@ -955,6 +959,14 @@ jobs:
           assert classify(article, title) == 'headline_and_body_match'
           assert classify(article, 'Train services resume near river') == 'headline_review'
           assert classify(article + ' cf-chl-', title) == 'access_check'
+          from v4_article_probe import article_terms
+          assert article_terms('पुणे। वाहतूक आणि दुरुस्ती।') == {'वाहतूक', 'दुरुस्ती'}
+          marathi = 'पुलाची दुरुस्ती सुरू असल्याने वाहतूक वळवली'
+          detail = marathi + '। शहरातील जुन्या बाजाराजवळील रस्ता शुक्रवारपर्यंत बंद राहणार असून नागरिकांनी पर्यायी मार्गाचा वापर करावा असे आवाहन करण्यात आले आहे।'
+          page_mr = '<title>' + marathi + '</title>' + json.dumps({'articleBody': detail})
+          assert classify(page_mr, marathi) == 'headline_and_body_match'
+          assert classify(page_mr, 'पुणे येथे रेल्वे गाड्या उशिरा धावणार') == 'headline_review'
+          assert classify('<title>' + marathi + '</title>' + json.dumps({'articleBody': body}), marathi) == 'body_review'
           from v4_article_probe import read_checked_article
           from v4_article_probe import restore_checkpoint, save_checkpoint
           with TemporaryDirectory() as folder:

@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.error import HTTPError
 from http.client import IncompleteRead
@@ -26,6 +27,15 @@ class StopRedirect(HTTPRedirectHandler):
         return None
 
 
+def article_terms(value):
+    # Python's \w splits Marathi words at vowel signs and the virama.
+    normalized = unicodedata.normalize('NFC', value.casefold())
+    normalized = normalized.replace('\u200c', '').replace('\u200d', '')
+    words = re.findall(r'\w[\w\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962-\u0963]{2,}', normalized)
+    return set(words) - {'the', 'and', 'for', 'pune', 'news', 'from', 'with',
+                         'पुणे', 'आणि', 'आहे', 'येथे', 'बातम्या', 'मध्ये', 'आहेत'}
+
+
 def classify(html, headline, *, on_match=None):
     if not isinstance(html, str) or not html.strip() or not isinstance(headline, str):
         return 'invalid_body'
@@ -37,10 +47,8 @@ def classify(html, headline, *, on_match=None):
         return 'access_check'
     if not title.strip():
         return 'no_title'
-    def terms(value):
-        return set(re.findall(r'\w{3,}', value.casefold())) - {'the', 'and', 'for', 'pune', 'news', 'from', 'with'}
-    expected = terms(headline)
-    if len(expected) < 3 or len(terms(title) & expected) < 0.7 * len(expected):
+    expected = article_terms(headline)
+    if len(expected) < 3 or len(article_terms(title) & expected) < 0.7 * len(expected):
         return 'headline_review'
     # Avoid unrelated navigation, recommendations and repeated meta descriptions.
     matches = set(re.findall(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html))
@@ -54,9 +62,10 @@ def classify(html, headline, *, on_match=None):
         return 'invalid_body'
     if re.search(r'[\x00\ufffd\ud800-\udfff]', text):
         return 'invalid_body'
-    if len(text) < 120 or len(terms(text)) < 15:
+    words = article_terms(text)
+    if len(text) < 120 or len(words) < 15:
         return 'insufficient_text'
-    if len(terms(text) & expected) < 3:
+    if len(words & expected) < 3:
         return 'body_review'
     if on_match is not None:
         on_match(text)
