@@ -1,4 +1,5 @@
 """One archived article per reviewed publisher. Persist status only."""
+import hashlib
 import json
 import os
 import re
@@ -19,6 +20,8 @@ class StopRedirect(HTTPRedirectHandler):
 
 
 def classify(html, headline, *, on_match=None):
+    if not isinstance(html, str) or not html.strip() or not isinstance(headline, str):
+        return 'invalid_body'
     title = engine.page_head(html).get('title') or ''
     if re.search(r'captcha|just a moment|verify you are human|access denied|robot check',
                  title, re.I):
@@ -41,6 +44,8 @@ def classify(html, headline, *, on_match=None):
     try:
         text = engine.strip(json.loads(matches.pop()))
     except ValueError:
+        return 'invalid_body'
+    if re.search(r'[\x00\ufffd\ud800-\udfff]', text):
         return 'invalid_body'
     if len(text) < 120 or len(terms(text)) < 15:
         return 'insufficient_text'
@@ -68,8 +73,11 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     status = classify(html, row.get('t') or '', on_match=evidence.append)
     if not evidence:
         return status, None
+    # Ignore page furniture. Keep only a digest of the source and reading inputs.
+    inputs = json.dumps([row['u'], row.get('t'), row.get('d'), evidence[0]], ensure_ascii=True)
+    digest = hashlib.sha256(inputs.encode('ascii')).hexdigest()
     return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
-                               can_claim=can_spend)
+                               can_claim=can_spend, evidence_digest=digest)
 
 
 def probe(url, opener, headline=''):

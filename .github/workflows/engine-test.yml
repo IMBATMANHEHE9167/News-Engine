@@ -975,9 +975,13 @@ jobs:
               assert read_checked_article(database, report, entry, article, 'fixture', fake_reader,
                                           checkpoint=checkpoint_claim, can_spend=lambda: not snapshots) == ('deferred', None)
               assert snapshots == [1, 0]
+              for damaged in (None, '', article.replace('Friday', '\ufffd'), article[:-5]):
+                  assert attempt(damaged, True)[0] in ('invalid_body', 'no_structured_body')
               assert not sent
               saved = attempt(article + '<p>unrelated footer</p>', True)
               assert saved[0] == 'saved' and attempt(article, False) == saved
+              assert attempt(article.replace('Friday', 'Sunday'), True) == ('needs_review', None)
+              assert attempt(article, True) == saved
               assert sent == [[(report, body)]]
               def uncertain(batch):
                   sent.append(batch)

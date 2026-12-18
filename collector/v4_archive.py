@@ -91,7 +91,8 @@ def archive_view(answer, text):
     return result
 
 
-def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None):
+def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None,
+                        evidence_digest=None):
     """Use the collector's form format and return only a matching, validated reading."""
     import llm
 
@@ -110,13 +111,14 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         return llm.compact(form, model)
 
     state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
-                                  revision=form_revision(), can_claim=can_claim)
+                                  revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest)
     if saved is None:
         return state, None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
-def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None):
+def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None,
+                   evidence_digest=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
     with closing(sqlite3.connect(database, timeout=30)) as db:
@@ -139,7 +141,15 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                     raise ValueError('Archive form changed without a version bump')
             claimed = db.execute('INSERT INTO readings(report, version) VALUES (?, ?) '
                                  'ON CONFLICT(report, version) DO NOTHING', key).rowcount
+            db.execute('CREATE TABLE IF NOT EXISTS archive_evidence (report TEXT, version INTEGER, '
+                       'digest TEXT NOT NULL, PRIMARY KEY(report, version))')
+            if claimed and evidence_digest is not None:
+                db.execute('INSERT INTO archive_evidence VALUES (?, ?, ?)', (*key, evidence_digest))
             if not claimed:
+                prior = db.execute('SELECT digest FROM archive_evidence WHERE report=? AND version=?',
+                                   key).fetchone()
+                if (prior[0] if prior else None) != evidence_digest:
+                    return 'needs_review', None
                 answer, = db.execute('SELECT answer FROM readings WHERE report=? AND version=?', key).fetchone()
                 return ('saved', json.loads(answer)) if answer is not None else ('needs_review', None)
             if isinstance(can_claim, GeminiBudget):
@@ -161,6 +171,7 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
             with db:
                 if isinstance(can_claim, GeminiBudget):
                     db.execute('DELETE FROM archive_requests WHERE report=? AND version=?', key)
+                db.execute('DELETE FROM archive_evidence WHERE report=? AND version=?', key)
                 released = db.execute('DELETE FROM readings WHERE report=? AND version=? AND answer IS NULL',
                                       key).rowcount
                 if released != 1:
