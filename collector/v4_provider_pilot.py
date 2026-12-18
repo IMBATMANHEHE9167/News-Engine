@@ -206,7 +206,9 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     stats = [f'{model}, {category_stat}{stage_score}/{len(FOLLOWUPS)} stages, '
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
     if batch is not None:
-        stats = [f'{model}, {len(batch)} structurally valid report readings in one request; accuracy unscored']
+        from v4_capacity_sample import score_batch
+        stats = [f'{model}, {len(batch)} structurally valid report readings in one request; '
+                 + score_batch(batch, stages, days)]
         # Retain only validated outputs in cohort order for independent scoring.
         stats.append('stage/day=' + ','.join(f'{stage}/{day}' for stage, day in zip(stages, days)))
     if isinstance(usage, dict):

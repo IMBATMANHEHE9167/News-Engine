@@ -86,7 +86,8 @@ jobs:
           python3 - <<'PY'
           import os, io
           from contextlib import redirect_stdout
-          from v4_capacity_sample import select_batch
+          from v4_capacity_sample import select_batch, score_batch, REFERENCE, distinct_schedule
+          print(f'::notice title=Pool size::{len(distinct_schedule()) // 4} complete observation slots including prior allocations')
           os.environ['PHASE_A_FIRST_RUN'] = '1'
           seen = set()
           texts = set()
@@ -99,7 +100,15 @@ jobs:
                           batch = select_batch(extra)
                   except ValueError:
                       print(f'::notice title=Pool limit::First incomplete cohort {number}, batch {extra+1}')
-                      raise SystemExit(0)
+                      raise
+                  if number >= 21:
+                      labels = REFERENCE[','.join(key for key, _ in batch)].split(',')
+                      scored = 6 - labels.count('hold')
+                      result = score_batch(batch, labels, ['unknown'] * 6)
+                      assert f'stages={scored}/{scored}' in result and 'withheld=6/6' in result
+                      wrong = score_batch(batch, ['arrest_multiple'] * 6, ['2020-01-01'] * 6)
+                      assert f'stages=0/{scored}' in wrong and 'withheld=0/6' in wrong
+                      assert score_batch(batch[::-1], labels, ['unknown'] * 6) == 'accuracy unscored'
                   for key, summary in batch:
                       normalized = ' '.join(summary.casefold().split())
                       assert number <= 20 or normalized not in texts
