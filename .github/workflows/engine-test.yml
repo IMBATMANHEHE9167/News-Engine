@@ -617,6 +617,26 @@ jobs:
           assert classify(article, title) == 'headline_and_body_match'
           assert classify(article, 'Train services resume near river') == 'headline_review'
           assert classify(article + ' cf-chl-', title) == 'access_check'
+          from v4_article_probe import read_checked_article
+          with TemporaryDirectory() as folder:
+              database = Path(folder) / 'checked.sqlite'
+              report = dict(id='checked', t=title, u='https://www.hindustantimes.com/example')
+              entry = dict(live_waiting=False, settled_plan='needs_article_check')
+              sent = []
+              def fake_reader(batch):
+                  sent.append(batch)
+                  return {'checked': dict(id='checked', kind='not_incident')}
+              def attempt(html, allowance, item=entry):
+                  return read_checked_article(database, report, item, html, 'fixture', fake_reader,
+                                              checkpoint=None, can_spend=lambda: allowance)
+              assert attempt(article, True, dict(entry, live_waiting=True)) == ('held', None)
+              assert attempt(article + json.dumps({'articleBody': 'other'}), True) == ('multiple_bodies', None)
+              assert attempt(article, None) == ('deferred', None)
+              assert attempt(article, False) == ('deferred', None)
+              assert not sent
+              saved = attempt(article + '<p>unrelated footer</p>', True)
+              assert saved[0] == 'saved' and attempt(article, False) == saved
+              assert sent == [[(report, body)]]
           assert probe('https://www.esakal.com/example', None) == 'held'
           url = 'https://www.hindustantimes.com/example'
           rows = [dict(inputs[0], u=url), dict(inputs[1], u=url + '?utm_source=a'),

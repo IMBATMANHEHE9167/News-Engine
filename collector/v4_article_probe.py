@@ -18,7 +18,7 @@ class StopRedirect(HTTPRedirectHandler):
         return None
 
 
-def classify(html, headline):
+def classify(html, headline, *, on_match=None):
     title = engine.page_head(html).get('title') or ''
     if re.search(r'captcha|just a moment|verify you are human|access denied|robot check',
                  title, re.I):
@@ -33,16 +33,43 @@ def classify(html, headline):
     if len(expected) < 3 or len(terms(title) & expected) < 0.7 * len(expected):
         return 'headline_review'
     # Avoid unrelated navigation, recommendations and repeated meta descriptions.
-    match = re.search(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html)
-    if not match:
+    matches = set(re.findall(r'"articleBody"\s*:\s*("(?:[^"\\]|\\.)*")', html))
+    if not matches:
         return 'no_structured_body'
+    if len(matches) > 1:
+        return 'multiple_bodies'
     try:
-        text = engine.strip(json.loads(match.group(1)))
+        text = engine.strip(json.loads(matches.pop()))
     except ValueError:
         return 'invalid_body'
     if len(text) < 120 or len(terms(text)) < 15:
         return 'insufficient_text'
-    return 'headline_and_body_match' if len(terms(text) & expected) >= 3 else 'body_review'
+    if len(terms(text) & expected) < 3:
+        return 'body_review'
+    if on_match is not None:
+        on_match(text)
+    return 'headline_and_body_match'
+
+
+def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend):
+    """Replay saved readings without a new request. Check live priority at dispatch."""
+    from v4_archive import read_archive_report
+
+    if entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False:
+        return 'held', None
+    host = urlsplit(row['u']).netloc
+    if host not in REVIEW_HOSTS - PAUSED_HOSTS or link_issue(row['u'], host):
+        return 'held', None
+    evidence = []
+    status = classify(html, row.get('t') or '', on_match=evidence.append)
+    if not evidence:
+        return status, None
+    def guarded(batch):
+        if can_spend() is not True:
+            raise PermissionError('No verified spare archive allowance')
+        return fetch_forms(batch)
+    return read_archive_report(database, row, evidence[0], model, guarded, checkpoint=checkpoint,
+                               can_claim=can_spend)
 
 
 def probe(url, opener, headline=''):

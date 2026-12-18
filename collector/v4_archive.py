@@ -39,7 +39,7 @@ def archive_view(answer, text):
     return result
 
 
-def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint):
+def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None):
     """Use the collector's form format and return only a matching, validated reading."""
     import llm
 
@@ -53,13 +53,13 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         return llm.compact(form, model)
 
     state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
-                                  revision=form_revision())
+                                  revision=form_revision(), can_claim=can_claim)
     if saved is None:
         return state, None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
-def process_report(database, record, version, read, *, checkpoint=None, revision=None):
+def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
     with closing(sqlite3.connect(database, timeout=30)) as db:
@@ -85,6 +85,9 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
             if not claimed:
                 answer, = db.execute('SELECT answer FROM readings WHERE report=? AND version=?', key).fetchone()
                 return ('saved', json.loads(answer)) if answer is not None else ('needs_review', None)
+            if can_claim is not None and can_claim() is not True:
+                db.rollback()
+                return 'deferred', None
         if checkpoint is not None:
             checkpoint(database)
         reading = read(record)
