@@ -195,6 +195,21 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
     if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
         model = reported
+    usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
+    def with_usage(*details):
+        stats = list(details)
+        if isinstance(usage, dict):
+            names = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
+            incoming, outgoing = (usage.get(name) for name in names)
+            if all(type(n) is int and 0 <= n < 10**9 for n in (incoming, outgoing)):
+                stats.append(f'{incoming} input, {outgoing} output tokens')
+                if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
+                    neurons = (incoming * 9091 + outgoing * 27273) / 1_000_000
+                    stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
+        if quota:
+            stats.append(', '.join(f'{k}={v}' for k, v in quota.items()))
+        return '; '.join(stats)
+
     reason = None
     try:
         if provider == 'Gemini':
@@ -211,20 +226,19 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
         days = reading['incident_dates']
     except (AttributeError, IndexError, KeyError, TypeError, ValueError):
         status = reason if reason in ('stop', 'length', 'STOP', 'MAX_TOKENS', 'SAFETY', 'content_filter') else 'unreported'
-        return f'{model}, unusable JSON response (finish: {status})'
+        return with_usage(f'{model}, unusable JSON response (finish: {status})')
     if (not followup_only and (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels))
             or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
             or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
             or any(not valid_pilot_day(day) for day in days)):
         sizes = ', '.join(str(len(field)) if isinstance(field, list) else 'invalid' for field in (labels, stages, days))
-        return f'{model}, invalid pilot fields (categories, stages, dates: {sizes})'
+        return with_usage(f'{model}, invalid pilot fields (categories, stages, dates: {sizes})')
     score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
     stage_score = sum(stage == want for stage, (_, _, want, _) in zip(stages, FOLLOWUPS))
     known_dates = [(got, want) for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want != 'unknown']
     unknown_dates = [got for got, (_, _, _, want) in zip(days, FOLLOWUPS) if want == 'unknown']
     date_score = sum(got == want for got, want in known_dates)
     withheld = sum(got == 'unknown' for got in unknown_dates)
-    usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
     category_stat = '' if followup_only else f'{score}/{len(REPORTS)} categories, '
     stats = [f'{model}, {category_stat}{stage_score}/{len(FOLLOWUPS)} stages, '
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
@@ -234,17 +248,7 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
                  + score_batch(batch, stages, days)]
         # Retain only validated outputs in cohort order for independent scoring.
         stats.append('stage/day=' + ','.join(f'{stage}/{day}' for stage, day in zip(stages, days)))
-    if isinstance(usage, dict):
-        input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
-        in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
-        if type(in_tokens) is int and type(out_tokens) is int:
-            stats.append(f'{in_tokens} input, {out_tokens} output tokens')
-            if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
-                neurons = (in_tokens * 9091 + out_tokens * 27273) / 1_000_000
-                stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
-    if quota:
-        stats.append(', '.join(f'{k}={v}' for k, v in quota.items()))
-    return '; '.join(stats)
+    return with_usage(*stats)
 
 
 if __name__ == '__main__':

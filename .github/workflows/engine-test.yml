@@ -345,6 +345,16 @@ jobs:
               invalid = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture',
                                            followup_only=True, batch=cohort)
               assert 'invalid pilot fields' in invalid and 'stage/day' not in invalid
+              truncated = {'choices': [{'finish_reason': 'length', 'message': {'content': 'private'}}],
+                           'usage': {'prompt_tokens': 300, 'completion_tokens': 3072}}
+              response.read.return_value = json.dumps(truncated).encode()
+              for name in ('Cloudflare Workers AI', 'Groq'):
+                  failure = pilot.request_test(name, '@cf/google/gemma-4-26b-a4b-it', 'https://example.invalid',
+                                               'fixture', followup_only=True, batch=cohort)
+                  assert 'finish: length' in failure and '3072 output tokens' in failure
+                  assert 'private' not in failure and 'structurally valid' not in failure
+                  assert ('estimated neurons' in failure) == (name == 'Cloudflare Workers AI')
+                  assert ('limit-requests=100' in failure) == (name == 'Groq')
           PY
   station-evidence-check:
     if: contains(github.event.head_commit.message, '[station-evidence]')
