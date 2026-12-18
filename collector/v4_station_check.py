@@ -194,6 +194,10 @@ if __name__ == '__main__':
         return station_candidate(reading, evidence, aliases, transferred)
 
     assert candidate({'ok': True, 'ps': 'Police Station Ravet'}) == 'pimpri_chinchwad'
+    for label in ('Daund', 'Manchar', 'Baramati Taluka', 'Baramati City'):
+        assert candidate({'ok': True, 'ps': label + ' Police Station'}) == 'pune_rural'
+    for label in ('Baramati', 'Daund Railway', 'Daund GRP'):
+        assert candidate({'ok': True, 'ps': label + ' Police Station'}) is None
     assert candidate({'ok': True, 'ps': 'Dattawadi Police Station'}) == 'pune_city'
     for label in ('Dattawadi', 'Dattawadi police chowki', 'Dattawadi Police Station Road'):
         assert candidate({'ok': True, 'ps': label}) is None
