@@ -1401,8 +1401,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=article-status&per_page=100" --jq '[.artifacts[] | select(.workflow_run.head_branch == "engine-test" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.id) | select(.expired == false) | .workflow_run.id')
-          [[ "$prior" =~ ^[0-9]+$ && "$prior" -ge 50194030049 ]]
+          # Artifact IDs can decrease across successive uploads. Use UTC creation time.
+          choose='[.artifacts[] | select(.workflow_run.head_branch == "engine-test" and .workflow_run.head_repository_id == .workflow_run.repository_id and .created_at != null)] | max_by([.created_at, .workflow_run.id]) | select(.expired == false) | .workflow_run.id'
+          fixture='{"artifacts":[{"id":99,"created_at":"2026-12-18T12:55:35Z","expired":false,"workflow_run":{"head_branch":"engine-test","head_repository_id":1,"repository_id":1,"id":1}},{"id":88,"created_at":"2026-12-18T13:10:55Z","expired":false,"workflow_run":{"head_branch":"engine-test","head_repository_id":1,"repository_id":1,"id":2}}]}'
+          [[ "$(jq -r "$choose" <<< "$fixture")" == 2 ]]
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=article-status&per_page=100" --jq "$choose")
+          [[ "$prior" =~ ^[0-9]+$ && "$prior" -ge 50302124416 ]]
           echo "prior=$prior" >> "$GITHUB_OUTPUT"
           echo "::notice title=Article checkpoint::$prior"
       - uses: actions/download-artifact@v4
