@@ -1120,6 +1120,43 @@ jobs:
                   trial_pages['test'] = article.replace('Friday', 'Sunday')
                   assert trial_run(trial_rows, trial_save) == {'test': 'needs_review', 'third': 'saved'}
               assert trial_calls == ['test', 'third']
+              from datetime import datetime, timedelta, timezone
+              from v4_archive import GeminiBudget
+              from v4_provider_pilot import GEMINI_MODEL
+              import sqlite3
+              from contextlib import closing
+              trial_pages['test'] = article
+              trial_calls.clear()
+              trial_db = Path(fixture_dir) / 'budget.sqlite'
+              trial_time = [datetime(2026, 12, 18, 7, 59, tzinfo=timezone.utc)]
+              live_queue = []
+              def trial_snapshot():
+                  instant = trial_time[0]
+                  return dict(day='2026-12-17' if instant.hour == 7 else '2026-12-18',
+                              updated=instant.isoformat(), used={GEMINI_MODEL: 73}, caps={GEMINI_MODEL: 100},
+                              rested={}, unread=0, second=0, expert=0, waiting=0), live_queue, 0
+              trial_budget = GeminiBudget(trial_snapshot, lambda: trial_time[0])
+              def budget_batch(save=trial_save):
+                  return read_prepared_batch(trial_db, trial_rows, trial_entries, trial_pages,
+                                             GEMINI_MODEL, trial_reader, checkpoint=save,
+                                             can_spend=trial_budget, blocked=set(), snapshot='a'*40)
+              def claim_then_live(path):
+                  trial_save(path)
+                  live_queue.append('live')
+              with patch('v4_article_probe.collector_idle', return_value=True), patch('v4_article_probe.current_inventory', return_value=True):
+                  assert budget_batch(claim_then_live) == {'test': 'deferred'}
+                  assert not trial_calls
+                  live_queue.clear()
+                  assert budget_batch() == {'test': 'saved', 'third': 'deferred'}
+                  copyfile(Path(fixture_dir) / 'saved.sqlite', trial_db)
+                  assert budget_batch() == {'test': 'saved', 'third': 'deferred'}
+                  assert trial_calls == ['test']
+                  trial_time[0] += timedelta(minutes=1)
+                  assert budget_batch() == {'test': 'saved', 'third': 'saved'}
+                  assert trial_calls == ['test', 'third']
+              with closing(sqlite3.connect(Path(fixture_dir) / 'saved.sqlite')) as ledger:
+                  assert ledger.execute('SELECT report, day FROM archive_requests ORDER BY day').fetchall() == [
+                      ('test', '2026-12-17'), ('third', '2026-12-18')]
           assert reading_batch(queue_items, set(), set(), 0) == []
           assert reading_batch(queue_items, set(), set(), 1) == [first_item]
           assert reading_batch(queue_items, set(), set(), 5) == [first_item, third_item]
