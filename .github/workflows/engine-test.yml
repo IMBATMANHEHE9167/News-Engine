@@ -1868,7 +1868,20 @@ jobs:
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
       - name: Estimate remaining Gemini allowance without API calls
         if: contains(github.event.head_commit.message, '[current-inventory]')
-        run: python3 collector/v4_allowance_audit.py
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          from unittest.mock import patch
+          from v4_allowance_audit import live_blockers
+          state = dict(day='2026-12-18', second_retry_day='2026-12-18', rested={}, used={}, caps={'one': 3, 'two': 1})
+          with patch('engine.verdict', return_value='second'), patch('engine.R', {'llm': {'readers': ['one','two']}}):
+              row = dict(L={'m': 'one'})
+              assert live_blockers([row], state)['other_reader_capacity'] == 1
+              assert live_blockers([row], dict(state, used={'two': 1}))['no_other_reader_capacity'] == 1
+              assert live_blockers([row], dict(state, rested={'two': True}))['no_other_reader_capacity'] == 1
+              assert live_blockers([dict(row, Lx=3)], state)['retry_next_day'] == 1
+              assert live_blockers([dict(row, Lx=3)], dict(state, day='2026-12-19'))['retry_due'] == 1
+          PY
+          python3 collector/v4_allowance_audit.py
       - uses: actions/upload-artifact@v4
         with:
           name: archive-inventory

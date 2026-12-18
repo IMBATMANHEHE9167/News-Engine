@@ -26,6 +26,32 @@ def audit(state, waiting, now):
                 observation_possible=pilot > 0)
 
 
+def live_blockers(rows, state):
+    """Describe reserved live work, without exposing a report or relaxing live priority."""
+    import engine
+    from collections import Counter
+    totals = Counter()
+    for row in rows:
+        role = engine.verdict(row)
+        if not isinstance(role, str):
+            continue
+        totals[role] += 1
+        if role == 'second':
+            if row.get('Lx', 0) >= 3:
+                reason = ('retry_next_day' if state.get('second_retry_day') == state.get('day')
+                          else 'retry_due')
+            else:
+                own = (row.get('L') or {}).get('m')
+                alternatives = [model for model in engine.R['llm']['readers'] if model != own
+                                and not state['rested'].get(model)
+                                and state['caps'].get(model, 0) > state['used'].get(model, 0)]
+                reason = 'other_reader_capacity' if alternatives else 'no_other_reader_capacity'
+            totals[reason] += 1
+        if role == 'expert' and row.get('Xx', 0) >= 2:
+            totals['expert_attempt_limit'] += 1
+    return dict(totals)
+
+
 def daily_history(snapshot, now):
     """Replay saved live counters. No estimate here is a provider-side quota measurement."""
     zone = ZoneInfo('America/Los_Angeles')
@@ -81,4 +107,5 @@ if __name__ == '__main__':
         return json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/{name}.json']))
     result = audit(load('llmstate'), load('triage')['wait'], datetime.now(timezone.utc))
     print('::notice title=Archive allowance estimate::' + json.dumps(result))
+    print('::notice title=Live reading holds::' + json.dumps(live_blockers(load('incidents'), load('llmstate'))))
     daily_history(snapshot, datetime.now(timezone.utc))
