@@ -245,6 +245,74 @@ jobs:
           path: checkpoint/
           if-no-files-found: error
           retention-days: 2
+  b1-date-evidence:
+    if: contains(github.event.head_commit.message, '[b1-evidence]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Locate held and unavailable date evidence without article requests
+        run: |
+          PYTHONPATH=collector python - <<'PY'
+          import csv, json, subprocess
+          from unittest.mock import patch
+          from v4_date_check import FIXTURE, date_evidence, distinct_score
+          sample = [dict(case_id='one', incident_date='2026-12-01', bucket='example')]
+          original = {'one': dict(reports=[dict(id='a')])}
+          wrong = dict(stated=True, d='2026-12-02T06:30:00Z', reports=[dict(id='a')])
+          def diagnostic(record, verdict=None):
+              with patch('engine.verdict', return_value=verdict):
+                  return date_evidence(sample, original, [wrong], {'a': record})['wrong']
+          assert diagnostic(dict(i='2026-12-01', ip=1)) == {'processed_date': 1}
+          assert diagnostic({}, dict(ok=True, dt='2026-12-01', dc=True)) == {'deciding_certain': 1}
+          assert diagnostic({}, dict(ok=True, dt='2026-12-01')) == {'deciding_unconfirmed': 1}
+          assert diagnostic(dict(L2=dict(dt='2026-12-01'))) == {'other_reading': 1}
+          assert diagnostic({}) == {'no_matching_date_field': 1}
+          assert date_evidence(sample, original, [], {})['missing'] == {'absent': 1}
+          assert date_evidence(sample, original, [wrong, wrong], {})['split'] == {'multiple_groups': 1}
+          def load(ref, name):
+              return json.loads(subprocess.check_output(['git', 'show', f'{ref}:data/{name}.json']))
+          key = 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6'
+          original = {event['id']: event for event in load(key, 'events')}
+          with FIXTURE.open(encoding='utf-8', newline='') as file:
+              expected = list(csv.DictReader(file, delimiter='\t'))
+          for label, ref in [('historical', key), ('live', 'origin/main')]:
+              events = load(ref, 'events')
+              records = {row['id']: row for row in load(ref, 'incidents')}
+              evidence = date_evidence(expected, original, events, records)
+              print(f'::notice title=B1 stored {label}::' + json.dumps(evidence))
+              print(f'::notice title=B1 score {label}::' + json.dumps(distinct_score(expected, original, events)))
+          PY
+      - name: Check for ordering differences before grouping
+        run: |
+          set -eu
+          for seed in 0 1 2 3; do
+            PYTHONPATH=collector PYTHONHASHSEED=$seed python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          import engine
+          from v4_pair_baseline import fingerprint, field_changes
+          rows = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/incidents.json']))
+          fields = {}
+          for row in rows:
+              engine.apply_llm(row)
+              fields[row['id']] = {key: fingerprint(row.get(key)) for key in ('c', 'a', 'i', 'ip', 'uv', 'o', 'p')}
+          baseline = Path(os.environ['RUNNER_TEMP']) / 'initial-fields.json'
+          if os.environ['PYTHONHASHSEED'] == '0':
+              baseline.write_text(json.dumps(fields))
+          else:
+              changes = field_changes(json.loads(baseline.read_text()), fields)
+              print('::notice title=B1 report variation::' + json.dumps(changes))
+          PY
+          done
   b1-repeat:
     if: contains(github.event.head_commit.message, '[b1-repeat]')
     runs-on: ubuntu-latest

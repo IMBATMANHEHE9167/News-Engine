@@ -82,6 +82,54 @@ def date_error_profile(expected, original, events):
     return dict(totals)
 
 
+def date_evidence(expected, original, events, records):
+    """Locate date disagreements in stored inputs. Never use the answer key as a correction."""
+    import engine
+    unique, _ = distinct_dates(expected)
+    index = by_report(events)
+    groups = defaultdict(Counter)
+    for row in unique:
+        ids = {report['id'] for report in original[row['case_id']]['reports']}
+        hits = set().union(*(index.get(key, set()) for key in ids))
+        if not hits:
+            groups['missing']['stored' if ids.intersection(records) else 'absent'] += 1
+            continue
+        if len(hits) != 1:
+            groups['split']['multiple_groups'] += 1
+            continue
+        event = events[hits.pop()]
+        target = row['incident_date']
+        status = 'unknown'
+        if event.get('stated') and event.get('d'):
+            actual = datetime.fromisoformat(event['d'].replace('Z', '+00:00')).astimezone(IST).date()
+            if actual.isoformat() == target:
+                groups['correct']['matched'] += 1
+                continue
+            status = 'wrong'
+        reports = [records.get(report['id']) for report in event['reports']]
+        if any(report is None for report in reports):
+            groups[status]['incomplete_inputs'] += 1
+            continue
+        readings = [engine.verdict(report) for report in reports]
+        forms = [form for form in readings if isinstance(form, dict) and form.get('ok') is True]
+        if any(r.get('ip') and r.get('i') == target for r in reports):
+            reason = 'processed_date'
+        elif any(form.get('dt') == target and form.get('dc') is True for form in forms):
+            reason = 'deciding_certain'
+        elif any(form.get('dt') == target for form in forms):
+            reason = 'deciding_unconfirmed'
+        elif any(isinstance(r.get(field), dict) and r[field].get('dt') == target
+                 for r in reports for field in ('L', 'L2', 'X')):
+            reason = 'other_reading'
+        else:
+            reason = 'no_matching_date_field'
+        groups[status][reason] += 1
+    score = distinct_score(expected, original, events)
+    if any(sum(groups[key].values()) != score[key] for key in ('wrong', 'unknown', 'correct', 'missing', 'split')):
+        raise ValueError('Stored date evidence did not reconcile')
+    return dict(groups)
+
+
 def headline_counts(baseline, candidate):
     before, after = (
         Counter(event['c'] for event in events if not event.get('orphan') and not event.get('uv'))
