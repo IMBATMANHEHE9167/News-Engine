@@ -11,9 +11,48 @@ permissions:
 
 concurrency:
   group: engine-test-${{ github.ref }}
-  cancel-in-progress: true
+  # Let the running job finish publishing its checkpoint before another push starts.
+  cancel-in-progress: false
 
 jobs:
+  budget-restart:
+    if: contains(github.event.head_commit.message, '[budget-save]') || contains(github.event.head_commit.message, '[budget-restore]')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Locate the exact previous run
+        id: prior
+        if: contains(github.event.head_commit.message, '[budget-restore]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.before }}
+        run: |
+          set -eu
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/engine-test.yml/runs?branch=engine-test&head_sha=$BASE" --jq '.workflow_runs[] | select(.conclusion=="success" and .event=="push") | .id')
+          [[ "$id" =~ ^[0-9]+$ ]]
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.prior.outputs.id != ''
+        with:
+          name: synthetic-budget
+          run-id: ${{ steps.prior.outputs.id }}
+          github-token: ${{ github.token }}
+          path: checkpoint
+      - run: python3 collector/v4_budget_restart.py
+        env:
+          PREVIOUS_RUN: ${{ steps.prior.outputs.id }}
+      - uses: actions/upload-artifact@v4
+        if: contains(github.event.head_commit.message, '[budget-save]')
+        with:
+          name: synthetic-budget
+          path: checkpoint/
+          if-no-files-found: error
+          retention-days: 2
   case-release-check:
     if: contains(github.event.head_commit.message, '[case-release]')
     runs-on: ubuntu-latest
