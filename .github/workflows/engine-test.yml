@@ -996,7 +996,10 @@ jobs:
                   return {'checked': dict(id='checked', kind='not_incident')}
               def attempt(html, allowance, item=entry):
                   return read_checked_article(database, report, item, html, 'fixture', fake_reader,
-                                              checkpoint=None, can_spend=lambda: allowance)
+                                              checkpoint=None, can_spend=lambda: allowance, blocked=set())
+              for pauses in (None, 'invalid', {'www.hindustantimes.com'}):
+                  assert read_checked_article(database, report, entry, article, 'fixture', fake_reader,
+                                              checkpoint=None, can_spend=lambda: True, blocked=pauses) == ('held', None)
               assert attempt(article, True, dict(entry, live_waiting=True)) == ('held', None)
               for changed in (dict(report, id='different'), dict(report, uv=True),
                               dict(report, Lx=3), dict(report, s='other')):
@@ -1010,7 +1013,7 @@ jobs:
               from v4_provider_pilot import GEMINI_MODEL
               for missing in (None, lambda: True):
                   assert read_checked_article(database, report, entry, article, GEMINI_MODEL, fake_reader,
-                                              checkpoint=None, can_spend=missing) == ('deferred', None)
+                                              checkpoint=None, can_spend=missing, blocked=set()) == ('deferred', None)
               import sqlite3
               from contextlib import closing
               snapshots = []
@@ -1018,7 +1021,7 @@ jobs:
                   with closing(sqlite3.connect(path)) as db:
                       snapshots.append(db.execute('SELECT count(*) FROM readings').fetchone()[0])
               assert read_checked_article(database, report, entry, article, 'fixture', fake_reader,
-                                          checkpoint=checkpoint_claim, can_spend=lambda: not snapshots) == ('deferred', None)
+                                          checkpoint=checkpoint_claim, can_spend=lambda: not snapshots, blocked=set()) == ('deferred', None)
               assert snapshots == [1, 0]
               for damaged in (None, '', article.replace('Friday', '\ufffd'), article[:-5]):
                   assert attempt(damaged, True)[0] in ('invalid_body', 'no_structured_body')
@@ -1035,7 +1038,7 @@ jobs:
                   changed = dict(report, id='uncertain')
                   current_entry = dict(entry, article_revision=article_revision(changed))
                   return read_checked_article(database, changed, current_entry, article,
-                                              'fixture', uncertain, checkpoint=checkpoint_claim, can_spend=lambda: True)
+                                              'fixture', uncertain, checkpoint=checkpoint_claim, can_spend=lambda: True, blocked=set())
               try:
                   uncertain_attempt()
               except TimeoutError:

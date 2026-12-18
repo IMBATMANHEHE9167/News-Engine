@@ -72,7 +72,7 @@ def classify(html, headline, *, on_match=None):
     return 'headline_and_body_match'
 
 
-def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend):
+def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend, blocked):
     """Replay saved readings without a new request. Check live priority at dispatch."""
     from v4_archive import read_archive_report, GeminiBudget
     from v4_provider_pilot import GEMINI_MODEL
@@ -80,10 +80,17 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     if can_spend is None or (model == GEMINI_MODEL and not isinstance(can_spend, GeminiBudget)):
         return 'deferred', None
 
-    if (entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False
-            or entry.get('article_revision') != article_revision(row)):
-        return 'held', None
-    if not reviewed_host(row.get('u')):
+    host = reviewed_host(row.get('u'))
+    revision = article_revision(row)
+
+    def eligible():
+        # A publisher pause or change to the report during a checkpoint cancels dispatch.
+        return (host is not None and isinstance(blocked, (set, frozenset))
+                and host not in blocked and entry.get('settled_plan') == 'needs_article_check'
+                and entry.get('live_waiting') is False
+                and entry.get('article_revision') == revision == article_revision(row))
+
+    if not eligible():
         return 'held', None
     evidence = []
     status = classify(html, row.get('t') or '', on_match=evidence.append)
@@ -93,7 +100,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     inputs = json.dumps([row['u'], row.get('t'), row.get('d'), evidence[0]], ensure_ascii=True)
     digest = hashlib.sha256(inputs.encode('ascii')).hexdigest()
     return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
-                               can_claim=can_spend, evidence_digest=digest)
+                               can_claim=can_spend, evidence_digest=digest, dispatch_allowed=eligible)
 
 
 def probe(url, opener, headline=''):

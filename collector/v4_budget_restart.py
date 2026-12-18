@@ -73,12 +73,20 @@ def replay_article(folder, budget, restoring):
         calls.append('bridge')
         return {'bridge': dict(id='bridge', kind='not_incident')}
 
-    def attempt(row=report, page=html):
+    blocked = set()
+    def attempt(row=report, page=html, checkpoint=checkpoints.append):
         current = dict(entry, article_revision=article_revision(row))
         return read_checked_article(folder / 'article.sqlite', row, current, page, GEMINI_MODEL,
-                                    fetch, checkpoint=checkpoints.append, can_spend=budget)
+                                    fetch, checkpoint=checkpoint, can_spend=budget, blocked=blocked)
 
     if not restoring:
+        def pause(path):
+            checkpoints.append(path)
+            blocked.add('www.hindustantimes.com')
+        assert attempt(checkpoint=pause) == ('deferred', None)
+        assert attempt() == ('held', None) and not calls and len(checkpoints) == 2
+        blocked.clear()
+        checkpoints.clear()
         assert attempt()[0] == 'saved'
         assert calls == ['bridge'] and len(checkpoints) == 2
         checkpoints.clear()

@@ -92,7 +92,7 @@ def archive_view(answer, text):
 
 
 def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None,
-                        evidence_digest=None):
+                        evidence_digest=None, dispatch_allowed=None):
     """Use the collector's form format and return only a matching, validated reading."""
     import llm
 
@@ -111,14 +111,15 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         return llm.compact(form, model)
 
     state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
-                                  revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest)
+                                  revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest,
+                                  dispatch_allowed=dispatch_allowed)
     if saved is None:
         return state, None
     return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
 
 
 def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None,
-                   evidence_digest=None):
+                   evidence_digest=None, dispatch_allowed=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
     with closing(sqlite3.connect(database, timeout=30)) as db:
@@ -167,7 +168,7 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
             allowed = can_claim.check(db, key, reserve=False)
         else:
             allowed = can_claim is None or can_claim() is True
-        if not allowed:
+        if not allowed or (dispatch_allowed is not None and dispatch_allowed() is not True):
             with db:
                 if isinstance(can_claim, GeminiBudget):
                     db.execute('DELETE FROM archive_requests WHERE report=? AND version=?', key)
