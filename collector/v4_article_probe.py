@@ -11,14 +11,14 @@ from http.client import IncompleteRead
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
-from v4_queue import REVIEW_HOSTS, PAUSED_HOSTS, link_issue, article_revision
+from v4_queue import ARTICLE_HOSTS, PAUSED_HOSTS, link_issue, article_revision
 
 
 MAX_PAGE_BYTES = 2_000_000
 
 
 def reviewed_host(url):
-    return next((host for host in REVIEW_HOSTS - PAUSED_HOSTS if not link_issue(url, host)), None)
+    return next((host for host in ARTICLE_HOSTS - PAUSED_HOSTS if not link_issue(url, host)), None)
 
 
 class StopRedirect(HTTPRedirectHandler):
@@ -122,7 +122,7 @@ def restore_checkpoint(prior):
             for key, status in results.items()):
         raise ValueError('Invalid article checkpoint entries')
     if not isinstance(blocked, list) or any(
-            not isinstance(host, str) or host not in REVIEW_HOSTS for host in blocked):
+            not isinstance(host, str) or host not in ARTICLE_HOSTS for host in blocked):
         raise ValueError('Invalid publisher pause list')
     return results.copy(), set(PAUSED_HOSTS).union(blocked)
 

@@ -1063,10 +1063,13 @@ jobs:
                   dict(id='check', L=legacy, u=url + '4')]
           rows = [dict(row, s='ht') for row in rows]
           rows.extend([dict(id='other', L=legacy, s='ie', u='https://indianexpress.com/example'),
+                       dict(id='local', L=legacy, s='pkn', u='https://www.punekarnews.in/story/'),
+                       dict(id='unchecked', L=legacy, s='ppl', u='https://www.mypunepulse.com/story/'),
                        dict(id='mismatch', L=legacy, s='ie', u=url),
                        dict(id='social', L=legacy, s='xie', u=url)])
           assert archive_plan(rows, {'waiting'}) == {
-              'other': 'configured_news_match', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
+              'other': 'needs_article_check', 'mismatch': 'source_review', 'social': 'outside_news_feeds',
+              'local': 'needs_article_check', 'unchecked': 'configured_news_match',
               'fresh': 'already_read', 'old': 'shared_link_review', 'held': 'prior_failures',
               'waiting': 'live_pending', 'review': 'source_review', 'check': 'needs_article_check'}
           pair = [dict(id='a', L=legacy, s='ie', u='https://indianexpress.com/item/?id=1'),
@@ -1076,7 +1079,7 @@ jobs:
           assert reasons == {'b': 'added_www'}
           assert archive_plan(pair, {'a'})['a'] == 'live_pending'
           pair[1]['u'] = 'https://www.indianexpress.com/item?id=2'
-          assert archive_plan(pair, set())['a'] == 'configured_news_match'
+          assert archive_plan(pair, set())['a'] == 'needs_article_check'
           counts = stored_fields(inputs + inputs)['totals']
           assert counts['confirmed'] == 2 and counts['matching_form'] == 1 and counts['any_form_fact'] == 0
           with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' Revised question'):

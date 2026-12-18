@@ -48,6 +48,7 @@ def location_evidence(title, html):
 
 
 REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
+ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in'}
 PAUSED_HOSTS = frozenset({'www.esakal.com'})  # access check in 50184808479
 
 
@@ -412,7 +413,7 @@ def archive_plan(rows, live, feeds=None, *, issues=None):
                 issues[rid] = issue
         elif host in PAUSED_HOSTS:
             state = 'publisher_paused'
-        elif host not in REVIEW_HOSTS:
+        elif host not in ARTICLE_HOSTS:
             state = 'configured_news_match'
         else:
             state = 'needs_article_check'
