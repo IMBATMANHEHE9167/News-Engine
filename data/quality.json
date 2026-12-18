@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T08:31:00.952Z",
+ "updated": "2026-12-18T09:30:21.268Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21594,
-  "pairs_judged_same": 15348,
+  "pairs_judged": 21599,
+  "pairs_judged_same": 15351,
   "judge_checked_by_expert": 17145,
   "judge_overturned_by_expert": 5922,
   "non_incident_wording": 10,
@@ -1031,13 +1031,13 @@
   "source_gap_days": 79,
   "placed_spot": 387,
   "placed_neighbourhood": 421,
-  "placed_area_only": 1495,
-  "named_place_not_spotted": 1288,
-  "unverified": 1,
-  "ruled_out_by_ai": 1310,
+  "placed_area_only": 1497,
+  "named_place_not_spotted": 1290,
+  "unverified": 2,
+  "ruled_out_by_ai": 1311,
   "future_times": 0,
-  "reports": 6589,
-  "cases": 2434
+  "reports": 6594,
+  "cases": 2436
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,44 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1245,13 +1283,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1316,37 +1347,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 2,
     "examples": [
@@ -1357,15 +1357,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "roadside duct near Sanyam Trading Company, Market Yard",
-    "area": "Market Yard",
-    "t": "Police seize 100–150 metres of cable during early-morning patrol; hunt on for pickup-borne",
+    "place": "Max Pet World, Yerwada",
+    "area": "Yerawada",
+    "t": "येरवड्यात पेट शॉपमधून १५ हजारांचे श्वानाचे पिल्लू चोरीला; ग्राहक बनून आलेल्या व्यक्तीचा प्",
     "d": "2026-12-18"
    },
    {
     "place": "Navrang Collection godown, Rajgurunagar",
     "area": "Rajgurunagar / Khed",
-    "t": "Rajgurunagar Warehouse Fire: राजगुरुनगर शहरातील नवरंग कलेक्शनच्या गोडाऊन शॉपला आग; शॉर्ट स",
+    "t": "Pune District : राजगुरुनगरमध्ये नवरंग कलेक्शनच्या गोडाऊनला भीषण आग; दोन कोटींचे नुकसान",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "roadside duct near Sanyam Trading Company, Market Yard",
+    "area": "Market Yard",
+    "t": "Police seize 100–150 metres of cable during early-morning patrol; hunt on for pickup-borne",
     "d": "2026-12-18"
    },
    {
@@ -1438,12 +1444,6 @@
     "place": "Alandi Road Bharat Mata Nagar connecting road between Bhosari and Dighi",
     "area": "Bhosari",
     "t": "A massive fire at a huge garbage dump near the Alandi Road–Bharat Mata Nagar connecting ro",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "new Katraj tunnel",
-    "area": "Katraj",
-    "t": "A 34-year-old patient suffering from severe diabetes and gangrene died after being thrown ",
     "d": "2026-12-17"
    }
   ],
