@@ -22,6 +22,35 @@ BLIND_URL = ('https://www.hindustantimes.com/cities/pune-news/'
              'student-killed-two-friends-injured-after-speeding-bike-hits-speedbreaker-101779908336112.html')
 
 
+def blind_pool(events, shortlist, excluded):
+    """Partition candidates by case before choosing one report per unexposed case."""
+    from collections import defaultdict
+    index = defaultdict(list)
+    for event in events:
+        members = [r['id'] for r in event['reports']]
+        for key in members:
+            index[key].append((event, members))
+    keys = {row['id'] for row in shortlist}
+    if len(keys) != len(shortlist):
+        raise ValueError('Duplicate blind candidates')
+    result = defaultdict(list)
+    for key in sorted(keys):
+        if len(index[key]) != 1:
+            reason = 'ambiguous_or_missing'
+        else:
+            event, members = index[key][0]
+            if excluded.intersection(members):
+                reason = 'overlap'
+            elif event.get('uv') or event.get('orphan') or any(len(index[m]) != 1 for m in members):
+                reason = 'held'
+            elif key != min(keys.intersection(members)):
+                reason = 'same_case'
+            else:
+                reason = 'review'
+        result[reason].append(key)
+    return dict(result)
+
+
 def blind_eligible(events, shortlist):
     rows = [row for row in shortlist if row['id'] == BLIND_ID]
     groups = [event for event in events if any(r['id'] == BLIND_ID for r in event['reports'])]
