@@ -1049,6 +1049,13 @@ jobs:
           entries['e'] = dict(sample, live_waiting=True)
           hashes = dict(a='a'*64, b='a'*64, c='b'*64, e='a'*64)
           assert current_matches(entries, hits, hashes) == {'a'}
+          from v4_article_probe import uncovered_selection
+          groups = [dict(reports=[dict(id=k) for k in keys]) for keys in ['pa', 'qrbcd', 'se', 'tfg']]
+          alternates = [(host, dict(id=k)) for host, k in zip('XXYZYW', 'abcefg')]
+          holds = {k: dict(settled_plan='publisher_paused') for k in 'pqrst'}
+          assert uncovered_selection(groups, holds, {'d'}, alternates) == {
+              'X': {'id': 'a'}, 'Z': {'id': 'e'}, 'Y': {'id': 'f'}}
+          assert uncovered_selection(groups, holds, set(), alternates)['X']['id'] == 'b'
           with TemporaryDirectory() as folder:
               path = Path(folder) / 'article-status.json'
               host = 'www.hindustantimes.com'

@@ -176,6 +176,31 @@ def alternate_counts(events, reports, ids):
                 paused_reports=counts['paused_reports']['with_candidate'])
 
 
+def uncovered_selection(events, reports, matched, candidates):
+    """Prefer cases with more paused reports, using oldest first to break ties."""
+    paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
+    memberships, weights = {}, {}
+    for index, event in enumerate(events):
+        if event.get('uv') or event.get('orphan'):
+            continue
+        ids = {item['id'] for item in event['reports']}
+        if not ids & paused:
+            continue
+        weights[index] = len(ids & paused)
+        for key in ids:
+            memberships.setdefault(key, set()).add(index)
+    covered = {i for key in matched for i in memberships.get(key, ())}
+    def priority(pair):
+        return -sum(weights[i] for i in memberships[pair[1]['id']])
+    selected = {}
+    for host, row in sorted(candidates, key=priority):
+        cases = memberships[row['id']]
+        if host not in selected and cases.isdisjoint(covered):
+            selected[host] = row
+            covered.update(cases)
+    return selected
+
+
 def run(dry_run=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
@@ -191,7 +216,7 @@ def run(dry_run=False):
             key not in results or not isinstance(value, str) or not re.fullmatch('[0-9a-f]{64}', value)
             for key, value in revisions.items()):
         raise ValueError('Invalid article revisions')
-    selected = {}
+    selected, candidates = {}, []
     alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
         entry = inventory['reports'][row['id']]
@@ -203,9 +228,14 @@ def run(dry_run=False):
             raise ValueError('Rebuild inventory before checking a changed report')
         host = reviewed_host(row.get('u'))
         if host and host not in blocked:
-            selected.setdefault(host, row)
+            if alternate:
+                candidates.append((host, row))
+            else:
+                selected.setdefault(host, row)
     if alternate:
         events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
+        reports = inventory['reports']
+        selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
         def coverage():
