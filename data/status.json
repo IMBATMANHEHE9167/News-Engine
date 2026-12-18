@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T07:24:02.247Z",
- "total": 6584,
- "added": 1,
+ "updated": "2026-12-18T08:26:33.656Z",
+ "total": 6589,
+ "added": 5,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -145,7 +145,7 @@
    "name": "Pudhari",
    "ok": true,
    "found": 8,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -168,8 +168,8 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 9,
-   "added": 1,
+   "found": 11,
+   "added": 2,
    "note": ""
   },
   {
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcc",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xprp",

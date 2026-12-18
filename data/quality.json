@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:25:28.199Z",
+ "updated": "2026-12-18T08:31:00.952Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21592,
-  "pairs_judged_same": 15347,
-  "judge_checked_by_expert": 17070,
-  "judge_overturned_by_expert": 5911,
+  "pairs_judged": 21594,
+  "pairs_judged_same": 15348,
+  "judge_checked_by_expert": 17145,
+  "judge_overturned_by_expert": 5922,
   "non_incident_wording": 10,
   "area_disagreement": 44,
   "silent_days": 0,
   "source_gap_days": 79,
   "placed_spot": 387,
   "placed_neighbourhood": 421,
-  "placed_area_only": 1494,
-  "named_place_not_spotted": 1287,
-  "unverified": 2,
-  "ruled_out_by_ai": 1306,
+  "placed_area_only": 1495,
+  "named_place_not_spotted": 1288,
+  "unverified": 1,
+  "ruled_out_by_ai": 1310,
   "future_times": 0,
-  "reports": 6584,
-  "cases": 2433
+  "reports": 6589,
+  "cases": 2434
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1304,18 +1316,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1357,6 +1357,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "roadside duct near Sanyam Trading Company, Market Yard",
+    "area": "Market Yard",
+    "t": "Police seize 100–150 metres of cable during early-morning patrol; hunt on for pickup-borne",
+    "d": "2026-12-18"
+   },
+   {
+    "place": "Navrang Collection godown, Rajgurunagar",
+    "area": "Rajgurunagar / Khed",
+    "t": "Rajgurunagar Warehouse Fire: राजगुरुनगर शहरातील नवरंग कलेक्शनच्या गोडाऊन शॉपला आग; शॉर्ट स",
+    "d": "2026-12-18"
+   },
+   {
     "place": "Shrimant Lodge, Handewadi, Katraj-Kondhwa Road",
     "area": "Manjri / Fursungi",
     "t": "Pune Lodge Prostitution Case: पुण्यातील लॉजमध्ये वेश्याव्यवसाय; मालक, मॅनेजरसह तिघांना अटक",
@@ -1385,12 +1397,6 @@
     "area": "NIBM / Undri",
     "t": "Two senior citizens injured in sickle attack in Undri; four booked",
     "d": "2026-12-18"
-   },
-   {
-    "place": "near Sanyam Trading Company, Market Yard",
-    "area": "Market Yard",
-    "t": "Pune : पोलिसांनी चोरट्यांचा कट उधळला, 2 लाखांची कॉपर वायर चोरताना रंगेहात पकडलं, चार जण ता",
-    "d": "2026-12-17"
    },
    {
     "place": "Ganpir Baba Dongar forest area, Warulwadi",
@@ -1438,12 +1444,6 @@
     "place": "new Katraj tunnel",
     "area": "Katraj",
     "t": "A 34-year-old patient suffering from severe diabetes and gangrene died after being thrown ",
-    "d": "2026-12-17"
-   },
-   {
-    "place": "near Baramati airport",
-    "area": "Baramati",
-    "t": "Rural police probe contract-killing angle in attack on Baramati businessman",
     "d": "2026-12-17"
    }
   ],
