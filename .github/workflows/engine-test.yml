@@ -276,6 +276,7 @@ jobs:
         run: |
           set -eu
           echo "::notice title=B1 input::$(git rev-parse "$SNAPSHOT") live $(git rev-parse origin/main)"
+          git restore --source="$SNAPSHOT" --worktree -- data/groups.json data/situations.json
           for version in HEAD origin/main; do
             git restore --source="$version" --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
             output="$RUNNER_TEMP/${version##*/}.json"

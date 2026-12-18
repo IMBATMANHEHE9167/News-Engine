@@ -13,6 +13,8 @@ def fingerprint(value):
 
 
 def replay(snapshot):
+    import csv
+    import v4_date_check as dates
     import cases
     import engine
     import quality
@@ -38,6 +40,13 @@ def replay(snapshot):
         raise RuntimeError('Incomplete meaning fingerprints')
     events, pending = cases.build(judged, vectors, verdicts)
     checks = quality.build(rows, events, verdicts, pending)
+    original = json.loads(subprocess.check_output(
+        ['git', 'show', 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6:data/events.json']))
+    with dates.FIXTURE.open(encoding='utf-8', newline='') as source:
+        expected = list(csv.DictReader(source, delimiter='\t'))
+    scores = dates.counts(expected, {event['id']: event for event in original}, events)
+    if not expected or sum(sum(group.values()) for group in scores.values()) != len(expected):
+        raise ValueError('Date answer key did not reconcile')
     outcomes = sorted((fingerprint(test['name']), test['ok']) for test in checks['tests'])
     groups = {}
     for event in events:
@@ -45,7 +54,7 @@ def replay(snapshot):
         if key in groups:
             raise ValueError('Repeated case membership')
         groups[key] = fingerprint([event.get(field) for field in ('c', 'a', 'd', 'uv', 'orphan', 'o', 'p')])
-    return dict(inputs=inputs, groups=groups, tests=outcomes, reports=len(rows),
+    return dict(inputs=inputs, groups=groups, tests=outcomes, reports=len(rows), dates=scores,
                 pending=fingerprint(sorted(item[0] for item in pending)),
                 counted=sum(not event.get('uv') and not event.get('orphan') for event in events))
 
@@ -61,6 +70,19 @@ def compare(before, after):
                    changed=sum(old[k] != new[k] for k in old.keys() & new.keys()),
                    pending_changed=before['pending'] != after['pending'])
     print('::notice title=B1 comparison::' + json.dumps(summary))
+    for label, result in [('live', before), ('test', after)]:
+        totals = {key: sum(group[key] for group in result['dates'].values())
+                  for key in ('correct', 'wrong', 'unknown', 'split', 'missing')}
+        print(f'::notice title=B1 date answers {label}::' + json.dumps(totals))
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+        print('### Incident date answer key by category\n', file=output)
+        print('| Bucket | Engine | Correct | Wrong | Unknown | Split | Missing |', file=output)
+        print('|---|---|---:|---:|---:|---:|---:|', file=output)
+        for bucket in sorted(before['dates']):
+            for label, result in [('live', before), ('test', after)]:
+                group = result['dates'][bucket]
+                print(f'| {bucket} | {label} | {group["correct"]} | {group["wrong"]} | '
+                      f'{group["unknown"]} | {group["split"]} | {group["missing"]} |', file=output)
     if before != after:
         raise ValueError('B1 comparison changed, inspect before release')
 
