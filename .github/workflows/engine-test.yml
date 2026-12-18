@@ -155,6 +155,31 @@ jobs:
           values = iter([(state, [], 5), (state, [{}], 5), (state, [], 6), (state, None, 0), (state, [], None)])
           available = gemini_allowance(lambda: next(values), lambda: now)
           assert [available() for _ in range(5)] == [True, False, False, False, False]
+          from v4_archive import GeminiBudget, process_report
+          from tempfile import TemporaryDirectory
+          from pathlib import Path
+          with TemporaryDirectory() as folder:
+              db = Path(folder) / 'budget.sqlite'
+              sent = []
+              pending = []
+              def reader(row):
+                  sent.append(row['id'])
+                  if row['id'] == 'lost':
+                      raise TimeoutError()
+                  return {'v': 1, 'ok': True}
+              def run(rid, checkpoint=None):
+                  budget = GeminiBudget(lambda: (dict(state, used={model: 72}), pending, 0), lambda: now)
+                  return process_report(db, {'id': rid}, 1, reader, checkpoint=checkpoint, can_claim=budget)[0]
+              assert run('first', lambda _: pending.append(1)) == 'deferred'
+              pending.clear()
+              assert run('first') == run('first') == 'saved'
+              try:
+                  run('lost')
+              except TimeoutError:
+                  pass
+              assert run('lost') == 'needs_review'
+              assert run('third') == 'deferred'
+              assert sent == ['first', 'lost']
           with patch.object(pilot.subprocess, 'check_output') as read:
               with patch.object(pilot, 'datetime', wraps=datetime) as dt:
                   dt.now.return_value = now

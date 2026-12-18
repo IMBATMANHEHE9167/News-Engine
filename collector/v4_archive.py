@@ -25,6 +25,43 @@ def gemini_allowance(snapshot, clock):
     return available
 
 
+class GeminiBudget:
+    """Reserve one request per report in the same SQLite file as the reading."""
+    def __init__(self, snapshot, clock):
+        self.snapshot = snapshot
+        self.clock = clock
+
+    def limits(self):
+        from v4_provider_pilot import gemini_headroom, GEMINI_MODEL
+        try:
+            state, waiting, extra = self.snapshot()
+            if isinstance(waiting, list):
+                # Keep room for six separate scheduled observations each day.
+                if type(extra) is int and extra >= 0:
+                    free = gemini_headroom(state, self.clock(), additional_used=extra + 6,
+                                           live_pending=len(waiting))
+                    if free:
+                        return state['day'], GEMINI_MODEL, free
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+        return None
+
+    def check(self, db, key, *, reserve):
+        limits = self.limits()
+        if not limits:
+            return False
+        day, model, free = limits
+        db.execute('CREATE TABLE IF NOT EXISTS archive_requests (report TEXT, version INTEGER, '
+                   'day TEXT NOT NULL, model TEXT NOT NULL, PRIMARY KEY(report, version))')
+        if reserve:
+            db.execute('INSERT INTO archive_requests VALUES (?, ?, ?, ?)', (*key, day, model))
+        elif not db.execute('SELECT 1 FROM archive_requests WHERE report=? AND version=? AND day=? AND model=?',
+                            (*key, day, model)).fetchone():
+            return False
+        count, = db.execute('SELECT COUNT(*) FROM archive_requests WHERE day=? AND model=?', (day, model)).fetchone()
+        return count <= free
+
+
 def form_revision():
     """Distinguish experimental forms before the production version changes."""
     import llm
@@ -57,6 +94,11 @@ def archive_view(answer, text):
 def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None):
     """Use the collector's form format and return only a matching, validated reading."""
     import llm
+
+    if isinstance(can_claim, GeminiBudget):
+        from v4_provider_pilot import GEMINI_MODEL
+        if model != GEMINI_MODEL or checkpoint is None:
+            raise ValueError('Gemini reservation requires the matching model and a checkpoint')
 
     def read_one(report):
         forms = fetch_forms([(report, text)])
@@ -100,15 +142,25 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
             if not claimed:
                 answer, = db.execute('SELECT answer FROM readings WHERE report=? AND version=?', key).fetchone()
                 return ('saved', json.loads(answer)) if answer is not None else ('needs_review', None)
-            if can_claim is not None and can_claim() is not True:
+            if isinstance(can_claim, GeminiBudget):
+                allowed = can_claim.check(db, key, reserve=True)
+            else:
+                allowed = can_claim is None or can_claim() is True
+            if not allowed:
                 db.rollback()
                 return 'deferred', None
         if checkpoint is not None:
             checkpoint(database)
         # A live request may have arrived while the claim was being persisted.
         # Release only before invoking the reader. Later errors remain uncertain.
-        if can_claim is not None and can_claim() is not True:
+        if isinstance(can_claim, GeminiBudget):
+            allowed = can_claim.check(db, key, reserve=False)
+        else:
+            allowed = can_claim is None or can_claim() is True
+        if not allowed:
             with db:
+                if isinstance(can_claim, GeminiBudget):
+                    db.execute('DELETE FROM archive_requests WHERE report=? AND version=?', key)
                 released = db.execute('DELETE FROM readings WHERE report=? AND version=? AND answer IS NULL',
                                       key).rowcount
                 if released != 1:
