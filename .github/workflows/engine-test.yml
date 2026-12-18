@@ -1059,6 +1059,12 @@ jobs:
           from v4_article_probe import selected_profiles
           from v4_article_probe import paired_candidates
           from v4_article_probe import sample_summary
+          from v4_article_probe import paired_redirect_holds
+          assert paired_redirect_holds({
+              'all': dict(saved=4, redirects=4, unchanged_redirects=2),
+              'mixed': dict(saved=4, redirects=3, unchanged_redirects=2),
+              'legacy': dict(saved=4, redirects=4),
+              'single': dict(saved=1, redirects=1, unchanged_redirects=1)}) == {'all'}
           from v4_queue import article_revision
           example_rows = [dict(id=k, s='example') for k in 'abcd']
           assert sample_summary(example_rows, dict(a='redirect', b='redirect', c='headline_review'),

@@ -213,6 +213,13 @@ def sample_summary(rows, results, revisions, candidates):
     return counts
 
 
+def paired_redirect_holds(summary):
+    """Defer repeated redirects for this diagnostic only. Never follow redirects."""
+    return {feed for feed, counts in summary.items()
+            if counts.get('unchanged_redirects', 0) >= 2
+            and counts.get('redirects') == counts.get('saved')}
+
+
 def paired_candidates(events, reports, rows, candidates):
     """Narrow diagnostic sample only. Publication day does not establish incident day."""
     index = {row['id']: row for row in rows}
@@ -296,8 +303,12 @@ def run(dry_run=False):
         if os.environ.get('ARTICLE_PAIRS') == 'true':
             candidates = paired_candidates(events, reports, rows, candidates)
             print(f'::notice title=Article pair candidates::{len(candidates)}')
-            print('::notice title=Article feed sample::' +
-                  json.dumps(sample_summary(rows, results, revisions, candidates), sort_keys=True))
+            summary = sample_summary(rows, results, revisions, candidates)
+            print('::notice title=Article feed sample::' + json.dumps(summary, sort_keys=True))
+            holds = paired_redirect_holds(summary)
+            print('::notice title=Article paired redirect holds::' +
+                  json.dumps({feed: summary[feed].get('remaining', 0) for feed in sorted(holds)}))
+            candidates = [(host, row) for host, row in candidates if row['s'] not in holds]
         selected = uncovered_selection(events, reports, current_matches(reports, results, revisions), candidates)
         counts = alternate_counts(events, inventory['reports'], {row['id'] for row in selected.values()})
         print('::notice title=Article alternate selections::' + json.dumps(counts))
