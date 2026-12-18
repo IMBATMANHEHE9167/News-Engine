@@ -25,7 +25,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: git checkout --detach origin/main
+      - run: git checkout --detach ${{ contains(github.event.head_commit.message, '[place-audit]') && 'd047a0215969a113c06e65aa881a97464a59ce49' || 'origin/main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -53,7 +53,23 @@ jobs:
               git diff --check -- collector
             fi
             log="$RUNNER_TEMP/$version.log"
-            python collector/selftest.py > "$log" 2>&1
+            python - "$RUNNER_TEMP/$version.json" > "$log" 2>&1 <<'PY'
+          import sys, runpy, json
+          result = runpy.run_path('collector/selftest.py', run_name='__main__')
+          engine = result['E']
+          cases = {}
+          for event in result['ev']:
+              if event.get('uv') or not event.get('a'):
+                  continue
+              key = ','.join(sorted(r['id'] for r in event['reports']))
+              assert key not in cases
+              tier = event['p'][3] if event.get('p') else 'a'
+              places = [(engine.best_reading(r) or {}).get('pl') for r in event['reports']]
+              warning = tier != 'x' and any(p and engine.PL.named(p, event['a']) for p in places)
+              cases[key] = [tier, warning]
+          with open(sys.argv[1], 'w') as stream:
+              json.dump(cases, stream)
+          PY
             grep -E '^(quality:|cases [0-9])' "$log" | sed "s/^/::notice title=$version::/"
           done
           python - <<'PY'
@@ -61,6 +77,22 @@ jobs:
           log = pathlib.Path(os.environ['RUNNER_TEMP'], 'after.log').read_text()
           passed, total = map(int, re.search(r'quality: (\d+)/(\d+)', log).groups())
           assert passed == total and total > 0
+          import json
+          folder = pathlib.Path(os.environ['RUNNER_TEMP'])
+          before, after = [json.loads((folder / f'{v}.json').read_text()) for v in ('before', 'after')]
+          shared = before.keys() & after.keys()
+          for name, cases in [('before', before), ('after', after)]:
+              log = (folder / f'{name}.log').read_text()
+              count = int(re.search(r'"named_place_not_spotted": (\d+)', log).group(1))
+              assert sum(w for _, w in cases.values()) == count
+              changed = cases.keys() - shared
+              print(f'::notice title=Place audit {name}::{len(changed)} regrouped, '
+                    f'{sum(cases[k][1] for k in changed)} warnings in regrouped cases')
+          print('::notice title=Place audit unchanged membership::' + json.dumps({
+              'shared': len(shared),
+              'new_warnings': sum(not before[k][1] and after[k][1] for k in shared),
+              'resolved': sum(before[k][1] and not after[k][1] for k in shared),
+              'lost_spots': sum(before[k][0] == 'x' and after[k][0] != 'x' for k in shared)}))
           PY
   retry-release:
     if: contains(github.event.head_commit.message, '[retry-release]')
