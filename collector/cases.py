@@ -134,6 +134,7 @@ def pair_key(a, b):
 
 # Reviewed on the 0c9847a2 snapshot. These individual pairs describe different incidents.
 REVIEWED_DISTINCT_PAIRS = dict.fromkeys((
+    '8ax3zx|p679p7',
     '19i0bd4|36ibd5', '1hwwiaj|36ibd5', '1mis4of|36ibd5',
     '1hwwiaj|4jufdp', '1lhk3ph|rrpzw6',
     '102tx01|vpe2fv', '1jcc1j7|vpe2fv', '1imsmam|vpe2fv', 'jr3qn8|vpe2fv',
@@ -198,6 +199,12 @@ def build(items, vec=None, verdicts=None):
         return x['f'] == y['f'] or (x['c'] in PERSON and y['c'] in PERSON)
 
     def victim_link(x, y):
+        if (x['a'] and y['a'] and x['a'] != y['a'] and not x['dev'] and not y['dev']
+                and abs(x['day'] - y['day']) > 7
+                and (abs(x['pub'] - y['pub']) > 7 or
+                     (x['c'] != y['c'] and (x['stated'] or y['stated'])))
+                and not E.names_meet(x['an'], y['an'], rare)):
+            return False
         return bool(x['vn'] and y['vn']) and compatible(x, y) and E.names_meet(x['vn'], y['vn'], rare)
 
     def accused_link(x, y):

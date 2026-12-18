@@ -279,11 +279,19 @@ def from_overture(src, rows, counts):
 def main(osm, ovt=None):
     rows, seen, counts = [], set(), {}
     from_osm(osm, rows, seen, counts)
+    osm_count = len(rows)
     if ovt and Path(ovt).exists():
         try:
             from_overture(ovt, rows, counts)
-        except Exception as ex:                                   # Overture is a bonus: the list works without it
+        except Exception as ex:
+            del rows[osm_count:]  # discard partial imports, even after a late parse error
+            counts = {k: v for k, v in counts.items() if not k.startswith('ovt:')}
             print('overture skipped: %s' % str(ex)[:200])
+    if len(rows) == osm_count and OUT.exists():
+        with gzip.open(OUT, 'rt', encoding='utf-8') as previous:
+            if any(r[0].startswith('ovt:') for r in json.load(previous)['rows']):
+                print('::warning::Overture contributed no places. Keeping the previous two-source list.')
+                return
     for k, n in sorted(counts.items()):
         print('%-16s %d' % (k, n))
     print('places=%d' % len(rows))
@@ -291,8 +299,9 @@ def main(osm, ovt=None):
         raise SystemExit('too few places (%d): keeping the old list' % len(rows))
     meta = dict(v=2, built=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 row=['id', 'name', 'marathi', 'kind', 'lat', 'lon', 'size_km', 'other_names'],
-                sources=['OpenStreetMap contributors (ODbL), Geofabrik western-zone extract',
-                         'Overture Maps Foundation places (CDLA-Permissive-2.0 / ODbL)'])
+                sources=['OpenStreetMap contributors (ODbL), Geofabrik western-zone extract'])
+    if len(rows) > osm_count:
+        meta['sources'].append('Overture Maps Foundation places (CDLA-Permissive-2.0 / ODbL)')
     body = json.dumps(dict(meta, rows=rows), ensure_ascii=False, separators=(',', ':'))
     OUT.write_bytes(gzip.compress(body.encode('utf-8'), compresslevel=9, mtime=0))   # same list -> same file
     print('wrote %s (%.1f MB unpacked)' % (OUT.name, len(body.encode('utf-8')) / 1e6))

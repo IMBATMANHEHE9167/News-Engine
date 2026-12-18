@@ -1,6 +1,8 @@
 {
  "note": "Names newspapers use for well-known places that the place list (gazetteer.py, OpenStreetMap + Overture) spells differently. Each entry points at a row of the list by its exact name ('to'; 'near' [lat, lon] and 'within' km pick the right one when the name repeats), or, only where the list lacks the place, at a point ('at') with its 'source'. Aliases match only as written (no sound matching). Checked by the place tests in golden.json.",
  "aliases": [
+  {"names": ["Mahatma Phule Wada"], "id": "phule-wada", "to": "Mahatma Phule Wada", "near": [18.50676, 73.86394], "within": 0.25, "at": [18.50676, 73.86394], "source": "Overture Maps defdc909-7da9-4f2f-8412-cdb2a3203530 in b85908a6", "kind": "landmark"},
+  {"names": ["Harneshwar Multispeciality Hospital"], "id": "harneshwar-hospital", "to": "Harneshwar Multispeciality Hospital", "near": [18.73329, 73.66486], "within": 0.25, "at": [18.73329, 73.66486], "source": "Overture Maps d41ad2ee-8306-45dc-97e5-d032bee1339f in b85908a6", "kind": "health"},
   {"names": ["SPPU", "SPPU Campus", "SPPU main building", "Pune University", "Pune University campus", "पुणे विद्यापीठ", "सावित्रीबाई फुले पुणे विद्यापीठ"], "to": "Savitribai Phule Pune University", "near": [18.5528, 73.8266]},
   {"names": ["Pune railway station", "Pune station", "Pune Junction railway station", "पुणे रेल्वे स्थानक", "पुणे रेल्वे स्टेशन", "पुणे स्टेशन"], "to": "Pune Junction", "near": [18.5289, 73.8744]},
   {"names": ["SPPU Chowk", "University Chowk", "Pune University Chowk", "Savitribai Phule Pune University Chowk", "विद्यापीठ चौक", "पुणे विद्यापीठ चौक"], "to": "Pune University Chowk", "near": [18.5422, 73.8286], "kind": "junction", "note": "OpenStreetMap maps this chowk as a locality"},
