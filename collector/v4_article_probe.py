@@ -12,6 +12,7 @@ from http.client import IncompleteRead
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import engine
+from v4_provider_pilot import collector_idle, current_inventory
 from v4_queue import ARTICLE_HOSTS, PAUSED_HOSTS, link_issue, article_revision
 
 
@@ -70,34 +71,6 @@ def classify(html, headline, *, on_match=None):
     if on_match is not None:
         on_match(text)
     return 'headline_and_body_match'
-
-
-def collector_idle():
-    """An unsaved live collection takes priority even if main has not advanced."""
-    try:
-        raw = subprocess.check_output(
-            ['gh', 'api', 'repos/{owner}/{repo}/actions/workflows/collect.yml/runs?branch=main&per_page=10',
-             '--jq', '[.workflow_runs[] | {status, conclusion}]'],
-            text=True, timeout=15, stderr=subprocess.DEVNULL)
-        runs = json.loads(raw)
-    except (OSError, subprocess.SubprocessError, ValueError):
-        return False
-    return (isinstance(runs, list) and bool(runs)
-            and all(isinstance(run, dict) and run.get('status') == 'completed' for run in runs)
-            and runs[0].get('conclusion') == 'success')
-
-
-def current_inventory(snapshot):
-    """Verify the remote live revision without updating the checkout or downloading data."""
-    if not isinstance(snapshot, str) or not re.fullmatch('[0-9a-f]{40}', snapshot):
-        return False
-    try:
-        head = subprocess.check_output(
-            ['gh', 'api', 'repos/{owner}/{repo}/git/ref/heads/main', '--jq', '.object.sha'],
-            text=True, timeout=15, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return head.strip() == snapshot
 
 
 def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend,

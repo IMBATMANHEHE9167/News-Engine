@@ -445,8 +445,12 @@ jobs:
           with patch.object(pilot.subprocess, 'check_output') as read:
               with patch.object(pilot, 'datetime', wraps=datetime) as dt:
                   dt.now.return_value = now
-                  for waiting, expected in [([], True), ([{}], False), (None, False)]:
-                      read.side_effect = [json.dumps(state), json.dumps({'wait': waiting})]
+                  for waiting, status, head, expected in [
+                      ([], 'completed', 'a', True), ([{}], 'completed', 'a', False),
+                      (None, 'completed', 'a', False), ([], 'queued', 'a', False),
+                      ([], 'in_progress', 'a', False), ([], 'completed', 'b', False)]:
+                      read.side_effect = [json.dumps(state), json.dumps({'wait': waiting}), 'a' * 40,
+                                          json.dumps([dict(status=status, conclusion='success')]), head * 40]
                       assert pilot.gemini_spare() is expected
           assert spare(used={model: 75}) == 0 and spare(rested={model: True}) == 0
           assert spare(day='2026-12-18') == 0 and spare(extra=-1) == 0
