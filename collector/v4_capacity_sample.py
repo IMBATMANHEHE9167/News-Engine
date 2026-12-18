@@ -85,6 +85,18 @@ def distinct_schedule():
                 seen.add(text)
                 batch.append(item)
             schedule[index, offset] = batch
+    # After the original four-batch slots, use the remaining disjoint reserve.
+    # Only allocate whole observations. Previously selected IDs never move.
+    unused = []
+    for item in reserve:
+        text = ' '.join(item[1].casefold().split())
+        if text not in seen:
+            seen.add(text)
+            unused.append(item)
+    for slot in range(len(unused) // 24):
+        for offset in range(4):
+            pos = slot * 24 + offset * 6
+            schedule[windows + slot, offset] = unused[pos:pos + 6]
     return schedule
 
 

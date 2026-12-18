@@ -91,7 +91,9 @@ jobs:
           os.environ['PHASE_A_FIRST_RUN'] = '1'
           seen = set()
           texts = set()
-          for number in range(1, 25):
+          slots = len(distinct_schedule()) // 4
+          assert slots >= 32
+          for number in range(1, slots + 1):
               os.environ['GITHUB_RUN_NUMBER'] = str(number)
               keys = []
               for extra in range(4):
@@ -101,7 +103,7 @@ jobs:
                   except ValueError:
                       print(f'::notice title=Pool limit::First incomplete cohort {number}, batch {extra+1}')
                       raise
-                  if number >= 21:
+                  if 21 <= number <= 24:
                       labels = REFERENCE[','.join(key for key, _ in batch)].split(',')
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
@@ -116,8 +118,15 @@ jobs:
                       assert key not in seen
                       seen.add(key)
                       keys.append(key)
-              if number >= 20:
+              if 20 <= number <= 24:
                   print(f'::notice title=Cohort {number}::' + ','.join(keys))
+          os.environ['GITHUB_RUN_NUMBER'] = str(slots + 1)
+          try:
+              select_batch()
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('Exhausted sample pool must stop before requests')
           PY
   provider-budget-check:
     if: contains(github.event.head_commit.message, '[provider-budget-check]')
