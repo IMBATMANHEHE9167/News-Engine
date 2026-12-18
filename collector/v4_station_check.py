@@ -124,6 +124,9 @@ if __name__ == '__main__':
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
     with path.with_name('station_review_candidates.csv').open(encoding='utf-8-sig', newline='') as stream:
         mapped_names = {station_key(item['map_label']) for item in csv.DictReader(stream)}
+    # Preserve visibility of the ambiguous short form without accepting it as an alias.
+    if 'dattawadi police station' in mapped_names:
+        mapped_names.add('dattawadi')
     transferred = set()
     with path.with_name('station_force_transfers.csv').open(encoding='utf-8-sig', newline='') as stream:
         for item in csv.DictReader(stream):
