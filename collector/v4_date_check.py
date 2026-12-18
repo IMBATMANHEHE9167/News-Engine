@@ -207,6 +207,47 @@ def older_date_trial(events, records, *, corroborated=False):
     return trial, dict(changes)
 
 
+def delayed_date_checks(events, trial, records, expected, original):
+    """Evidence counts only. A separate publisher can still repeat the same source."""
+    import engine
+    from v4_queue import publisher_hosts, link_issue
+    hosts = publisher_hosts(engine.FEEDS)
+    unique, _ = distinct_dates(expected)
+    answers = defaultdict(set)
+    for row in unique:
+        for report in original[row['case_id']]['reports']:
+            answers[report['id']].add(row['incident_date'])
+    results = []
+    for before, after in zip(events, trial):
+        if before == after:
+            continue
+        ids = {r['id'] for r in before['reports']}
+        rows = [records[key] for key in ids]
+        day = after['d'][:10]
+        known = set().union(*(answers[key] for key in ids))
+        all_dates, supporting, seen_hosts, stages = set(), [], set(), Counter()
+        for row in rows:
+            for key in ('L', 'L2', 'X'):
+                form = row.get(key)
+                if isinstance(form, dict) and form.get('ok') is True and engine.valid_day(form.get('dt')):
+                    all_dates.add(form['dt'])
+            chosen = engine.verdict(row)
+            if (not isinstance(chosen, dict) or chosen.get('ok') is not True or chosen.get('dt') != day
+                    or chosen.get('dc') is not True or row.get('k') == 'f' or chosen.get('ro')):
+                continue
+            supporting.append(row)
+            stages[engine.story_stage(row['t'], chosen) or 'unstated'] += 1
+            host = hosts.get(row.get('s'))
+            if host and not link_issue(row.get('u'), host):
+                seen_hosts.add(host)
+        titles = {' '.join(row['t'].casefold().split()) for row in supporting}
+        results.append(dict(reference='absent' if not known else 'agree' if known == {day} else 'conflict',
+                            reports=len(rows), supporting=len(supporting), titles=len(titles),
+                            reviewed_hosts=len(seen_hosts), other_dates=len(all_dates - {day}),
+                            stages=dict(stages)))
+    return results
+
+
 def headline_counts(baseline, candidate):
     before, after = (
         Counter(event['c'] for event in events if not event.get('orphan') and not event.get('uv'))

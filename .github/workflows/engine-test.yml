@@ -319,6 +319,10 @@ jobs:
                   print('::notice title=B1 older date trial::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
                   trial, totals = older_date_trial(events, records, corroborated=True)
                   print('::notice title=B1 older corroborated::' + json.dumps(dict(totals, score=distinct_score(expected, original, trial))))
+                  from v4_date_check import delayed_date_checks
+                  checks = delayed_date_checks(events, trial, records, expected, original)
+                  assert len(checks) == totals.get('eligible', 0)
+                  print('::notice title=B1 older supporting evidence::' + json.dumps(checks))
           PY
       - name: Check for ordering differences before grouping
         run: |
