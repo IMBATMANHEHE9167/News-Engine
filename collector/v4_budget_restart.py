@@ -126,10 +126,12 @@ def run():
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch
-    with patch('v4_article_probe.current_inventory', return_value=True) as verify:
+    with (patch('v4_article_probe.current_inventory', return_value=True) as verify,
+          patch('v4_article_probe.collector_idle', return_value=True) as idle):
         replay_article(folder, budget, bool(previous) or mode == 'recover')
         if previous or mode == 'recover':
             verify.assert_not_called()
+            idle.assert_not_called()
         else:
             verify.assert_called_with('a' * 40)
     calls = []

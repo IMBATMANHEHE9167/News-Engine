@@ -72,6 +72,21 @@ def classify(html, headline, *, on_match=None):
     return 'headline_and_body_match'
 
 
+def collector_idle():
+    """An unsaved live collection takes priority even if main has not advanced."""
+    try:
+        raw = subprocess.check_output(
+            ['gh', 'api', 'repos/{owner}/{repo}/actions/workflows/collect.yml/runs?branch=main&per_page=10',
+             '--jq', '[.workflow_runs[] | {status, conclusion}]'],
+            text=True, timeout=15, stderr=subprocess.DEVNULL)
+        runs = json.loads(raw)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+    return (isinstance(runs, list) and bool(runs)
+            and all(isinstance(run, dict) and run.get('status') == 'completed' for run in runs)
+            and runs[0].get('conclusion') == 'success')
+
+
 def current_inventory(snapshot):
     """Verify the remote live revision without updating the checkout or downloading data."""
     if not isinstance(snapshot, str) or not re.fullmatch('[0-9a-f]{40}', snapshot):
@@ -116,7 +131,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     digest = hashlib.sha256(inputs.encode('ascii')).hexdigest()
     return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
                                can_claim=can_spend, evidence_digest=digest,
-                               dispatch_allowed=lambda: current_inventory(snapshot) and eligible())
+                               dispatch_allowed=lambda: collector_idle() and current_inventory(snapshot) and eligible())
 
 
 def probe(url, opener, headline=''):
@@ -190,6 +205,8 @@ def run(dry_run=False):
     if dry_run:
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
+        print('::notice title=Article live collector::' +
+              ('idle' if collector_idle() else 'defer AI until live collector is clear'))
         print('::notice title=Article remote revision::' +
               ('current' if current_inventory(snapshot) else 'deferred until fresh inventory'))
         print(f'::notice title=Article resume::{len(results)} saved, {len(blocked)} blocked publishers, '
