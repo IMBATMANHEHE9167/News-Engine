@@ -13,7 +13,11 @@ import engine
 
 def station_key(name):
     name = unicodedata.normalize('NFC', name).casefold()
-    name = ' '.join(name.split()).removeprefix('police station ')
+    name = ' '.join(name.split())
+    # Dattawadi also names a chowki. Only the explicit former station name is supported.
+    if name in ('dattawadi police station', 'police station dattawadi'):
+        return 'dattawadi police station'
+    name = name.removeprefix('police station ')
     return re.sub(r'\s+(?:police station|पोलीस ठाणे|पोलिस ठाणे)$', '', name)
 
 
@@ -136,6 +140,9 @@ if __name__ == '__main__':
         return station_candidate(reading, evidence, aliases, transferred)
 
     assert candidate({'ok': True, 'ps': 'Police Station Ravet'}) == 'pimpri_chinchwad'
+    assert candidate({'ok': True, 'ps': 'Dattawadi Police Station'}) == 'pune_city'
+    for label in ('Dattawadi', 'Dattawadi police chowki', 'Dattawadi Police Station Road'):
+        assert candidate({'ok': True, 'ps': label}) is None
     assert candidate({'ok': True, 'ps': 'Police Chowki Ravet'}) is None
     assert candidate({'ok': True, 'ps': 'Police Station Khed'}) is None
     assert candidate({'ok': True, 'ps': 'Police Station Lonikand'}) is None
