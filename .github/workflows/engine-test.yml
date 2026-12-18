@@ -113,6 +113,17 @@ jobs:
               stats = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture', followup_only=True)
               assert 'reset-requests=14m24.5s' in stats and 'limit-requests=100' in stats
               assert 'private' not in stats and 'reset-tokens' not in stats
+              assert pilot.valid_pilot_day('2024-02-29') and pilot.valid_pilot_day('unknown')
+              assert not any(pilot.valid_pilot_day(d) for d in ('2026-02-29', '2026-13-01', 'private', None))
+              cohort = [(str(i), 'private sample') for i in range(6)]
+              stats = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture',
+                                         followup_only=True, batch=cohort)
+              assert 'stage/day=court_or_bail/2018-06-12,verdict/2019-08-18' in stats
+              assert 'private' not in stats and 'accuracy unscored' in stats
+              response.read.return_value = response.read.return_value.replace(b'2018-06-12', b'2018-02-30')
+              invalid = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture',
+                                           followup_only=True, batch=cohort)
+              assert 'invalid pilot fields' in invalid and 'stage/day' not in invalid
           PY
   station-evidence-check:
     if: contains(github.event.head_commit.message, '[station-evidence]')

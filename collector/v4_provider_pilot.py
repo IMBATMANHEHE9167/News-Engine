@@ -94,6 +94,19 @@ def gemini_spare():
         return False
 
 
+def valid_pilot_day(value):
+    from datetime import date
+    if value == 'unknown':
+        return True
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
 def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     if not key:
         return 'credential missing'
@@ -179,7 +192,7 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     if (not followup_only and (not isinstance(labels, list) or len(labels) != len(REPORTS) or any(label not in LABELS for label in labels))
             or not isinstance(stages, list) or len(stages) != len(FOLLOWUPS) or any(stage not in STAGES for stage in stages)
             or not isinstance(days, list) or len(days) != len(FOLLOWUPS)
-            or any(not isinstance(day, str) or not re.fullmatch(r'(?:[0-9]{4}-[0-9]{2}-[0-9]{2}|unknown)', day) for day in days)):
+            or any(not valid_pilot_day(day) for day in days)):
         sizes = ', '.join(str(len(field)) if isinstance(field, list) else 'invalid' for field in (labels, stages, days))
         return f'{model}, invalid pilot fields (categories, stages, dates: {sizes})'
     score = sum(label == answer for label, (_, _, answer) in zip(labels, REPORTS))
@@ -194,6 +207,8 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
              f'{date_score}/{len(known_dates)} stated dates, {withheld}/{len(unknown_dates)} unknown dates left unknown, one request']
     if batch is not None:
         stats = [f'{model}, {len(batch)} structurally valid report readings in one request; accuracy unscored']
+        # Retain only validated outputs in cohort order for independent scoring.
+        stats.append('stage/day=' + ','.join(f'{stage}/{day}' for stage, day in zip(stages, days)))
     if isinstance(usage, dict):
         input_name, output_name = ('promptTokenCount', 'candidatesTokenCount') if provider == 'Gemini' else ('prompt_tokens', 'completion_tokens')
         in_tokens, out_tokens = usage.get(input_name), usage.get(output_name)
@@ -244,7 +259,12 @@ if __name__ == '__main__':
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
             results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
                                              followup_only=followups, batch=batch)
+    # Four cohort notices leave six provider notices before GitHub's display limit.
+    if 'Gemini' in results:
+        print(f"::notice title=Cloudflare and Gemini::Cloudflare {results['Cloudflare Workers AI']} | Gemini {results['Gemini']}")
     for provider, outcome in results.items():
+        if provider in ('Cloudflare Workers AI', 'Gemini'):
+            continue
         print(f'::notice title={provider} real-report category pilot::{outcome}')
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with Path(summary).open('a', encoding='utf-8') as stream:
