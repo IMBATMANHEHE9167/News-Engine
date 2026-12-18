@@ -1114,6 +1114,31 @@ jobs:
           python3 - <<'PY'
           import llm
           base = {'kind': 'new_incident', 'type': 'accident'}
+          # Exercise every declared category question separately, including shared keys.
+          specs = {}
+          checks = 0
+          for category, fields in llm.CATEGORY_FIELDS.items():
+              for key, spec in fields.items():
+                  assert specs.setdefault(key, spec) == spec, (category, key)
+                  schema = llm.ITEM['properties'][key]
+                  if isinstance(spec, tuple):
+                      assert schema['items']['enum'] == list(spec)
+                      values = [[choice] for choice in spec]
+                  elif isinstance(spec, list) or spec == 'yes_no':
+                      values = ['yes', 'no'] if spec == 'yes_no' else spec
+                      assert schema['enum'] == values + ['not_stated']
+                  else:
+                      kind, values = {'count': ('INTEGER', [0, 7]), 'mass': ('NUMBER', [0.5]),
+                                      'date': ('STRING', ['2026-08-01']),
+                                      'place_label': ('STRING', ['Example Junction'])}[spec]
+                      assert schema['type'] == kind
+                  for value in values:
+                      item = dict(base, type=category) | {key: value}
+                      assert llm.compact(item, 'test').get('facts', {}).get(key) == value, (category, key)
+                      assert key not in llm.compact(dict(item, kind='not_incident'), 'test').get('facts', {})
+                      checks += 1
+                  assert key not in llm.compact(dict(base, type=category) | {key: 'not_stated'}, 'test').get('facts', {})
+          print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           for generic in ('highway', 'a highway', 'the road', 'National Highway', 'an expressway',
                           'महामार्ग', 'राष्ट्रीय महामार्ग', 'राज्यमार्ग', 'रस्त्यावर', 'द्रुतगती महामार्गावर'):
               assert 'road_stretch' not in llm.compact(base | {'road_stretch': generic}, 'test').get('facts', {})
