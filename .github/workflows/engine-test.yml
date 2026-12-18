@@ -1059,6 +1059,19 @@ jobs:
           from v4_article_probe import selected_profiles
           from v4_article_probe import paired_candidates
           from v4_article_probe import sample_summary
+          from v4_queue import article_revision
+          from v4_article_probe import reading_candidates
+          candidate = dict(id='test', u='https://www.hindustantimes.com/example')
+          hashes_test = {'test': article_revision(candidate)}
+          entry_test = dict(live_waiting=False, settled_plan='needs_article_check', article_revision=hashes_test['test'])
+          def eligible_test(row=candidate, entry=entry_test, blocked=frozenset(), revisions=hashes_test):
+              return reading_candidates([row], {'test': entry}, {'test': 'headline_and_body_match'}, revisions, blocked)[0]
+          assert eligible_test() == [candidate]
+          assert not eligible_test(blocked={'www.hindustantimes.com'})
+          assert not eligible_test(row=dict(candidate, t='changed'))
+          assert not eligible_test(entry=dict(entry_test, live_waiting=True))
+          assert not eligible_test(entry=dict(entry_test, settled_plan='source_review'))
+          assert not eligible_test(revisions={})
           from v4_article_probe import archive_availability
           base_entry = dict(sources=dict(incidents=dict(year='2026', bucket='example')),
                             settled_plan='needs_article_check', article_revision='r')

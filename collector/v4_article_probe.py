@@ -156,6 +156,30 @@ def save_checkpoint(path, snapshot, results, blocked, revisions=None):
     temporary.replace(path)
 
 
+def reading_candidates(rows, reports, results, revisions, blocked):
+    """Offline shortlist only. Recheck the article body and live priority at dispatch."""
+    eligible = []
+    counts = Counter()
+    for row in rows:
+        key = row['id']
+        if results.get(key) != 'headline_and_body_match':
+            continue
+        entry = reports.get(key, {})
+        host = reviewed_host(row.get('u'))
+        if entry.get('live_waiting') is not False:
+            counts['live_or_unknown'] += 1
+        elif not host or host in blocked:
+            counts['held_host'] += 1
+        elif entry.get('settled_plan') != 'needs_article_check':
+            counts['other_plan'] += 1
+        elif not revisions.get(key) or revisions[key] != entry.get('article_revision') or revisions[key] != article_revision(row):
+            counts['unverified_version'] += 1
+        else:
+            counts['eligible'] += 1
+            eligible.append(row)
+    return eligible, counts
+
+
 def current_matches(reports, results, revisions):
     """Exclude legacy samples and changed reports from cumulative coverage."""
     return {key for key, entry in reports.items()
@@ -584,6 +608,11 @@ def run(dry_run=False):
             coverage()
     if dry_run:
         write_availability(inventory['reports'], results, revisions, rows)
+        shortlist, reasons = reading_candidates(rows, inventory['reports'], results, revisions, blocked)
+        if len({row['id'] for row in shortlist}) != len(shortlist):
+            raise ValueError('Duplicate article reading candidate')
+        reasons['publishers'] = len({reviewed_host(row['u']) for row in shortlist})
+        print('::notice title=Article reading shortlist::' + json.dumps(reasons))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
         print('Article live collector: ' +
