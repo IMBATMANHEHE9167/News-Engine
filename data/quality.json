@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:06:46.046Z",
+ "updated": "2026-12-18T17:25:58.928Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,22 +1021,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21670,
-  "pairs_judged_same": 15360,
-  "judge_checked_by_expert": 17670,
+  "pairs_judged": 21673,
+  "pairs_judged_same": 15363,
+  "judge_checked_by_expert": 17695,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
   "area_disagreement": 45,
   "silent_days": 0,
   "source_gap_days": 79,
   "placed_spot": 390,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1506,
+  "placed_neighbourhood": 424,
+  "placed_area_only": 1507,
   "named_place_not_spotted": 1299,
   "unverified": 1,
   "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6627,
+  "reports": 6629,
   "cases": 2452
  },
  "examples": {
@@ -1228,6 +1228,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1257,17 +1277,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1344,22 +1353,13 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Town Planning and Valuation Department office, Pune",
+    "place": "Town Planning Department office",
     "area": "Pune Station / Bund Garden",
-    "t": "Pune ACB Detains 3 Town Planning Department Officials in Rs 40,000 Bribery Case",
+    "t": "Pune News : रेडी रेकनरचा दर मंजूर करण्यासाठी 40 हजारांची लाच; नगर रचनेचे दोन अधिकारी, ऑपरे",
     "d": "2026-12-18"
    },
    {
