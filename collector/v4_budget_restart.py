@@ -1,4 +1,5 @@
 """Offline two-run test of persisted quota reservations. Synthetic data only."""
+import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -55,6 +56,39 @@ def replay_forms(folder, budget, state, restoring):
     print(f'::notice title=Budget form replay::Restoring={restoring}, {len(calls)} simulated calls')
 
 
+def replay_article(folder, budget, restoring):
+    from v4_article_probe import read_checked_article
+
+    title = 'Bridge repairs divert traffic near market'
+    body = (title + ' until Friday while local crews replace damaged concrete '
+            'barriers along both sides of this busy road.')
+    html = f'<title>{title}</title>' + json.dumps({'articleBody': body})
+    report = dict(id='bridge', t=title, d='2026-12-17', u='https://www.hindustantimes.com/example')
+    entry = dict(live_waiting=False, settled_plan='needs_article_check')
+    calls, checkpoints = [], []
+
+    def fetch(batch):
+        assert not restoring and batch == [(report, body)]
+        calls.append('bridge')
+        return {'bridge': dict(id='bridge', kind='not_incident')}
+
+    def attempt(row=report, page=html):
+        return read_checked_article(folder / 'article.sqlite', row, entry, page, GEMINI_MODEL,
+                                    fetch, checkpoint=checkpoints.append, can_spend=budget)
+
+    if not restoring:
+        assert attempt()[0] == 'saved'
+        assert calls == ['bridge'] and len(checkpoints) == 2
+        checkpoints.clear()
+    for changed in (dict(report, d='2026-12-18'), dict(report, u=report['u'] + '-other'),
+                    dict(report, t=title + ' today')):
+        assert attempt(changed) == ('needs_review', None)
+    assert attempt(page=html.replace('Friday', 'Saturday')) == ('needs_review', None)
+    assert attempt(page=html + '<footer>Revised</footer>')[0] == 'saved'
+    assert not checkpoints and calls == ([] if restoring else ['bridge'])
+    print(f'::notice title=Budget article replay::Four changes held, {len(calls)} simulated calls')
+
+
 def run():
     previous = os.environ.get('PREVIOUS_RUN')
     mode = os.environ.get('INTERRUPTION_TEST')
@@ -73,6 +107,7 @@ def run():
                  waiting=0, caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 72}, rested={})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
+    replay_article(folder, budget, bool(previous) or mode == 'recover')
     calls = []
 
     def read(row):
