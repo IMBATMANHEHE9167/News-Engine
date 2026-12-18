@@ -997,7 +997,7 @@ jobs:
               def attempt(html, allowance, item=entry):
                   return read_checked_article(database, report, item, html, 'fixture', fake_reader,
                                               checkpoint=None, can_spend=lambda: allowance, blocked=set())
-              for pauses in (None, 'invalid', {'www.hindustantimes.com'}):
+              for pauses in (None, 'invalid', {'unknown.invalid'}, {'www.hindustantimes.com'}):
                   assert read_checked_article(database, report, entry, article, 'fixture', fake_reader,
                                               checkpoint=None, can_spend=lambda: True, blocked=pauses) == ('held', None)
               assert attempt(article, True, dict(entry, live_waiting=True)) == ('held', None)

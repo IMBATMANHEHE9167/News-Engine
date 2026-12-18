@@ -86,7 +86,8 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     def eligible():
         # A publisher pause or change to the report during a checkpoint cancels dispatch.
         return (host is not None and isinstance(blocked, (set, frozenset))
-                and host not in blocked and entry.get('settled_plan') == 'needs_article_check'
+                and blocked <= ARTICLE_HOSTS and host not in blocked
+                and entry.get('settled_plan') == 'needs_article_check'
                 and entry.get('live_waiting') is False
                 and entry.get('article_revision') == revision == article_revision(row))
 

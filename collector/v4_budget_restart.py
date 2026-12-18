@@ -87,6 +87,13 @@ def replay_article(folder, budget, restoring):
         assert attempt() == ('held', None) and not calls and len(checkpoints) == 2
         blocked.clear()
         checkpoints.clear()
+        stale = dict(report)
+        def revise(path):
+            checkpoints.append(path)
+            stale['uv'] = True
+        assert attempt(stale, checkpoint=revise) == ('deferred', None)
+        assert len(checkpoints) == 2 and not calls
+        checkpoints.clear()
         assert attempt()[0] == 'saved'
         assert calls == ['bridge'] and len(checkpoints) == 2
         checkpoints.clear()
