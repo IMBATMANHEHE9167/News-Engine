@@ -48,7 +48,8 @@ def location_evidence(title, html):
 
 
 REVIEW_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'www.hindustantimes.com'})
-ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in'}
+ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
+                                'punemirror.com', 'www.lokmat.com', 'pudhari.news'}
 # Sakal access check in 50184808479. Indian Express 403 and Punekar News
 # access check in 50250717536. Preserve pauses even without the prior artifact.
 PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in'})

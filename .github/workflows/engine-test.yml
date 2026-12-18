@@ -1099,6 +1099,11 @@ jobs:
           assert probe('https://www.esakal.com/example', None) == 'held'
           assert probe('https://indianexpress.com/example', None) == 'held'
           assert probe('https://www.punekarnews.in/example', None) == 'held'
+          from v4_article_probe import reviewed_host
+          for host in ('punemirror.com', 'www.lokmat.com', 'pudhari.news'):
+              assert reviewed_host('https://' + host + '/example') == host
+              assert reviewed_host('https://' + host + '.invalid/example') is None
+              assert reviewed_host('https://' + host + '@/example') is None
           url = 'https://www.hindustantimes.com/example'
           from unittest.mock import MagicMock
           from email.message import Message
