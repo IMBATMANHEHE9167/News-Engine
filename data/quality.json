@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:33:01.537Z",
+ "updated": "2026-12-19T09:28:31.263Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21745,
-  "pairs_judged_same": 15393,
-  "judge_checked_by_expert": 17920,
-  "judge_overturned_by_expert": 6013,
+  "pairs_judged": 21776,
+  "pairs_judged_same": 15418,
+  "judge_checked_by_expert": 18020,
+  "judge_overturned_by_expert": 6035,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 88,
-  "placed_spot": 390,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1513,
+  "placed_spot": 391,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1514,
   "named_place_not_spotted": 1303,
-  "unverified": 1,
-  "ruled_out_by_ai": 1325,
+  "unverified": 0,
+  "ruled_out_by_ai": 1326,
   "future_times": 0,
-  "reports": 6671,
-  "cases": 2463
+  "reports": 6683,
+  "cases": 2464
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,47 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1252,10 +1293,15 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-11-22"
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1271,14 +1317,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1288,23 +1326,6 @@
      "2026-12-10",
      "2026-12-13",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1339,27 +1360,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 2,
     "examples": [
@@ -1370,39 +1370,45 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Kedgaon station",
+    "area": "Daund",
+    "t": "दौंडमधून पुण्याच्या दिशेने जाणाऱ्या इंदोर-दौंड एक्सप्रेस रेल्वेच्या एसी बी-5 डब्याखालील चा",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Potoba Maharaj temple, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "वडगावात पोटोबा महाराज मंदिरात चोरी; सव्वासात लाखांचे चांदीचे दागिने लंपास",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Town Planning Department Pune divisional office",
+    "area": "Pune Station / Bund Garden",
+    "t": "Pune Ready Reckoner Bribery Case: रेडीरेकनर दराच्या मंजुरीसाठी ४० हजारांची लाच; पुण्यात दो",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Nande",
+    "area": "Bavdhan",
+    "t": "Pimpri-Chinchwad Police Foil ‘Special 26’-Inspired Kidnapping, Rescue Two Brothers; Four H",
+    "d": "2026-12-19"
+   },
+   {
     "place": "Sonde Ali area, Shikrapur",
     "area": "Shikrapur / Ranjangaon",
     "t": "Shikrapur Sandalwood Seizure: शिक्रापुरात १६.८४ लाखांचे चंदन जप्त; विक्रीच्या तयारीत असलेल",
     "d": "2026-12-19"
    },
    {
-    "place": "Salisbury Park area",
+    "place": "Salisbury Park",
     "area": "Market Yard",
     "t": "Pune: Worker Falls to Death From 11th Floor At Salisbury Park Construction Site, Builder a",
     "d": "2026-12-19"
    },
    {
-    "place": "Yerawada Central Prison",
+    "place": "Yerawada Jail",
     "area": "Yerawada",
     "t": "Pune: Two Yerawada Jail Inmates Submit Fake Medical Certificates To Secure Parole, Case Re",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Valane village, Mulshi taluka",
-    "area": "Bavdhan",
-    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arre",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "near Kedgaon station",
-    "area": "Daund",
-    "t": "A fire broke out near the wheel of the B5 AC coach of the Indore-Daund Express near Kedgao",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Town Planning Valuation Department Pune regional office",
-    "area": "Pune Station / Bund Garden",
-    "t": "रेडीरेकनरचा दर निश्चित करण्यासाठी ४० हजारांची लाच; दोन अधिकाऱ्यांसह तिघे ताब्यात",
     "d": "2026-12-19"
    },
    {
@@ -1421,12 +1427,6 @@
     "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
     "area": "Wagholi",
     "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Potoba Maharaj Temple Theft: वडगावच्या श्री पोटोबा महाराज मंदिरात ७.२७ लाखांची चोरी; चांदी",
     "d": "2026-12-19"
    },
    {
