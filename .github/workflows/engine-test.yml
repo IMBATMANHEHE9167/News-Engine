@@ -1149,6 +1149,12 @@ jobs:
           notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
+          with patch.object(probe, 'groq_form', return_value=dict(role_form, id=probe.MARATHI_ID)) as reader:
+              assert probe.marathi_trial(notice.replace('=96', '=48'), 900, **gates) == {'deferred': True}
+              reader.assert_not_called()
+              assert all(probe.marathi_trial(notice, 900, **gates)['expected'].values())
+              reader.assert_called_once()
+              assert not reader.call_args.kwargs and 'पती' in reader.call_args.args[1]
           answers = dict(a='partner_or_ex', b='family', c='not_stated', d='partner_or_ex', e='family', f='not_stated')
           with patch.object(probe, 'groq_form', return_value=answers) as reader:
               assert probe.relation_trial(notice.replace('=96', '=45'), 900, **gates) == {'deferred': True}

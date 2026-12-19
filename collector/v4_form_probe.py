@@ -105,9 +105,24 @@ def relation_trial(message, age, *, bilingual=False, readable=True, **gates):
     return {k: result[k] == v[1] for k, v in samples.items()}
 
 
-def role_score(form, model):
+MARATHI_ID = 'synthetic-mr-01'
+
+
+def marathi_trial(message, age, **gates):
+    headers = role_headers(message)
+    if headers:
+        headers['remaining-requests'] -= 4  # Extra Groq checks since observation 25.
+    if not role_room(headers, age, **gates):
+        return {'deferred': True}
+    report = dict(id=MARATHI_ID, t='पुण्यात पत्नीला मारहाण केल्याच्या आरोपावरून पतीला अटक')
+    text = ('पुण्यात घरगुती वादातून पतीने पत्नीला राहत्या घरी मारहाण केल्याचा आरोप आहे. '
+            'पोलिसांनी पतीला अटक केली. पत्नी पोलीस अधिकारी असून पती खासगी कंपनीत काम करतो.')
+    return role_score(groq_form(report, text), GROQ_MODEL, expected_id=MARATHI_ID)
+
+
+def role_score(form, model, *, expected_id=ROLE_ID):
     """Score the pre-recorded paraphrase key without logging any free text."""
-    if form.get('id') != ROLE_ID or form.get('kind') not in llm.KINDS:
+    if form.get('id') != expected_id or form.get('kind') not in llm.KINDS:
         raise ValueError('Unmatched role test form')
     actions = form.get('police_action')
     if not isinstance(actions, list) or type(form.get('minor_involved')) is not bool:
