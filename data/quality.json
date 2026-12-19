@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:28:06.040Z",
+ "updated": "2026-12-19T16:30:20.311Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21828,
-  "pairs_judged_same": 15457,
-  "judge_checked_by_expert": 18320,
+  "pairs_judged": 21855,
+  "pairs_judged_same": 15475,
+  "judge_checked_by_expert": 18395,
   "judge_overturned_by_expert": 6050,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 391,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1516,
-  "named_place_not_spotted": 1304,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1515,
+  "named_place_not_spotted": 1305,
   "unverified": 0,
   "ruled_out_by_ai": 1328,
   "future_times": 0,
-  "reports": 6699,
-  "cases": 2466
+  "reports": 6704,
+  "cases": 2467
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,32 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1249,17 +1275,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1297,21 +1312,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1373,6 +1373,12 @@
     "place": "Town Planning and Valuation Department office",
     "area": "Pune Station / Bund Garden",
     "t": "Pune ACB Seizes Rs 2.58 Crore Cash, Gold and Silver Worth Rs 6.69 Crore from Town Planning",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Nimone",
+    "area": "Shirur",
+    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
     "d": "2026-12-19"
    },
    {
@@ -1451,12 +1457,6 @@
     "place": "Juni Elite Chowk, Uruli Kanchan",
     "area": "Loni Kalbhor",
     "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Kavdi Gaon railway gate, Kadamwakwasti",
-    "area": "Loni Kalbhor",
-    "t": "मुलीच्या अंगावर थुंकल्याच्या संशयावरून मारहाण",
     "d": "2026-12-18"
    }
   ],
