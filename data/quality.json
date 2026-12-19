@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T00:26:01.041Z",
+ "updated": "2026-12-19T01:26:07.312Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,14 +1030,14 @@
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1508,
+  "placed_neighbourhood": 424,
+  "placed_area_only": 1510,
   "named_place_not_spotted": 1299,
   "unverified": 1,
   "ruled_out_by_ai": 1318,
   "future_times": 0,
-  "reports": 6633,
-  "cases": 2455
+  "reports": 6635,
+  "cases": 2456
  },
  "examples": {
   "split_cases": [
@@ -1370,6 +1370,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "flat at Chande village",
+    "area": "Bavdhan",
+    "t": "Gang takes cue from crime thrillers, abducts 2 for ₹2.5cr; police bust their plot",
+    "d": "2026-12-19"
+   },
+   {
     "place": "Juni Elite Chowk, Uruli Kanchan",
     "area": "Loni Kalbhor",
     "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
@@ -1415,12 +1421,6 @@
     "place": "Yerawada Central Prison",
     "area": "Yerawada",
     "t": "Pune: 2 Yerawada Central Jail Inmates Booked For Allegedly Using Fake Medical Certificates",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Valane",
-    "area": "Bavdhan",
-    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore",
     "d": "2026-12-18"
    },
    {
