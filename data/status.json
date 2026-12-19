@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T02:23:41.871Z",
- "total": 6635,
- "added": 0,
+ "updated": "2026-12-19T03:24:33.639Z",
+ "total": 6642,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -56,8 +56,8 @@
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 7,
-   "added": 0,
+   "found": 6,
+   "added": 1,
    "note": ""
   },
   {
@@ -120,7 +120,7 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -128,8 +128,8 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -162,7 +162,7 @@
    "ok": true,
    "found": 17,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xptm",
@@ -186,7 +186,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xie",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
@@ -215,10 +215,10 @@
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": true,
-   "found": 2,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -242,7 +242,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xmet",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   }
  ]
 }

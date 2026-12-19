@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:25:44.003Z",
+ "updated": "2026-12-19T03:26:30.129Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21680,
-  "pairs_judged_same": 15363,
+  "pairs_judged": 21699,
+  "pairs_judged_same": 15366,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
@@ -1030,14 +1030,14 @@
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 425,
-  "placed_area_only": 1509,
-  "named_place_not_spotted": 1299,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1510,
+  "named_place_not_spotted": 1300,
   "unverified": 1,
-  "ruled_out_by_ai": 1318,
+  "ruled_out_by_ai": 1320,
   "future_times": 0,
-  "reports": 6635,
-  "cases": 2456
+  "reports": 6642,
+  "cases": 2458
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,37 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1248,31 +1279,12 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1354,25 +1366,19 @@
      "2026-12-13",
      "2026-12-15"
     ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "flat at Chande village",
+    "place": "Nande village",
     "area": "Bavdhan",
-    "t": "Gang takes cue from crime thrillers, abducts 2 for ₹2.5cr; police bust their plot",
+    "t": "Inspired by ‘Special 26’, four kidnap brothers for ₹2.5 crore ransom",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Buldhana Cooperative Credit Society, Prabhat Road",
+    "area": "Deccan / FC Road",
+    "t": "Pune court rejects second bail plea in ₹2.5-cr credit society locker theft",
     "d": "2026-12-19"
    },
    {
@@ -1451,12 +1457,6 @@
     "place": "roadside duct near Sanyam Trading Company, Market Yard",
     "area": "Market Yard",
     "t": "Police seize 100–150 metres of cable during early-morning patrol; hunt on for pickup-borne",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shrimant Lodge, Handewadi, Katraj-Kondhwa Road",
-    "area": "Manjri / Fursungi",
-    "t": "Pune Lodge Prostitution Case: पुण्यातील लॉजमध्ये वेश्याव्यवसाय; मालक, मॅनेजरसह तिघांना अटक",
     "d": "2026-12-18"
    }
   ],
