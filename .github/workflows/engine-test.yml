@@ -1159,6 +1159,7 @@ jobs:
           base = {'kind': 'new_incident', 'type': 'accident'}
           # Exercise every declared category question separately, including shared keys.
           specs = {}
+          scoped_values = {}
           checks = 0
           for category, fields in llm.CATEGORY_FIELDS.items():
               for key, spec in fields.items():
@@ -1177,6 +1178,7 @@ jobs:
                       assert schema['type'] == kind
                   for value in values:
                       item = dict(base, type=category) | {key: value}
+                      scoped_values.setdefault(category, []).append((key, value))
                       assert llm.compact(item, 'test').get('facts', {}).get(key) == value, (category, key)
                       assert key not in llm.compact(dict(item, kind='not_incident'), 'test').get('facts', {})
                       checks += 1
@@ -1345,7 +1347,15 @@ jobs:
               initial = dict(base, id='sample', type=category, cases_solved=0)
               details = {k: [] if k == 'vehicle_classes' else None for k in fields}
               details['id'] = 'sample'
+              for field, value in scoped_values[category]:
+                  supplied = details | {field: value}
+                  with patch.object(probe, 'groq_form', side_effect=[initial, supplied]):
+                      merged = probe.groq_category_form({'id': 'sample'}, '')
+                      assert llm.compact(merged, 'test')['facts'][field] == value, (category, field)
               invalid = [None, {'id': 'sample'}, dict(details, extra=True), dict(details, id='wrong')]
+              if category == 'intoxicants':
+                  invalid.extend(dict(details, total_seized_weight_grams=v)
+                                 for v in (True, -1.5, float('inf'), float('nan')))
               if category == 'accident':
                   invalid.extend([dict(details, vehicle_classes=None), dict(details, vehicle_classes=['invalid']),
                                   dict(details, ambulance_minutes=True), dict(details, ambulance_minutes=-1)])

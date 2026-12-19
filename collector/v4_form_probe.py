@@ -370,6 +370,9 @@ def groq_category_form(report, text):
             valid = isinstance(value, list) and all(item in prop['items']['enum'] for item in value)
         elif kind == 'integer':
             valid = type(value) is int and value >= 0
+        elif kind == 'number':
+            import math
+            valid = (type(value) is int or (type(value) is float and math.isfinite(value))) and value >= 0
         elif kind == 'boolean':
             valid = type(value) is bool
         else:
