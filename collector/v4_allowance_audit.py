@@ -47,8 +47,21 @@ def live_blockers(rows, state):
                                 and state['caps'].get(model, 0) > state['used'].get(model, 0)]
                 reason = 'other_reader_capacity' if alternatives else 'no_other_reader_capacity'
             totals[reason] += 1
-        if role == 'expert' and row.get('Xx', 0) >= 2:
-            totals['expert_attempt_limit'] += 1
+        if role == 'expert':
+            cfg = engine.R['llm']
+            models = (state.get('models') or cfg).get('experts', [])
+            active = [m for m in models if not state['rested'].get(m)]
+            if row.get('Xx', 0) >= 2:
+                reason = 'expert_attempt_limit'
+            elif not models:
+                reason = 'expert_no_model'
+            elif not active:
+                reason = 'expert_all_rested'
+            elif all(state['used'].get(m, 0) >= cfg['rpd']['experts'] for m in active):
+                reason = 'expert_daily_limit'
+            else:
+                reason = 'expert_nominal_capacity'
+            totals[reason] += 1
     return dict(totals)
 
 

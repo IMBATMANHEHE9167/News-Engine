@@ -2201,6 +2201,13 @@ jobs:
           PYTHONPATH=collector python3 - <<'PY'
           from unittest.mock import patch
           from v4_allowance_audit import live_blockers
+          with patch('engine.verdict', return_value='expert'), patch('engine.R', {'llm': {'experts':['x'], 'rpd':{'experts':20}}}):
+              state = dict(used={}, rested={})
+              assert live_blockers([{}], state)['expert_nominal_capacity'] == 1
+              assert live_blockers([{}], dict(state, rested={'x':True}))['expert_all_rested'] == 1
+              assert live_blockers([{}], dict(state, used={'x':20}))['expert_daily_limit'] == 1
+              assert live_blockers([{}], dict(state, models={'experts':[]}))['expert_no_model'] == 1
+              assert live_blockers([dict(Xx=2)], state)['expert_attempt_limit'] == 1
           state = dict(day='2026-12-18', second_retry_day='2026-12-18', rested={}, used={}, caps={'one': 3, 'two': 1})
           with patch('engine.verdict', return_value='second'), patch('engine.R', {'llm': {'readers': ['one','two']}}):
               row = dict(L={'m': 'one'})
