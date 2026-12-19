@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:30:20.311Z",
+ "updated": "2026-12-19T17:23:36.351Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21855,
-  "pairs_judged_same": 15475,
-  "judge_checked_by_expert": 18395,
-  "judge_overturned_by_expert": 6050,
+  "pairs_judged": 21903,
+  "pairs_judged_same": 15506,
+  "judge_checked_by_expert": 18495,
+  "judge_overturned_by_expert": 6076,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 88,
-  "placed_spot": 391,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1515,
+  "placed_spot": 392,
+  "placed_neighbourhood": 427,
+  "placed_area_only": 1516,
   "named_place_not_spotted": 1305,
-  "unverified": 0,
+  "unverified": 4,
   "ruled_out_by_ai": 1328,
   "future_times": 0,
-  "reports": 6704,
-  "cases": 2467
+  "reports": 6714,
+  "cases": 2468
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,27 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1236,6 +1257,15 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1251,18 +1281,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1303,24 +1321,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1370,9 +1370,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Town Planning and Valuation Department office",
+    "place": "Town Planning Department's office",
     "area": "Pune Station / Bund Garden",
-    "t": "Pune ACB Seizes Rs 2.58 Crore Cash, Gold and Silver Worth Rs 6.69 Crore from Town Planning",
+    "t": "Gold, silver, cash seized from homes of town planning officials in Pune",
     "d": "2026-12-19"
    },
    {
