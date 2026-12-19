@@ -322,7 +322,7 @@ def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=
 
 def groq_category_form(report, text):
     form = groq_form(report, text)
-    if form.get('id') != report['id']:
+    if not isinstance(form, dict) or form.get('id') != report['id']:
         raise ValueError('Category reader received a mismatched initial report')
     fields = llm.CATEGORY_FIELDS.get(form.get('type'), {})
     if form.get('kind') == 'not_incident' or not fields:
@@ -354,10 +354,30 @@ def groq_category_form(report, text):
                         'Use an array for a list even when it contains only one value. '
                         'Do not infer a road name, dates, counts or negative answers from silence.'
                         + instructions)
-    if details.get('id') != report['id']:
+    if not isinstance(details, dict) or details.get('id') != report['id']:
         raise ValueError('Category details did not match the original report')
+    if details.keys() != properties.keys():
+        raise ValueError('Incomplete or unexpected category fields')
+    for key in fields:
+        value = details[key]
+        prop = properties[key]
+        if 'anyOf' in prop:
+            if value is None:
+                continue
+            prop = prop['anyOf'][0]
+        kind = prop['type']
+        if kind == 'array':
+            valid = isinstance(value, list) and all(item in prop['items']['enum'] for item in value)
+        elif kind == 'integer':
+            valid = type(value) is int and value >= 0
+        elif kind == 'boolean':
+            valid = type(value) is bool
+        else:
+            valid = kind == 'string' and isinstance(value, str) and ('enum' not in prop or value in prop['enum'])
+        if not valid:
+            raise ValueError('Invalid category field value')
     return {**{k: v for k, v in form.items() if k not in fields},
-            **{k: details[k] for k in fields if k in details}}
+            **{k: details[k] for k in fields}}
 
 
 if __name__ == '__main__':

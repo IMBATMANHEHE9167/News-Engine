@@ -1343,8 +1343,22 @@ jobs:
           assert llm.compact(prior, 'test')['facts']['prior_incident_date'] == prior['prior_incident_date']
           for category, fields in llm.CATEGORY_FIELDS.items():
               initial = dict(base, id='sample', type=category, cases_solved=0)
-              with patch.object(probe, 'groq_form', side_effect=[initial, {'id': 'sample'}]) as reader:
-                  assert probe.groq_category_form({'id': 'sample'}, '') == initial
+              details = {k: [] if k == 'vehicle_classes' else None for k in fields}
+              details['id'] = 'sample'
+              invalid = [None, {'id': 'sample'}, dict(details, extra=True), dict(details, id='wrong')]
+              if category == 'accident':
+                  invalid.extend([dict(details, vehicle_classes=None), dict(details, vehicle_classes=['invalid']),
+                                  dict(details, ambulance_minutes=True), dict(details, ambulance_minutes=-1)])
+              for bad in invalid:
+                  with patch.object(probe, 'groq_form', side_effect=[initial, bad]):
+                      try:
+                          probe.groq_category_form({'id': 'sample'}, '')
+                      except ValueError:
+                          pass
+                      else:
+                          raise AssertionError('Malformed category response accepted')
+              with patch.object(probe, 'groq_form', side_effect=[initial, details]) as reader:
+                  assert probe.groq_category_form({'id': 'sample'}, '') == (initial | details)
                   assert reader.call_count == 2
                   scope = reader.call_args.kwargs
                   schema = scope['schema']
