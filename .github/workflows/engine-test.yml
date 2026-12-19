@@ -2172,6 +2172,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      checks: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -2366,6 +2367,45 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py --dry-run
+      - name: Check one de-identified property report
+        if: github.event.before == '1f91d56583eda94b5dc556748c0d487c57ac8fcd' && contains(github.event.head_commit.message, '[property-trial]') && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import json, subprocess, time
+          from datetime import datetime
+          from v4_form_probe import property_trial
+          from v4_provider_pilot import collector_idle
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/'+path], timeout=15))
+          runs = api('actions/runs?branch=codex%2Fprovider-test&per_page=10')['workflow_runs']
+          last = runs[0]
+          assert last['id'] == 50445261797 and last['conclusion'] == 'success'
+          jobs = api('actions/runs/50445261797/jobs')['jobs']
+          job, = [j for j in jobs if j['name'] == 'observe']
+          annotations = api('check-runs/' + job['check_run_url'].split('/')[-1] + '/annotations?per_page=100')
+          msg, = [a['message'] for a in annotations if a['title'] == 'Groq batch 4 real-report category pilot']
+          from pathlib import Path
+          from v4_article_probe import property_source, restore_checkpoint
+          from v4_provider_pilot import current_inventory
+          from v4_capacity_sample import distinct_schedule
+          from v4_form_probe import ROLE_ID, BLIND_ID
+          inventory = json.loads(Path('archive-inventory.json').read_text())
+          results, blocked = restore_checkpoint(json.loads(Path('previous-articles/article-status.json').read_text()))
+          def load(name):
+              return json.loads(subprocess.check_output(['git','show',inventory['snapshot']+':data/'+name+'.json']))
+          excluded = {key for batch in distinct_schedule().values() for key, _ in batch}
+          excluded.update({'8o7ukk','1spf386','106po6z','yys466','1fxfc4h',ROLE_ID,BLIND_ID})
+          excluded.update(k for k,v in results.items() if v == 'headline_and_body_match')
+          source = property_source(inventory, load('incidents'), load('events'), excluded, blocked, current_inventory)
+          idle = collector_idle() and current_inventory(inventory['snapshot'])
+          age = int(time.time() - datetime.fromisoformat(last['created_at'].replace('Z','+00:00')).timestamp())
+          result = property_trial(msg, age, source=source, prior_calls=0, free_confirmed=True, collector_idle=idle,
+                              observation_idle=all(r['status']=='completed' for r in runs))
+          print('::notice title=Property trial::' + json.dumps(result))
+          PY
       - name: Check one older article per reviewed publisher
         env:
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
