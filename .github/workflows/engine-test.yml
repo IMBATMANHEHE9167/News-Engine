@@ -1143,6 +1143,15 @@ jobs:
           import v4_form_probe as probe
           headers = {'limit-requests': 100, 'remaining-requests': 45, 'limit-tokens': 8000}
           gates = dict(free_confirmed=True, collector_idle=True, observation_idle=True)
+          notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
+                    'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
+          assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
+          with patch.object(probe, 'groq_form', return_value=role_form) as mock_reader:
+              for invalid in ['', notice + ', limit-tokens=9000', notice.replace('=96', '=96x')]:
+                  assert probe.role_trial(invalid, 900, **gates) == {'deferred': True}
+              mock_reader.assert_not_called()
+              assert probe.role_trial(notice, 900, **gates)['role'] == 'omitted'
+              mock_reader.assert_called_once()
           assert probe.role_room(headers, 600, **gates)
           for flag in gates:
               assert not probe.role_room(headers, 600, **(gates | {flag: False}))

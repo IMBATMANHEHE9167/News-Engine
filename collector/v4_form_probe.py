@@ -40,6 +40,26 @@ def role_room(headers, age_seconds, *, free_confirmed, collector_idle, observati
             and tokens >= 8000)
 
 
+def role_headers(message):
+    import re
+    if not message.startswith('openai/gpt-oss-20b, 6 structurally valid report readings'):
+        return {}
+    headers = {}
+    for name in ('limit-requests', 'remaining-requests', 'limit-tokens'):
+        matches = re.findall(r'(?:^|[;,] )' + name + r'=([^,; ]+)', message)
+        if len(matches) != 1 or not re.fullmatch('[0-9]{1,9}', matches[0]):
+            return {}
+        headers[name] = int(matches[0])
+    return headers
+
+
+def role_trial(message, age, **gates):
+    if not role_room(role_headers(message), age, **gates):
+        return {'deferred': True}
+    reading = groq_form(dict(id=ROLE_ID, t='Arrest after alleged domestic attack in Pune'), ROLE_TEXT)
+    return role_score(reading, GROQ_MODEL)
+
+
 def role_score(form, model):
     """Score the pre-recorded paraphrase key without logging any free text."""
     if form.get('id') != ROLE_ID or form.get('kind') not in llm.KINDS:
