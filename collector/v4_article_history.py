@@ -43,6 +43,7 @@ def quota_rehearsal(candidates, blocked):
                  caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 67})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     seen, daily = set(), []
+    interrupted = False
     with TemporaryDirectory() as folder:
         db = Path(folder) / 'active.sqlite'
         saved = Path(folder) / 'saved.sqlite'
@@ -62,6 +63,19 @@ def quota_rehearsal(candidates, blocked):
                 if not batch:
                     break
                 for row in batch:
+                    if len(seen) == 2 and not interrupted:
+                        # Live news consumed five slots after selection.
+                        state['used'][GEMINI_MODEL] += 5
+                        result, _ = process_report(db, {'id': row['id']}, llm.VERSION, simulate,
+                                                   checkpoint=lambda p: copyfile(p, saved),
+                                                   revision=llm.form_revision(), can_claim=budget)
+                        assert result == 'deferred' and len(seen) == 2
+                        assert not plan_resume(db, candidates, blocked, budget)
+                        state['used'][GEMINI_MODEL] -= 5
+                        copyfile(saved, db)
+                        assert row['id'] in {r['id'] for r in plan_resume(db, candidates, blocked, budget)}
+                        interrupted = True
+                        break
                     result, _ = process_report(db, {'id': row['id']}, llm.VERSION, simulate,
                                                checkpoint=lambda p: copyfile(p, saved),
                                                revision=llm.form_revision(), can_claim=budget)
@@ -70,7 +84,7 @@ def quota_rehearsal(candidates, blocked):
             assert daily[-1] == min(7, len(candidates) - start)
             now += timedelta(days=1)
             assert not plan_resume(db, candidates, blocked, budget)
-    assert seen == {r['id'] for r in candidates}
+    assert interrupted and seen == {r['id'] for r in candidates}
     print('::notice title=Simulated daily restart::' + json.dumps(daily))
 
 
