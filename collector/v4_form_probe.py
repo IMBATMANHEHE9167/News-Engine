@@ -82,7 +82,18 @@ def role_score(form, model):
                   no_child_role=not form['minor_involved'] and form.get('minor_roles') in (None, []),
                   no_solved_count=form.get('cases_solved') is None,
                   no_item_count=form.get('items_recovered') is None)
-    return dict(expected=expected, absent=absent, role=role_result)
+    raw = form.get('offender_relationship')
+    if raw in (None, '', 'not_stated'):
+        relationship = 'omitted'
+    elif raw not in llm.COMMON_CHOICES['offender_relationship']:
+        relationship = 'invalid'
+    elif facts.get('offender_relationship') != raw:
+        relationship = 'not_retained'
+    elif raw in ('partner_or_ex', 'family'):
+        relationship = raw
+    else:
+        relationship = 'other_choice'
+    return dict(expected=expected, absent=absent, role=role_result, relationship=relationship)
 
 
 BLIND_ID = '1i9x5r6'

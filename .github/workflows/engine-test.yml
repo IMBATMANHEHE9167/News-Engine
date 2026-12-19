@@ -1164,6 +1164,13 @@ jobs:
                        {'limit-tokens': 7999}, {'limit-requests': '100'}, {'remaining-requests': True}]:
               assert not probe.role_room(headers | edit, 600, **gates)
           assert not probe.role_room({}, 600, **gates)
+          for value, label in [(None, 'omitted'), ('not_stated', 'omitted'), ('spouse', 'invalid'),
+                               ('partner_or_ex', 'partner_or_ex'), ('family', 'family'),
+                               ('colleague', 'other_choice'), (['family'], 'invalid')]:
+              scored = probe.role_score(dict(role_form, offender_relationship=value), 'test')
+              assert scored['relationship'] == label
+              assert scored['expected']['relationship'] == (value == 'partner_or_ex')
+          assert probe.role_score(dict(role_form, kind='not_incident'), 'test')['relationship'] == 'not_retained'
           for role, label in [('neither','correct'), ('not_stated','omitted'), ('police_officer','reversed'),
                               ('other_public_servant','unsupported')]:
               result = probe.role_score(dict(role_form, offender_public_role=role), 'test')

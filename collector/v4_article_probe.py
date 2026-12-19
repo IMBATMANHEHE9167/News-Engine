@@ -716,10 +716,10 @@ def run(dry_run=False):
         keys = sorted(row['id'] for row in shortlist if re.fullmatch('[a-z0-9]{1,16}', row['id']))
         print('::notice title=Blind article candidates::' + json.dumps(keys))
         if alternate:
-            from v4_form_probe import blind_eligible, blind_pool, BLIND_ID, BLIND_URL
+            from v4_form_probe import blind_eligible, blind_pool, BLIND_ID, BLIND_URL, ROLE_ID
             from v4_capacity_sample import distinct_schedule
             excluded = {key for batch in distinct_schedule().values() for key, _ in batch}
-            excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID})
+            excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID})
             pool = blind_pool(events, shortlist, excluded)
             assert sorted(k for group in pool.values() for k in group) == keys
             print('::notice title=Blind article pool::' + json.dumps(pool))
