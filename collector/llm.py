@@ -496,7 +496,7 @@ class Session:
                 self.error('%s: not available, rested for today' % model)
             else:                                   # learned: this model's real daily limit, however small (a limit
                 self.state['caps'][model] = self.state['used'].get(model, 0)    # under 20 was never kept before)
-            self.error('%s: daily limit after %d requests' % (model, self.state['used'].get(model, 0)))
+                self.error('%s: daily limit after %d requests' % (model, self.state['used'].get(model, 0)))
         except Busy:
             n = self.busy[model] = self.busy.get(model, 0) + 1
             self.cool[model] = time.time() + min(300, 30 * n)     # rest 30 s, 60 s, ... up to 5 min, then try again
