@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:21:41.530Z",
+ "updated": "2026-12-19T05:22:25.026Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21707,
-  "pairs_judged_same": 15368,
+  "pairs_judged": 21711,
+  "pairs_judged_same": 15370,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
@@ -1031,13 +1031,13 @@
   "source_gap_days": 88,
   "placed_spot": 390,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1510,
-  "named_place_not_spotted": 1300,
+  "placed_area_only": 1511,
+  "named_place_not_spotted": 1301,
   "unverified": 2,
-  "ruled_out_by_ai": 1322,
+  "ruled_out_by_ai": 1323,
   "future_times": 0,
-  "reports": 6646,
-  "cases": 2458
+  "reports": 6651,
+  "cases": 2459
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1283,15 +1292,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1370,15 +1370,33 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Potoba Maharaj Temple Theft: वडगावच्या श्री पोटोबा महाराज मंदिरात ७.२७ लाखांची चोरी; चांदी",
+    "place": "near Kedgaon railway station",
+    "area": "Daund",
+    "t": "A fire broke out near a wheel of the B-5 AC coach of the Indore-Daund Express after its br",
     "d": "2026-12-19"
    },
    {
-    "place": "Nande village",
+    "place": "New Katraj Tunnel",
+    "area": "Katraj",
+    "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Susgaon, Mulshi",
     "area": "Bavdhan",
-    "t": "Inspired by ‘Special 26’, four kidnap brothers for ₹2.5 crore ransom",
+    "t": "Badhavan : दोन व्यावसायिकांचे अपहरण; ४८ तासांत सुटका; बाधवन पोलिसांनी कामगिरी",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
+    "area": "Wagholi",
+    "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Potoba Maharaj Temple Theft: वडगावच्या श्री पोटोबा महाराज मंदिरात ७.२७ लाखांची चोरी; चांदी",
     "d": "2026-12-19"
    },
    {
@@ -1424,12 +1442,6 @@
     "d": "2026-12-18"
    },
    {
-    "place": "Indian Petrol Pump, Pune-Ahilyanagar Road",
-    "area": "Wagholi",
-    "t": "Pune News : रील्स स्टार’ त्रिंबक कांबळेवर दुसराही गुन्हा; पत्रकार असल्याचे सांगून खंडणी मा",
-    "d": "2026-12-18"
-   },
-   {
     "place": "Yerawada Central Prison",
     "area": "Yerawada",
     "t": "Pune: 2 Yerawada Central Jail Inmates Booked For Allegedly Using Fake Medical Certificates",
@@ -1445,18 +1457,6 @@
     "place": "Max Pet World, Yerwada",
     "area": "Yerawada",
     "t": "येरवड्यात पेट शॉपमधून १५ हजारांचे श्वानाचे पिल्लू चोरीला; ग्राहक बनून आलेल्या व्यक्तीचा प्",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Navrang Collection godown, Rajgurunagar",
-    "area": "Rajgurunagar / Khed",
-    "t": "Pune District : राजगुरुनगरमध्ये नवरंग कलेक्शनच्या गोडाऊनला भीषण आग; दोन कोटींचे नुकसान",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "roadside duct near Sanyam Trading Company, Market Yard",
-    "area": "Market Yard",
-    "t": "Police seize 100–150 metres of cable during early-morning patrol; hunt on for pickup-borne",
     "d": "2026-12-18"
    }
   ],
