@@ -803,12 +803,9 @@ def run(dry_run=False):
             from v4_form_probe import blind_eligible, blind_pool, BLIND_ID, BLIND_URL, ROLE_ID
             from v4_capacity_sample import distinct_schedule
             excluded = {key for batch in distinct_schedule().values() for key, _ in batch}
-            excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID})
-            from v4_form_probe import REVIEW_HOLDS
+            from v4_form_probe import REVIEW_HOLDS, PROPERTY_ID
+            excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID, PROPERTY_ID})
             pool = blind_pool(events, shortlist, excluded, holds=REVIEW_HOLDS)
-            from v4_form_probe import PROPERTY_ID, PROPERTY_URL
-            print('Blind property source matches: ' + str(any(r['id'] == PROPERTY_ID and
-                  r.get('u') == PROPERTY_URL for r in rows)))
             # Review-only inventory. Never dispatch unchecked articles.
             pending = [r for r in rows if r['id'] not in results
                        and reports[r['id']].get('settled_plan') == 'needs_article_check'
@@ -816,8 +813,7 @@ def run(dry_run=False):
                        and reports[r['id']].get('article_revision') == article_revision(r)
                        and reviewed_host(r.get('u')) and reviewed_host(r['u']) not in blocked]
             pending_pool = blind_pool(events, pending, excluded | set(keys), holds=REVIEW_HOLDS)
-            source = property_source(inventory, rows, events, excluded | set(keys), blocked, current_inventory)
-            print('Blind property eligibility: ' + str(source is not None))
+            assert PROPERTY_ID not in pending_pool.get('review', [])
             assert sum(map(len, pending_pool.values())) == len(pending)
             for label, group in [('matched', pool), ('unchecked', pending_pool)]:
                 sample, flagged = review_sample(rows, events, group.get('review', []))
