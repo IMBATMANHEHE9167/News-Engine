@@ -23,6 +23,23 @@ ROLE_TEXT = ('In Pune, police arrested a private company employee accused, as re
              'She is a police officer and raised the alarm. The couple have children.')
 
 
+def role_room(headers, age_seconds, *, free_confirmed, collector_idle, observation_idle):
+    """One full-form test only, between observations. Hold six four-call cohorts."""
+    if not all(flag is True for flag in (free_confirmed, collector_idle, observation_idle)):
+        return False
+    if type(age_seconds) is not int or not 600 <= age_seconds <= 3600:
+        return False
+    if not isinstance(headers, dict):
+        return False
+    names = ('limit-requests', 'remaining-requests', 'limit-tokens')
+    if any(type(headers.get(k)) is not int for k in names):
+        return False
+    cap, left, tokens = (headers[k] for k in names)
+    # The previous minute's token balance is stale. Check the ceiling separately.
+    return (0 < left <= cap and left - 24 - 1 >= (cap + 4) // 5
+            and tokens >= 8000)
+
+
 def role_score(form, model):
     """Score the pre-recorded paraphrase key without logging any free text."""
     if form.get('id') != ROLE_ID or form.get('kind') not in llm.KINDS:

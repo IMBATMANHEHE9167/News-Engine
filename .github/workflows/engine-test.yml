@@ -1141,6 +1141,17 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          headers = {'limit-requests': 100, 'remaining-requests': 45, 'limit-tokens': 8000}
+          gates = dict(free_confirmed=True, collector_idle=True, observation_idle=True)
+          assert probe.role_room(headers, 600, **gates)
+          for flag in gates:
+              assert not probe.role_room(headers, 600, **(gates | {flag: False}))
+          for age in [599, 3601, None, -1]:
+              assert not probe.role_room(headers, age, **gates)
+          for edit in [{'limit-requests': 101}, {'remaining-requests': 44}, {'remaining-requests': 110},
+                       {'limit-tokens': 7999}, {'limit-requests': '100'}, {'remaining-requests': True}]:
+              assert not probe.role_room(headers | edit, 600, **gates)
+          assert not probe.role_room({}, 600, **gates)
           role_form = dict(base, id=probe.ROLE_ID, type='women', police_action=['arrest'],
                            offender_relationship='partner_or_ex', reported_motive='domestic_dispute',
                            venue_type='home', minor_involved=False, outcome='unknown')
