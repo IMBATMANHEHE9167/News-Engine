@@ -1158,6 +1158,19 @@ jobs:
           notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
+          source = dict(id=probe.PROPERTY_ID, u=probe.PROPERTY_URL, independent=True, current=True, live_waiting=False)
+          with patch.object(probe, 'groq_form', return_value=office) as reader:
+              for change in [dict(id='other'), dict(u='changed'), dict(independent=False),
+                             dict(current=False), dict(live_waiting=True), dict(live_waiting=None)]:
+                  assert probe.property_trial(notice, 900, source=source | change, prior_calls=0,
+                                              **gates) == {'deferred': True}
+              for count in [True, -1, 52, None]:
+                  assert probe.property_trial(notice, 900, source=source, prior_calls=count, **gates) == {'deferred': True}
+              assert probe.property_trial(notice, 3601, source=source, prior_calls=0, **gates) == {'deferred': True}
+              reader.assert_not_called()
+              assert probe.property_trial(notice, 900, source=source, prior_calls=1, **gates) == checks
+              reader.assert_called_once()
+              assert set(reader.call_args.args[0]) == {'id', 't'} and not reader.call_args.kwargs
           with patch.object(probe, 'groq_form', return_value=dict(role_form, id=probe.MARATHI_ID)) as reader:
               assert probe.marathi_trial(notice.replace('=96', '=48'), 900, **gates) == {'deferred': True}
               reader.assert_not_called()

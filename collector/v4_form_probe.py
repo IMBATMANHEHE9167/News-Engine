@@ -166,6 +166,24 @@ PROPERTY_URL = ('https://www.hindustantimes.com/cities/pune-news/'
                 'employee-booked-for-7-8-lakh-computer-theft-101785953271014.html')
 
 
+def property_trial(message, age, *, source, prior_calls, **gates):
+    """Read one de-identified paraphrase only after a fresh source and budget check."""
+    headers = role_headers(message)
+    if (not headers or type(prior_calls) is not int or prior_calls < 0
+            or not isinstance(source, dict) or source.get('id') != PROPERTY_ID
+            or source.get('u') != PROPERTY_URL or source.get('independent') is not True
+            or source.get('live_waiting') is not False or source.get('current') is not True):
+        return {'deferred': True}
+    headers['remaining-requests'] -= prior_calls
+    if not role_room(headers, age, **gates):
+        return {'deferred': True}
+    report = dict(id=PROPERTY_ID, t='Pune office employee booked over missing computers')
+    text = ('Following a complaint, Kharadi police registered a theft case. A technical employee '
+            'is accused, as reported, of taking 31 computer systems valued at Rs 780580 from '
+            'the company office in Pune in the early hours of June 11.')
+    return property_score(groq_form(report, text), GROQ_MODEL)
+
+
 def property_score(form, model):
     """Check the pre-scored office report without reporting free text or names."""
     if form.get('id') != PROPERTY_ID or form.get('kind') not in llm.KINDS:
