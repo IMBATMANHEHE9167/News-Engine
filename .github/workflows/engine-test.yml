@@ -2256,18 +2256,26 @@ jobs:
           targets = {k for k,v in previous['statuses'].items() if v == 'headline_and_body_match'
                      and k not in previous['revisions'] and inventory['reports'].get(k,{}).get('settled_plan') == 'needs_article_check'}
           counts, seen = Counter(), {}
+          from v4_article_probe import restore_checkpoint, reviewed_host
+          _, blocked = restore_checkpoint(previous)
+          replay = Counter()
           import ast
           def rules(ref):
               found = {}
-              for path, names in [('v4_article_probe.py', ('article_terms','classify','probe')),
-                                  ('engine.py', ('page_head','strip'))]:
+              for path, names in [('v4_article_probe.py', ('article_terms','classify','probe','reviewed_host','StopRedirect','MAX_PAGE_BYTES')),
+                                  ('engine.py', ('page_head','strip','decode','tag','meta_of','parse_published','I','WS')),
+                                  ('v4_queue.py', ('link_issue',))]:
                   tree = ast.parse(subprocess.check_output(['git','show',ref+':collector/'+path]))
                   for node in tree.body:
-                      if isinstance(node, ast.FunctionDef) and node.name in names:
+                      if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names:
                           found[node.name] = ast.dump(node)
+                      if isinstance(node, ast.Assign):
+                          for target in node.targets:
+                              if isinstance(target, ast.Name) and target.id in names:
+                                  found[target.id] = ast.dump(node)
               return found
           current_rules = rules('HEAD')
-          assert len(current_rules) == 5
+          assert len(current_rules) == 15
           for run in runs:
               artifact, = [a for a in artifacts if a['workflow_run']['id'] == run]
               origin = artifact['workflow_run']
@@ -2290,12 +2298,20 @@ jobs:
                       assert statuses[key] == 'headline_and_body_match'
                       row, = [r for r in rows if r['id'] == key]
                       same = article_revision(row) == inventory['reports'][key]['article_revision']
+                      host = reviewed_host(row.get('u'))
+                      reason = ('older_rules' if changed else 'changed_input' if not same else
+                                'publisher_hold' if not host or host in blocked else
+                                'live_or_unknown' if inventory['reports'][key].get('live_waiting') is not False
+                                else 'compatible')
+                      replay[reason] += 1
                       assert re.fullmatch('[a-z0-9]{1,16}', key)
                       print('Origin record', key, run, origin['head_sha'], snapshot, article_revision(row))
                       counts['identical' if same else 'changed'] += 1
                   print('Archive origin', run, snapshot[:8], len(fresh))
               seen.update(statuses)
           counts['missing'] = len(targets.difference(seen))
+          assert sum(replay.values()) + counts['missing'] == len(targets)
+          print('Archive dependency replay', json.dumps(replay))
           print('Archive provenance totals', json.dumps(counts))
           PY
       - name: Verify checkpoint selection without fetching articles
