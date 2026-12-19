@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:30:28.033Z",
+ "updated": "2026-12-19T15:28:06.040Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,10 +1021,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21814,
-  "pairs_judged_same": 15444,
-  "judge_checked_by_expert": 18220,
-  "judge_overturned_by_expert": 6048,
+  "pairs_judged": 21828,
+  "pairs_judged_same": 15457,
+  "judge_checked_by_expert": 18320,
+  "judge_overturned_by_expert": 6050,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1036,7 +1036,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1328,
   "future_times": 0,
-  "reports": 6697,
+  "reports": 6699,
   "cases": 2466
  },
  "examples": {
@@ -1228,6 +1228,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1244,18 +1268,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1312,18 +1324,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1370,6 +1370,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Town Planning and Valuation Department office",
+    "area": "Pune Station / Bund Garden",
+    "t": "Pune ACB Seizes Rs 2.58 Crore Cash, Gold and Silver Worth Rs 6.69 Crore from Town Planning",
+    "d": "2026-12-19"
+   },
+   {
     "place": "The Bastion, The Westin",
     "area": "Mundhwa",
     "t": "S B Realties owner Harshal Surana has been named in a police complaint over an alleged lat",
@@ -1391,12 +1397,6 @@
     "place": "Potoba Maharaj temple, Vadgaon Maval",
     "area": "Lonavala / Maval",
     "t": "वडगावात पोटोबा महाराज मंदिरात चोरी; सव्वासात लाखांचे चांदीचे दागिने लंपास",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Town Planning Department Pune divisional office",
-    "area": "Pune Station / Bund Garden",
-    "t": "Pune Ready Reckoner Bribery Case: रेडीरेकनर दराच्या मंजुरीसाठी ४० हजारांची लाच; पुण्यात दो",
     "d": "2026-12-19"
    },
    {
