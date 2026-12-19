@@ -112,7 +112,7 @@ def replay_prepared(folder, budget, restoring):
     from contextlib import closing
     import sqlite3
     import llm
-    from v4_article_probe import read_prepared_batch, reading_states
+    from v4_article_probe import read_prepared_batch, reading_states, plan_resume
     from v4_queue import article_revision
     database = folder / 'prepared.sqlite'
     if restoring and not database.is_file():
@@ -154,6 +154,25 @@ def replay_prepared(folder, budget, restoring):
     states = reading_states(database, llm.VERSION, revision=llm.form_revision())
     assert reading_states(database, llm.VERSION, revision='unrelated') == {'complete': None, 'timeout': None}
     assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
+    before = database.read_bytes()
+    assert plan_resume(database, batch, set(), budget) == []
+    from unittest.mock import patch
+    day, model, free = budget.limits()
+    assert free == 2
+    with patch.object(budget, 'limits', return_value=(day, model, 3)):
+        assert plan_resume(database, batch, set(), budget) == [batch[2]]
+        assert plan_resume(database, batch, {'timesofindia.indiatimes.com'}, budget) == []
+        with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' changed'):
+            try:
+                plan_resume(database, batch, set(), budget)
+            except ValueError as exc:
+                assert 'unverified archive form' in str(exc)
+            else:
+                raise AssertionError('Changed form allowed on resume')
+    with patch.object(budget, 'limits', return_value=None):
+        assert plan_resume(database, batch, set(), budget) == []
+    assert database.read_bytes() == before
+    print('::notice title=Archive resume plan::No room at two reservations, one new page at three, unchanged checkpoint')
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('SELECT report FROM archive_requests ORDER BY report').fetchall() == [('complete',), ('timeout',)]
         assert db.execute('SELECT count(*) FROM archive_evidence').fetchone() == (2,)

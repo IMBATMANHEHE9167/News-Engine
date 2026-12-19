@@ -58,6 +58,10 @@ class GeminiBudget:
         elif not db.execute('SELECT 1 FROM archive_requests WHERE report=? AND version=? AND day=? AND model=?',
                             (*key, day, model)).fetchone():
             return False
+        return self.reserved(db, day, model) <= free
+
+    @staticmethod
+    def reserved(db, day, model):
         # Dedicated Gemini checkpoints must account for every reading, including
         # interrupted attempts. A missing ledger must never reset the daily budget.
         if db.execute('SELECT 1 FROM readings AS r LEFT JOIN archive_requests AS q '
@@ -70,7 +74,7 @@ class GeminiBudget:
                       'OR date(q.day) IS NULL OR date(q.day) != q.day LIMIT 1', (model, day)).fetchone():
             raise ValueError('Invalid quota reservation')
         count, = db.execute('SELECT COUNT(*) FROM archive_requests WHERE day=? AND model=?', (day, model)).fetchone()
-        return count <= free
+        return count
 
 
 def form_revision():

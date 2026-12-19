@@ -198,6 +198,29 @@ def reading_batch(shortlist, blocked, claimed, limit):
     return selected
 
 
+def plan_resume(database, shortlist, blocked, budget):
+    """Read one consistent checkpoint before selecting pages. Dispatch still rechecks live demand."""
+    import llm
+    import sqlite3
+    from contextlib import closing
+    from v4_archive import GeminiBudget, form_revision
+    if not isinstance(budget, GeminiBudget):
+        raise ValueError('Missing verified Gemini budget')
+    limits = budget.limits()
+    if not limits:
+        return []
+    day, model, free = limits
+    uri = Path(database).resolve().as_uri() + '?mode=ro'
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        db.execute('BEGIN')
+        reserved = budget.reserved(db, day, model)
+        bound = db.execute('SELECT revision FROM archive_forms WHERE version=?', (llm.VERSION,)).fetchone()
+        if bound != (form_revision(),):
+            raise ValueError('Cannot resume an unverified archive form')
+        claimed = {key for key, in db.execute('SELECT report FROM readings WHERE version=?', (llm.VERSION,))}
+    return reading_batch(shortlist, blocked, claimed, min(5, max(0, free - reserved)))
+
+
 def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
                         checkpoint, can_spend, blocked, snapshot):
     """Use already supplied pages only. Stop the batch when live work takes priority."""
