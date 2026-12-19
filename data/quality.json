@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:31:31.916Z",
+ "updated": "2026-12-19T12:33:01.554Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,7 +1021,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21781,
+  "pairs_judged": 21783,
   "pairs_judged_same": 15423,
   "judge_checked_by_expert": 18095,
   "judge_overturned_by_expert": 6035,
@@ -1030,13 +1030,13 @@
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 391,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1513,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1514,
   "named_place_not_spotted": 1303,
   "unverified": 0,
   "ruled_out_by_ai": 1326,
   "future_times": 0,
-  "reports": 6685,
+  "reports": 6686,
   "cases": 2464
  },
  "examples": {
@@ -1228,6 +1228,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1316,18 +1328,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1369,6 +1369,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "The Bastion, The Westin Pune",
+    "area": "Mundhwa",
+    "t": "Pune S B Realties Owner Harshal Surana Named in Alleged Assault at Westin Party",
+    "d": "2026-12-19"
+   },
    {
     "place": "near Kedgaon station",
     "area": "Daund",
@@ -1451,12 +1457,6 @@
     "place": "Raywadi, Lonikand",
     "area": "Wagholi",
     "t": "अल्पवयीन मुलीवर अत्याचार करणाऱ्या नराधमाला अटक",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shirsawadi",
-    "area": "Loni Kalbhor",
-    "t": "Crime News: जमिनीच्या व्यवहारातून व्यावसायिकाची ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने ",
     "d": "2026-12-18"
    }
   ],
