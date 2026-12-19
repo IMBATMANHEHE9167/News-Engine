@@ -736,11 +736,14 @@ jobs:
           blobs = '\n'.join(['6ea20aff53ef0033226bb48131aeb16198e6f2da',
                              'dc7b212e13a2aea13e3526fe3c537483244fca2e',
                              '89cb51e41055aa156b7ad04a401003714a3d51fe'])
+          corrected = '24b99bcf83e44433de1185ca30a254252a57ae1c' + blobs[40:]
           with patch.object(pilot.subprocess, 'check_output') as read, patch.object(pilot, 'datetime', wraps=datetime) as dt:
               dt.now.return_value = held_now
               with patch('engine.verdict', return_value='second'):
                   for hashes, queue, status, remote, allowed in [
                           (blobs, [], 'completed', 'a', True), ('different', [], 'completed', 'a', False),
+                          (corrected, [], 'completed', 'a', True), (corrected[:-1], [], 'completed', 'a', False),
+                          (corrected, [1], 'completed', 'a', False), (corrected, [], 'queued', 'a', False),
                           (blobs, [1], 'completed', 'a', False), (blobs, [], 'queued', 'a', False),
                           (blobs, [], 'in_progress', 'a', False), (blobs, [], 'completed', 'b', False)]:
                       read.side_effect = [json.dumps(pending_state), json.dumps({'wait': queue}), hashes,
