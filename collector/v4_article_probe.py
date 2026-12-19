@@ -357,6 +357,27 @@ def other_reasons(reports, rows):
     return reasons
 
 
+def revision_holds(reports, results, revisions):
+    """Explain stale checks without promoting them to current article matches."""
+    counts = Counter()
+    for key, status in results.items():
+        entry = reports.get(key, {})
+        if (not entry.get('sources', {}).get('incidents') or entry.get('live_waiting')
+                or entry.get('settled_plan') != 'needs_article_check'):
+            continue
+        if not revisions.get(key):
+            reason = 'missing_saved_revision'
+        elif not entry.get('article_revision'):
+            reason = 'missing_current_revision'
+        elif revisions[key] != entry['article_revision']:
+            reason = 'changed_record'
+        else:
+            continue
+        outcome = 'match' if status == 'headline_and_body_match' else 'redirect' if status == 'redirect' else 'other'
+        counts[reason + '_' + outcome] += 1
+    return counts
+
+
 def coverage_rollups(groups, totals):
     """Count each report once per dimension, with the article-check queue explicit."""
     dimensions = {'year': {}, 'category': {}}
@@ -374,6 +395,10 @@ def write_availability(reports, results, revisions, rows):
     expected = len(index)
     reasons = other_reasons(reports, index)
     groups, totals = archive_availability(reports, results, revisions)
+    holds = revision_holds(reports, results, revisions)
+    if sum(holds.values()) != totals['unverified_version']:
+        raise ValueError('Unverified article checks do not reconcile')
+    print('Archive revision holds ' + json.dumps(holds))
     columns = ('live', 'paused', 'unchecked', 'unverified_version', 'matched', 'other_result', 'other')
     if (sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals
             or sum(reasons.values()) != totals['other']):

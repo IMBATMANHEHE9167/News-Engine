@@ -1803,6 +1803,13 @@ jobs:
           assert all_counts == dict(live=1, paused=1, other=1, unchecked=1, unverified_version=1,
                                     matched=1, other_result=1)
           assert availability[('2026', 'example')] == all_counts
+          from v4_article_probe import revision_holds
+          test_holds = dict(test_inventory, i=dict(base_entry, article_revision=None))
+          assert revision_holds(test_holds, dict(a='redirect', b='redirect', c='redirect',
+              d='headline_and_body_match', e='headline_and_body_match', f='headline_and_body_match',
+              g='redirect', h='redirect', i='unavailable'), dict(e='old', f='r', i='old')) == {
+              'missing_saved_revision_match': 1, 'changed_record_match': 1,
+              'missing_saved_revision_redirect': 1, 'missing_current_revision_other': 1}
           from v4_article_probe import coverage_rollups
           from collections import Counter
           combined = dict(availability)
