@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T03:26:30.129Z",
+ "updated": "2026-12-19T04:21:41.530Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21699,
-  "pairs_judged_same": 15366,
+  "pairs_judged": 21707,
+  "pairs_judged_same": 15368,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
@@ -1033,10 +1033,10 @@
   "placed_neighbourhood": 426,
   "placed_area_only": 1510,
   "named_place_not_spotted": 1300,
-  "unverified": 1,
-  "ruled_out_by_ai": 1320,
+  "unverified": 2,
+  "ruled_out_by_ai": 1322,
   "future_times": 0,
-  "reports": 6642,
+  "reports": 6646,
   "cases": 2458
  },
  "examples": {
@@ -1228,6 +1228,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1337,13 +1344,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1369,6 +1369,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Potoba Maharaj Temple Theft: वडगावच्या श्री पोटोबा महाराज मंदिरात ७.२७ लाखांची चोरी; चांदी",
+    "d": "2026-12-19"
+   },
    {
     "place": "Nande village",
     "area": "Bavdhan",
@@ -1439,12 +1445,6 @@
     "place": "Max Pet World, Yerwada",
     "area": "Yerawada",
     "t": "येरवड्यात पेट शॉपमधून १५ हजारांचे श्वानाचे पिल्लू चोरीला; ग्राहक बनून आलेल्या व्यक्तीचा प्",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shri Potoba Maharaj Temple, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Unidentified thieves broke into Vadgaon Maval’s revered Shri Potoba Maharaj Temple early F",
     "d": "2026-12-18"
    },
    {
