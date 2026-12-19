@@ -613,6 +613,26 @@ def all_two_report_cases(events, rows, verdicts):
     return counts
 
 
+def review_sample(rows, events, keys):
+    """Prioritize property reports for manual review. Never return text or provider answers."""
+    index = {row['id']: row for row in rows}
+    sensitive = re.compile(r'minor|child|juvenile|student|school|girl|boy|teen|rape|sexual|molest|'
+                           r'अल्पवयीन|मुलग|मुली|विद्यार्थ|बलात्कार|विनयभंग|लैंगिक', re.I)
+    topic = re.compile(r'burglary|theft|stolen|stole|housebreak|चोरी|घरफोडी', re.I)
+    held = set()
+    for event in events:
+        ids = {r['id'] for r in event['reports']}
+        if any(not index.get(k, {}).get('t') or sensitive.search(index[k]['t']) for k in ids):
+            held.update(ids)
+    sample = {}
+    for key in sorted(set(keys) - held):
+        row = index[key]
+        host = reviewed_host(row.get('u'))
+        if host and topic.search(row['t']) and re.fullmatch('[a-z0-9]{1,16}', key):
+            sample.setdefault(host, key)
+    return sample, len(held.intersection(keys))
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -730,6 +750,9 @@ def run(dry_run=False):
                        and reviewed_host(r.get('u')) and reviewed_host(r['u']) not in blocked]
             pending_pool = blind_pool(events, pending, excluded | set(keys), holds=REVIEW_HOLDS)
             assert sum(map(len, pending_pool.values())) == len(pending)
+            for label, group in [('matched', pool), ('unchecked', pending_pool)]:
+                sample, flagged = review_sample(rows, events, group.get('review', []))
+                print('Blind property sample ' + label + ' ' + json.dumps(dict(sample=sample, flagged=flagged)))
             print('::notice title=Blind article unchecked::' + json.dumps({k: len(v) for k, v in pending_pool.items()}))
             assert sorted(k for group in pool.values() for k in group) == keys
             print('::notice title=Blind article pool::' + json.dumps(pool))

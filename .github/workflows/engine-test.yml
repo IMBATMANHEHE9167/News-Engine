@@ -1219,6 +1219,11 @@ jobs:
           assert pool == dict(overlap=['a'], review=['c'], same_case=['d'], held=['f'], ambiguous_or_missing=['e','g'])
           assert probe.blind_pool(groups, [dict(id=k) for k in 'cd'], set(), holds={'unavailable': {'c'}}) == {
               'unavailable': ['c'], 'review': ['d']}
+          assert probe.blind_pool(groups, [dict(id='d')], set(), holds={'sensitive': {'c'}}) == {'sensitive': ['d']}
+          from v4_article_probe import review_sample
+          with patch('v4_article_probe.reviewed_host', return_value='sample'):
+              rows = [dict(id=k, t=t) for k, t in [('a','Theft'), ('b','Student'), ('c','घरफोडी'), ('d','Theft')]]
+              assert review_sample(rows, groups, ['a','c','d']) == ({'sample': 'c'}, 1)
           assert probe.blind_eligible([single], [candidate])
           assert not probe.blind_eligible([single, single], [candidate])
           assert not probe.blind_eligible([dict(reports=[candidate, dict(id='other')])], [candidate])

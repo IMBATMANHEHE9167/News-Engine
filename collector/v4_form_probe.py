@@ -186,6 +186,8 @@ def blind_pool(events, shortlist, excluded, *, holds=None):
             event, members = index[key][0]
             if excluded.intersection(members):
                 reason = 'overlap'
+            elif (holds or {}).get('sensitive', set()).intersection(members):
+                reason = 'sensitive'
             elif event.get('uv') or event.get('orphan') or any(len(index[m]) != 1 for m in members):
                 reason = 'held'
             elif (hold := next((reason for reason, ids in (holds or {}).items() if key in ids), None)):
