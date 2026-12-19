@@ -1,33 +1,13 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "used": {
-  "gemini-3.5-flash-lite": 72,
-  "gemini-3.1-flash-lite": 24,
-  "gemini-3.6-flash": 18,
-  "gemini-3.1-flash-lite-preview": 2,
-  "gemini-3-flash-preview": 19,
-  "gemini-flash-lite-latest": 2,
-  "gemini-flash-latest": 9
+  "gemini-3.5-flash-lite": 6,
+  "gemini-3.1-flash-lite": 1,
+  "gemini-3.6-flash": 2,
+  "gemini-3-flash-preview": 1
  },
- "rested": {
-  "gemini-3.6-flash": true,
-  "gemini-3-flash-preview": true,
-  "gemini-flash-latest": true
- },
- "errors": [
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: daily limit after 18 requests",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: The read operation timed out",
-  "gemini-3-flash-preview: daily limit after 19 requests",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: daily limit after 9 requests"
- ],
+ "rested": {},
+ "errors": [],
  "models": {
   "readers": [
    "gemini-3.5-flash-lite",
@@ -58,24 +38,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 18968,
+ "triaged": 19003,
  "lx_reset": 1,
- "xx_day": "2026-12-18",
+ "xx_day": "2026-12-19",
  "last_run": {
   "busy": 0,
-  "stop": "no model left today (allowance used or retired)"
+  "stop": "nothing left to read, or this run's share used"
  },
- "read": 6663,
+ "read": 6670,
  "older": 0,
- "unread": 0,
- "second": 1,
- "expert": 2,
- "not_incident": 1367,
- "updated": "2026-12-19T07:23:57.772Z",
- "judged": 665,
+ "unread": 1,
+ "second": 0,
+ "expert": 0,
+ "not_incident": 1369,
+ "updated": "2026-12-19T08:27:43.527Z",
+ "judged": 666,
  "waiting": 0,
- "audited": 17870,
- "overturned": 5987,
+ "audited": 17920,
+ "overturned": 6013,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -131,5 +111,5 @@
   "12k6ima,1e00i8h,1fkazlb,c3shzw"
  ],
  "clustered": 69,
- "second_retry_day": "2026-12-18"
+ "second_retry_day": "2026-12-19"
 }

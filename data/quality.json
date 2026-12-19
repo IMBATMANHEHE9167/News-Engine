@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:25:26.067Z",
+ "updated": "2026-12-19T08:33:01.537Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,22 +1021,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21730,
-  "pairs_judged_same": 15379,
-  "judge_checked_by_expert": 17870,
-  "judge_overturned_by_expert": 5987,
+  "pairs_judged": 21745,
+  "pairs_judged_same": 15393,
+  "judge_checked_by_expert": 17920,
+  "judge_overturned_by_expert": 6013,
   "non_incident_wording": 10,
-  "area_disagreement": 46,
+  "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 426,
-  "placed_area_only": 1514,
+  "placed_neighbourhood": 427,
+  "placed_area_only": 1513,
   "named_place_not_spotted": 1303,
-  "unverified": 3,
-  "ruled_out_by_ai": 1323,
+  "unverified": 1,
+  "ruled_out_by_ai": 1325,
   "future_times": 0,
-  "reports": 6663,
+  "reports": 6671,
   "cases": 2463
  },
  "examples": {
@@ -1101,14 +1101,21 @@
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क"
+    "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law"
    ]
   ],
   "date_spread": [
+   {
+    "t": "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law",
+    "days": [
+     "2026-09-29",
+     "2026-11-02"
+    ]
+   },
    {
     "t": "Pune Crime : आंबेगाव पोलिसांनी गुप्त माहितीच्या आधारे बांधकाम सुरू असलेल्या इमारतीवर छापा टाकला; दोन तरुणांकडून गावठी पिस्तुले हस्तगत करून अटक केली",
     "days": [
@@ -1150,13 +1157,6 @@
     ]
    },
    {
-    "t": "Pune News : पायल झांबरेच्या नणंदेचा अटकपूर्व जामीन फेटाळला; दोन महिन्यांत अक्षता हिचा आईशी १३० वेळा संपर्क",
-    "days": [
-     "2026-09-29",
-     "2026-11-02"
-    ]
-   },
-   {
     "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
     "days": [
      "2026-11-21",
@@ -1190,6 +1190,11 @@
     "reading": "Mulshi / Pirangut"
    },
    {
+    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
+   },
+   {
     "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
     "case_area": "Bavdhan",
     "reading": "Mulshi / Pirangut"
@@ -1218,11 +1223,6 @@
     "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
-   },
-   {
-    "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
@@ -1237,6 +1237,25 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1260,6 +1279,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1273,13 +1304,6 @@
     "days": 2,
     "examples": [
      "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
      "2026-11-22"
     ]
    },
@@ -1300,18 +1324,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1354,25 +1366,13 @@
      "2026-11-29",
      "2026-12-16"
     ]
-   },
-   {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Sondhe Ali area, Shikrapur",
+    "place": "Sonde Ali area, Shikrapur",
     "area": "Shikrapur / Ranjangaon",
-    "t": "Pune: Two Arrested With Sandalwood Worth Rs 16.84 Lakh in Shikrapur",
+    "t": "Shikrapur Sandalwood Seizure: शिक्रापुरात १६.८४ लाखांचे चंदन जप्त; विक्रीच्या तयारीत असलेल",
     "d": "2026-12-19"
    },
    {
@@ -1400,9 +1400,9 @@
     "d": "2026-12-19"
    },
    {
-    "place": "Town Planning Department office",
+    "place": "Town Planning Valuation Department Pune regional office",
     "area": "Pune Station / Bund Garden",
-    "t": "Pune News : रेडी रेकनरचा दर मंजूर करण्यासाठी 40 हजारांची लाच; नगर रचनेचे दोन अधिकारी, ऑपरे",
+    "t": "रेडीरेकनरचा दर निश्चित करण्यासाठी ४० हजारांची लाच; दोन अधिकाऱ्यांसह तिघे ताब्यात",
     "d": "2026-12-19"
    },
    {
