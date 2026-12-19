@@ -2302,6 +2302,10 @@ jobs:
                   print('Archive origin', run, snapshot[:8], len(fresh))
               seen.update(statuses)
           counts['missing'] = len(targets.difference(seen))
+          from v4_article_history import replay as git_replay
+          if git_replay() != compatible:
+              raise ValueError('Git and original artifact report revisions disagree')
+          print('Archive origin parity', len(compatible))
           assert sum(replay.values()) + counts['missing'] == len(targets)
           print('Archive dependency replay', json.dumps(replay))
           from v4_article_probe import reading_candidates, rehearse_restart

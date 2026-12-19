@@ -66,6 +66,7 @@ def replay():
     if counts['missing'] < 0 or sum(batches) != len(candidates):
         raise ValueError('Unreconciled historical replay')
     print('::notice title=Historical article replay::' + json.dumps(dict(counts, batches=batches)))
+    return {row['id']: revisions[row['id']] for row in candidates}
 
 
 if __name__ == '__main__':
