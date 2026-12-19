@@ -2315,6 +2315,31 @@ jobs:
           original = previous['revisions']
           assert not compatible.keys() & original.keys()
           baseline = {row['id'] for row in shortlist(original)}
+          print('Baseline publisher holds', json.dumps(sorted(blocked)))
+          remaining = set(baseline)
+          for run in (50297432780,50298294278,50298662043,50299586893,50302124416,50303937251,50304263110):
+              artifact, = [a for a in artifacts if a['workflow_run']['id'] == run]
+              origin = artifact['workflow_run']
+              assert origin['head_branch'] == 'engine-test' and origin['head_repository_id'] == origin['repository_id']
+              assert not artifact['expired'] and artifact['size_in_bytes'] < 100000
+              with zipfile.ZipFile(io.BytesIO(api(f"artifacts/{artifact['id']}/zip"))) as z:
+                  assert z.getinfo('article-status.json').file_size < 100000
+                  checkpoint = json.loads(z.read('article-status.json'))
+              fresh = remaining.intersection(checkpoint['revisions'])
+              if not fresh:
+                  continue
+              snapshot = checkpoint['snapshot']
+              assert re.fullmatch('[0-9a-f]{40}', snapshot)
+              assert rules(origin['head_sha']) == current_rules
+              rows = json.loads(subprocess.check_output(['git','show',snapshot+':data/incidents.json']))
+              for key in sorted(fresh):
+                  row, = [r for r in rows if r['id'] == key]
+                  assert re.fullmatch('[a-z0-9]{1,16}', key)
+                  assert checkpoint['statuses'][key] == 'headline_and_body_match'
+                  assert article_revision(row) == checkpoint['revisions'][key] == original[key]
+                  print('Baseline record', key, run, origin['head_sha'], snapshot, original[key])
+              remaining -= fresh
+          assert not remaining
           proposed = shortlist(original | compatible)
           ids = {row['id'] for row in proposed}
           assert len(ids) == len(proposed) and ids == baseline | set(compatible)
