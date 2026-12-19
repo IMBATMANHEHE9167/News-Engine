@@ -73,10 +73,10 @@ MARATHI_GUIDE = (
     'फक्त तक्रारदाराचे नाते दिले असल्यास आरोपीचे नाते गृहीत धरू नका.')
 
 
-def relation_trial(message, age, *, bilingual=False, **gates):
+def relation_trial(message, age, *, bilingual=False, readable=False, **gates):
     headers = role_headers(message)
     if headers:
-        headers['remaining-requests'] -= 2 if bilingual else 1
+        headers['remaining-requests'] -= 3 if readable else 2 if bilingual else 1
     if not role_room(headers, age, **gates):
         return {'deferred': True}
     samples = {
@@ -97,7 +97,7 @@ def relation_trial(message, age, *, bilingual=False, **gates):
     schema = dict(type='object', additionalProperties=False, required=list(samples),
                   properties={k: dict(type='string', enum=choices) for k in samples})
     result = groq_form({'id': 'synthetic-relations'}, json.dumps({k: v[0] for k, v in samples.items()},
-                       ensure_ascii=False), strict=True, schema=schema,
+                       ensure_ascii=False), strict=True, schema=schema, readable=readable,
                        instructions=RELATION_GUIDE + (MARATHI_GUIDE if bilingual else '') +
                        ' Return one choice for each independent lettered report.')
     if not isinstance(result, dict) or result.keys() != samples.keys() or any(v not in choices for v in result.values()):
@@ -234,13 +234,13 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
 GROQ_MODEL = 'openai/gpt-oss-20b'
 
 
-def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False):
+def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False, readable=False):
     model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
                'response_format': {'type': 'json_object'},
                'messages': [{'role': 'system', 'content': instructions + '\nReturn one JSON object. Form: '
                              + json.dumps(schema, separators=(',', ':'))},
-                            {'role': 'user', 'content': json.dumps({**report, 'text': text})}]}
+                            {'role': 'user', 'content': json.dumps({**report, 'text': text}, ensure_ascii=not readable)}]}
     if strict:
         payload['response_format'] = {'type': 'json_schema', 'json_schema': {
             'name': 'category_reading', 'strict': True, 'schema': schema}}
