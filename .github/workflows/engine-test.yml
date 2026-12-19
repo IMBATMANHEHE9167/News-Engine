@@ -1141,6 +1141,23 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          role_form = dict(base, id=probe.ROLE_ID, type='women', police_action=['arrest'],
+                           offender_relationship='partner_or_ex', reported_motive='domestic_dispute',
+                           venue_type='home', minor_involved=False, outcome='unknown')
+          for role, label in [('neither','correct'), ('not_stated','omitted'), ('police_officer','reversed'),
+                              ('other_public_servant','unsupported')]:
+              result = probe.role_score(dict(role_form, offender_public_role=role), 'test')
+              assert result['role'] == label and all(result['expected'].values()) and all(result['absent'].values())
+          bad = dict(role_form, type='murder', cases_solved=0, items_recovered=1, minor_roles=['victim'], outcome='fatal')
+          result = probe.role_score(bad, 'test')
+          assert not result['expected']['category'] and not any(result['absent'].values())
+          for change in [dict(id='other'), dict(minor_involved=0), dict(police_action='arrest')]:
+              try:
+                  probe.role_score(role_form | change, 'test')
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError('Malformed role fixture accepted')
           candidate = dict(id=probe.BLIND_ID, u=probe.BLIND_URL)
           single = dict(reports=[candidate])
           def group(*keys):

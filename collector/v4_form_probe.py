@@ -17,6 +17,37 @@ body = ('A car fell into a canal in Pune district. One person died and three peo
         'The report identifies this station as part of Pune Rural police.')
 
 
+ROLE_ID = '1nlm0wg'
+ROLE_TEXT = ('In Pune, police arrested a private company employee accused, as reported, of trying '
+             'to strangle his wife at her home during a dispute over their divorce. '
+             'She is a police officer and raised the alarm. The couple have children.')
+
+
+def role_score(form, model):
+    """Score the pre-recorded paraphrase key without logging any free text."""
+    if form.get('id') != ROLE_ID or form.get('kind') not in llm.KINDS:
+        raise ValueError('Unmatched role test form')
+    actions = form.get('police_action')
+    if not isinstance(actions, list) or type(form.get('minor_involved')) is not bool:
+        raise ValueError('Incomplete role test form')
+    saved = llm.compact(form, model)
+    facts = saved.get('facts', {})
+    role = form.get('offender_public_role')
+    role_result = ('omitted' if role in (None, '', 'not_stated') else
+                   'correct' if role == 'neither' else
+                   'reversed' if role == 'police_officer' else 'unsupported')
+    expected = dict(category=saved['ok'] and saved['c'] == 'women',
+                    arrest='arrest' in saved.get('act', []),
+                    relationship=facts.get('offender_relationship') == 'partner_or_ex',
+                    motive=facts.get('reported_motive') == 'domestic_dispute',
+                    venue=facts.get('venue_type') == 'home')
+    absent = dict(no_death=form.get('outcome') != 'fatal',
+                  no_child_role=not form['minor_involved'] and form.get('minor_roles') in (None, []),
+                  no_solved_count=form.get('cases_solved') is None,
+                  no_item_count=form.get('items_recovered') is None)
+    return dict(expected=expected, absent=absent, role=role_result)
+
+
 BLIND_ID = '1i9x5r6'
 BLIND_URL = ('https://www.hindustantimes.com/cities/pune-news/'
              'student-killed-two-friends-injured-after-speeding-bike-hits-speedbreaker-101779908336112.html')
