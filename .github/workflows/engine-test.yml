@@ -2201,6 +2201,12 @@ jobs:
           PYTHONPATH=collector python3 - <<'PY'
           from unittest.mock import patch
           from v4_allowance_audit import live_blockers
+          from v4_allowance_audit import expert_rests
+          sample = dict(day='today', models=dict(experts=['a','b','c','d']), rested=dict(a=True,b=True,c=True),
+                        used=dict(b=3), errors=['a: daily limit after 0 requests','b: daily limit after 3 requests'])
+          assert expert_rests(sample, [dict(day='today', errors=['a: not available, rested for today']),
+                                       dict(day='yesterday', errors=['b: not available, rested for today'])]) == {
+              'unavailable':1, 'limit_message_only':1, 'unknown':1, 'not_rested':1}
           with patch('engine.verdict', return_value='expert'), patch('engine.R', {'llm': {'experts':['x'], 'rpd':{'experts':20}}}):
               state = dict(used={}, rested={})
               assert live_blockers([{}], state)['expert_nominal_capacity'] == 1

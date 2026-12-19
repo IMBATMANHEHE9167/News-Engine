@@ -65,6 +65,26 @@ def live_blockers(rows, state):
     return dict(totals)
 
 
+def expert_rests(state, earlier=()):
+    """Older collectors also logged a daily-limit line for unavailable models."""
+    from collections import Counter
+    import engine
+    models = (state.get('models') or engine.R['llm']).get('experts', [])
+    errors = {msg for saved in [state, *earlier] if saved.get('day') == state.get('day')
+              for msg in saved.get('errors', []) if isinstance(msg, str)}
+    counts = Counter()
+    for model in set(models):
+        if not state['rested'].get(model):
+            counts['not_rested'] += 1
+        elif f'{model}: not available, rested for today' in errors:
+            counts['unavailable'] += 1
+        elif f"{model}: daily limit after {state['used'].get(model, 0)} requests" in errors:
+            counts['limit_message_only'] += 1
+        else:
+            counts['unknown'] += 1
+    return dict(counts)
+
+
 def daily_history(snapshot, now):
     """Replay saved live counters. No estimate here is a provider-side quota measurement."""
     zone = ZoneInfo('America/Los_Angeles')
@@ -74,15 +94,20 @@ def daily_history(snapshot, now):
     commits = subprocess.check_output(['git', 'log', '--first-parent', '--format=%H',
                                        '--since=4 days ago', snapshot, '--', 'data/llmstate.json'],
                                       text=True).splitlines()
+    latest = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/llmstate.json']))
+    same_day = []
     for commit in commits:
         state = json.loads(subprocess.check_output(['git', 'show', f'{commit}:data/llmstate.json']))
         day = state.get('day')
+        if day == latest.get('day'):
+            same_day.append(state)
         if day not in days:
             continue
         stamp = datetime.fromisoformat(state['updated'].replace('Z', '+00:00')).astimezone(zone)
         if stamp.date().isoformat() == day:
             days[day].setdefault(stamp, state)
             revisions.setdefault(stamp, commit)
+    print('Expert rest reasons ' + json.dumps(expert_rests(latest, same_day)))
     import engine
     earlier = [revisions[max(states)] for states in days.values() if states]
     queues = []
