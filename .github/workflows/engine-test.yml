@@ -2256,6 +2256,18 @@ jobs:
           targets = {k for k,v in previous['statuses'].items() if v == 'headline_and_body_match'
                      and k not in previous['revisions'] and inventory['reports'].get(k,{}).get('settled_plan') == 'needs_article_check'}
           counts, seen = Counter(), {}
+          import ast
+          def rules(ref):
+              found = {}
+              for path, names in [('v4_article_probe.py', ('article_terms','classify','probe')),
+                                  ('engine.py', ('page_head','strip'))]:
+                  tree = ast.parse(subprocess.check_output(['git','show',ref+':collector/'+path]))
+                  for node in tree.body:
+                      if isinstance(node, ast.FunctionDef) and node.name in names:
+                          found[node.name] = ast.dump(node)
+              return found
+          current_rules = rules('HEAD')
+          assert len(current_rules) == 5
           for run in runs:
               artifact, = [a for a in artifacts if a['workflow_run']['id'] == run]
               origin = artifact['workflow_run']
@@ -2270,11 +2282,16 @@ jobs:
               fresh = targets.intersection(statuses).difference(seen)
               if fresh:
                   assert run != runs[0]
+                  original_rules = rules(origin['head_sha'])
+                  changed = sorted(name for name in current_rules if current_rules[name] != original_rules.get(name))
+                  print('Origin rules', run, ','.join(changed) or 'identical')
                   rows = json.loads(subprocess.check_output(['git','show',snapshot+':data/incidents.json']))
                   for key in fresh:
                       assert statuses[key] == 'headline_and_body_match'
                       row, = [r for r in rows if r['id'] == key]
                       same = article_revision(row) == inventory['reports'][key]['article_revision']
+                      assert re.fullmatch('[a-z0-9]{1,16}', key)
+                      print('Origin record', key, run, origin['head_sha'], snapshot, article_revision(row))
                       counts['identical' if same else 'changed'] += 1
                   print('Archive origin', run, snapshot[:8], len(fresh))
               seen.update(statuses)
