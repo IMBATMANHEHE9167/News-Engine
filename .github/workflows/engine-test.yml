@@ -658,7 +658,7 @@ jobs:
                   except ValueError:
                       print(f'::notice title=Pool limit::First incomplete cohort {number}, batch {extra+1}')
                       raise
-                  if 21 <= number <= 28:
+                  if 21 <= number <= 32:
                       labels = REFERENCE[','.join(key for key, _ in batch)].split(',')
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
