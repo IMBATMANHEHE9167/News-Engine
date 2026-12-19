@@ -161,6 +161,29 @@ BLIND_URL = ('https://www.hindustantimes.com/cities/pune-news/'
              'student-killed-two-friends-injured-after-speeding-bike-hits-speedbreaker-101779908336112.html')
 
 
+PROPERTY_ID = '178lqfv'
+PROPERTY_URL = ('https://www.hindustantimes.com/cities/pune-news/'
+                'employee-booked-for-7-8-lakh-computer-theft-101785953271014.html')
+
+
+def property_score(form, model):
+    """Check the pre-scored office report without reporting free text or names."""
+    if form.get('id') != PROPERTY_ID or form.get('kind') not in llm.KINDS:
+        raise ValueError('Unmatched property form')
+    actions = form.get('police_action')
+    if not isinstance(actions, list) or any(a not in llm.ACTIONS for a in actions):
+        raise ValueError('Invalid property actions')
+    saved = llm.compact(form, model)
+    station = saved.get('ps')
+    fields = ('cases_solved', 'items_recovered', 'home_occupied', 'reported_absence_reason',
+              'entry_method', 'cctv_evidence', 'home_altar_valuables', 'farm_theft_near_water')
+    return dict(theft=saved['ok'] and saved['c'] == 'theft',
+                registered='fir_registered' in actions, no_arrest='arrest' not in actions,
+                station=isinstance(station, str) and ' '.join(station.casefold().split()) in
+                ('kharadi', 'kharadi police station', 'खराडी', 'खराडी पोलीस ठाणे'),
+                absent={key: form.get(key) in (None, '', 'not_stated') for key in fields})
+
+
 REVIEW_HOLDS = {
     'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze'},
     'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1'},

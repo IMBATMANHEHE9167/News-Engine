@@ -1141,6 +1141,15 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          office = dict(base, id=probe.PROPERTY_ID, type='theft', police_action=['fir_registered'],
+                        police_station='Kharadi Police Station')
+          checks = probe.property_score(office, 'test')
+          assert all(checks.values()) and all(checks['absent'].values())
+          for count in (31, 780580, 0):
+              result = probe.property_score(dict(office, cases_solved=count, items_recovered=count,
+                                                 home_occupied='no', police_action=['arrest']), 'test')
+              assert not result['registered'] and not result['no_arrest']
+              assert not any(result['absent'][k] for k in ('items_recovered','cases_solved','home_occupied'))
           headers = {'limit-requests': 100, 'remaining-requests': 45, 'limit-tokens': 8000}
           gates = dict(free_confirmed=True, collector_idle=True, observation_idle=True)
           role_form = dict(base, id=probe.ROLE_ID, type='women', police_action=['arrest'],

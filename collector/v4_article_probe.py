@@ -742,6 +742,9 @@ def run(dry_run=False):
             excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID})
             from v4_form_probe import REVIEW_HOLDS
             pool = blind_pool(events, shortlist, excluded, holds=REVIEW_HOLDS)
+            from v4_form_probe import PROPERTY_ID, PROPERTY_URL
+            print('Blind property source matches: ' + str(any(r['id'] == PROPERTY_ID and
+                  r.get('u') == PROPERTY_URL for r in rows)))
             # Review-only inventory. Never dispatch unchecked articles.
             pending = [r for r in rows if r['id'] not in results
                        and reports[r['id']].get('settled_plan') == 'needs_article_check'
