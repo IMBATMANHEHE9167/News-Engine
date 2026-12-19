@@ -708,6 +708,14 @@ jobs:
           from unittest.mock import patch
           import v4_provider_pilot as pilot
           from datetime import datetime, timezone, timedelta
+          quota = ('6 structurally valid report readings in one request; limit-requests=101, '
+                   'remaining-requests=22, limit-tokens=8000, remaining-tokens=3648, reset-tokens=12s')
+          assert pilot.groq_extra_allowed(quota)
+          for old, new in [('3648', '3647'), ('22', '21'), ('22', '102'), ('3648', '8001'),
+                           ('8000', '8001'), ('8000', 'unknown'), ('limit-tokens', 'missing'),
+                           ('structurally valid', 'invalid'), ('3648', '3648, remaining-tokens=5000')]:
+              assert not pilot.groq_extra_allowed(quota.replace(old, new))
+          assert pilot.groq_extra_allowed(quota.replace('3648', '5853'))
           now = datetime(2026, 12, 18, 7, 59, tzinfo=timezone.utc)
           model = pilot.GEMINI_MODEL
           state = dict(updated=now.isoformat(), day='2026-12-17', unread=0, second=0, expert=0,

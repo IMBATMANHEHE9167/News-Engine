@@ -204,6 +204,23 @@ def gemini_spare():
     return gemini_gate() == 'ready'
 
 
+def groq_extra_allowed(previous):
+    """Require both reported limits before extending a successful observation."""
+    if 'structurally valid' not in previous:
+        return False
+    values = re.findall(r'\b((?:limit|remaining)-(?:requests|tokens))=([0-9]{1,12})(?=,|;|$)', previous)
+    limits = {name: int(value) for name, value in values}
+    if len(values) != 4 or len(limits) != 4:
+        return False
+    # Allow 1,024 estimated input tokens and the full 1,024 output limit.
+    for unit, cost in [('requests', 1), ('tokens', 2048)]:
+        cap = limits['limit-' + unit]
+        left = limits['remaining-' + unit]
+        if left > cap or left - cost < (cap + 4) // 5:
+            return False
+    return limits['remaining-tokens'] >= 3200
+
+
 def valid_pilot_day(value):
     from datetime import date
     if value == 'unknown':
@@ -361,10 +378,7 @@ if __name__ == '__main__':
         if batch is not None:
             previous = results['Groq']
             for extra in range(1, 4):
-                limits = dict(re.findall(r'(limit-requests|remaining-requests|remaining-tokens)=(\d+)', previous))
-                if ('structurally valid' not in previous or len(limits) != 3
-                        or int(limits['remaining-requests']) - 1 < (int(limits['limit-requests']) + 4) // 5
-                        or int(limits['remaining-tokens']) < 3200):
+                if not groq_extra_allowed(previous):
                     break
                 previous = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
                                         accounts.get('GROQ_API_KEY'), followup_only=True, batch=select_batch(extra))
