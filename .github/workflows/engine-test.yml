@@ -693,7 +693,7 @@ jobs:
               raise AssertionError('Exhausted sample pool must stop before requests')
           PY
   provider-budget-check:
-    if: contains(github.event.head_commit.message, '[provider-budget-check]')
+    if: contains(github.event.head_commit.message, '[provider-budget-check]') || contains(github.event.head_commit.message, '[cohort-preview]')
     runs-on: ubuntu-latest
     permissions:
       contents: read
