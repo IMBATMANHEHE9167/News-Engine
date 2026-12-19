@@ -29,6 +29,51 @@ def rules(ref):
     return found
 
 
+def quota_rehearsal(candidates, blocked):
+    """Exercise the real reservation and resume paths on disposable simulated days."""
+    from datetime import datetime, timedelta, timezone
+    from tempfile import TemporaryDirectory
+    from shutil import copyfile
+    import llm
+    from v4_article_probe import plan_resume, reading_batch
+    from v4_archive import GeminiBudget, process_report
+    from v4_provider_pilot import GEMINI_MODEL
+    now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+    state = dict(unread=0, second=0, expert=0, waiting=0, rested={},
+                 caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 67})
+    budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
+    seen, daily = set(), []
+    with TemporaryDirectory() as folder:
+        db = Path(folder) / 'active.sqlite'
+        saved = Path(folder) / 'saved.sqlite'
+        def simulate(row):
+            assert row['id'] not in seen
+            seen.add(row['id'])
+            return dict(ok=False, v=llm.VERSION)
+        while len(seen) < len(candidates):
+            state.update(updated=now.isoformat(), day=now.date().isoformat())
+            start = len(seen)
+            while True:
+                if saved.exists():
+                    copyfile(saved, db)
+                    batch = plan_resume(db, candidates, blocked, budget)
+                else:
+                    batch = reading_batch(candidates, blocked, set(), min(5, budget.limits()[2]))
+                if not batch:
+                    break
+                for row in batch:
+                    result, _ = process_report(db, {'id': row['id']}, llm.VERSION, simulate,
+                                               checkpoint=lambda p: copyfile(p, saved),
+                                               revision=llm.form_revision(), can_claim=budget)
+                    assert result == 'saved'
+            daily.append(len(seen) - start)
+            assert daily[-1] == min(7, len(candidates) - start)
+            now += timedelta(days=1)
+            assert not plan_resume(db, candidates, blocked, budget)
+    assert seen == {r['id'] for r in candidates}
+    print('::notice title=Simulated daily restart::' + json.dumps(daily))
+
+
 def replay(*, combined=False):
     with Path(__file__).with_name('v4_article_origins.tsv').open(encoding='utf-8') as stream:
         origins = list(csv.DictReader(stream, delimiter='\t'))
@@ -71,6 +116,8 @@ def replay(*, combined=False):
     counts.update(reasons)
     counts['missing'] = len(origins) - sum(counts.values())
     batches = rehearse_restart(candidates, blocked)
+    if combined:
+        quota_rehearsal(candidates, blocked)
     if counts['missing'] < 0 or sum(batches) != len(candidates):
         raise ValueError('Unreconciled historical replay')
     print('::notice title=Historical article replay::' + json.dumps(dict(counts, batches=batches)))
