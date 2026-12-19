@@ -2190,6 +2190,9 @@ jobs:
           REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
           LOCATION_REVIEW: ${{ contains(github.event.head_commit.message, '[location-review]') }}
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
+      - name: Rehearse historical articles without saved Actions artifacts
+        if: contains(github.event.head_commit.message, '[origin-replay]')
+        run: python3 collector/v4_article_history.py
       - name: Estimate remaining Gemini allowance without API calls
         if: contains(github.event.head_commit.message, '[current-inventory]')
         env:
@@ -2260,21 +2263,7 @@ jobs:
           _, blocked = restore_checkpoint(previous)
           replay = Counter()
           compatible = {}
-          import ast
-          def rules(ref):
-              found = {}
-              for path, names in [('v4_article_probe.py', ('article_terms','classify','probe','reviewed_host','StopRedirect','MAX_PAGE_BYTES')),
-                                  ('engine.py', ('page_head','strip','decode','tag','meta_of','parse_published','I','WS')),
-                                  ('v4_queue.py', ('link_issue',))]:
-                  tree = ast.parse(subprocess.check_output(['git','show',ref+':collector/'+path]))
-                  for node in tree.body:
-                      if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names:
-                          found[node.name] = ast.dump(node)
-                      if isinstance(node, ast.Assign):
-                          for target in node.targets:
-                              if isinstance(target, ast.Name) and target.id in names:
-                                  found[target.id] = ast.dump(node)
-              return found
+          from v4_article_history import rules
           current_rules = rules('HEAD')
           assert len(current_rules) == 15
           for run in runs:
