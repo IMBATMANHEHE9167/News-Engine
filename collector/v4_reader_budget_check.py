@@ -65,7 +65,29 @@ def rest_messages(after):
     print(f'::notice title=Rest check {sys.argv[1]}::Unavailable model messages {1 if after else 2}, quota messages 1, counters unchanged')
 
 
+def report_ids(after):
+    batch = [(dict(id=k, t='Example', d='2026-12-01T00:00:00Z'), '') for k in ('a', 'b')]
+    first, second = [dict(id=k, kind='not_incident') for k in ('a', 'b')]
+    def read(forms):
+        with patch.object(llm, 'call') as call, patch.object(llm, 'answer', return_value=forms):
+            result = llm.read('test', 'test', batch)
+            call.assert_called_once()
+            return result
+    assert read([second, first]) == {'a': first, 'b': second}
+    assert read([second]) == {'b': second}
+    for count in (2, 3):
+        conflict = dict(first, kind='development')
+        forms = [first, second] + [conflict] * (count - 1)
+        assert read(forms) == ({'b': second} if after else {'a': conflict, 'b': second})
+    if after:
+        assert read([dict(id=[]), None, dict(id='outside'), second]) == {'b': second}
+    print('::notice title=Duplicate ID policy::' + ('withheld' if after else 'last answer wins'))
+
+
 if __name__ == '__main__':
+    if sys.argv[1].startswith('ids-'):
+        report_ids(sys.argv[1] == 'ids-after')
+        sys.argv[1] = 'after'
     if sys.argv[1].startswith('rest-'):
         rest_messages(sys.argv[1] == 'rest-after')
         sys.argv[1] = 'after'

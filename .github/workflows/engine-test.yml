@@ -116,8 +116,8 @@ jobs:
           test "$(git diff --name-only)" = collector/llm.py
           echo "::notice title=Rest candidate::$(git hash-object collector/llm.py)"
           PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" rest-after
-  reader-budget-release:
-    if: contains(github.event.head_commit.message, '[reader-budget-release]')
+  reader-id-release:
+    if: contains(github.event.head_commit.message, '[reader-id-release]')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -129,18 +129,18 @@ jobs:
       - name: Compare request limits and expert retries on current main
         run: |
           set -eu
-          git diff 9c06eec8^ 9c06eec8 -- collector/llm.py > "$RUNNER_TEMP/reader.patch"
+          git diff 64ca9b48^ 64ca9b48 -- collector/llm.py > "$RUNNER_TEMP/reader.patch"
           test -s "$RUNNER_TEMP/reader.patch"
           cp collector/v4_reader_budget_check.py "$RUNNER_TEMP/check.py"
           git checkout --detach origin/main
           echo "::notice title=Reader baseline::$(git rev-parse HEAD) $(git hash-object collector/llm.py)"
-          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" before
+          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" ids-before
           git apply --check "$RUNNER_TEMP/reader.patch"
           git apply "$RUNNER_TEMP/reader.patch"
           git diff --check
           test "$(git diff --name-only)" = collector/llm.py
           echo "::notice title=Reader candidate::$(git hash-object collector/llm.py)"
-          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" after
+          PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" ids-after
   retry-release:
     if: contains(github.event.head_commit.message, '[retry-release]')
     runs-on: ubuntu-latest
