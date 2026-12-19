@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:26:57.203Z",
+ "updated": "2026-12-19T07:25:26.067Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21714,
-  "pairs_judged_same": 15371,
+  "pairs_judged": 21730,
+  "pairs_judged_same": 15379,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
-  "area_disagreement": 45,
+  "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1511,
-  "named_place_not_spotted": 1302,
-  "unverified": 2,
+  "placed_neighbourhood": 426,
+  "placed_area_only": 1514,
+  "named_place_not_spotted": 1303,
+  "unverified": 3,
   "ruled_out_by_ai": 1323,
   "future_times": 0,
-  "reports": 6653,
-  "cases": 2460
+  "reports": 6663,
+  "cases": 2463
  },
  "examples": {
   "split_cases": [
@@ -1185,6 +1185,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
+   },
+   {
     "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
     "case_area": "Bavdhan",
     "reading": "Mulshi / Pirangut"
@@ -1218,23 +1223,10 @@
     "t": "Pune: EOW Arrests Two In Alleged ₹11.18-Crore Bank Loan Fraud",
     "case_area": "Baramati",
     "reading": "Market Yard"
-   },
-   {
-    "t": "EOW arrests two in ₹11.18-crore bank loan fraud case",
-    "case_area": "Baramati",
-    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
   "source_gaps": [
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
    {
     "source": "pkn",
     "days": 9,
@@ -1248,12 +1240,40 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1328,30 +1348,10 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 2,
     "examples": [
      "2026-11-29",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
      "2026-12-16"
     ]
    },
@@ -1370,27 +1370,51 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Sondhe Ali area, Shikrapur",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Pune: Two Arrested With Sandalwood Worth Rs 16.84 Lakh in Shikrapur",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Salisbury Park area",
+    "area": "Market Yard",
+    "t": "Pune: Worker Falls to Death From 11th Floor At Salisbury Park Construction Site, Builder a",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Yerawada Central Prison",
+    "area": "Yerawada",
+    "t": "Pune: Two Yerawada Jail Inmates Submit Fake Medical Certificates To Secure Parole, Case Re",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Valane village, Mulshi taluka",
+    "area": "Bavdhan",
+    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arre",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "near Kedgaon station",
+    "area": "Daund",
+    "t": "A fire broke out near the wheel of the B5 AC coach of the Indore-Daund Express near Kedgao",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Town Planning Department office",
+    "area": "Pune Station / Bund Garden",
+    "t": "Pune News : रेडी रेकनरचा दर मंजूर करण्यासाठी 40 हजारांची लाच; नगर रचनेचे दोन अधिकारी, ऑपरे",
+    "d": "2026-12-19"
+   },
+   {
     "place": "near Dhobi Talim, Rasta Peth",
     "area": "Old city peths",
     "t": "Crime News : पतंग उडवण्याच्या वादातून रविवार पेठेत कुटुंबाला मारहाण",
     "d": "2026-12-19"
    },
    {
-    "place": "near Kedgaon railway station",
-    "area": "Daund",
-    "t": "Fire Breaks Out Under Indore-Daund Express Coach Near Pune; Passengers Douse Flames",
-    "d": "2026-12-19"
-   },
-   {
     "place": "New Katraj Tunnel",
     "area": "Katraj",
     "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Susgaon, Mulshi",
-    "area": "Bavdhan",
-    "t": "Badhavan : दोन व्यावसायिकांचे अपहरण; ४८ तासांत सुटका; बाधवन पोलिसांनी कामगिरी",
     "d": "2026-12-19"
    },
    {
@@ -1418,18 +1442,6 @@
     "d": "2026-12-18"
    },
    {
-    "place": "Town Planning Department office",
-    "area": "Pune Station / Bund Garden",
-    "t": "Pune News : रेडी रेकनरचा दर मंजूर करण्यासाठी 40 हजारांची लाच; नगर रचनेचे दोन अधिकारी, ऑपरे",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "West View construction site, opposite post office, Salisbury Park",
-    "area": "Market Yard",
-    "t": "35-Year-Old Construction Worker Dies After Falling from 11th Floor in Pune’s Salisbury Par",
-    "d": "2026-12-18"
-   },
-   {
     "place": "Kavdi Gaon railway gate, Kadamwakwasti",
     "area": "Loni Kalbhor",
     "t": "मुलीच्या अंगावर थुंकल्याच्या संशयावरून मारहाण",
@@ -1445,18 +1457,6 @@
     "place": "Shirsawadi",
     "area": "Loni Kalbhor",
     "t": "Crime News: जमिनीच्या व्यवहारातून व्यावसायिकाची ४३ लाखांची फसवणूक; पैसे मागताच पिस्तुलाने ",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Yerawada Central Prison",
-    "area": "Yerawada",
-    "t": "Pune: 2 Yerawada Central Jail Inmates Booked For Allegedly Using Fake Medical Certificates",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Shivshakti Chowk, Pune-Solapur Highway, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Truck Two Wheeler Accident : भरधाव ट्रकची दुचाकीला पाठीमागून धडक; पत्नीचा मृत्यू, पती गंभी",
     "d": "2026-12-18"
    }
   ],
