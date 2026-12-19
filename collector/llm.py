@@ -415,7 +415,17 @@ def read(key, model, batch):
         'contents': [{'role': 'user', 'parts': [{'text': '\n\n-----\n\n'.join(parts)}]}],
         'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': SCHEMA, 'temperature': 0},
     }
-    forms = {f.get('id'): f for f in answer(call(key, model, payload)) if isinstance(f, dict)}
+    # An ambiguous answer must not overwrite another reading for the same report.
+    forms, repeated = {}, set()
+    for form in answer(call(key, model, payload)):
+        rid = form.get('id') if isinstance(form, dict) else None
+        if not isinstance(rid, str) or rid not in bodies or rid in repeated:
+            continue
+        if rid in forms:
+            del forms[rid]
+            repeated.add(rid)
+        else:
+            forms[rid] = form
     for rec, _ in batch:
         form = forms.get(rec['id'])
         if form and form.get('kind') in ('new_incident', 'development'):

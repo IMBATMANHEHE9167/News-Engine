@@ -1479,6 +1479,13 @@ jobs:
                   readings = llm.read('test', 'test', batch)
               assert readings['supported']['registering_force'] == force
               assert 'registering_force' not in readings['unknown']
+          for repeats in (2, 3):
+              replies = [dict(base, id='unknown', type='theft'), dict(base, id='supported'),
+                         dict(base, id='outside'), dict(base, id=[]), None]
+              replies.extend(dict(base, id='unknown') for _ in range(repeats - 1))
+              with patch.object(llm, 'call', return_value=None) as request, patch.object(llm, 'answer', return_value=replies):
+                  assert set(llm.read('test', 'test', batch)) == {'supported'}
+                  request.assert_called_once()
           def force_after_review(force, article):
               raw = {'c': 'theft', 'facts': {'registering_force': force}}
               return archive_view(raw, article)['facts'].get('registering_force')
