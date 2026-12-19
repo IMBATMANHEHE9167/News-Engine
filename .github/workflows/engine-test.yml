@@ -2236,6 +2236,51 @@ jobs:
           run-id: ${{ steps.article_checkpoint.outputs.prior }}
           path: previous-articles
           github-token: ${{ github.token }}
+      - name: Audit first recorded article matches without publisher requests
+        if: contains(github.event.head_commit.message, '[article-history]') && steps.article_checkpoint.outputs.prior != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import io, json, re, subprocess, zipfile
+          from collections import Counter
+          from pathlib import Path
+          from v4_queue import article_revision
+          def api(path):
+              return subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/'+path], timeout=30)
+          runs = [50184808479,50194030049,50243647780,50244811089,50250717536,
+                  50282006843,50291584344,50293825554,50294228656,50297013963]
+          artifacts = json.loads(api('artifacts?name=article-status&per_page=100'))['artifacts']
+          inventory = json.loads(Path('archive-inventory.json').read_text())
+          previous = json.loads(Path('previous-articles/article-status.json').read_text())
+          targets = {k for k,v in previous['statuses'].items() if v == 'headline_and_body_match'
+                     and k not in previous['revisions'] and inventory['reports'].get(k,{}).get('settled_plan') == 'needs_article_check'}
+          counts, seen = Counter(), {}
+          for run in runs:
+              artifact, = [a for a in artifacts if a['workflow_run']['id'] == run]
+              origin = artifact['workflow_run']
+              assert origin['head_branch'] == 'engine-test' and origin['head_repository_id'] == origin['repository_id']
+              assert not artifact['expired'] and artifact['size_in_bytes'] < 100000
+              with zipfile.ZipFile(io.BytesIO(api(f"artifacts/{artifact['id']}/zip"))) as z:
+                  assert z.getinfo('article-status.json').file_size < 100000
+                  checkpoint = json.loads(z.read('article-status.json'))
+              snapshot, statuses = checkpoint['snapshot'], checkpoint['statuses']
+              assert re.fullmatch('[0-9a-f]{40}', snapshot)
+              assert all(statuses.get(k) == v for k,v in seen.items() if k in targets)
+              fresh = targets.intersection(statuses).difference(seen)
+              if fresh:
+                  assert run != runs[0]
+                  rows = json.loads(subprocess.check_output(['git','show',snapshot+':data/incidents.json']))
+                  for key in fresh:
+                      assert statuses[key] == 'headline_and_body_match'
+                      row, = [r for r in rows if r['id'] == key]
+                      same = article_revision(row) == inventory['reports'][key]['article_revision']
+                      counts['identical' if same else 'changed'] += 1
+                  print('Archive origin', run, snapshot[:8], len(fresh))
+              seen.update(statuses)
+          counts['missing'] = len(targets.difference(seen))
+          print('Archive provenance totals', json.dumps(counts))
+          PY
       - name: Verify checkpoint selection without fetching articles
         env:
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
