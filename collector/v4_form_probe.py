@@ -53,8 +53,19 @@ def role_headers(message):
     return headers
 
 
-def role_trial(message, age, **gates):
-    if not role_room(role_headers(message), age, **gates):
+def trial_room(message, age, prior_calls, **gates):
+    """Deduct all extra requests since the observation, regardless of trial type."""
+    headers = role_headers(message)
+    if not headers or type(prior_calls) is not int or prior_calls < 0:
+        return False
+    if headers['remaining-requests'] > headers['limit-requests']:
+        return False
+    headers['remaining-requests'] -= prior_calls
+    return role_room(headers, age, **gates)
+
+
+def role_trial(message, age, *, prior_calls=None, **gates):
+    if not trial_room(message, age, prior_calls, **gates):
         return {'deferred': True}
     reading = groq_form(dict(id=ROLE_ID, t='Arrest after alleged domestic attack in Pune'), ROLE_TEXT)
     return role_score(reading, GROQ_MODEL)
@@ -73,11 +84,8 @@ MARATHI_GUIDE = (
     'फक्त तक्रारदाराचे नाते दिले असल्यास आरोपीचे नाते गृहीत धरू नका.')
 
 
-def relation_trial(message, age, *, bilingual=False, readable=True, **gates):
-    headers = role_headers(message)
-    if headers:
-        headers['remaining-requests'] -= 3 if readable else 2 if bilingual else 1
-    if not role_room(headers, age, **gates):
+def relation_trial(message, age, *, bilingual=False, readable=True, prior_calls=None, **gates):
+    if not trial_room(message, age, prior_calls, **gates):
         return {'deferred': True}
     samples = {
         'a': ('A woman reported that her estranged husband threatened her.', 'partner_or_ex'),
@@ -108,11 +116,8 @@ def relation_trial(message, age, *, bilingual=False, readable=True, **gates):
 MARATHI_ID = 'synthetic-mr-01'
 
 
-def marathi_trial(message, age, **gates):
-    headers = role_headers(message)
-    if headers:
-        headers['remaining-requests'] -= 4  # Extra Groq checks since observation 25.
-    if not role_room(headers, age, **gates):
+def marathi_trial(message, age, *, prior_calls=None, **gates):
+    if not trial_room(message, age, prior_calls, **gates):
         return {'deferred': True}
     report = dict(id=MARATHI_ID, t='पुण्यात पत्नीला मारहाण केल्याच्या आरोपावरून पतीला अटक')
     text = ('पुण्यात घरगुती वादातून पतीने पत्नीला राहत्या घरी मारहाण केल्याचा आरोप आहे. '
@@ -168,14 +173,11 @@ PROPERTY_URL = ('https://www.hindustantimes.com/cities/pune-news/'
 
 def property_trial(message, age, *, source, prior_calls, **gates):
     """Read one de-identified paraphrase only after a fresh source and budget check."""
-    headers = role_headers(message)
-    if (not headers or type(prior_calls) is not int or prior_calls < 0
-            or not isinstance(source, dict) or source.get('id') != PROPERTY_ID
+    if (not isinstance(source, dict) or source.get('id') != PROPERTY_ID
             or source.get('u') != PROPERTY_URL or source.get('independent') is not True
             or source.get('live_waiting') is not False or source.get('current') is not True):
         return {'deferred': True}
-    headers['remaining-requests'] -= prior_calls
-    if not role_room(headers, age, **gates):
+    if not trial_room(message, age, prior_calls, **gates):
         return {'deferred': True}
     report = dict(id=PROPERTY_ID, t='Pune office employee booked over missing computers')
     text = ('Following a complaint, Kharadi police registered a theft case. A technical employee '

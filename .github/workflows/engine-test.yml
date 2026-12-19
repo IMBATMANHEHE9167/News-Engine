@@ -1201,6 +1201,14 @@ jobs:
           notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
+          with patch.object(probe, 'groq_form') as blocked_reader:
+              for trial in (probe.role_trial, probe.marathi_trial, probe.relation_trial):
+                  assert trial(notice, 900, **gates) == {'deferred': True}
+                  for count in (True, -1, 52):
+                      assert trial(notice, 900, prior_calls=count, **gates) == {'deferred': True}
+              blocked_reader.assert_not_called()
+          assert probe.trial_room(notice, 900, 51, **gates)
+          assert not probe.trial_room(notice.replace('=96', '=101'), 900, 1, **gates)
           source = dict(id=probe.PROPERTY_ID, u=probe.PROPERTY_URL, independent=True, current=True, live_waiting=False)
           from v4_article_probe import property_source, article_revision
           item = dict(id=probe.PROPERTY_ID, u=probe.PROPERTY_URL, t='Office theft')
@@ -1227,24 +1235,24 @@ jobs:
               reader.assert_called_once()
               assert set(reader.call_args.args[0]) == {'id', 't'} and not reader.call_args.kwargs
           with patch.object(probe, 'groq_form', return_value=dict(role_form, id=probe.MARATHI_ID)) as reader:
-              assert probe.marathi_trial(notice.replace('=96', '=48'), 900, **gates) == {'deferred': True}
+              assert probe.marathi_trial(notice.replace('=96', '=48'), 900, prior_calls=4, **gates) == {'deferred': True}
               reader.assert_not_called()
-              assert all(probe.marathi_trial(notice, 900, **gates)['expected'].values())
+              assert all(probe.marathi_trial(notice, 900, prior_calls=4, **gates)['expected'].values())
               reader.assert_called_once()
               assert not reader.call_args.kwargs and 'पती' in reader.call_args.args[1]
           answers = dict(a='partner_or_ex', b='family', c='not_stated', d='partner_or_ex', e='family', f='not_stated')
           with patch.object(probe, 'groq_form', return_value=answers) as reader:
-              assert probe.relation_trial(notice.replace('=96', '=45'), 900, **gates) == {'deferred': True}
+              assert probe.relation_trial(notice.replace('=96', '=45'), 900, prior_calls=3, **gates) == {'deferred': True}
               reader.assert_not_called()
-              assert probe.relation_trial(notice, 900, **gates) == dict.fromkeys(answers, True)
+              assert probe.relation_trial(notice, 900, prior_calls=3, **gates) == dict.fromkeys(answers, True)
               reader.assert_called_once()
               assert 'partner_or_ex' not in reader.call_args.args[1]
               reader.return_value = dict(answers, c='family')
-              assert probe.relation_trial(notice, 900, **gates)['c'] is False
+              assert probe.relation_trial(notice, 900, prior_calls=3, **gates)['c'] is False
               reader.return_value = dict(answers, g='family', h='not_stated', i='partner_or_ex')
-              assert all(probe.relation_trial(notice, 900, bilingual=True, **gates).values())
+              assert all(probe.relation_trial(notice, 900, prior_calls=3, bilingual=True, **gates).values())
               assert probe.MARATHI_GUIDE in reader.call_args.kwargs['instructions']
-              assert probe.relation_trial(notice.replace('=96', '=46'), 900, bilingual=True, **gates) == {'deferred': True}
+              assert probe.relation_trial(notice.replace('=96', '=46'), 900, prior_calls=3, bilingual=True, **gates) == {'deferred': True}
           with patch.object(probe, 'build_opener') as opener, patch.dict(probe.os.environ, GROQ_API_KEY='fixture'):
               opener.return_value.open.return_value.__enter__.return_value.read.return_value = '{"choices":[{"message":{"content":"{}"}}]}'
               for readable in (True, False):
@@ -1253,9 +1261,9 @@ jobs:
                   assert ('महिलेने' in payload['messages'][1]['content']) == readable
           with patch.object(probe, 'groq_form', return_value=role_form) as mock_reader:
               for invalid in ['', notice + ', limit-tokens=9000', notice.replace('=96', '=96x')]:
-                  assert probe.role_trial(invalid, 900, **gates) == {'deferred': True}
+                  assert probe.role_trial(invalid, 900, prior_calls=0, **gates) == {'deferred': True}
               mock_reader.assert_not_called()
-              assert probe.role_trial(notice, 900, **gates)['role'] == 'omitted'
+              assert probe.role_trial(notice, 900, prior_calls=0, **gates)['role'] == 'omitted'
               mock_reader.assert_called_once()
           assert probe.role_room(headers, 600, **gates)
           for flag in gates:
