@@ -2259,6 +2259,7 @@ jobs:
           from v4_article_probe import restore_checkpoint, reviewed_host
           _, blocked = restore_checkpoint(previous)
           replay = Counter()
+          compatible = {}
           import ast
           def rules(ref):
               found = {}
@@ -2304,6 +2305,8 @@ jobs:
                                 'live_or_unknown' if inventory['reports'][key].get('live_waiting') is not False
                                 else 'compatible')
                       replay[reason] += 1
+                      if reason == 'compatible':
+                          compatible[key] = article_revision(row)
                       assert re.fullmatch('[a-z0-9]{1,16}', key)
                       print('Origin record', key, run, origin['head_sha'], snapshot, article_revision(row))
                       counts['identical' if same else 'changed'] += 1
@@ -2312,6 +2315,22 @@ jobs:
           counts['missing'] = len(targets.difference(seen))
           assert sum(replay.values()) + counts['missing'] == len(targets)
           print('Archive dependency replay', json.dumps(replay))
+          from v4_article_probe import reading_candidates, rehearse_restart
+          current = json.loads(subprocess.check_output(['git','show',inventory['snapshot']+':data/incidents.json']))
+          def shortlist(revisions):
+              return reading_candidates(current, inventory['reports'], previous['statuses'], revisions, blocked)[0]
+          original = previous['revisions']
+          assert not compatible.keys() & original.keys()
+          baseline = {row['id'] for row in shortlist(original)}
+          proposed = shortlist(original | compatible)
+          ids = {row['id'] for row in proposed}
+          assert len(ids) == len(proposed) and ids == baseline | set(compatible)
+          assert not baseline.intersection(compatible)
+          rounds = rehearse_restart(proposed, blocked)
+          assert sum(rounds) == len(ids)
+          assert previous == json.loads(Path('previous-articles/article-status.json').read_text())
+          print('Archive combined rehearsal', json.dumps(dict(original=len(baseline), recovered=len(compatible),
+                                                             simulated=len(ids), batches=rounds)))
           print('Archive provenance totals', json.dumps(counts))
           PY
       - name: Verify checkpoint selection without fetching articles
