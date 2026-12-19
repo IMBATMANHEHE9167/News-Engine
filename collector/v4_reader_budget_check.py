@@ -46,7 +46,29 @@ def successful_pass():
     assert all(r.get('X') == {'ok': True} and 'Lx' not in r for r in rows)
 
 
+def rest_messages(after):
+    for role in ('readers', 'experts'):
+        for error in (llm.Gone, llm.Limit):
+            s = object.__new__(llm.Session)
+            s.state = dict(used={'test': 3}, caps={'test': 10}, rested={})
+            s.gap = {role: 0}
+            with patch.dict(llm.RUN, {role: 0}):
+                assert s.ask(role, 'test', MagicMock(side_effect=error())) is None
+                assert llm.RUN[role] == 1
+            assert s.retry and s.state['rested'] == {'test': True}
+            assert s.state['used'] == {'test': 3}
+            assert s.state['caps']['test'] == (10 if error is llm.Gone else 3)
+            unavailable = 'test: not available, rested for today'
+            limit = 'test: daily limit after 3 requests'
+            expected = [limit] if error is llm.Limit else ([unavailable] if after else [unavailable, limit])
+            assert s.state['errors'] == expected
+    print(f'::notice title=Rest check {sys.argv[1]}::Unavailable model messages {1 if after else 2}, quota messages 1, counters unchanged')
+
+
 if __name__ == '__main__':
+    if sys.argv[1].startswith('rest-'):
+        rest_messages(sys.argv[1] == 'rest-after')
+        sys.argv[1] = 'after'
     successful_pass()
     live_limit = llm.CFG['per_run']['experts']
     actual = exercise(live_limit)[0]
