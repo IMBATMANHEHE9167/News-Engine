@@ -73,7 +73,7 @@ MARATHI_GUIDE = (
     'फक्त तक्रारदाराचे नाते दिले असल्यास आरोपीचे नाते गृहीत धरू नका.')
 
 
-def relation_trial(message, age, *, bilingual=False, readable=False, **gates):
+def relation_trial(message, age, *, bilingual=False, readable=True, **gates):
     headers = role_headers(message)
     if headers:
         headers['remaining-requests'] -= 3 if readable else 2 if bilingual else 1
@@ -234,7 +234,7 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
 GROQ_MODEL = 'openai/gpt-oss-20b'
 
 
-def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False, readable=False):
+def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False, readable=True):
     model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
                'response_format': {'type': 'json_object'},
