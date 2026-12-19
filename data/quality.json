@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:33:01.554Z",
+ "updated": "2026-12-19T13:28:12.253Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21783,
-  "pairs_judged_same": 15423,
-  "judge_checked_by_expert": 18095,
-  "judge_overturned_by_expert": 6035,
+  "pairs_judged": 21788,
+  "pairs_judged_same": 15428,
+  "judge_checked_by_expert": 18145,
+  "judge_overturned_by_expert": 6038,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 391,
   "placed_neighbourhood": 426,
-  "placed_area_only": 1514,
-  "named_place_not_spotted": 1303,
+  "placed_area_only": 1516,
+  "named_place_not_spotted": 1304,
   "unverified": 0,
-  "ruled_out_by_ai": 1326,
+  "ruled_out_by_ai": 1327,
   "future_times": 0,
-  "reports": 6686,
-  "cases": 2464
+  "reports": 6691,
+  "cases": 2466
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1237,6 +1245,15 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1259,27 +1276,10 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1370,6 +1370,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "HP petrol pump on Chakan-Shikrapur Highway",
+    "area": "Chakan",
+    "t": "An unidentified person allegedly filled the tank of a black Swift car at an HP petrol pump",
+    "d": "2026-12-19"
+   },
+   {
     "place": "The Bastion, The Westin Pune",
     "area": "Mundhwa",
     "t": "Pune S B Realties Owner Harshal Surana Named in Alleged Assault at Westin Party",
@@ -1451,12 +1457,6 @@
     "place": "Kavdi Gaon railway gate, Kadamwakwasti",
     "area": "Loni Kalbhor",
     "t": "मुलीच्या अंगावर थुंकल्याच्या संशयावरून मारहाण",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Raywadi, Lonikand",
-    "area": "Wagholi",
-    "t": "अल्पवयीन मुलीवर अत्याचार करणाऱ्या नराधमाला अटक",
     "d": "2026-12-18"
    }
   ],
