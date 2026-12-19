@@ -1143,6 +1143,9 @@ jobs:
           import v4_form_probe as probe
           headers = {'limit-requests': 100, 'remaining-requests': 45, 'limit-tokens': 8000}
           gates = dict(free_confirmed=True, collector_idle=True, observation_idle=True)
+          role_form = dict(base, id=probe.ROLE_ID, type='women', police_action=['arrest'],
+                           offender_relationship='partner_or_ex', reported_motive='domestic_dispute',
+                           venue_type='home', minor_involved=False, outcome='unknown')
           notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
@@ -1161,9 +1164,6 @@ jobs:
                        {'limit-tokens': 7999}, {'limit-requests': '100'}, {'remaining-requests': True}]:
               assert not probe.role_room(headers | edit, 600, **gates)
           assert not probe.role_room({}, 600, **gates)
-          role_form = dict(base, id=probe.ROLE_ID, type='women', police_action=['arrest'],
-                           offender_relationship='partner_or_ex', reported_motive='domestic_dispute',
-                           venue_type='home', minor_involved=False, outcome='unknown')
           for role, label in [('neither','correct'), ('not_stated','omitted'), ('police_officer','reversed'),
                               ('other_public_servant','unsupported')]:
               result = probe.role_score(dict(role_form, offender_public_role=role), 'test')
