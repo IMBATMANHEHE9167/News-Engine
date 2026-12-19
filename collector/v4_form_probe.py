@@ -67,10 +67,16 @@ RELATION_GUIDE = (
     'else. If the relationship is unstated, use not_stated.')
 
 
-def relation_trial(message, age, **gates):
+MARATHI_GUIDE = (
+    ' आरोपीचे पीडित व्यक्तीशी असलेले नाते ओळखा. पती, पत्नी, माजी जोडीदार किंवा विभक्त '
+    'जोडीदार यासाठी partner_or_ex निवडा. इतर नातेवाईकांसाठी family निवडा. '
+    'फक्त तक्रारदाराचे नाते दिले असल्यास आरोपीचे नाते गृहीत धरू नका.')
+
+
+def relation_trial(message, age, *, bilingual=False, **gates):
     headers = role_headers(message)
     if headers:
-        headers['remaining-requests'] -= 1  # Earlier full-form request after observation 25.
+        headers['remaining-requests'] -= 2 if bilingual else 1
     if not role_room(headers, age, **gates):
         return {'deferred': True}
     samples = {
@@ -81,12 +87,19 @@ def relation_trial(message, age, **gates):
         'e': ('महिलेने तिच्या भावाविरुद्ध तक्रार केली.', 'family'),
         'f': ('महिलेच्या पतीने तक्रार केली. हल्लेखोराचे नाते नमूद नाही.', 'not_stated'),
     }
+    if bilingual:
+        samples.update({
+            'g': ('व्यक्तीने आपल्या बहिणीविरुद्ध धमकीची तक्रार नोंदवली.', 'family'),
+            'h': ('हल्ल्याची माहिती जखमी व्यक्तीच्या पत्नीने पोलिसांना दिली.', 'not_stated'),
+            'i': ('एका पुरुषाने त्याच्या पत्नीवर मारहाणीचा आरोप केला.', 'partner_or_ex'),
+        })
     choices = llm.COMMON_CHOICES['offender_relationship'] + ['not_stated']
     schema = dict(type='object', additionalProperties=False, required=list(samples),
                   properties={k: dict(type='string', enum=choices) for k in samples})
     result = groq_form({'id': 'synthetic-relations'}, json.dumps({k: v[0] for k, v in samples.items()},
                        ensure_ascii=False), strict=True, schema=schema,
-                       instructions=RELATION_GUIDE + ' Return one choice for each independent lettered report.')
+                       instructions=RELATION_GUIDE + (MARATHI_GUIDE if bilingual else '') +
+                       ' Return one choice for each independent lettered report.')
     if not isinstance(result, dict) or result.keys() != samples.keys() or any(v not in choices for v in result.values()):
         raise ValueError('Invalid relationship trial')
     return {k: result[k] == v[1] for k, v in samples.items()}
