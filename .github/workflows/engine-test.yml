@@ -745,12 +745,15 @@ jobs:
                              'dc7b212e13a2aea13e3526fe3c537483244fca2e',
                              '89cb51e41055aa156b7ad04a401003714a3d51fe'])
           corrected = '24b99bcf83e44433de1185ca30a254252a57ae1c' + blobs[40:]
+          unique_ids = '2cbfacdf2f856da899ac65f8de3953701b1d2c8a' + blobs[40:]
           with patch.object(pilot.subprocess, 'check_output') as read, patch.object(pilot, 'datetime', wraps=datetime) as dt:
               dt.now.return_value = held_now
               with patch('engine.verdict', return_value='second'):
                   for hashes, queue, status, remote, allowed in [
                           (blobs, [], 'completed', 'a', True), ('different', [], 'completed', 'a', False),
                           (corrected, [], 'completed', 'a', True), (corrected[:-1], [], 'completed', 'a', False),
+                          (unique_ids, [], 'completed', 'a', True), (unique_ids[:-1], [], 'completed', 'a', False),
+                          (unique_ids, [1], 'completed', 'a', False), (unique_ids, [], 'in_progress', 'a', False),
                           (corrected, [1], 'completed', 'a', False), (corrected, [], 'queued', 'a', False),
                           (blobs, [1], 'completed', 'a', False), (blobs, [], 'queued', 'a', False),
                           (blobs, [], 'in_progress', 'a', False), (blobs, [], 'completed', 'b', False)]:

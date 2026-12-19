@@ -166,7 +166,8 @@ def verified_retry_hold(state, now, waiting):
                                      text=True, stderr=subprocess.DEVNULL).splitlines()
     # The second tested reader differs only in the unavailable-model log.
     corrected = dict(expected, **{'collector/llm.py': '24b99bcf83e44433de1185ca30a254252a57ae1c'})
-    if hashes not in (list(expected.values()), list(corrected.values())):
+    unique_ids = dict(expected, **{'collector/llm.py': '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'})
+    if hashes not in (list(expected.values()), list(corrected.values()), list(unique_ids.values())):
         return False
     rows = json.loads(subprocess.check_output(['git', 'show', ref + 'data/incidents.json'],
                                               stderr=subprocess.DEVNULL))
