@@ -290,6 +290,11 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
             incoming, outgoing = (usage.get(name) for name in names)
             if all(type(n) is int and 0 <= n < 10**9 for n in (incoming, outgoing)):
                 stats.append(f'{incoming} input, {outgoing} output tokens')
+                if provider == 'OpenRouter':
+                    breakdown = usage.get('completion_tokens_details')
+                    count = breakdown.get('reasoning_tokens') if isinstance(breakdown, dict) else None
+                    if type(count) is int and 0 <= count <= outgoing:
+                        stats.append(f'{count} reasoning tokens included in output')
                 if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
                     neurons = (incoming * 9091 + outgoing * 27273) / 1_000_000
                     stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')

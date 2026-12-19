@@ -903,6 +903,16 @@ jobs:
                   assert 'private' not in failure and 'structurally valid' not in failure
                   assert ('estimated neurons' in failure) == (name == 'Cloudflare Workers AI')
                   assert ('limit-requests=100' in failure) == (name == 'Groq')
+              for count in (0, 3000, 3072, 3073, -1, None, True, 'private'):
+                  truncated['usage']['completion_tokens_details'] = {'reasoning_tokens': count}
+                  response.read.return_value = json.dumps(truncated).encode()
+                  before = send.call_count
+                  failure = pilot.request_test('OpenRouter', 'openrouter/free', 'https://example.invalid',
+                                               'fixture', followup_only=True, batch=cohort)
+                  assert send.call_count == before + 1
+                  assert 'finish: length' in failure and '3072 output tokens' in failure
+                  assert 'private' not in failure and 'stage/day' not in failure
+                  assert ('reasoning tokens' in failure) == (type(count) is int and 0 <= count <= 3072)
           PY
   station-evidence-check:
     if: contains(github.event.head_commit.message, '[station-evidence]')
