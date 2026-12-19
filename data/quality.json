@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:22:25.026Z",
+ "updated": "2026-12-19T06:26:57.203Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21711,
-  "pairs_judged_same": 15370,
+  "pairs_judged": 21714,
+  "pairs_judged_same": 15371,
   "judge_checked_by_expert": 17870,
   "judge_overturned_by_expert": 5987,
   "non_incident_wording": 10,
@@ -1030,14 +1030,14 @@
   "silent_days": 0,
   "source_gap_days": 88,
   "placed_spot": 390,
-  "placed_neighbourhood": 426,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1511,
-  "named_place_not_spotted": 1301,
+  "named_place_not_spotted": 1302,
   "unverified": 2,
   "ruled_out_by_ai": 1323,
   "future_times": 0,
-  "reports": 6651,
-  "cases": 2459
+  "reports": 6653,
+  "cases": 2460
  },
  "examples": {
   "split_cases": [
@@ -1228,6 +1228,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1284,26 +1304,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1370,9 +1370,15 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Dhobi Talim, Rasta Peth",
+    "area": "Old city peths",
+    "t": "Crime News : पतंग उडवण्याच्या वादातून रविवार पेठेत कुटुंबाला मारहाण",
+    "d": "2026-12-19"
+   },
+   {
     "place": "near Kedgaon railway station",
     "area": "Daund",
-    "t": "A fire broke out near a wheel of the B-5 AC coach of the Indore-Daund Express after its br",
+    "t": "Fire Breaks Out Under Indore-Daund Express Coach Near Pune; Passengers Douse Flames",
     "d": "2026-12-19"
    },
    {
@@ -1451,12 +1457,6 @@
     "place": "Shivshakti Chowk, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Truck Two Wheeler Accident : भरधाव ट्रकची दुचाकीला पाठीमागून धडक; पत्नीचा मृत्यू, पती गंभी",
-    "d": "2026-12-18"
-   },
-   {
-    "place": "Max Pet World, Yerwada",
-    "area": "Yerawada",
-    "t": "येरवड्यात पेट शॉपमधून १५ हजारांचे श्वानाचे पिल्लू चोरीला; ग्राहक बनून आलेल्या व्यक्तीचा प्",
     "d": "2026-12-18"
    }
   ],
