@@ -633,6 +633,29 @@ def review_sample(rows, events, keys):
     return sample, len(held.intersection(keys))
 
 
+def property_source(inventory, rows, events, excluded, blocked, current):
+    """Authorize only the reviewed paraphrase, never an unchecked article body."""
+    from v4_form_probe import PROPERTY_ID, PROPERTY_URL, REVIEW_HOLDS, blind_pool
+    candidates = [row for row in rows if row['id'] == PROPERTY_ID]
+    if len(candidates) != 1:
+        return None
+    row = candidates[0]
+    entry = inventory['reports'].get(PROPERTY_ID, {})
+    host = reviewed_host(row.get('u'))
+    if (not host or host in blocked or row.get('u') != PROPERTY_URL
+            or entry.get('live_waiting') is not False
+            or entry.get('settled_plan') != 'needs_article_check'
+            or entry.get('article_revision') != article_revision(row)):
+        return None
+    groups = blind_pool(events, candidates, excluded, holds=REVIEW_HOLDS)
+    if groups.get('review') != [PROPERTY_ID]:
+        return None
+    sample, flagged = review_sample(rows, events, [PROPERTY_ID])
+    if flagged or sample.get(host) != PROPERTY_ID or current(inventory['snapshot']) is not True:
+        return None
+    return dict(id=PROPERTY_ID, u=row['u'], independent=True, current=True, live_waiting=False)
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -752,6 +775,8 @@ def run(dry_run=False):
                        and reports[r['id']].get('article_revision') == article_revision(r)
                        and reviewed_host(r.get('u')) and reviewed_host(r['u']) not in blocked]
             pending_pool = blind_pool(events, pending, excluded | set(keys), holds=REVIEW_HOLDS)
+            source = property_source(inventory, rows, events, excluded | set(keys), blocked, current_inventory)
+            print('Blind property eligibility: ' + str(source is not None))
             assert sum(map(len, pending_pool.values())) == len(pending)
             for label, group in [('matched', pool), ('unchecked', pending_pool)]:
                 sample, flagged = review_sample(rows, events, group.get('review', []))

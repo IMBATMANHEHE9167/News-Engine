@@ -1159,6 +1159,18 @@ jobs:
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
           source = dict(id=probe.PROPERTY_ID, u=probe.PROPERTY_URL, independent=True, current=True, live_waiting=False)
+          from v4_article_probe import property_source, article_revision
+          item = dict(id=probe.PROPERTY_ID, u=probe.PROPERTY_URL, t='Office theft')
+          metadata = dict(article_revision=article_revision(item), live_waiting=False, settled_plan='needs_article_check')
+          def eligibility(sibling='other', current=True, **changes):
+              inventory = dict(snapshot='test', reports={item['id']: metadata | changes})
+              other = dict(id=sibling, t='Office theft')
+              return property_source(inventory, [item, other], [dict(reports=[item, other])],
+                                     {'used'}, set(), lambda snapshot: current and snapshot == 'test')
+          assert eligibility() == source
+          assert eligibility('used') is None and eligibility('uubvt1') is None
+          assert eligibility(current=False) is None and eligibility(live_waiting=True) is None
+          assert eligibility(article_revision='changed') is None and eligibility(settled_plan='paused') is None
           with patch.object(probe, 'groq_form', return_value=office) as reader:
               for change in [dict(id='other'), dict(u='changed'), dict(independent=False),
                              dict(current=False), dict(live_waiting=True), dict(live_waiting=None)]:
