@@ -171,6 +171,20 @@ def replay_prepared(folder, budget, restoring):
                 raise AssertionError('Changed form allowed on resume')
     with patch.object(budget, 'limits', return_value=None):
         assert plan_resume(database, batch, set(), budget) == []
+    # Pacific midnight resets usage but does not release uncertain or saved claims.
+    midnight = datetime(2026, 12, 19, 8, tzinfo=timezone.utc)
+    prior = dict(updated='2026-12-19T07:59:59Z', day='2026-12-18', unread=0, second=0,
+                 expert=0, waiting=0, caps={model: 100}, used={model: 72}, rested={})
+    fresh = dict(prior, updated=midnight.isoformat(), day='2026-12-19', used={model: 73})
+    def at_reset(snapshot):
+        budget_after = GeminiBudget(lambda: (snapshot, [], 0), lambda: midnight)
+        return plan_resume(database, batch, set(), budget_after)
+    assert at_reset(prior) == []
+    assert at_reset(dict(fresh, expert=1)) == []
+    assert at_reset(dict(fresh, second=1)) == []
+    assert at_reset(dict(fresh, used={model: 74})) == []
+    assert at_reset(fresh) == [batch[2]]
+    print('::notice title=Archive rollover::Old day held, live demand protected, one unclaimed page selected')
     assert database.read_bytes() == before
     print('::notice title=Archive resume plan::No room at two reservations, one new page at three, unchanged checkpoint')
     with closing(sqlite3.connect(database)) as db:
