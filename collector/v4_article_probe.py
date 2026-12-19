@@ -720,7 +720,17 @@ def run(dry_run=False):
             from v4_capacity_sample import distinct_schedule
             excluded = {key for batch in distinct_schedule().values() for key, _ in batch}
             excluded.update({'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID})
-            pool = blind_pool(events, shortlist, excluded)
+            from v4_form_probe import REVIEW_HOLDS
+            pool = blind_pool(events, shortlist, excluded, holds=REVIEW_HOLDS)
+            # Review-only inventory. Never dispatch unchecked articles.
+            pending = [r for r in rows if r['id'] not in results
+                       and reports[r['id']].get('settled_plan') == 'needs_article_check'
+                       and reports[r['id']].get('live_waiting') is False
+                       and reports[r['id']].get('article_revision') == article_revision(r)
+                       and reviewed_host(r.get('u')) and reviewed_host(r['u']) not in blocked]
+            pending_pool = blind_pool(events, pending, excluded | set(keys), holds=REVIEW_HOLDS)
+            assert sum(map(len, pending_pool.values())) == len(pending)
+            print('::notice title=Blind article unchecked::' + json.dumps({k: len(v) for k, v in pending_pool.items()}))
             assert sorted(k for group in pool.values() for k in group) == keys
             print('::notice title=Blind article pool::' + json.dumps(pool))
             matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]

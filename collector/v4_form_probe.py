@@ -161,7 +161,13 @@ BLIND_URL = ('https://www.hindustantimes.com/cities/pune-news/'
              'student-killed-two-friends-injured-after-speeding-bike-hits-speedbreaker-101779908336112.html')
 
 
-def blind_pool(events, shortlist, excluded):
+REVIEW_HOLDS = {
+    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze'},
+    'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1'},
+}
+
+
+def blind_pool(events, shortlist, excluded, *, holds=None):
     """Partition candidates by case before choosing one report per unexposed case."""
     from collections import defaultdict
     index = defaultdict(list)
@@ -182,7 +188,9 @@ def blind_pool(events, shortlist, excluded):
                 reason = 'overlap'
             elif event.get('uv') or event.get('orphan') or any(len(index[m]) != 1 for m in members):
                 reason = 'held'
-            elif key != min(keys.intersection(members)):
+            elif (hold := next((reason for reason, ids in (holds or {}).items() if key in ids), None)):
+                reason = hold
+            elif key != min(keys.intersection(members).difference(*(holds or {}).values())):
                 reason = 'same_case'
             else:
                 reason = 'review'

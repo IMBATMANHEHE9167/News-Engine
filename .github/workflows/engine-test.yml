@@ -1217,6 +1217,8 @@ jobs:
           groups = [group('a','b'), group('c','d'), group('e'), group('e'), dict(group('f'), uv=True)]
           pool = probe.blind_pool(groups, [dict(id=k) for k in 'acdefg'], {'b'})
           assert pool == dict(overlap=['a'], review=['c'], same_case=['d'], held=['f'], ambiguous_or_missing=['e','g'])
+          assert probe.blind_pool(groups, [dict(id=k) for k in 'cd'], set(), holds={'unavailable': {'c'}}) == {
+              'unavailable': ['c'], 'review': ['d']}
           assert probe.blind_eligible([single], [candidate])
           assert not probe.blind_eligible([single, single], [candidate])
           assert not probe.blind_eligible([dict(reports=[candidate, dict(id='other')])], [candidate])
