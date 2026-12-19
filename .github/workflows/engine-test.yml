@@ -1759,6 +1759,28 @@ jobs:
                               updated=instant.isoformat(), used={GEMINI_MODEL: 73}, caps={GEMINI_MODEL: 100},
                               rested={}, unread=0, second=0, expert=0, waiting=0), live_queue, 0
               trial_budget = GeminiBudget(trial_snapshot, lambda: trial_time[0])
+              # A repeated answer ID is an uncertain, already billed attempt.
+              ambiguous_db = Path(fixture_dir) / 'ambiguous.sqlite'
+              ambiguous_save = Path(fixture_dir) / 'ambiguous-saved.sqlite'
+              def ambiguous_batch():
+                  return read_prepared_batch(ambiguous_db, trial_rows, trial_entries, trial_pages,
+                                             GEMINI_MODEL, lambda batch: llm.read('fixture', GEMINI_MODEL, batch),
+                                             checkpoint=lambda p: copyfile(p, ambiguous_save),
+                                             can_spend=trial_budget, blocked=set(), snapshot='a'*40)
+              duplicate = [dict(id='test', kind='not_incident'), dict(id='test', kind='development', type='theft')]
+              with patch('v4_article_probe.collector_idle', return_value=True), patch('v4_article_probe.current_inventory', return_value=True), patch.object(llm, 'call') as request, patch.object(llm, 'answer', return_value=duplicate):
+                  try:
+                      ambiguous_batch()
+                  except ValueError as exc:
+                      assert 'Missing or mismatched archive form' in str(exc)
+                  else:
+                      raise AssertionError('Duplicate answer was saved')
+                  copyfile(ambiguous_save, ambiguous_db)
+                  assert ambiguous_batch() == {'test': 'needs_review', 'third': 'deferred'}
+                  request.assert_called_once()
+                  with closing(sqlite3.connect(ambiguous_db)) as ledger:
+                      assert ledger.execute('SELECT report, answer FROM readings').fetchall() == [('test', None)]
+                      assert ledger.execute('SELECT report FROM archive_requests').fetchall() == [('test',)]
               def budget_batch(save=trial_save):
                   return read_prepared_batch(trial_db, trial_rows, trial_entries, trial_pages,
                                              GEMINI_MODEL, trial_reader, checkpoint=save,
