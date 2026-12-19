@@ -362,18 +362,19 @@ if __name__ == '__main__':
                 previous = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
                                         accounts.get('GROQ_API_KEY'), followup_only=True, batch=select_batch(extra))
                 results[f'Groq batch {extra + 1}'] = previous
-        account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
-        results['Cloudflare Workers AI'] = 'account ID missing or invalid'
-        if re.fullmatch(r'[0-9a-fA-F]{32}', account):
-            url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
-            results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
-                                                             accounts.get('CLOUDFARE_API_KEY'), followup_only=followups, batch=batch)
+        # Check the pinned live revision before a possible 60-second Cloudflare wait.
         gate = gemini_gate()
         results['Gemini'] = f'deferred ({gate}); no request sent'
         if gate == 'ready':
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent'
             results['Gemini'] = request_test('Gemini', GEMINI_MODEL, url, accounts.get('GEMINI_API_KEY'),
                                              followup_only=followups, batch=batch)
+        account = accounts.get('CLOUDFARE_ACCOUNT_ID', '')
+        results['Cloudflare Workers AI'] = 'account ID missing or invalid'
+        if re.fullmatch(r'[0-9a-fA-F]{32}', account):
+            url = f'https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions'
+            results['Cloudflare Workers AI'] = request_test('Cloudflare Workers AI', '@cf/google/gemma-4-26b-a4b-it', url,
+                                                             accounts.get('CLOUDFARE_API_KEY'), followup_only=followups, batch=batch)
     # Four cohort notices leave six provider notices before GitHub's display limit.
     if 'Gemini' in results:
         print(f"::notice title=Cloudflare and Gemini::Cloudflare {results['Cloudflare Workers AI']} | Gemini {results['Gemini']}")
