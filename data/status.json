@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T09:21:38.159Z",
+ "updated": "2026-12-19T10:21:02.981Z",
  "total": 6683,
- "added": 12,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,8 +88,8 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 2,
-   "added": 1,
+   "found": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -128,7 +128,7 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -145,15 +145,15 @@
    "name": "Pudhari",
    "ok": true,
    "found": 7,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 4,
-   "added": 1,
+   "found": 3,
+   "added": 0,
    "note": ""
   },
   {
@@ -169,7 +169,7 @@
    "name": "Pune Times Mirror on X",
    "ok": true,
    "found": 16,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -281,40 +281,40 @@
    "name": "Lokmat on X",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": true,
-   "found": 2,
-   "added": 2,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 500"
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
    "ok": true,
-   "found": 2,
+   "found": 0,
    "added": 0,
    "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   }
  ]
 }
