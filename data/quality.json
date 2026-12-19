@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:28:12.253Z",
+ "updated": "2026-12-19T14:30:28.033Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,10 +1021,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 21,
   "waiting_for_judge": 0,
-  "pairs_judged": 21788,
-  "pairs_judged_same": 15428,
-  "judge_checked_by_expert": 18145,
-  "judge_overturned_by_expert": 6038,
+  "pairs_judged": 21814,
+  "pairs_judged_same": 15444,
+  "judge_checked_by_expert": 18220,
+  "judge_overturned_by_expert": 6048,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1034,9 +1034,9 @@
   "placed_area_only": 1516,
   "named_place_not_spotted": 1304,
   "unverified": 0,
-  "ruled_out_by_ai": 1327,
+  "ruled_out_by_ai": 1328,
   "future_times": 0,
-  "reports": 6691,
+  "reports": 6697,
   "cases": 2466
  },
  "examples": {
@@ -1228,6 +1228,37 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1262,17 +1293,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1316,18 +1336,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1337,14 +1345,6 @@
      "2026-12-10",
      "2026-12-13",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1370,15 +1370,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "HP petrol pump on Chakan-Shikrapur Highway",
-    "area": "Chakan",
-    "t": "An unidentified person allegedly filled the tank of a black Swift car at an HP petrol pump",
+    "place": "The Bastion, The Westin",
+    "area": "Mundhwa",
+    "t": "S B Realties owner Harshal Surana has been named in a police complaint over an alleged lat",
     "d": "2026-12-19"
    },
    {
-    "place": "The Bastion, The Westin Pune",
-    "area": "Mundhwa",
-    "t": "Pune S B Realties Owner Harshal Surana Named in Alleged Assault at Westin Party",
+    "place": "HP petrol pump on Chakan-Shikrapur Highway",
+    "area": "Chakan",
+    "t": "An unidentified person allegedly filled the tank of a black Swift car at an HP petrol pump",
     "d": "2026-12-19"
    },
    {
