@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:32:11.394Z",
+ "updated": "2026-12-19T19:31:49.393Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,9 +1020,9 @@
   "split_cases": 14,
   "judged_same_kept_apart": 78,
   "date_spread": 21,
-  "waiting_for_judge": 1,
-  "pairs_judged": 21917,
-  "pairs_judged_same": 15515,
+  "waiting_for_judge": 0,
+  "pairs_judged": 21929,
+  "pairs_judged_same": 15526,
   "judge_checked_by_expert": 18594,
   "judge_overturned_by_expert": 6081,
   "non_incident_wording": 10,
@@ -1030,13 +1030,13 @@
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 392,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1516,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1515,
   "named_place_not_spotted": 1305,
   "unverified": 0,
   "ruled_out_by_ai": 1328,
   "future_times": 0,
-  "reports": 6716,
+  "reports": 6717,
   "cases": 2468
  },
  "examples": {
@@ -1228,6 +1228,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1370,21 +1378,13 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Town Planning Department's office",
+    "place": "Town Planning and Valuation Department office",
     "area": "Pune Station / Bund Garden",
-    "t": "Gold, silver, cash seized from homes of town planning officials in Pune",
+    "t": "From ₹40,000 Bribe To ₹6.69 Crore Haul: ACB Raid Exposes Officials’ Wealth, Three Arrested",
     "d": "2026-12-19"
    },
    {
