@@ -357,6 +357,18 @@ def other_reasons(reports, rows):
     return reasons
 
 
+def coverage_rollups(groups, totals):
+    """Count each report once per dimension, with the article-check queue explicit."""
+    dimensions = {'year': {}, 'category': {}}
+    for (year, category), counts in groups.items():
+        for axis, label in [('year', year), ('category', category)]:
+            dimensions[axis].setdefault(label, Counter()).update(counts)
+    for values in dimensions.values():
+        if sum(values.values(), Counter()) != totals:
+            raise ValueError('Coverage breakdown does not reconcile')
+    return dimensions
+
+
 def write_availability(reports, results, revisions, rows):
     index = {row['id']: row for row in rows}
     expected = len(index)
@@ -366,6 +378,10 @@ def write_availability(reports, results, revisions, rows):
     if (sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals
             or sum(reasons.values()) != totals['other']):
         raise ValueError('Article availability does not reconcile')
+    for axis, values in coverage_rollups(groups, totals).items():
+        for label, counts in sorted(values.items()):
+            print('Archive coverage ' + axis + ' ' + json.dumps([label, sum(counts.values()),
+                  *[counts[k] for k in columns]]))
     with open(os.getenv('GITHUB_STEP_SUMMARY', os.devnull), 'a', encoding='utf-8') as summary:
         print('\n### Archive article availability by publication year and category\n', file=summary)
         print('A match records article availability only. Other plans include reports outside this check.\n', file=summary)

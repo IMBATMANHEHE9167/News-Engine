@@ -1803,6 +1803,19 @@ jobs:
           assert all_counts == dict(live=1, paused=1, other=1, unchecked=1, unverified_version=1,
                                     matched=1, other_result=1)
           assert availability[('2026', 'example')] == all_counts
+          from v4_article_probe import coverage_rollups
+          from collections import Counter
+          combined = dict(availability)
+          combined['2025', 'example'] = Counter(paused=2)
+          combined['2026', 'second'] = Counter(unchecked=3)
+          rolled = coverage_rollups(combined, all_counts + Counter(paused=2, unchecked=3))
+          assert rolled['year']['2026']['unchecked'] == 4 and rolled['category']['example']['paused'] == 3
+          try:
+              coverage_rollups(combined, all_counts)
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('Coverage totals mismatch accepted')
           from v4_article_probe import other_reasons
           assert other_reasons(dict(test_inventory, i={}, j={}, k={}),
                                dict(a={}, b={}, c={}, d={}, i=dict(nx=True), j=dict(uv=True), k={})) == {
