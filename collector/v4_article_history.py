@@ -29,11 +29,19 @@ def rules(ref):
     return found
 
 
-def replay():
+def replay(*, combined=False):
     with Path(__file__).with_name('v4_article_origins.tsv').open(encoding='utf-8') as stream:
         origins = list(csv.DictReader(stream, delimiter='\t'))
     if len(origins) != 22 or len({r['report_id'] for r in origins}) != len(origins):
         raise ValueError('Missing or duplicate origin')
+    if combined:
+        with Path(__file__).with_name('v4_article_baseline.tsv').open(encoding='utf-8') as stream:
+            origins.extend(csv.DictReader(stream, delimiter='\t'))
+        if len(origins) != 38 or len({r['report_id'] for r in origins}) != 38:
+            raise ValueError('Missing or duplicate baseline')
+    blocked = PAUSED_HOSTS.union({'indianexpress.com', 'pudhari.news', 'punecitylive.in', 'punemirror.com',
+                                  'www.esakal.com', 'www.freepressjournal.in', 'www.loksatta.com',
+                                  'www.punekarnews.in'})
     inventory = json.loads(Path('archive-inventory.json').read_text())
     current = rules('HEAD')
     if len(current) != 15:
@@ -59,10 +67,10 @@ def replay():
     rows = json.loads(subprocess.check_output(['git', 'show', inventory['snapshot'] + ':data/incidents.json']))
     candidates, reasons = reading_candidates(rows, inventory['reports'],
                                             dict.fromkeys(revisions, 'headline_and_body_match'),
-                                            revisions, PAUSED_HOSTS)
+                                            revisions, blocked)
     counts.update(reasons)
     counts['missing'] = len(origins) - sum(counts.values())
-    batches = rehearse_restart(candidates, PAUSED_HOSTS)
+    batches = rehearse_restart(candidates, blocked)
     if counts['missing'] < 0 or sum(batches) != len(candidates):
         raise ValueError('Unreconciled historical replay')
     print('::notice title=Historical article replay::' + json.dumps(dict(counts, batches=batches)))
@@ -70,4 +78,4 @@ def replay():
 
 
 if __name__ == '__main__':
-    replay()
+    replay(combined=True)

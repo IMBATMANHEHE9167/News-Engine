@@ -2344,6 +2344,7 @@ jobs:
           ids = {row['id'] for row in proposed}
           assert len(ids) == len(proposed) and ids == baseline | set(compatible)
           assert not baseline.intersection(compatible)
+          assert git_replay(combined=True) == {key: (original | compatible)[key] for key in ids}
           rounds = rehearse_restart(proposed, blocked)
           assert sum(rounds) == len(ids)
           assert previous == json.loads(Path('previous-articles/article-status.json').read_text())
