@@ -60,6 +60,38 @@ def role_trial(message, age, **gates):
     return role_score(reading, GROQ_MODEL)
 
 
+RELATION_GUIDE = (
+    'For offender_relationship select partner_or_ex for a current or former spouse or romantic '
+    'partner, including a separated spouse. Use family for other relatives. Identify only the '
+    'relationship between the accused and the victim. A witness or complainant may be someone '
+    'else. If the relationship is unstated, use not_stated.')
+
+
+def relation_trial(message, age, **gates):
+    headers = role_headers(message)
+    if headers:
+        headers['remaining-requests'] -= 1  # Earlier full-form request after observation 25.
+    if not role_room(headers, age, **gates):
+        return {'deferred': True}
+    samples = {
+        'a': ('A woman reported that her estranged husband threatened her.', 'partner_or_ex'),
+        'b': ('The man was accused of assaulting his adult brother.', 'family'),
+        'c': ('Her husband reported the attack. No relationship to the attacker was given.', 'not_stated'),
+        'd': ('महिलेने माजी पतीविरुद्ध धमकीची तक्रार दिली.', 'partner_or_ex'),
+        'e': ('महिलेने तिच्या भावाविरुद्ध तक्रार केली.', 'family'),
+        'f': ('महिलेच्या पतीने तक्रार केली. हल्लेखोराचे नाते नमूद नाही.', 'not_stated'),
+    }
+    choices = llm.COMMON_CHOICES['offender_relationship'] + ['not_stated']
+    schema = dict(type='object', additionalProperties=False, required=list(samples),
+                  properties={k: dict(type='string', enum=choices) for k in samples})
+    result = groq_form({'id': 'synthetic-relations'}, json.dumps({k: v[0] for k, v in samples.items()},
+                       ensure_ascii=False), strict=True, schema=schema,
+                       instructions=RELATION_GUIDE + ' Return one choice for each independent lettered report.')
+    if not isinstance(result, dict) or result.keys() != samples.keys() or any(v not in choices for v in result.values()):
+        raise ValueError('Invalid relationship trial')
+    return {k: result[k] == v[1] for k, v in samples.items()}
+
+
 def role_score(form, model):
     """Score the pre-recorded paraphrase key without logging any free text."""
     if form.get('id') != ROLE_ID or form.get('kind') not in llm.KINDS:
