@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T10:29:58.903Z",
+ "updated": "2026-12-20T11:29:35.858Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,20 +1018,20 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22339,
-  "pairs_judged_same": 15828,
-  "judge_checked_by_expert": 19067,
-  "judge_overturned_by_expert": 6136,
+  "pairs_judged": 22341,
+  "pairs_judged_same": 15831,
+  "judge_checked_by_expert": 19094,
+  "judge_overturned_by_expert": 6144,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 399,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1515,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1514,
   "named_place_not_spotted": 1307,
   "unverified": 0,
   "ruled_out_by_ai": 1337,
@@ -1100,8 +1100,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Woman robbed of ₹10,000 after dating app meeting; two arrested",
-    "Pune Crime News: गे डेटिंग ॲपवर आधी मैत्री, गोड बोलणं, प्रेम अन्..., भेटायला गेलेल्या तरुणासोबत घडलं मोठं कांड!"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
