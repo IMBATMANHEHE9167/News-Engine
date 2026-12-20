@@ -192,7 +192,10 @@ def reading_batch(shortlist, blocked, claimed, limit):
     selected = []
     hosts = set(blocked)
     seen = set(claimed)
-    for row in sorted(shortlist, key=lambda item: (item['d'], item['id'])):
+    ordered = sorted(shortlist, key=lambda item: (item['d'], item['id']))
+    # Conflicting copies cannot safely claim a slot, even if the older copy looks eligible.
+    seen.update(row['id'] for row in ordered if row.get('nx') or row.get('uv'))
+    for row in ordered:
         if len(selected) >= limit:
             break
         host = reviewed_host(row.get('u'))
@@ -230,7 +233,8 @@ def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
                         checkpoint, can_spend, blocked, snapshot):
     """Use already supplied pages only. Stop the batch when live work takes priority."""
     hosts = [reviewed_host(row.get('u')) for row in batch]
-    if (checkpoint is None or len(batch) > 5 or None in hosts or len(set(hosts)) != len(batch)
+    if (checkpoint is None or not isinstance(blocked, set) or len(batch) > 5
+            or None in hosts or len(set(hosts)) != len(batch)
             or len({row['id'] for row in batch}) != len(batch)):
         raise ValueError('Invalid prepared article batch')
     outcomes = {}
@@ -240,6 +244,9 @@ def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
                                         model, fetch_forms, checkpoint=checkpoint, can_spend=can_spend,
                                         blocked=blocked, snapshot=snapshot)
         outcomes[key] = state
+        if state == 'access_check':
+            blocked.add(reviewed_host(row['u']))
+            break
         if state == 'deferred':
             break
     return outcomes

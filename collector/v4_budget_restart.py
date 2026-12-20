@@ -453,6 +453,12 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
                                article_revision=article_revision(row)) for row in batch}
     pages = {row['id']: page for row in batch}
     calls, checkpoints = [], []
+    paused = set()
+    challenged = dict(pages, complete='<title>Verify you are human</title>')
+    assert read_prepared_batch(database, batch, entries, challenged, GEMINI_MODEL,
+        lambda items: calls.append(items), checkpoint=checkpoints.append, can_spend=budget,
+        blocked=paused, snapshot='a' * 40) == {'complete':'access_check'}
+    assert paused == {'www.hindustantimes.com'} and not calls and not checkpoints
 
     def fetch(items):
         (row, text), = items
@@ -544,6 +550,11 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     assert free == 2
     with patch.object(budget, 'limits', return_value=(day, model, 3)):
         assert plan_resume(database, batch, set(), budget) == [batch[2]]
+        for flag in ('nx', 'uv'):
+            stale = dict(batch[2], **{flag: True})
+            assert not plan_resume(database, batch + [stale], set(), budget)
+            replacement = dict(batch[2], id='replacement', d='2026-12-18')
+            assert plan_resume(database, batch + [stale, replacement], set(), budget) == [replacement]
         assert plan_resume(database, batch, {'marathi.abplive.com'}, budget) == []
         with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' changed'):
             try:
