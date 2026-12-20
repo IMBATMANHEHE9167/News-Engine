@@ -1478,6 +1478,23 @@ jobs:
                         police_action=[], incident_date='2026-11-13', incident_date_certain=True,
                         part_of_day='morning', outcome='unknown')
           assert all(probe.alandi_score(alandi, 'test').values())
+          assert probe.alandi_diagnostics(alandi) == dict(part_of_day='matched',offenders='matched',
+                  registering_force='omitted',reported_motive='omitted')
+          from copy import deepcopy
+          for field, samples in {
+              'part_of_day':[('unknown','missed'),('evening','different'),(None,'invalid'),('morning','matched')],
+              'offenders':[(None,'missed'),(True,'invalid'),(2.0,'invalid'),('2','invalid'),(1,'different'),(2,'matched')],
+              'registering_force':[('pune_city','unsupported'),('not_stated','omitted'),('','invalid')],
+              'reported_motive':[('retaliation','unsupported'),('not_stated','omitted'),(False,'invalid')]
+          }.items():
+              for value, expected in samples:
+                  raw = dict(alandi, **{field:value})
+                  before = deepcopy(raw)
+                  assert probe.alandi_diagnostics(raw)[field] == expected, (field, expected)
+                  assert raw == before
+          assert probe.alandi_diagnostics(dict(id=probe.ALANDI_ID)) == dict(
+              part_of_day='invalid',offenders='missed',registering_force='omitted',reported_motive='omitted')
+          print('::notice title=Marathi diagnostics::16 field variations checked, required and optional omissions distinguished')
           trial = probe.alandi_score(dict(alandi, weapon='sword_or_knife', offenders=True,
                   police_action=['arrest'], incident_date_certain='false', outcome='fatal',
                   registering_force='pune_city', reported_motive='retaliation'), 'test')
@@ -1529,7 +1546,9 @@ jobs:
                              dict(prior_calls=52),dict(eligible=False)):
                   assert probe.alandi_trial(notice, **(opts | change)) == {'deferred':True}
               reader.assert_not_called()
-              assert all(probe.alandi_trial(notice, **opts).values())
+              evaluated = probe.alandi_trial(notice, **opts)
+              assert all(evaluated['scores'].values())
+              assert evaluated['diagnostics'] == probe.alandi_diagnostics(alandi)
               reader.assert_called_once_with(dict(id=probe.ALANDI_ID,t='आळंदीत हल्ला झाल्याची नोंद'),probe.ALANDI_TEXT)
           with patch.object(probe, 'groq_form', return_value=temple) as reader:
               for changes in (dict(eligible=False), dict(eligible=1), dict(collector_idle=False),

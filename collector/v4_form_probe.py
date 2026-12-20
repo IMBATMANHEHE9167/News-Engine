@@ -230,7 +230,35 @@ def alandi_trial(message, age, *, eligible, prior_calls, **gates):
     if eligible is not True or not trial_room(message, age, prior_calls, **gates):
         return {'deferred': True}
     report = dict(id=ALANDI_ID, t='आळंदीत हल्ला झाल्याची नोंद')
-    return alandi_score(groq_form(report, ALANDI_TEXT), GROQ_MODEL)
+    form = groq_form(report, ALANDI_TEXT)
+    return dict(scores=alandi_score(form, GROQ_MODEL), diagnostics=alandi_diagnostics(form))
+
+
+def field_result(form, field, expected):
+    """Compare a raw answer with a manual key. Never infer facts from a missing value."""
+    from v4_archive import matches_schema
+    if field not in form:
+        if field in llm.ITEM['required']:
+            return 'invalid'
+        missing = True
+    else:
+        value = form[field]
+        if not matches_schema(value, llm.ITEM['properties'][field]):
+            return 'invalid'
+        missing = value is None or value in ('unknown', 'not_stated')
+    if missing:
+        return 'omitted' if expected is None else 'missed'
+    if expected is None:
+        return 'unsupported'
+    return 'matched' if type(value) is type(expected) and value == expected else 'different'
+
+
+def alandi_diagnostics(form):
+    if form.get('id') != ALANDI_ID:
+        raise ValueError('Unmatched Marathi form')
+    return {k:field_result(form, k, expected) for k, expected in
+            [('part_of_day','morning'), ('offenders',2), ('registering_force',None),
+             ('reported_motive',None)]}
 
 
 def alandi_score(form, model):
