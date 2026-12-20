@@ -103,7 +103,7 @@ def retirement_evidence(facts, text):
         facts.pop('retired_from_sector')
 
 
-def archive_view(answer, text):
+def archive_view(answer, text, *, headline=None):
     """Reapply evidence checks without changing the provider's stored answer."""
     import engine
 
@@ -115,6 +115,10 @@ def archive_view(answer, text):
         result['review_fields'] = ['vehicle_classes']
     if result['c'] == 'fraud' and re.search(r'\bonline purchase scam\b', text, re.I):
         result['c'] = 'cyber'
+    if headline is not None:
+        summary = answer.get('s') or ''
+        result['c'] = engine.bribery_category(result['c'], headline, answer.get('cl') or '', summary)
+        result['c'] = engine.disappearance_category(result['c'], headline, summary)
     if result['c'] != answer['c']:
         # Keep shared facts but do not count fields scoped to the former category.
         import llm
@@ -178,7 +182,8 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         return state, None
     if not compatible_form(saved, form_revision()):
         return 'needs_review', None
-    return state, archive_view(saved, (record.get('t') or '') + '\n' + (text or ''))
+    headline = record.get('t') or ''
+    return state, archive_view(saved, headline + '\n' + (text or ''), headline=headline)
 
 
 def compatible_form(saved, revision):

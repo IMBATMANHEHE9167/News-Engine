@@ -1470,6 +1470,15 @@ jobs:
           from v4_archive import archive_view
           from v4_provider_pilot import REPORTS
           from v4_archive_cyber_check import EXAMPLES
+          ext = dict(c='extortion', facts=dict(reported_threat_type='official_action', cases_solved=1))
+          assert archive_view(ext, '', headline='Official demanded a bribe')['facts'] == {'cases_solved': 1}
+          assert archive_view(ext, '', headline='Fake police demanded a bribe')['c'] == 'extortion'
+          assert archive_view(ext, 'Unrelated bribery case', headline='Threat reported')['c'] == 'extortion'
+          missing = dict(c='kidnap', facts=dict(person_returned='yes', initial_registration='kidnap'))
+          revised = archive_view(missing, '', headline='Missing person found')
+          assert revised['c'] == 'missing_person' and revised['facts'] == {'person_returned': 'yes'}
+          assert missing['facts']['initial_registration'] == 'kidnap'
+          assert archive_view(dict(missing, s='Person held captive'), '', headline='Missing person')['c'] == 'kidnap'
           for field, value in scoped_values['cyber']:
               saved_cyber = llm.compact(dict(base, type='cyber', cases_solved=2) | {field: value}, 'test')
               offline = archive_view(saved_cyber, 'The complaint concerned forged sale deeds.')
@@ -2423,6 +2432,8 @@ jobs:
           ref = subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip()
           records = json.loads(subprocess.check_output(['git', 'show', ref + ':data/incidents.json']))
           changes, questions = Counter(), Counter()
+          from v4_archive import archive_view
+          matched, diverged = Counter(), Counter()
           eligible = 0
           for row in records:
               if row.get('uv') or row.get('nx'):
@@ -2434,6 +2445,13 @@ jobs:
               if old not in llm.TYPES or new not in llm.TYPES:
                   continue
               eligible += 1
+              if old in engine.BRIBERY_CANDIDATES or old in engine.DISAPPEARANCE_CATEGORIES:
+                  title = row.get('t') or ''
+                  replay = archive_view(dict(form, c=old), title, headline=title)['c']
+                  if replay == new and old != new:
+                      matched[old + ' to ' + new] += 1
+                  if replay != new and (new in ('bribery', 'kidnap', 'missing_person') or replay in ('bribery', 'kidnap', 'missing_person')):
+                      diverged[new + ' vs ' + replay] += 1
               if old == new:
                   continue
               changes[old + ' to ' + new] += 1
@@ -2441,6 +2459,8 @@ jobs:
               if added:
                   questions[old + ' to ' + new] += 1
           assert sum(questions.values()) <= sum(changes.values()) <= eligible
+          print('::notice title=Archive category comparison::' + json.dumps(dict(
+              reproduced=matched, bribery_or_disappearance_differences=diverged)))
           print('::notice title=Stored category scope::' + json.dumps(dict(
               snapshot=ref, reports=len(records), eligible=eligible, different=changes, added_questions=questions)))
           PY
