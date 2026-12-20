@@ -115,6 +115,13 @@ def archive_view(answer, text):
         result['review_fields'] = ['vehicle_classes']
     if result['c'] == 'fraud' and re.search(r'\bonline purchase scam\b', text, re.I):
         result['c'] = 'cyber'
+    if result['c'] != answer['c']:
+        # Keep shared facts but do not count fields scoped to the former category.
+        import llm
+        previous = llm.CATEGORY_FIELDS.get(answer['c'], {})
+        current = llm.CATEGORY_FIELDS.get(result['c'], {})
+        for key in previous.keys() - current.keys():
+            facts.pop(key, None)
     engine.check_registering_force(facts, text)
     if result['c'] == 'cyber':
         retirement_evidence(facts, text)

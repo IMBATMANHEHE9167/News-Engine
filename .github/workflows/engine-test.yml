@@ -1470,6 +1470,19 @@ jobs:
           from v4_archive import archive_view
           from v4_provider_pilot import REPORTS
           from v4_archive_cyber_check import EXAMPLES
+          for field, value in scoped_values['cyber']:
+              saved_cyber = llm.compact(dict(base, type='cyber', cases_solved=2) | {field: value}, 'test')
+              offline = archive_view(saved_cyber, 'The complaint concerned forged sale deeds.')
+              assert offline['c'] == 'fraud' and offline['facts']['cases_solved'] == 2
+              assert field not in offline['facts']
+              assert saved_cyber['c'] == 'cyber' and saved_cyber['facts'][field] == value
+              replayed = archive_view(saved_cyber, 'A resident reported an online investment scam.')
+              assert replayed['c'] == 'cyber' and replayed['facts'][field] == value
+          saved_fraud = llm.compact(dict(base, type='fraud', cases_solved=2), 'test')
+          promoted = archive_view(saved_fraud, 'A retired lecturer reported an online purchase scam to police.')
+          assert promoted['c'] == 'cyber' and promoted['facts']['retired_from_sector'] == 'education'
+          assert promoted['facts']['cases_solved'] == 2 and 'frozen_rupees' not in promoted['facts']
+          assert saved_fraud['c'] == 'fraud' and 'retired_from_sector' not in saved_fraud['facts']
           for summary, sector in EXAMPLES:
               replay = archive_view({'c': 'cyber'}, summary + '\nPune district. ' + summary)
               assert replay['facts'].get('retired_from_sector') == sector
