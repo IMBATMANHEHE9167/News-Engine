@@ -192,13 +192,6 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
-        import os
-        if os.environ.get('REVIEW_FOUR') == 'true' and os.environ.get('GITHUB_RUN_ATTEMPT') == '1':
-            from functools import partial
-            from v4_article_probe import build_opener, StopRedirect, current_inventory, probe
-            results = check_review_pages(candidates, review, blocked, inventory['snapshot'],
-                                         current=current_inventory, check=partial(probe, opener=build_opener(StopRedirect())))
-            print('::notice title=Review page status::' + json.dumps(results))
         by_id = {row['id']: row for row in candidates}
         provenance = {r['report_id']: r['original_run'] for r in origins}
         for event in events:

@@ -122,7 +122,7 @@ def replay_prepared(folder, budget, restoring):
     page = '<title>' + title + '</title>' + json.dumps({'articleBody': body})
     batch = [dict(id=key, t=title, d='2026-12-17', u=f'https://{host}/example')
              for key, host in [('complete', 'www.hindustantimes.com'), ('timeout', 'www.lokmat.com'),
-                               ('later', 'timesofindia.indiatimes.com')]]
+                               ('later', 'marathi.abplive.com')]]
     entries = {row['id']: dict(live_waiting=False, settled_plan='needs_article_check',
                                article_revision=article_revision(row)) for row in batch}
     pages = {row['id']: page for row in batch}
@@ -161,7 +161,7 @@ def replay_prepared(folder, budget, restoring):
     assert free == 2
     with patch.object(budget, 'limits', return_value=(day, model, 3)):
         assert plan_resume(database, batch, set(), budget) == [batch[2]]
-        assert plan_resume(database, batch, {'timesofindia.indiatimes.com'}, budget) == []
+        assert plan_resume(database, batch, {'marathi.abplive.com'}, budget) == []
         with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' changed'):
             try:
                 plan_resume(database, batch, set(), budget)

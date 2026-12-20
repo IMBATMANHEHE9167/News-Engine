@@ -13,7 +13,8 @@ import engine as E
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SAMPLE = Path(__file__).with_name('v4_fraud_source_sample.tsv')
-NEWS_HOSTS = frozenset(('www.esakal.com', 'timesofindia.indiatimes.com'))
+from v4_queue import PAUSED_HOSTS
+NEWS_HOSTS = frozenset(('www.esakal.com', 'timesofindia.indiatimes.com')) - PAUSED_HOSTS
 
 
 class SamePublicationRedirect(HTTPRedirectHandler):

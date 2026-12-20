@@ -57,7 +57,8 @@ ARTICLE_HOSTS = REVIEW_HOSTS | {'indianexpress.com', 'www.punekarnews.in',
 # Pune Times Mirror and Pudhari returned access checks in 50291584344.
 # Free Press Journal returned an access check in 50293825554.
 # Loksatta returned HTTP 403 in 50294228656 and Pune City Live in 50297013963.
-PAUSED_HOSTS = frozenset({'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in',
+# Times of India returned HTTP 403 in 50585290500. Do not retry archive requests.
+PAUSED_HOSTS = frozenset({'timesofindia.indiatimes.com', 'www.esakal.com', 'indianexpress.com', 'www.punekarnews.in',
                           'punemirror.com', 'pudhari.news', 'www.freepressjournal.in', 'www.loksatta.com',
                           'punecitylive.in'})
 
