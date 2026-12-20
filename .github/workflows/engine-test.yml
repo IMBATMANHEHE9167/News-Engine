@@ -49,15 +49,26 @@ jobs:
           rev = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
           rows = json.loads(subprocess.check_output(['git','show',rev+':data/incidents.json']))
           for role in ('L','L2','X','deciding'):
-              clocks, counts = Counter(), Counter()
+              clocks, counts, periods = Counter(), Counter(), Counter()
               for row in rows:
                   form = engine.verdict(row) if role == 'deciding' else row.get(role)
                   if not isinstance(form,dict) or form.get('ok') is not True:
                       continue
                   clocks[classify(form.get('tm',''))] += 1
+                  part = form.get('pd')
+                  period = ('missing' if not part or part == 'unknown' else
+                            part if part in ('morning','afternoon','evening','night') else 'invalid')
+                  time = form.get('tm')
+                  if time and valid_clock(time):
+                      band = '10:00 to 10:59' if time.startswith('10:') else 'other hour'
+                  else:
+                      band = 'no valid hour'
+                  periods[band + ' / ' + period] += 1
                   value = form.get('n')
                   counts['missing' if value is None else 'invalid' if type(value) is not int or value<0 else 'valid'] += 1
-              assert sum(clocks.values()) == sum(counts.values())
+              assert sum(clocks.values()) == sum(counts.values()) == sum(periods.values())
+              if role == 'deciding':
+                  print('::notice title=Saved time and period::' + json.dumps(periods))
               print(f'::notice title=Stored formats {role}::' + json.dumps(dict(snapshot=rev,clock=clocks,offenders=counts)))
           PY
   graph-preview:
