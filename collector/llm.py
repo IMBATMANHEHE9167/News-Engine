@@ -241,7 +241,17 @@ def read(key, model, batch):
         'contents': [{'role': 'user', 'parts': [{'text': '\n\n-----\n\n'.join(parts)}]}],
         'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': SCHEMA, 'temperature': 0},
     }
-    forms = {f.get('id'): f for f in answer(call(key, model, payload)) if isinstance(f, dict)}
+    # An ambiguous answer must not overwrite another reading for the same report.
+    forms, repeated = {}, set()
+    for form in answer(call(key, model, payload)):
+        rid = form.get('id') if isinstance(form, dict) else None
+        if not isinstance(rid, str) or rid not in bodies or rid in repeated:
+            continue
+        if rid in forms:
+            del forms[rid]
+            repeated.add(rid)
+        else:
+            forms[rid] = form
     for rec, _ in batch:
         form = forms.get(rec['id'])
         if form and form.get('kind') in ('new_incident', 'development'):
@@ -255,7 +265,7 @@ def compact(f, model):
     ok = kind != 'not_incident'
     out = dict(v=VERSION, m=model, ok=ok, k={'new_incident': 'n', 'development': 'd'}.get(kind, 'x'),
                why=f.get('not_reason') if not ok else '', c=E.category_id(f.get('type')) if ok else 'none', fu=kind == 'development',
-               dt=E.valid_day(f.get('incident_date', '')), dc=bool(f.get('incident_date_certain')),
+               dt=E.valid_day(f.get('incident_date', '')), dc=f.get('incident_date_certain') is True,
                vn=E.name_keys(f.get('victims') or []), an=E.name_keys(f.get('accused') or []), cl=(f.get('case_label') or '')[:140],
                o=f.get('outcome'), pl=f.get('place', ''), lo=f.get('locality', ''), ps=f.get('police_station', ''),
                tm=f.get('time', ''), pd=f.get('part_of_day', ''), w=f.get('weapon', ''), mo=f.get('method', ''),
