@@ -4,15 +4,18 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from v4_archive import GeminiBudget, process_report, read_archive_report
+from v4_archive import GeminiBudget, process_report, read_archive_report, read_gemini_one, single_gemini_answer
 from v4_provider_pilot import GEMINI_MODEL
 
 
-def replay_rejections(folder, budget, restoring, *, through_reader=False):
+def replay_rejections(folder, budget, restoring, *, through_reader=False, malformed=False):
     """Neither a rejected answer nor an ambiguous reply frees a spent request."""
     import sqlite3
     from contextlib import closing
     database = folder / ('reader-rejections.sqlite' if through_reader else 'rejections.sqlite')
+    if malformed:
+        assert through_reader
+        database = folder / 'malformed.sqlite'
     calls, checkpoints = [], []
 
     def fetch(batch):
@@ -26,8 +29,19 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False):
             from unittest.mock import patch
             replies = [answer, dict(answer, kind='not_incident')] if key == 'extra' else [dict(answer, id='other')]
             response = dict(candidates=[dict(finishReason='STOP', content=dict(parts=[dict(text=json.dumps(replies))]))])
+            if malformed:
+                candidate = response['candidates'][0]
+                part = candidate['content']['parts'][0]
+                part['text'] = json.dumps([answer])
+                assert single_gemini_answer(response) == [answer]
+                assert not single_gemini_answer(dict(candidates=[candidate, candidate]))
+                if key == 'extra':
+                    candidate['finishReason'] = 'MAX_TOKENS'
+                else:
+                    part['text'] = '[{"id":"other","id":"mismatch","kind":"not_incident"}]'
+                assert llm.answer(response)[0]['id'] == key
             with patch.object(llm, 'call', return_value=response) as dispatch:
-                forms = llm.read('synthetic', GEMINI_MODEL, batch)
+                forms = read_gemini_one('synthetic', GEMINI_MODEL, batch)
                 dispatch.assert_called_once()
                 assert forms == {}
                 return forms
@@ -48,7 +62,7 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False):
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('SELECT count(*), count(answer) FROM readings').fetchone() == (2, 0)
         assert db.execute('SELECT count(*) FROM archive_requests').fetchone() == (2,)
-    print(f'::notice title=Rejected archive answers::Reader={through_reader}, restoring={restoring}, '
+    print(f'::notice title=Rejected archive answers::Reader={through_reader}, malformed={malformed}, restoring={restoring}, '
           f'{len(calls)} simulated calls, two reservations, zero stored answers')
 
 
@@ -347,6 +361,7 @@ def run():
     if mode:
         replay_rejections(folder, budget, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover', through_reader=True)
+        replay_rejections(folder, budget, mode == 'recover', through_reader=True, malformed=True)
         replay_cyber_review(folder, budget, mode == 'recover')
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch

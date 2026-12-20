@@ -402,7 +402,7 @@ def resolve_models(key):
     return out
 
 
-def read(key, model, batch):
+def read(key, model, batch, *, decode=None):
     """One request: several articles -> {id: filled form}."""
     bodies = {rec['id']: text[:CFG['chars']] if len((text or '').strip()) >= 200 else ''
               for rec, text in batch}
@@ -417,7 +417,8 @@ def read(key, model, batch):
     }
     # An ambiguous answer must not overwrite another reading for the same report.
     forms, repeated = {}, set()
-    for form in answer(call(key, model, payload)):
+    parse = answer if decode is None else decode
+    for form in parse(call(key, model, payload)):
         rid = form.get('id') if isinstance(form, dict) else None
         if not isinstance(rid, str) or rid not in bodies or rid in repeated:
             continue

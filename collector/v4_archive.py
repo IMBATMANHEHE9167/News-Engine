@@ -215,6 +215,37 @@ def unique_fields(pairs):
     return fields
 
 
+def single_gemini_answer(response):
+    """Treat incomplete or ambiguous single-report replies as unanswered claims."""
+    try:
+        candidates = response['candidates']
+        if not isinstance(candidates, list) or len(candidates) != 1:
+            return []
+        candidate = candidates[0]
+        if candidate['finishReason'] != 'STOP':
+            return []
+        parts = candidate['content']['parts']
+        if not isinstance(parts, list) or len(parts) != 1 or not isinstance(parts[0], dict):
+            return []
+        text = parts[0]['text']
+        if not isinstance(text, str) or parts[0].get('thought'):
+            return []
+        forms = json.loads(text, object_pairs_hook=unique_fields)
+        if not isinstance(forms, list) or len(forms) != 1 or not isinstance(forms[0], dict):
+            return []
+        json.dumps(forms, allow_nan=False)
+        return forms
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return []
+
+
+def read_gemini_one(key, model, batch):
+    import llm
+    if len(batch) != 1:
+        raise ValueError('Expected one archive report')
+    return llm.read(key, model, batch, decode=single_gemini_answer)
+
+
 def pending_cyber_review(database, report_id, evidence_digest):
     """Return unverified suggestions only for the same article and current form."""
     from pathlib import Path
