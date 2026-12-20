@@ -331,6 +331,17 @@ jobs:
           print('::notice title=B1 public date score::' + json.dumps(distinct_score(expected, original, published)))
           assert improved >= 1 and unchanged_membership >= 1 and quality['passed'] == len(quality['tests'])
           PY
+  b1-date-support:
+    if: contains(github.event.head_commit.message, '[date-support]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 collector/v4_date_support.py
   b1-date-evidence:
     if: contains(github.event.head_commit.message, '[b1-evidence]')
     runs-on: ubuntu-latest
