@@ -288,7 +288,15 @@ def single_gemini_answer(response):
 def complete_gemini_answer(response):
     import llm
     forms = single_gemini_answer(response)
-    return forms if forms and matches_schema(forms[0], llm.ITEM) else []
+    if not forms or not matches_schema(forms[0], llm.ITEM):
+        return []
+    form = forms[0]
+    excluded = form['kind'] == 'not_incident'
+    if excluded != (form['not_reason'] != 'none'):
+        return []
+    if not excluded and form['type'] == 'none':
+        return []
+    return forms
 
 
 class ArchiveForms(dict):

@@ -19,11 +19,26 @@ def complete_fixture(key, **changes):
 
 def check_gemini_reader():
     import llm
+    from v4_archive import complete_gemini_answer
     from unittest.mock import patch
     batch = [(dict(id='sample', d='2026-12-17', t='Synthetic report'), 'x' * 120)]
     form = complete_fixture('sample')
     part = dict(text=json.dumps([form]))
     candidate = dict(finishReason='STOP', content=dict(parts=[part]))
+    def decoded(answer):
+        content = dict(parts=[dict(text=json.dumps([answer]))])
+        return complete_gemini_answer(dict(candidates=[dict(candidate, content=content)]))
+    assert not decoded(dict(form, not_reason='none'))
+    for kind in ('new_incident', 'development'):
+        incident = dict(form, kind=kind, type='accident', not_reason='none')
+        assert decoded(incident) == [incident]
+        assert not decoded(dict(incident, type='none'))
+        assert not decoded(dict(incident, not_reason='other'))
+    for reason in llm.WHY:
+        if reason != 'none':
+            excluded = dict(form, not_reason=reason)
+            assert decoded(excluded) == [excluded]
+    print('::notice title=Archive classification::Five contradictory replies held, valid reasons preserved')
     with patch.object(llm, 'call', return_value=dict(candidates=[candidate])) as dispatch:
         for invalid in ([], batch * 2, [(batch[0][0], 'x' * 119)]):
             try:
