@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:21:41.774Z",
+ "updated": "2026-12-20T07:21:57.893Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,26 +1018,26 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 133,
+  "judged_same_kept_apart": 134,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 22273,
-  "pairs_judged_same": 15774,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22289,
+  "pairs_judged_same": 15782,
   "judge_checked_by_expert": 18942,
   "judge_overturned_by_expert": 6111,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 398,
+  "placed_spot": 399,
   "placed_neighbourhood": 427,
   "placed_area_only": 1515,
   "named_place_not_spotted": 1306,
   "unverified": 1,
   "ruled_out_by_ai": 1334,
   "future_times": 0,
-  "reports": 6763,
-  "cases": 2476
+  "reports": 6766,
+  "cases": 2477
  },
  "examples": {
   "split_cases": [
@@ -1088,16 +1088,16 @@
     "Pune Cyber Attack: बँक ऑफ महाराष्ट्राला 92 कोटींचा गंडा, सायबर भामट्यांकडून BCCI सह सरकारी खातंही हॅक; क्षणात कोट्यवधी रूपये लंपास, पुण्यात नेमकं काय घडलं?"
    ],
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
+    "Pune Cyber Attack: बँक ऑफ महाराष्ट्राला 92 कोटींचा गंडा, सायबर भामट्यांकडून BCCI सह सरकारी खातंही हॅक; क्षणात कोट्यवधी रूपये लंपास, पुण्यात नेमकं काय घडलं?"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
@@ -1229,6 +1229,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1248,14 +1272,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1265,14 +1281,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1371,21 +1379,13 @@
      "2026-12-13",
      "2026-12-17"
     ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Khandale Matha",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Ranjangaon Ganpati : खंडाळे माथा येथे दोन ट्रकची भीषण धडक; तीन जणांचा मृत्यू",
+    "place": "Khandale Matha, Pune-Ahilyanagar Highway",
+    "area": "Shirur",
+    "t": "Pune-Ahilyanagar Highway Accident : पुणे-अहिल्यानगर महामार्गावर दोन ट्रकची भीषण धडक; तिघां",
     "d": "2026-12-20"
    },
    {
