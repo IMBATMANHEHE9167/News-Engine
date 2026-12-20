@@ -103,13 +103,19 @@ def retirement_evidence(facts, text):
         facts.pop('retired_from_sector')
 
 
-def archive_view(answer, text, *, headline=None):
+def archive_view(answer, text, *, headline=None, article_channel=None):
     """Reapply evidence checks without changing the provider's stored answer."""
     import engine
 
     result = dict(answer)
     facts = dict(answer.get('facts', {}))
-    result['c'] = engine.fraud_category(answer['c'], text)
+    if headline is None:
+        result['c'] = engine.fraud_category(answer['c'], text)
+    else:
+        result['c'] = engine.fraud_category(answer['c'], headline, answer.get('cl') or '',
+                                            answer.get('s') or '', article_channel=article_channel)
+        if article_channel is None and answer['c'] in engine.FRAUD_CATEGORIES:
+            result['c'] = engine.fraud_category(result['c'], text)
     if result['c'] == 'accident' and not facts.get('vehicle_classes') and VEHICLE_MENTION.search(text):
         # A mention can concern a bystander or a response vehicle. Flag it for reading, never infer involvement.
         result['review_fields'] = ['vehicle_classes']
@@ -183,7 +189,8 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
     if not compatible_form(saved, form_revision()):
         return 'needs_review', None
     headline = record.get('t') or ''
-    return state, archive_view(saved, headline + '\n' + (text or ''), headline=headline)
+    return state, archive_view(saved, headline + '\n' + (text or ''), headline=headline,
+                               article_channel=record.get('fc'))
 
 
 def compatible_form(saved, revision):

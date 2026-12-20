@@ -2447,10 +2447,10 @@ jobs:
               eligible += 1
               if old in engine.BRIBERY_CANDIDATES or old in engine.DISAPPEARANCE_CATEGORIES:
                   title = row.get('t') or ''
-                  replay = archive_view(dict(form, c=old), title, headline=title)['c']
+                  replay = archive_view(dict(form, c=old), title, headline=title, article_channel=row.get('fc'))['c']
                   if replay == new and old != new:
                       matched[old + ' to ' + new] += 1
-                  if replay != new and (new in ('bribery', 'kidnap', 'missing_person') or replay in ('bribery', 'kidnap', 'missing_person')):
+                  if replay != new:
                       diverged[new + ' vs ' + replay] += 1
               if old == new:
                   continue
@@ -2460,7 +2460,7 @@ jobs:
                   questions[old + ' to ' + new] += 1
           assert sum(questions.values()) <= sum(changes.values()) <= eligible
           print('::notice title=Archive category comparison::' + json.dumps(dict(
-              reproduced=matched, bribery_or_disappearance_differences=diverged)))
+              reproduced=matched, differences=diverged)))
           print('::notice title=Stored category scope::' + json.dumps(dict(
               snapshot=ref, reports=len(records), eligible=eligible, different=changes, added_questions=questions)))
           PY
