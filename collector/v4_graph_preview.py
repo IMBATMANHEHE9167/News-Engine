@@ -3,12 +3,13 @@ import csv
 import json
 import re
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict
+from urllib.parse import urlsplit
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import engine
-from v4_station_check import station_key
+from v4_station_check import station_key, station_candidate
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -19,12 +20,35 @@ def stations():
     def read(name):
         with Path(__file__).with_name(name).open(encoding='utf-8-sig', newline='') as stream:
             return list(csv.DictReader(stream))
-    names = {station_key(r['station']): r['station'] for r in read('station_force_evidence.csv')}
+    evidence = defaultdict(list)
+    for item in read('station_force_evidence.csv'):
+        evidence[station_key(item['station'])].append(item)
+    names = {k:v[0]['station'] for k,v in evidence.items()}
+    transfers = {station_key(r['station']) for r in read('station_force_transfers.csv')}
+    aliases, since = {}, {}
     for row in read('station_name_evidence.csv'):
         canonical = names[station_key(row['station'])]
         if names.setdefault(station_key(row['published_name']), canonical) != canonical:
             raise ValueError('Conflicting station alias')
-    return names
+        key = station_key(row['published_name'])
+        aliases[key] = station_key(row['station'])
+        since[key] = min(since.get(key, '9999-12-31'), date.fromisoformat(row['source_date']).isoformat())
+    return names, evidence, aliases, since, transfers
+
+
+def review(item, reading, catalog):
+    names, evidence, aliases, since, transfers = catalog
+    key = station_key(reading.get('ps') or '')
+    if key not in names or since.get(key,'') > item['published']:
+        return
+    item['station'] = names[key]
+    candidate = station_candidate(reading, evidence, aliases, transfers)
+    if not candidate or not item.get('reported') or since.get(key,'') > item['reported']:
+        return
+    sources = {urlsplit(r['source']).hostname.removeprefix('www.') for r in evidence[aliases.get(key,key)]
+               if date.fromisoformat(r['source_date']).isoformat() <= item['reported']}
+    if len(sources) >= 2:
+        item.update(candidate=candidate, publishers=sorted(sources))
 
 
 def identifier(key):
@@ -49,9 +73,6 @@ def claim(report, row, names, restricted):
     reading = engine.verdict(row)
     if not isinstance(reading, dict) or reading.get('ok') is not True:
         return item
-    station = names.get(station_key(reading.get('ps') or ''))
-    if station:
-        item['station'] = station
     force = (reading.get('facts') or {}).get('registering_force')
     if force in FORCES:
         item['force'] = force
@@ -62,6 +83,7 @@ def claim(report, row, names, restricted):
                 item['reported'] = value
         except (ValueError, TypeError):
             pass
+    review(item, reading, names)
     return item
 
 
@@ -102,7 +124,7 @@ def checks():
     meta = dict(areas=[dict(id='one', name='Area')], cats=[dict(id='theft'), dict(id='missing_person')])
     with patch.object(engine, 'verdict', return_value=dict(ok=True, ps='private', dc='false',
                       dt='2025-12-20', facts=dict(registering_force='private'))):
-        result, = build([event], [row], meta, {})
+        result, = build([event], [row], meta, ({},{},{},{},set()))
         assert 'private' not in json.dumps(result) and 'day' not in result
         assert result['reports'] == [dict(id='abc', published='2026-01-01', stage='arrest')]
         for changes in (dict(c='missing_person'), dict(uv=1)):
@@ -110,10 +132,19 @@ def checks():
             assert 'area' not in held and set(held['reports'][0]) == {'id','published'}
         for events, rows in [([event], []), ([event], [row, row]), ([event, dict(event,id='two')], [row])]:
             try:
-                build(events, rows, meta, {})
+                build(events, rows, meta, ({},{},{},{},set()))
             except ValueError:
                 continue
             raise AssertionError('Invalid source linkage accepted')
+    refs = [dict(source='https://a.invalid/1', source_date='2025-01-01', force_as_reported='Pune City'),
+            dict(source='https://b.invalid/2', source_date='2025-02-01', force_as_reported='Pune City')]
+    for stamp, transfers, force, allowed in [('2025-01-31',set(),None,False),
+            ('2025-02-01',set(),None,True), ('2025-03-01',{'example'},None,False),
+            ('2025-03-01',set(),'pune_rural',False), (None,set(),None,False)]:
+        item = dict(reported=stamp,published='2025-03-01')
+        review(item, dict(ok=True,ps='Example',facts=dict(registering_force=force)),
+               ({'example':'Example'}, {'example':refs}, {}, {}, transfers))
+        assert ('candidate' in item) == allowed and 'force' not in item
 
 
 if __name__ == '__main__':
@@ -129,7 +160,8 @@ if __name__ == '__main__':
     assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']
     assert quality['passed'] == len(quality['tests'])
     reports = [r for c in cases for r in c['reports']]
-    coverage = {k:sum(k in r for r in reports) for k in ('stage','station','force','reported')}
+    coverage = {k:sum(k in r for r in reports) for k in ('stage','station','force','reported','candidate')}
+    assert all(not r.get('force') and len(r['publishers']) >= 2 for r in reports if r.get('candidate'))
     info = dict(snapshot=ref, cases=counts, reports=len(reports), outside=len(rows)-len(reports), coverage=coverage)
     print('::notice title=Graph preview::' + json.dumps(info))
     out = Path('graph-preview')
