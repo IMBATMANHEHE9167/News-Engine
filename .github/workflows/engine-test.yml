@@ -1776,6 +1776,19 @@ jobs:
                   with closing(sqlite3.connect(ambiguous_db)) as ledger:
                       assert ledger.execute('SELECT report, answer FROM readings').fetchall() == [('test', None)]
                       assert ledger.execute('SELECT report FROM archive_requests').fetchall() == [('test',)]
+                  # With two spare requests, a bad first reply must not block the next publisher.
+                  ambiguous_db = Path(fixture_dir) / 'two-slots.sqlite'
+                  request.reset_mock()
+                  day, model, _ = trial_budget.limits()
+                  with patch.object(trial_budget, 'limits', return_value=(day, model, 2)), patch.object(
+                          llm, 'answer', side_effect=[duplicate, [dict(id='third', kind='not_incident')]]):
+                      expected_batch = {'test': 'needs_review', 'third': 'saved'}
+                      assert ambiguous_batch() == expected_batch
+                      copyfile(ambiguous_save, ambiguous_db)
+                      assert ambiguous_batch() == expected_batch
+                      assert request.call_count == 2
+                      with closing(sqlite3.connect(ambiguous_db)) as ledger:
+                          assert trial_budget.reserved(ledger, day, model) == 2
               def budget_batch(save=trial_save):
                   return read_prepared_batch(trial_db, trial_rows, trial_entries, trial_pages,
                                              GEMINI_MODEL, trial_reader, checkpoint=save,
