@@ -225,6 +225,14 @@ ALANDI_TEXT = ('१३ नोव्हेंबर २०२६ रोजी स
                'हल्ल्याचे कारण स्पष्ट झालेले नाही.')
 
 
+def alandi_trial(message, age, *, eligible, prior_calls, **gates):
+    """One de-identified sample, only while the reviewed snapshot and allowance are current."""
+    if eligible is not True or not trial_room(message, age, prior_calls, **gates):
+        return {'deferred': True}
+    report = dict(id=ALANDI_ID, t='आळंदीत हल्ला झाल्याची नोंद')
+    return alandi_score(groq_form(report, ALANDI_TEXT), GROQ_MODEL)
+
+
 def alandi_score(form, model):
     """Separate the original weapon answer from the existing headline and body correction."""
     import engine
