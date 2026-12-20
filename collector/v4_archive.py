@@ -195,8 +195,26 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
     if not compatible_form(saved, form_revision()):
         return 'needs_review', None
     headline = record.get('t') or ''
-    return state, archive_view(saved, headline + '\n' + (text or ''), headline=headline,
-                               article_channel=record.get('fc'))
+    body = text or ''
+    view = archive_view(saved, headline + '\n' + body, headline=headline, article_channel=record.get('fc'))
+    if 'body_chars' in saved or 'sent_chars' in saved:
+        if input_scope(saved) == 'unknown' or len(body) != saved['body_chars']:
+            return 'needs_review', None
+        view['evidence_delta'] = evidence_delta(saved, headline, body)
+    return state, view
+
+
+def evidence_delta(saved, headline, body):
+    """Compare rule outputs without importing a previously inferred channel."""
+    if input_scope(saved) not in ('full', 'excerpt') or saved['body_chars'] != len(body):
+        raise ValueError('Unverified reader input length')
+    visible = archive_view(saved, headline + '\n' + body[:saved['sent_chars']], headline=headline)
+    complete = archive_view(saved, headline + '\n' + body, headline=headline)
+    a, b = visible['facts'], complete['facts']
+    return dict(category_changed=visible['c'] != complete['c'],
+                changed_facts=sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k)),
+                added_review=sorted(set(complete.get('review_fields', [])) - set(visible.get('review_fields', []))),
+                removed_review=sorted(set(visible.get('review_fields', [])) - set(complete.get('review_fields', []))))
 
 
 def compatible_form(saved, revision):

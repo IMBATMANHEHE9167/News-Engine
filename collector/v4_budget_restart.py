@@ -227,6 +227,7 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     body = title + ' until Friday while local crews replace damaged concrete barriers along both sides of this busy road.'
     if excerpt:
         body += ' Synthetic continuation.' * (llm.CFG['chars'] // 20)
+        body += ' A truck was mentioned later.'
     page = '<title>' + title + '</title>' + json.dumps({'articleBody': body})
     batch = [dict(id=key, t=title, d='2026-12-17', u=f'https://{host}/example')
              for key, host in [('complete', 'www.hindustantimes.com'), ('timeout', 'www.lokmat.com'),
@@ -242,6 +243,8 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
         calls.append(row['id'])
         if strict:
             answer = dict(id=row['id'], kind='not_incident', body_chars=120, sent_chars=120)
+            if excerpt:
+                answer.update(kind='new_incident', type='accident')
             reason = 'STOP' if row['id'] == 'complete' else 'MAX_TOKENS'
             response = dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
             with patch.object(llm, 'call', return_value=response) as dispatch:
@@ -278,7 +281,7 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     assert not checkpoints and calls == ([] if restoring else [row['id'] for row in batch[:2]])
     states = reading_states(database, llm.VERSION, revision=llm.form_revision())
     assert reading_states(database, llm.VERSION, revision='unrelated') == {'complete': None, 'timeout': None}
-    assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
+    assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is excerpt
     from v4_archive import input_scope
     scope = input_scope(states['complete'])
     assert scope == ('excerpt' if excerpt else 'full' if strict else 'unknown')
@@ -287,6 +290,17 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     if strict:
         assert states['complete']['body_chars'] == len(body)
         assert states['complete']['sent_chars'] == min(len(body), llm.CFG['chars'])
+        from v4_article_probe import read_checked_article
+        row = next(r for r in batch if r['id'] == 'complete')
+        status, view = read_checked_article(database, row, entries['complete'], page, GEMINI_MODEL,
+                                            fetch, checkpoint=checkpoints.append, can_spend=budget,
+                                            blocked=set(), snapshot='a' * 40)
+        assert status == 'saved' and not checkpoints
+        assert view['evidence_delta'] == dict(category_changed=False, changed_facts=[],
+                                             added_review=['vehicle_classes'] if excerpt else [], removed_review=[])
+        assert 'evidence_delta' not in states['complete'] and 'vehicle_classes' not in view['facts']
+        print(f'::notice title=Evidence delta {scope}::Restoring={restoring}, added review fields '
+              f'{len(view["evidence_delta"]["added_review"])}')
     print(f'::notice title=Archive input {scope}::Restoring={restoring}, one {scope}, one held')
     before = database.read_bytes()
     assert plan_resume(database, batch, set(), budget) == []
