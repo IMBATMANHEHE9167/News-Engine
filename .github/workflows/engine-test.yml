@@ -1474,6 +1474,21 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          alandi = dict(base, id=probe.ALANDI_ID, type='violence', weapon='koyta', offenders=2,
+                        police_action=[], incident_date='2026-11-13', incident_date_certain=True,
+                        part_of_day='morning', outcome='unknown')
+          assert all(probe.alandi_score(alandi, 'test').values())
+          trial = probe.alandi_score(dict(alandi, weapon='sword_or_knife', offenders=True,
+                  police_action=['arrest'], incident_date_certain='false', outcome='fatal',
+                  registering_force='pune_city', reported_motive='retaliation'), 'test')
+          assert trial['weapon_corrected'] and not any(trial[k] for k in
+              ('weapon_raw','offenders','day','no_arrest','outcome_unknown','no_force','no_motive'))
+          for change in (dict(id='other'), dict(weapon=None), dict(outcome='unsure'), dict(police_action=None)):
+              try:
+                  probe.alandi_score(alandi | change, 'test')
+              except ValueError:
+                  continue
+              raise AssertionError('Invalid Marathi example scored')
           office = dict(base, id=probe.PROPERTY_ID, type='theft', police_action=['fir_registered'],
                         police_station='Kharadi Police Station')
           checks = probe.property_score(office, 'test')

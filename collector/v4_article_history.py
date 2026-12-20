@@ -224,6 +224,11 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         from v4_form_probe import TEMPLE_ID
         assert TEMPLE_ID in review_exclusions()
+        from v4_form_probe import ALANDI_ID, ALANDI_URL
+        matches = [row for row in candidates if row['id'] == ALANDI_ID]
+        independent = (ALANDI_ID in review and len(matches) == 1 and matches[0]['u'] == ALANDI_URL
+                       and inventory['reports'][ALANDI_ID].get('live_waiting') is False)
+        print(f'::notice title=Marathi key source::{inventory["snapshot"]} eligible for review={independent}')
         for event in events:
             siblings = {row['id'] for row in event['reports']}
             if TEMPLE_ID in siblings:

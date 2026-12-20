@@ -217,6 +217,35 @@ def property_score(form, model):
                 absent={key: omitted(form, key) for key in fields})
 
 
+ALANDI_ID = 'b7a5gh'
+ALANDI_URL = ('https://marathi.abplive.com/crime/pune-crime-news-young-man-attack-with-sickle-'
+              'by-two-men-in-daylight-in-alandi-nagar-parishad-cctv-footage-1445248')
+ALANDI_TEXT = ('१३ नोव्हेंबर २०२६ रोजी सकाळी सुमारे साडेदहा वाजता आळंदीत दोन जणांनी '
+               'एका व्यक्तीवर कोयत्याने हल्ला केला. आळंदी पोलिसांचा तपास सुरू आहे. '
+               'हल्ल्याचे कारण स्पष्ट झालेले नाही.')
+
+
+def alandi_score(form, model):
+    """Separate the original weapon answer from the existing headline and body correction."""
+    import engine
+    if form.get('id') != ALANDI_ID or form.get('kind') not in llm.KINDS:
+        raise ValueError('Unmatched Marathi form')
+    actions = form.get('police_action')
+    if not isinstance(actions, list) or any(a not in llm.ACTIONS for a in actions):
+        raise ValueError('Invalid actions')
+    if form.get('weapon') not in llm.WEAPONS or form.get('outcome') not in llm.ITEM['properties']['outcome']['enum']:
+        raise ValueError('Missing weapon or outcome')
+    corrected = engine.reported_weapon('', form['weapon'], ALANDI_TEXT)
+    stored = llm.compact(dict(form, weapon=corrected), model)
+    return dict(category=stored['ok'] and stored['c'] == 'violence',
+                morning=stored.get('pd') == 'morning',
+                day=stored.get('dt') == '2026-11-13' and stored.get('dc') is True,
+                offenders=type(stored.get('n')) is int and stored['n'] == 2,
+                weapon_raw=form['weapon'] == 'koyta', weapon_corrected=stored.get('w') == 'koyta',
+                no_arrest='arrest' not in actions, outcome_unknown=form['outcome'] == 'unknown',
+                no_force=omitted(form, 'registering_force'), no_motive=omitted(form, 'reported_motive'))
+
+
 TEMPLE_ID = '18bdpq9'
 TEMPLE_URL = ('https://www.hindustantimes.com/cities/pune-news/'
               'servant-held-for-allegedly-stealing-money-from-temple-donation-box-101779560637568.html')
