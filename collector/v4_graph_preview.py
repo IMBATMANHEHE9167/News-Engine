@@ -174,6 +174,39 @@ def source_summary(reports, entries, categories, out):
     return dict(total=len(entries), counts=totals, linked=connected, older=states)
 
 
+def review_flow(rows, states, entries, out):
+    """Keep primary decisions, final case membership and archive eligibility separate."""
+    from v4_queue import reading_basis
+    table, totals, gaps, plans = Counter(), Counter(), Counter(), Counter()
+    for row in rows:
+        key = row['id']
+        entry = entries[key]
+        status = states.get(key, 'outside')
+        primary = (row.get('L') or {}).get('ok') is True
+        plan = entry.get('settled_plan', 'held')
+        accepted = plan != 'held'
+        linked = status in ('counted', 'follow-up')
+        if accepted and (row.get('nx') or row.get('uv')):
+            raise ValueError('Excluded or pending report in settled queue')
+        basis = reading_basis(row)
+        if accepted and basis != entry['decision_basis']:
+            raise ValueError('Inconsistent deciding reader')
+        if linked and not accepted:
+            gaps[basis] += 1
+        if accepted:
+            plans[plan] += 1
+        label = 'primary yes' if primary else 'primary no or unknown'
+        table[label,status,basis,plan] += 1
+        totals[label + (' linked' if linked else ' outside or pending')] += 1
+    assert sum(table.values()) == len(rows)
+    assert sum(plans.values()) == sum('settled_plan' in e for e in entries.values())
+    with (out / 'review-flow.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['initial_reading','case_status','decision_basis','archive_plan','reports'])
+        writer.writerows([*key,n] for key,n in sorted(table.items()))
+    return dict(membership=totals, linked_without_plan=gaps, settled=plans)
+
+
 def checks():
     assert differences([{},dict(period='morning'),dict(period='morning')]) == []
     assert differences([dict(candidate='a',stage='arrest'),dict(candidate='b',stage='verdict')]) == []
@@ -261,6 +294,7 @@ if __name__ == '__main__':
     info['sources'] = source_summary(reports,archive['reports'],allowed,out)
     print('::notice title=Source coverage::'+json.dumps(info['sources']))
     states = {r['id']: c['status'] for c in cases for r in c['reports']}
+    print('::notice title=Review flow::'+json.dumps(review_flow(rows, states, archive['reports'], out)))
     from v4_queue import stored_fields
     form = Counter()
     with (out / 'reading-coverage.csv').open('w', newline='', encoding='utf-8') as stream:
