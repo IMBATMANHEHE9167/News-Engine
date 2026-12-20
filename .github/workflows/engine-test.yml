@@ -659,6 +659,22 @@ jobs:
           lost = successes('6fad318ded8384d307c3b0a187494b6fab0cf43e') - successes('HEAD')
           assert not lost, sorted(lost)
           PY
+  provider-score-audit:
+    if: contains(github.event.head_commit.message, '[score-audit]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 collector/v4_observation_scores.py
+        env:
+          GH_TOKEN: ${{ github.token }}
   provider-cohort-check:
     if: contains(github.event.head_commit.message, '[cohort-preview]')
     runs-on: ubuntu-latest
