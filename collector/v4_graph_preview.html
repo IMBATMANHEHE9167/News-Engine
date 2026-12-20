@@ -14,12 +14,21 @@ details{background:white;margin:10px 0;border-radius:8px;border:1px solid #dae4e
 summary{cursor:pointer;padding:16px;font-weight:600}section{border-left:2px solid #67a99e;margin:0 18px 18px 26px}
 article{padding:8px 14px;overflow-wrap:anywhere}article+article{border-top:1px solid #e5ebe9}
 small{color:#456263}footer{align-items:center;margin:18px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:6px;border-bottom:1px solid #e5ebe9}td:first-child,th:first-child{text-align:left}
+#coverage{padding:0 14px 12px}
 </style>
 <main>
 <header>VIDRAKSH &nbsp; / &nbsp; TEST PREVIEW</header>
 <h1>Cases and sources</h1>
 <p id="snapshot"></p>
+<details id="coverage"><summary>Source coverage</summary>
+<p id="unique"></p>
+<table><thead><tr><th>Source</th><th>Reports</th><th>Linked to cases</th></tr></thead><tbody id="sources"></tbody></table>
+<p>Sources overlap. Older headlines include previously screened reports. A link means the report ID appears in both collections.</p>
+<table><thead><tr><th>Older headline status</th><th>Reports</th></tr></thead><tbody id="older"></tbody></table>
+</details>
 <nav id="filters">
+<label>Report source<select id="origin"></select></label>
 <label>Case status<select id="status"></select></label>
 <label>Category<select id="category"></select></label>
 <label>Incident year<select id="year"></select></label>
@@ -43,6 +52,15 @@ const year=c=>c.day?.slice(0,4)||'unknown';
 function menu(id,values){
  for(const v of ['',...Array.from(new Set(values)).sort()])add(el(id),'option',v?label(v):'All').value=v;
 }
+el('unique').textContent=info.sources.total.toLocaleString('en-IN')+' distinct report IDs across all sources';
+for(const [name,n] of Object.entries(info.sources.counts)){
+ const row=add(el('sources'),'tr','');
+ for(const v of [name,n,info.sources.linked[name]||0])add(row,'td',v);
+}
+for(const [name,n] of Object.entries(info.sources.older)){
+ const row=add(el('older'),'tr','');add(row,'td',label(name));add(row,'td',n);
+}
+menu('origin',Object.keys(info.sources.linked));
 menu('status',cases.map(c=>c.status));menu('category',cases.map(c=>c.category));menu('year',cases.map(year));
 menu('stage',cases.flatMap(c=>c.reports.map(r=>r.stage||'unknown')));
 menu('period',cases.flatMap(c=>c.reports.map(r=>r.period||'unknown')));
@@ -54,6 +72,7 @@ function render(){
  const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
  (!value('difference')||(value('difference')==='any'?c.differences.length:c.differences.includes(value('difference'))))&&
  c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&
+ (!value('origin')||r.sources.includes(value('origin')))&&
  (!value('period')||(r.period||'unknown')===value('period'))&&
  (!value('candidate')||(r.candidate||'no suggestion')===value('candidate'))&&
  [c.id,c.area,r.id,r.station].some(s=>s&&s.toLowerCase().includes(q))));
@@ -67,6 +86,7 @@ function render(){
   for(const r of c.reports){
    const row=add(branch,'article','');
    add(row,'strong','#'+r.id+' · '+label(r.stage)+' · published '+r.published);
+   add(row,'small',' · '+r.sources.join(' / '));
    add(row,'div','Reported incident day '+label(r.reported)+' · Station '+label(r.station)+' · Force '+label(r.force));
    add(row,'div','Reported period '+label(r.period)+' · '+(r.clock_recorded?'Clock time recorded':'Clock time unavailable'));
    if(r.candidate)add(row,'small','Unconfirmed station match · '+label(r.candidate)+' · '+r.publishers.join(', '));
@@ -75,7 +95,7 @@ function render(){
  el('prev').disabled=offset===0;el('next').disabled=offset+25>=matches.length;
  el('page').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+25):'No matches';
 }
-function reset(){for(const id of ['status','category','year','stage','period','difference','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
+function reset(){for(const id of ['origin','status','category','year','stage','period','difference','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
 el('filters').oninput=()=>{offset=0;render()};el('reset').onclick=reset;
 for(const [id,n] of [['prev',-25],['next',25]])el(id).onclick=()=>{offset+=n;render();el('filters').scrollIntoView()};
 reset();

@@ -130,6 +130,50 @@ def build(events, rows, meta, names):
     return cases
 
 
+def source_summary(reports, entries, categories, out):
+    """Join by report ID only. Do not equate shared source membership with a second incident."""
+    labels = {'incidents':'Incident feed', 'organised':'Organised crime',
+              'situations':'Situations', 'history':'Screening queue'}
+    linked = {r['id']:r for r in reports}
+    assert len(linked) == len(reports) and linked.keys() <= entries.keys()
+    totals, connected, combinations, states = Counter(), Counter(), Counter(), Counter()
+    table = Counter()
+    for key, entry in entries.items():
+        sources = dict(entry['sources'])
+        if entry.get('history_refs'):
+            sources['older'] = dict(year=entry['history_year'],bucket='unclassified')
+            states[entry['state']] += 1
+        if key in linked:
+            assert 'incidents' in sources
+        names = []
+        for origin, detail in sorted(sources.items()):
+            label = 'Older headlines' if origin == 'older' else labels[origin]
+            names.append(label)
+            totals[label] += 1
+            if key in linked:
+                connected[label] += 1
+            year = detail['year'] if re.fullmatch('[0-9]{4}',detail['year']) else 'unknown'
+            bucket = detail['bucket'] if detail['bucket'] in categories else 'unclassified'
+            table[label,year,bucket,'linked' if key in linked else 'outside cases'] += 1
+        assert names
+        combinations[' + '.join(names)] += 1
+        if key in linked:
+            linked[key]['sources'] = names
+    assert sum(combinations.values()) == len(entries)
+    assert connected['Incident feed'] == len(reports)
+    assert sum(states.values()) == totals['Older headlines']
+    assert sum(table.values()) == sum(totals.values())
+    with (out / 'source-coverage.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['source','source_year','stored_category','case_link','reports'])
+        writer.writerows([*k,n] for k,n in sorted(table.items()))
+    with (out / 'unique-reports.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['source_combination','distinct_reports'])
+        writer.writerows(sorted(combinations.items()))
+    return dict(total=len(entries), counts=totals, linked=connected, older=states)
+
+
 def checks():
     assert differences([{},dict(period='morning'),dict(period='morning')]) == []
     assert differences([dict(candidate='a',stage='arrest'),dict(candidate='b',stage='verdict')]) == []
@@ -201,6 +245,16 @@ if __name__ == '__main__':
     print('::notice title=Graph preview::' + json.dumps(info))
     out = Path('graph-preview')
     out.mkdir(exist_ok=True)
+    import io, os
+    from contextlib import redirect_stdout
+    from unittest.mock import patch
+    from v4_queue import inventory as archive_inventory
+    with patch.dict(os.environ, REVIEW_PAGES='false', GITHUB_STEP_SUMMARY=os.devnull), redirect_stdout(io.StringIO()):
+        archive = archive_inventory(ref)
+    allowed = {v['id'] for v in meta['cats'] + meta['sitkinds']}
+    assert all(re.fullmatch('[a-zA-Z0-9_-]+',name) and not name.startswith('-') for name in allowed)
+    info['sources'] = source_summary(reports,archive['reports'],allowed,out)
+    print('::notice title=Source coverage::'+json.dumps(info['sources']))
     states = {r['id']: c['status'] for c in cases for r in c['reports']}
     categories = {c['id'] for c in meta['cats']}
     inventory = Counter()

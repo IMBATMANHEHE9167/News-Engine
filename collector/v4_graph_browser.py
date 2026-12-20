@@ -30,7 +30,7 @@ el('query').value=reviewed.id;
 el('candidate').dispatchEvent(new Event('input',{bubbles:true}));
 const row=Array.from(el('list').querySelectorAll('article')).find(a=>a.querySelector('strong').textContent.startsWith('#'+reviewed.id+' ·'));
 check(row && row.querySelector('div').textContent.endsWith('Force unknown'));
-check(row.querySelector('small').textContent.includes('Unconfirmed station match'));
+check(row.textContent.includes('Unconfirmed station match'));
 check(reviewed.publishers.every(host=>row.textContent.includes(host)));
 el('candidate').value='no suggestion';render();
 check(!Array.from(el('list').querySelectorAll('strong')).some(n=>n.textContent.startsWith('#'+reviewed.id+' ·')));
@@ -53,6 +53,16 @@ for(const key of ['any','reported','period','station','force']){
  check(el('count').textContent.startsWith(expected.length+' cases in view'));
  check(el('list').querySelectorAll('section p').length===Math.min(expected.length,25));
  el('reset').click();check(!el('difference').value);
+}
+el('coverage').querySelector('summary').click();check(el('coverage').open);
+check(el('sources').children.length===Object.keys(info.sources.counts).length);
+check(Array.from(el('older').children).reduce((n,r)=>n+Number(r.lastChild.textContent),0)===info.sources.counts['Older headlines']);
+for(const source of Object.keys(info.sources.linked)){
+ el('status').value='';el('origin').value=source;render();
+ const linked=cases.filter(c=>c.reports.some(r=>r.sources.includes(source)));
+ check(el('count').textContent.startsWith(linked.length+' cases in view'));
+ check(linked.flatMap(c=>c.reports).filter(r=>r.sources.includes(source)).length===info.sources.linked[source]);
+ el('reset').click();check(!el('origin').value);
 }
 document.body.dataset.verified='passed';
 """
