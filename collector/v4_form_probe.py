@@ -225,6 +225,17 @@ TEMPLE_ABSENT = ('registering_force', 'cases_solved', 'items_recovered', 'alcoho
                  'home_altar_valuables', 'farm_theft_near_water')
 
 
+def temple_trial(message, age, *, eligible, prior_calls, **gates):
+    """One fixed paraphrase only. No article text, identities or model answers in the log."""
+    if eligible is not True or not trial_room(message, age, prior_calls, **gates):
+        return {'deferred': True}
+    report = dict(id=TEMPLE_ID, t='Temple worker arrested over missing donations in Alandi')
+    body = ('Temple staff noticed a donation shortfall of about Rs 15000 during checks involving '
+            'camera surveillance. Management complained at Alandi police station. An employee '
+            'accused, as reported, of taking cash from the collection box was arrested on Friday.')
+    return temple_score(groq_form(report, body), GROQ_MODEL, body)
+
+
 def temple_score(form, model, body, *, scoped=False):
     """Use the pre-recorded article key. Score unsupported values before and after filtering."""
     from v4_archive import archive_view

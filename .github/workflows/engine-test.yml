@@ -1487,6 +1487,18 @@ jobs:
           notice = ('openai/gpt-oss-20b, 6 structurally valid report readings in one request; '
                     'limit-requests=100, remaining-requests=96, limit-tokens=8000, remaining-tokens=5673')
           assert probe.role_headers(notice) == headers | {'remaining-requests': 96}
+          with patch.object(probe, 'groq_form', return_value=temple) as reader:
+              for changes in (dict(eligible=False), dict(eligible=1), dict(collector_idle=False),
+                              dict(observation_idle=False), dict(free_confirmed=False),
+                              dict(prior_calls=None), dict(prior_calls=52), dict(age=3601)):
+                  opts = dict(gates, eligible=True, prior_calls=0, age=900) | changes
+                  assert probe.temple_trial(notice, **opts) == {'deferred': True}
+              reader.assert_not_called()
+              result = probe.temple_trial(notice, 900, eligible=True, prior_calls=0, **gates)
+              assert all(all(group.values()) for group in result.values())
+              reader.assert_called_once()
+              assert set(reader.call_args.args[0]) == {'id','t'}
+              assert 'http' not in reader.call_args.args[1]
           with patch.object(probe, 'groq_form') as blocked_reader:
               for trial in (probe.role_trial, probe.marathi_trial, probe.relation_trial):
                   assert trial(notice, 900, **gates) == {'deferred': True}
