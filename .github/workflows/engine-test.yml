@@ -781,6 +781,24 @@ jobs:
                   assert not event.get('uv') and not event.get('orphan')
           print('::notice title=Case screened::' + json.dumps({k:len(v) for k,v in groups.items()})
                 + f', {len(review)//24} whole slots before manual review')
+          from collections import defaultdict
+          index = defaultdict(set)
+          for number, event in enumerate(events):
+              for row in event['reports']:
+                  index[row['id']].add(number)
+          def exposure(first, last, batches):
+              keys = [key for i in range(first-1, last) for j in range(batches)
+                      for key, _ in distinct_schedule()[i,j]]
+              matches = [next(iter(index[k])) for k in keys if len(index[k]) == 1]
+              cases = set(matches)
+              return dict(reports=len(keys), uniquely_mapped=len(matches), cases=len(cases),
+                          repeated=len(matches)-len(cases), unmatched=sum(not index[k] for k in keys),
+                          ambiguous=sum(len(index[k])>1 for k in keys),
+                          held_cases=sum(bool(events[i].get('uv') or events[i].get('orphan')) for i in cases))
+          for label, first, last, n in [('scored',21,31,4), ('shared',21,31,1), ('remaining',32,46,4)]:
+              result = exposure(first, last, n)
+              assert result['reports'] == result['uniquely_mapped'] + result['unmatched'] + result['ambiguous']
+              print(f'::notice title=Scheduled case coverage {label}::' + json.dumps(result))
           PY
   provider-budget-check:
     if: contains(github.event.head_commit.message, '[provider-budget-check]') || contains(github.event.head_commit.message, '[cohort-preview]')
