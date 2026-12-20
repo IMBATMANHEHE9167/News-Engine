@@ -68,7 +68,33 @@ def score(rows, index, held):
     return dict(totals)
 
 
+def matched(samples, providers, index, held):
+    """Use the same first scorable report per case for each provider in a comparison."""
+    answers = {}
+    for name in providers:
+        rows = samples[name]
+        answers[name] = {key: (actual, label) for key, actual, label in rows}
+        assert len(rows) == len(answers[name])
+    keys = set.intersection(*(set(rows) for rows in answers.values()))
+    ordered = [k for k in answers[providers[0]] if k in keys]
+    for key in ordered:
+        assert len({rows[key][1] for rows in answers.values()}) == 1
+    result = {}
+    for name, rows in answers.items():
+        detail = score([(key, *rows[key]) for key in ordered], index, held)
+        result[name] = {k:detail.get(k, [0,0,0]) for k in ('all', 'first')}
+    for bucket in ('all', 'first'):
+        assert len({tuple(v[bucket][1:]) for v in result.values()}) == 1
+    return result
+
+
 def main():
+    from itertools import combinations
+    example = {'a': [('x','hold','hold'), ('y','none','none'), ('z','none','new_incident')],
+               'b': [('z','new_incident','new_incident'), ('y','new_incident','none'), ('x','none','hold')]}
+    trial = matched(example, ('a','b'), {k:{1} for k in 'xyz'}, set())
+    assert trial['a']['first'] == [1,0,1] and trial['b']['first'] == [0,0,1]
+    assert trial['b']['all'] == [1,1,2]
     events = json.loads(subprocess.check_output(['git','show',SNAPSHOT + ':data/events.json']))
     index, held = defaultdict(set), set()
     for i, event in enumerate(events):
@@ -95,6 +121,10 @@ def main():
         result = score(samples[name], index, held)
         print(f'::notice title=Case audit {name}::' + json.dumps(result))
         assert result.get('all') == reference, name
+    providers = ('Groq shared', 'OpenRouter', 'Cloudflare', 'Gemini')
+    for group in [*combinations(providers, 2), providers]:
+        result = matched(samples, group, index, held)
+        print('::notice title=Matched ' + ' vs '.join(group) + '::' + json.dumps(result))
 
 
 if __name__ == '__main__':
