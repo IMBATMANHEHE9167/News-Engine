@@ -25,6 +25,7 @@ small{color:#456263}footer{align-items:center;margin:18px 0}
 <label>Incident year<select id="year"></select></label>
 <label>Report stage<select id="stage"></select></label>
 <label>Reported period<select id="period"></select></label>
+<label>Reports differ on<select id="difference"><option value="">Any or none</option><option value="any">Any difference</option><option value="reported">Incident day</option><option value="period">Period</option><option value="station">Station</option><option value="force">Recorded force</option></select></label>
 <label>Station review<select id="candidate"></select></label>
 <label>Case ID, report ID, area or station<input id="query" type="search"></label>
 <button id="reset">Reset</button>
@@ -51,6 +52,7 @@ let offset=0;
 function render(){
  const value=id=>el(id).value, q=value('query').trim().toLowerCase();
  const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
+ (!value('difference')||(value('difference')==='any'?c.differences.length:c.differences.includes(value('difference'))))&&
  c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&
  (!value('period')||(r.period||'unknown')===value('period'))&&
  (!value('candidate')||(r.candidate||'no suggestion')===value('candidate'))&&
@@ -61,6 +63,7 @@ function render(){
   const card=add(el('list'),'details','');
   add(card,'summary',[c.day||'Date unknown',label(c.category),c.area||'Area unknown',c.status,'#'+c.id,c.reports.length+' report(s)'].join('  ·  '));
   const branch=add(card,'section','');
+  if(c.differences.length)add(branch,'p','Reports differ on '+c.differences.map(k=>k==='reported'?'incident day':k).join(', ')+'. They may describe different stages.');
   for(const r of c.reports){
    const row=add(branch,'article','');
    add(row,'strong','#'+r.id+' · '+label(r.stage)+' · published '+r.published);
@@ -72,7 +75,7 @@ function render(){
  el('prev').disabled=offset===0;el('next').disabled=offset+25>=matches.length;
  el('page').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+25):'No matches';
 }
-function reset(){for(const id of ['status','category','year','stage','period','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
+function reset(){for(const id of ['status','category','year','stage','period','difference','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
 el('filters').oninput=()=>{offset=0;render()};el('reset').onclick=reset;
 for(const [id,n] of [['prev',-25],['next',25]])el(id).onclick=()=>{offset+=n;render();el('filters').scrollIntoView()};
 reset();

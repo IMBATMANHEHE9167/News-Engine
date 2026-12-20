@@ -46,6 +46,14 @@ for(const clock of [true,false]){
  check(!Array.from(el('list').querySelectorAll('article')).some(a=>a.textContent.startsWith('#'+timed.id+' ·')));
  el('reset').click();check(!el('period').value);
 }
+for(const key of ['any','reported','period','station','force']){
+ el('difference').value=key;
+ el('difference').dispatchEvent(new Event('input',{bubbles:true}));
+ const expected=cases.filter(c=>c.status==='counted'&&(key==='any'?c.differences.length:c.differences.includes(key)));
+ check(el('count').textContent.startsWith(expected.length+' cases in view'));
+ check(el('list').querySelectorAll('section p').length===Math.min(expected.length,25));
+ el('reset').click();check(!el('difference').value);
+}
 document.body.dataset.verified='passed';
 """
 with TemporaryDirectory() as folder:

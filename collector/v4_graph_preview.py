@@ -93,6 +93,12 @@ def claim(report, row, names, restricted):
     return item
 
 
+def differences(reports):
+    """Compare only known values. A difference may describe separate stages of a case."""
+    return [field for field in ('reported','period','station','force')
+            if len({r[field] for r in reports if r.get(field)}) > 1]
+
+
 def build(events, rows, meta, names):
     source = {r['id']: r for r in rows}
     if len(source) != len(rows):
@@ -119,11 +125,16 @@ def build(events, rows, meta, names):
             linked.add(rid)
             row = source[rid]
             case['reports'].append(claim(report, row, names, restricted or row.get('c') == 'missing_person'))
+        case['differences'] = differences(case['reports'])
         cases.append(case)
     return cases
 
 
 def checks():
+    assert differences([{},dict(period='morning'),dict(period='morning')]) == []
+    assert differences([dict(candidate='a',stage='arrest'),dict(candidate='b',stage='verdict')]) == []
+    assert differences([dict(period='night',reported='2026-01-01'),dict(period='morning',
+                       reported='2026-01-02')]) == ['reported','period']
     from unittest.mock import patch
     row = dict(id='abc', d='2025-12-31T20:00:00Z', t='private', stage='arrest', c='theft')
     event = dict(id='abc', c='theft', reports=[row], d=row['d'], stated=False, a='one')
@@ -181,6 +192,10 @@ if __name__ == '__main__':
     assert timing['both'] + timing['period only'] == coverage['period']
     assert timing['both'] + timing['clock only'] == coverage['clock_recorded']
     print('::notice title=Graph timing::' + json.dumps(timing))
+    changed = [c for c in cases if c['differences']]
+    print('::notice title=Graph differences::' + json.dumps(dict(
+        total=len(changed), by_status=Counter(c['status'] for c in changed),
+        fields=Counter(k for c in changed for k in c['differences']))))
     assert all(not r.get('force') and len(r['publishers']) >= 2 for r in reports if r.get('candidate'))
     info = dict(snapshot=ref, cases=counts, reports=len(reports), outside=len(rows)-len(reports), coverage=coverage)
     print('::notice title=Graph preview::' + json.dumps(info))
