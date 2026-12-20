@@ -222,6 +222,11 @@ def replay(*, combined=False):
         pool = blind_pool(events, candidates, review_exclusions(), holds=holds)
         assert sum(map(len, pool.values())) == len(candidates)
         review = set(pool.get('review', []))
+        from v4_form_probe import TEMPLE_ID, TEMPLE_URL
+        temple = [r for r in candidates if r['id'] == TEMPLE_ID]
+        eligible = (TEMPLE_ID in review and len(temple) == 1 and temple[0]['u'] == TEMPLE_URL
+                    and inventory['reports'][TEMPLE_ID].get('live_waiting') is False)
+        print(f'::notice title=Temple source check::{inventory["snapshot"][:8]} independent and current={eligible}')
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
         by_id = {row['id']: row for row in candidates}

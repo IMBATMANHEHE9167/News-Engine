@@ -241,8 +241,8 @@ def temple_score(form, model, body, *, scoped=False):
                          arrest='arrest' in actions, station=station(form.get('police_station')),
                          date=form.get('incident_date') == '' and form.get('incident_date_certain') is False),
                 retained=dict(theft=saved['ok'] and saved['c'] == 'theft',
-                              arrest='arrest' in saved['act'], station=station(saved.get('ps')),
-                              date=not saved.get('dt') and saved.get('dc') is False),
+                              arrest='arrest' in saved.get('act', ()), station=station(saved.get('ps')),
+                              date=not saved.get('dt') and not saved.get('dc')),
                 raw_absent={k:omitted(form, k, scoped=scoped) for k in TEMPLE_ABSENT},
                 filtered_absent={k:k not in saved['facts'] for k in TEMPLE_ABSENT})
 

@@ -1449,6 +1449,7 @@ jobs:
           wrong = probe.temple_score(dict(temple, items_recovered=15000, cases_solved=1,
               incident_date='2026-05-22', police_station='Other', police_action=[]), 'test', '')
           assert not any(wrong['raw'][k] for k in ('date','station','arrest'))
+          assert not any(wrong['retained'][k] for k in ('date','station','arrest'))
           assert not any(wrong['raw_absent'][k] for k in ('items_recovered','cases_solved'))
           assert all(checks.values()) and all(checks['absent'].values())
           for invalid in ('', 'not_stated', False, [], -1):
