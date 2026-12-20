@@ -159,6 +159,18 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
+        # Only opaque IDs and prior check references for the manual comparison.
+        provenance = {r['report_id']: r['original_run'] for r in origins}
+        for event in events:
+            members = {r['id'] for r in event['reports']}
+            chosen = members & review
+            if not chosen:
+                continue
+            key, = chosen
+            if (len(members) > 30 or not all(re.fullmatch('[a-z0-9]{1,16}', k) for k in members)
+                    or not provenance[key].isdigit()):
+                continue
+            print('Review provenance ' + json.dumps(dict(key=key, run=provenance[key], members=sorted(members))))
         print('::notice title=Historical case review::' + json.dumps(dict(
             reasons={k: len(v) for k, v in pool.items()}, publishers=publishers)))
         quota_rehearsal(candidates, blocked)
