@@ -1836,6 +1836,17 @@ jobs:
           from v4_article_probe import rehearse_restart
           assert rehearse_restart(queue_items, set()) == [2, 1]
           from v4_article_history import publisher_limited_replay, headline_cues
+          from v4_article_history import check_review_pages
+          test_page = dict(id='orucnx', u='https://www.lokmat.com/example', t='Example')
+          with patch('v4_article_probe.probe', return_value='access_check') as check:
+              def verify_page(row=test_page, keys={'orucnx'}, blocked=set(), current=True):
+                  return check_review_pages([row, row], keys, blocked, 'sample', current=lambda _: current, check=check)
+              assert not verify_page(keys=set()) and not verify_page(current=False)
+              assert not verify_page(blocked={'www.lokmat.com'})
+              assert not verify_page(dict(test_page, u='https://www.lokmat.com.example.invalid/news'))
+              check.assert_not_called()
+              assert verify_page() == {'orucnx': 'access_check'}
+              check.assert_called_once()
           assert headline_cues('Vehicle collision near market') == ['road']
           assert headline_cues('चोरीप्रकरणी अटक') == ['property', 'arrest']
           assert headline_cues('Private unrelated headline') == []
@@ -2552,6 +2563,9 @@ jobs:
           PY
       - name: Rehearse historical articles without saved Actions artifacts
         if: contains(github.event.head_commit.message, '[origin-replay]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_FOUR: ${{ contains(github.event.head_commit.message, '[review-four]') }}
         run: python3 collector/v4_article_history.py
       - name: Estimate remaining Gemini allowance without API calls
         if: contains(github.event.head_commit.message, '[current-inventory]')

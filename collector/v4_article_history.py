@@ -121,6 +121,24 @@ def headline_cues(title):
     return [key for key, pattern in patterns.items() if re.search(pattern, title, re.I)]
 
 
+def check_review_pages(candidates, review, blocked, snapshot, *, current, check):
+    from v4_article_probe import reviewed_host
+    allowed = {'orucnx': 'www.lokmat.com', 'b7a5gh': 'marathi.abplive.com',
+               '18bdpq9': 'www.hindustantimes.com', '195q43q': 'timesofindia.indiatimes.com'}
+    statuses = {}
+    for row in candidates:
+        key = row['id']
+        if key not in review or key not in allowed or key in statuses:
+            continue
+        host = reviewed_host(row.get('u'))
+        if host != allowed[key] or host in blocked:
+            continue
+        if not current(snapshot):
+            break
+        statuses[key] = check(row['u'], headline=row.get('t') or '')
+    return statuses
+
+
 def replay(*, combined=False):
     with Path(__file__).with_name('v4_article_origins.tsv').open(encoding='utf-8') as stream:
         origins = list(csv.DictReader(stream, delimiter='\t'))
@@ -174,6 +192,13 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
+        import os
+        if os.environ.get('REVIEW_FOUR') == 'true' and os.environ.get('GITHUB_RUN_ATTEMPT') == '1':
+            from functools import partial
+            from v4_article_probe import build_opener, StopRedirect, current_inventory, probe
+            results = check_review_pages(candidates, review, blocked, inventory['snapshot'],
+                                         current=current_inventory, check=partial(probe, opener=build_opener(StopRedirect())))
+            print('::notice title=Review page status::' + json.dumps(results))
         by_id = {row['id']: row for row in candidates}
         provenance = {r['report_id']: r['original_run'] for r in origins}
         for event in events:
