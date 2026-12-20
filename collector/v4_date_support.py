@@ -24,13 +24,13 @@ def support(event, records, day):
             'multiple feeds' if len(feeds) > 1 else 'one or fewer feeds')
 
 
-def date_votes(event, records):
+def date_votes(event, records, fields=('L', 'L2', 'X')):
     from datetime import date
     reports = defaultdict(set)
     feeds = defaultdict(set)
     for report in event['reports']:
         row = records.get(report['id'], {})
-        for field in ('L', 'L2', 'X'):
+        for field in fields:
             form = row.get(field) or {}
             value = form.get('dt')
             if form.get('ok') is True and form.get('dc') is True and value:
@@ -42,6 +42,14 @@ def date_votes(event, records):
                 if row.get('s'):
                     feeds[row['s']].add(value)
     return reports, feeds
+
+
+def expert_choice(event, records, day):
+    reports, _ = date_votes(event, records)
+    experts, _ = date_votes(event, records, ('X',))
+    if len(reports) == 1 and experts:
+        return next(iter(next(iter(experts.values()))))
+    return day
 
 
 def dispute(event, records, day):
@@ -64,6 +72,7 @@ def audit(expected, original, events, records):
     disagreements = Counter()
     conflicts = defaultdict(Counter)
     trial = defaultdict(Counter)
+    expert = defaultdict(Counter)
     for answer in distinct_dates(expected)[0]:
         hits = set().union(*(index[r['id']] for r in original[answer['case_id']]['reports']))
         if len(hits) != 1:
@@ -79,6 +88,11 @@ def audit(expected, original, events, records):
         if other:
             conflicts[kind][outcome] += 1
             partition = hashlib.sha256(event['id'].encode()).digest()[0] % 2
+            if kind == 'within':
+                selected = expert_choice(event, records, day)
+                result = ('same' if selected == day else 'gain' if selected == answer['incident_date']
+                          else 'loss' if outcome == 'correct' else 'still_wrong')
+                expert[partition][result] += 1
             group = trial[partition]
             group['disputed'] += 1
             if choice != day:
@@ -92,7 +106,7 @@ def audit(expected, original, events, records):
     score = distinct_score(expected, original, events)
     assert all(totals[k] == score[k] for k in ('correct', 'wrong'))
     return dict(score=score, support=groups, disagreements=disagreements,
-                conflicts=conflicts, feed_trial=trial)
+                conflicts=conflicts, feed_trial=trial, expert_trial=expert)
 
 
 def load(ref, name):
@@ -112,6 +126,9 @@ if __name__ == '__main__':
     rows['b']['L'] = dict(form, dt='2026-02-30')
     assert dispute(event, rows, form['dt']) == ({'2026-12-18'}, 'both', form['dt'])
     assert dispute(dict(reports=[dict(id='a')]), rows, form['dt'])[1] == 'within'
+    assert expert_choice(event, rows, '2026-12-18') == '2026-12-18'
+    assert expert_choice(dict(reports=[dict(id='b')]), rows, '2026-12-18') == form['dt']
+    assert expert_choice(dict(reports=[dict(id='a')]), rows, form['dt']) == form['dt']
     rows['a']['L'] = rows['a']['L2']
     assert dispute(event, rows, form['dt']) == ({'2026-12-18'}, 'across', form['dt'])
     event['reports'].append(dict(id='c'))
