@@ -663,7 +663,7 @@ jobs:
           seen = set()
           texts = set()
           slots = len(distinct_schedule()) // 4
-          assert slots >= 40
+          assert slots == 46
           for number in range(1, slots + 1):
               os.environ['GITHUB_RUN_NUMBER'] = str(number)
               keys = []
@@ -674,7 +674,7 @@ jobs:
                   except ValueError:
                       print(f'::notice title=Pool limit::First incomplete cohort {number}, batch {extra+1}')
                       raise
-                  if 21 <= number <= 40:
+                  if 21 <= number <= slots:
                       labels = REFERENCE[','.join(key for key, _ in batch)].split(',')
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
@@ -702,9 +702,7 @@ jobs:
                       assert key not in seen
                       seen.add(key)
                       keys.append(key)
-              if 41 <= number <= 46:
-                  assert not any(','.join(keys[i:i+6]) in REFERENCE for i in range(0, 24, 6))
-                  print(f'::notice title=Cohort {number}::' + ','.join(keys))
+          print(f'::notice title=Scored slots::{slots - 20} complete keyed observations, {len(seen)} distinct report IDs overall')
           os.environ['GITHUB_RUN_NUMBER'] = str(slots + 1)
           try:
               select_batch()
