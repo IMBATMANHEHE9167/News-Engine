@@ -15,6 +15,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  graph-date-audit:
+    if: contains(github.event.head_commit.message, '[graph-date-audit]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 collector/v4_graph_dates.py
   archive-clock-audit:
     if: contains(github.event.head_commit.message, '[archive-clock]')
     runs-on: ubuntu-latest
