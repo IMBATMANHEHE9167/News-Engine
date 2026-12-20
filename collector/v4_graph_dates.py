@@ -72,7 +72,15 @@ def audit(expected, original, events, cases):
                 by_stage=groups, date_disputes=disagreements, overlapping_signals=signals)
 
 
-def shared_profiles(expected, original, cases, verdicts):
+def vote(value):
+    if value is True:
+        return 'fast same'
+    if value is False:
+        return 'fast different'
+    return {'same':'expert same','diff':'expert different',None:'absent'}.get(value,'other')
+
+
+def shared_profiles(expected, original, cases, verdicts, previous):
     """Count links between historical groups, without exposing their identifiers or text."""
     from datetime import date
     from itertools import combinations, product
@@ -105,6 +113,12 @@ def shared_profiles(expected, original, cases, verdicts):
                             stages=Counter(reports[k].get('stage','unknown') for k in keys))
             bridges = sum(all(any(link(k,r)=='same' for r in keys) for keys in (left,right)) for k in extra)
             links = Counter(link(a,b) for a,b in product(left,right))
+            transitions = Counter()
+            for a,b in product(left,right):
+                key = '|'.join(sorted((a,b)))
+                before, after = vote(previous.get(key)), vote(verdicts.get(key))
+                if before != 'absent' or after != 'absent':
+                    transitions[before+' to '+after] += 1
             assert sum(links.values()) == len(left)*len(right)
             overlap = {}
             for field in ('station','period','published','stage'):
@@ -112,7 +126,7 @@ def shared_profiles(expected, original, cases, verdicts):
                 overlap[field] = 'unknown' if not a or not b else 'shared' if a&b else 'disjoint'
             result.append(dict(gap=(date.fromisoformat(d2)-date.fromisoformat(d1)).days,
                                earlier=side(left,d1,d2),later=side(right,d2,d1),extras=len(extra),
-                               links=links,bridges=bridges,overlap=overlap))
+                               links=links,bridges=bridges,overlap=overlap,votes=transitions))
     return result
 
 
@@ -142,7 +156,10 @@ def main():
     events = load(rev,'events')
     cases = build(events,load(rev,'incidents'),load(rev,'meta'),stations())
     print('::notice title=Graph reference audit::'+rev+' '+json.dumps(audit(expected, original, events, cases)))
-    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'))
+    assert [vote(x) for x in (True, False, 'same','diff',None)] == [
+        'fast same','fast different','expert same','expert different','absent']
+    previous = load(key,'pairs4')
+    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'),previous)
     print('::notice title=Shared case evidence::'+json.dumps(profiles))
 
 
