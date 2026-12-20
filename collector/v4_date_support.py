@@ -1,5 +1,6 @@
 """Offline support for dates in the answer key. Emit only aggregate counts."""
 import csv
+import hashlib
 import json
 import subprocess
 from collections import Counter, defaultdict
@@ -23,20 +24,37 @@ def support(event, records, day):
             'multiple feeds' if len(feeds) > 1 else 'one or fewer feeds')
 
 
-def alternatives(event, records, day):
+def date_votes(event, records):
     from datetime import date
-    days = set()
+    reports = defaultdict(set)
+    feeds = defaultdict(set)
     for report in event['reports']:
         row = records.get(report['id'], {})
         for field in ('L', 'L2', 'X'):
             form = row.get(field) or {}
             value = form.get('dt')
-            if form.get('ok') is True and form.get('dc') is True and value and value != day:
+            if form.get('ok') is True and form.get('dc') is True and value:
                 try:
-                    days.add(date.fromisoformat(value).isoformat())
+                    value = date.fromisoformat(value).isoformat()
                 except (ValueError, TypeError):
                     continue
-    return days
+                reports[report['id']].add(value)
+                if row.get('s'):
+                    feeds[row['s']].add(value)
+    return reports, feeds
+
+
+def dispute(event, records, day):
+    reports, feeds = date_votes(event, records)
+    days = set().union(*reports.values())
+    within = any(len(values) > 1 for values in reports.values())
+    across = len(reports) > 1 and len(days) > 1
+    kind = 'both' if within and across else 'within' if within else 'across' if across else 'unmatched'
+    votes = Counter(next(iter(values)) for values in feeds.values() if len(values) == 1)
+    # Count each feed once. A split feed abstains. Require an absolute majority
+    # of all feeds with dated readings, including those that abstained.
+    choice = next((d for d, n in votes.items() if n >= 2 and n * 2 > len(feeds)), day)
+    return days - {day}, kind, choice
 
 
 def audit(expected, original, events, records):
@@ -44,6 +62,8 @@ def audit(expected, original, events, records):
     groups = defaultdict(Counter)
     totals = Counter()
     disagreements = Counter()
+    conflicts = defaultdict(Counter)
+    trial = defaultdict(Counter)
     for answer in distinct_dates(expected)[0]:
         hits = set().union(*(index[r['id']] for r in original[answer['case_id']]['reports']))
         if len(hits) != 1:
@@ -55,8 +75,15 @@ def audit(expected, original, events, records):
         outcome = 'correct' if day == answer['incident_date'] else 'wrong'
         groups[', '.join(support(event, records, day))][outcome] += 1
         totals[outcome] += 1
-        other = alternatives(event, records, day)
+        other, kind, choice = dispute(event, records, day)
         if other:
+            conflicts[kind][outcome] += 1
+            partition = hashlib.sha256(event['id'].encode()).digest()[0] % 2
+            group = trial[partition]
+            group['disputed'] += 1
+            if choice != day:
+                group['gain' if choice == answer['incident_date'] else
+                      'loss' if outcome == 'correct' else 'still_wrong'] += 1
             disagreements[outcome] += 1
             if answer['incident_date'] in other:
                 disagreements['answer_present'] += 1
@@ -64,7 +91,8 @@ def audit(expected, original, events, records):
                     disagreements['only_alternative_correct'] += 1
     score = distinct_score(expected, original, events)
     assert all(totals[k] == score[k] for k in ('correct', 'wrong'))
-    return dict(score=score, support=groups, disagreements=disagreements)
+    return dict(score=score, support=groups, disagreements=disagreements,
+                conflicts=conflicts, feed_trial=trial)
 
 
 def load(ref, name):
@@ -79,10 +107,18 @@ if __name__ == '__main__':
     rows['b']['X'] = dict(form, m='two')
     assert support(event, rows, form['dt']) == ('multiple models', 'multiple feeds')
     assert support(event, rows, '2026-12-18')[0] == 'no match'
-    assert alternatives(event, rows, form['dt']) == set()
+    assert dispute(event, rows, form['dt'])[0] == set()
     rows['a']['L2'] = dict(form, dt='2026-12-18')
     rows['b']['L'] = dict(form, dt='2026-02-30')
-    assert alternatives(event, rows, form['dt']) == {'2026-12-18'}
+    assert dispute(event, rows, form['dt']) == ({'2026-12-18'}, 'both', form['dt'])
+    assert dispute(dict(reports=[dict(id='a')]), rows, form['dt'])[1] == 'within'
+    rows['a']['L'] = rows['a']['L2']
+    assert dispute(event, rows, form['dt']) == ({'2026-12-18'}, 'across', form['dt'])
+    event['reports'].append(dict(id='c'))
+    rows['c'] = dict(s='first', L=rows['a']['L'])
+    assert dispute(event, rows, form['dt'])[2] == form['dt']
+    rows['c']['s'] = 'third'
+    assert dispute(event, rows, form['dt'])[2] == '2026-12-18'
     key = 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6'
     original = {e['id']: e for e in load(key, 'events')}
     with FIXTURE.open(encoding='utf-8', newline='') as file:
