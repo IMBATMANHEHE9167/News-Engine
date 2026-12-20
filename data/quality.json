@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:26:23.024Z",
+ "updated": "2026-12-20T06:21:41.774Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,31 +1018,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 114,
+  "judged_same_kept_apart": 133,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22191,
-  "pairs_judged_same": 15713,
+  "waiting_for_judge": 3,
+  "pairs_judged": 22273,
+  "pairs_judged_same": 15774,
   "judge_checked_by_expert": 18942,
   "judge_overturned_by_expert": 6111,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 395,
+  "placed_spot": 398,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1516,
+  "placed_area_only": 1515,
   "named_place_not_spotted": 1306,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1334,
   "future_times": 0,
-  "reports": 6751,
-  "cases": 2474
+  "reports": 6763,
+  "cases": 2476
  },
  "examples": {
   "split_cases": [
    [
-    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
+    "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1076,16 +1076,16 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Pune Crime ACB Raid: पुणे महानगरपालिकेच्या लाचखोर अधिकाऱ्यांकडे सापडलं घबाड, एसीबीच्या धाडीची कुणकुण लागताच घरातले पैसे हॉटेलमध्ये लपवले, नेमकं काय घडलं?",
+    "सहायक संचालकाच्या घरात दोन किलो सोने, तर नगर रचनाकाराकडे दोन कोटींची रोकड",
     "Pune Crime ACB Raid: पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले"
    ],
    [
-    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
-    "बँक ऑफ महाराष्ट्रवर सायबर हल्ला, 92 कोटीचा गंडा, ग्राहक चिंतेत, बँकने दिली मोठी माहिती, कोणत्याही.."
+    "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
+    "Pune Cyber Attack: बँक ऑफ महाराष्ट्राला 92 कोटींचा गंडा, सायबर भामट्यांकडून BCCI सह सरकारी खातंही हॅक; क्षणात कोट्यवधी रूपये लंपास, पुण्यात नेमकं काय घडलं?"
    ],
    [
-    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
-    "बँक ऑफ महाराष्ट्रवर सायबर हल्ला, 92 कोटीचा गंडा, ग्राहक चिंतेत, बँकने दिली मोठी माहिती, कोणत्याही.."
+    "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
+    "Pune Cyber Attack: बँक ऑफ महाराष्ट्राला 92 कोटींचा गंडा, सायबर भामट्यांकडून BCCI सह सरकारी खातंही हॅक; क्षणात कोट्यवधी रूपये लंपास, पुण्यात नेमकं काय घडलं?"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
+    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1229,11 +1229,62 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
     ]
    },
    {
@@ -1253,41 +1304,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1327,14 +1343,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1365,14 +1373,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1382,6 +1382,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Khandale Matha",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Ranjangaon Ganpati : खंडाळे माथा येथे दोन ट्रकची भीषण धडक; तीन जणांचा मृत्यू",
+    "d": "2026-12-20"
+   },
    {
     "place": "Savarkar Chowk",
     "area": "Swargate",
@@ -1440,12 +1446,6 @@
     "place": "Salisbury Park",
     "area": "Market Yard",
     "t": "Pune: Worker Falls to Death From 11th Floor At Salisbury Park Construction Site, Builder a",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Yerawada Jail",
-    "area": "Yerawada",
-    "t": "Pune: Two Yerawada Jail Inmates Submit Fake Medical Certificates To Secure Parole, Case Re",
     "d": "2026-12-19"
    },
    {
