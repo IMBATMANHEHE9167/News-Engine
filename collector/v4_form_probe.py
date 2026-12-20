@@ -125,13 +125,14 @@ def marathi_trial(message, age, *, prior_calls=None, **gates):
     return role_score(groq_form(report, text), GROQ_MODEL, expected_id=MARATHI_ID)
 
 
-def omitted(form, key):
+def omitted(form, key, *, scoped=False):
     """Only a missing optional field or schema-compatible omission earns credit."""
     schema = llm.ITEM['properties'][key]
+    detail = scoped and key in llm.CATEGORY_FIELDS.get(form.get('type'), {})
     if key not in form:
-        return key not in llm.ITEM['required']
+        return not detail and key not in llm.ITEM['required']
     value = form[key]
-    return ((value is None and bool(schema.get('nullable')))
+    return ((value is None and (schema.get('nullable') is True or (detail and key != 'vehicle_classes')))
             or (value == 'not_stated' and 'not_stated' in schema.get('enum', []))
             or (value == [] and schema['type'] == 'ARRAY'))
 
@@ -278,7 +279,7 @@ def blind_coverage():
             for scope, keys in [('common', common), ('accident', scoped)]}
 
 
-def blind_score(form, model, text):
+def blind_score(form, model, text, *, scoped=False):
     """Return field checks only. Keep raw omissions separate from evidence filtering."""
     from v4_archive import archive_view
     if form.get('id') != BLIND_ID or form.get('kind') not in llm.KINDS:
@@ -298,12 +299,12 @@ def blind_score(form, model, text):
                     vehicle=facts.get('vehicle_classes') == ['motorcycle_or_scooter'],
                     road=normalized(facts.get('road_stretch')) == 'sus road',
                     station=normalized(filtered.get('ps')) in ('baner', 'baner police station'))
-    return dict(expected=expected, retained=retained, raw_absent={k: omitted(form, k) for k in BLIND_ABSENT},
+    return dict(expected=expected, retained=retained, raw_absent={k: omitted(form, k, scoped=scoped) for k in BLIND_ABSENT},
                 filtered_absent={k: k not in facts for k in BLIND_ABSENT})
 
 
 def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural',
-           expected_details=None):
+           expected_details=None, scoped=False):
     if form.get('id') != expected_id:
         raise ValueError('Returned form does not match report ID')
     saved = llm.compact(form, model)
@@ -326,6 +327,12 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
         if facts.get(key) != expected:
             raise ValueError(f'Incorrect accident detail: {key}')
     unstated = set(llm.CATEGORY_FIELDS['accident']) - {'vehicle_classes'} - expected_details.keys()
+    if expected_force is None:
+        unstated.add('registering_force')
+    if not expected_classes:
+        unstated.add('vehicle_classes')
+    if any(not omitted(form, key, scoped=scoped) for key in unstated):
+        raise ValueError('Malformed or unsupported raw accident details')
     unexpected = sorted(unstated.intersection(facts))
     if unexpected:
         raise ValueError('Unstated accident fields recorded: ' + ', '.join(unexpected))

@@ -1072,7 +1072,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from v4_form_probe import body, groq_category_form, GROQ_MODEL, record, verify
-          verify(groq_category_form(record, body), GROQ_MODEL)
+          verify(groq_category_form(record, body), GROQ_MODEL, scoped=True)
           PY
   held-out-accident-check:
     needs: [reported-accident-check]
@@ -1100,7 +1100,7 @@ jobs:
           text = next(summary for key, summary, _ in REPORTS if key == rid)
           row = next(r for r in json.loads(Path('../data/incidents.json').read_text()) if r['id'] == rid)
           record = {'id': rid, 'd': row['d'], 't': 'Pune district road crash'}
-          verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_vehicle='truck', expected_force=None)
+          verify(groq_category_form(record, text), GROQ_MODEL, scoped=True, expected_id=rid, expected_vehicle='truck', expected_force=None)
           PY
   unstated-vehicle-check:
     if: contains(github.event.head_commit.message, '[unstated-vehicle]') && github.run_attempt == 1
@@ -1123,7 +1123,7 @@ jobs:
           row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
           record = {'id': rid, 'd': row['d'], 't': 'Two deaths during well excavation in Pune district'}
           text = 'Two people died when a mound of soil collapsed on them during well excavation work.'
-          verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_vehicle=None, expected_force=None)
+          verify(groq_category_form(record, text), GROQ_MODEL, scoped=True, expected_id=rid, expected_vehicle=None, expected_force=None)
           PY
   multiple-vehicle-check:
     if: contains(github.event.head_commit.message, '[multiple-vehicle]') && github.run_attempt == 1
@@ -1146,7 +1146,7 @@ jobs:
           row = next(report for report in json.loads(Path('../data/incidents.json').read_text()) if report['id'] == rid)
           record = {'id': rid, 'd': row['d'], 't': 'Driver dies in highway crash in Pune district'}
           text = 'A speeding car hit an unlit parked truck on a highway. The car driver died and three relatives were injured.'
-          verify(groq_category_form(record, text), GROQ_MODEL, expected_id=rid, expected_force=None,
+          verify(groq_category_form(record, text), GROQ_MODEL, scoped=True, expected_id=rid, expected_force=None,
                  expected_vehicle=('car', 'truck'), expected_details={'parked_vehicle_involved': 'yes'})
           PY
   solved-cases-check:
@@ -1464,6 +1464,14 @@ jobs:
               initial = dict(base, id='sample', type=category, cases_solved=0)
               details = {k: [] if k == 'vehicle_classes' else None for k in fields}
               details['id'] = 'sample'
+              for field in fields:
+                  assert probe.omitted(initial | details, field, scoped=True)
+                  assert not probe.omitted(initial, field, scoped=True)
+              if category == 'accident':
+                  probe.verify(initial | details, 'test', expected_id='sample', expected_vehicle=None,
+                               expected_force=None, scoped=True)
+                  assert not probe.omitted(initial | details, 'road_stretch')
+                  assert not probe.omitted(dict(initial, vehicle_classes=None), 'vehicle_classes', scoped=True)
               for field, value in scoped_values[category]:
                   supplied = details | {field: value}
                   with patch.object(probe, 'groq_form', side_effect=[initial, supplied]):
