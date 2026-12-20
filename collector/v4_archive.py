@@ -239,6 +239,28 @@ def unique_fields(pairs):
     return fields
 
 
+def matches_schema(value, schema):
+    """Check the declared reading format without emitting any response values."""
+    if value is None:
+        return schema.get('nullable') is True
+    kind = schema['type']
+    if kind == 'OBJECT':
+        return (isinstance(value, dict) and set(schema.get('required', ())) <= value.keys()
+                and all(matches_schema(value[k], spec) for k, spec in schema['properties'].items() if k in value))
+    if kind == 'ARRAY':
+        return isinstance(value, list) and all(matches_schema(item, schema['items']) for item in value)
+    if kind == 'STRING':
+        return isinstance(value, str) and ('enum' not in schema or value in schema['enum'])
+    if kind == 'BOOLEAN':
+        return type(value) is bool
+    if kind == 'INTEGER':
+        return type(value) is int
+    if kind == 'NUMBER':
+        import math
+        return type(value) is int or (type(value) is float and math.isfinite(value))
+    return False
+
+
 def single_gemini_answer(response):
     """Treat incomplete or ambiguous single-report replies as unanswered claims."""
     try:

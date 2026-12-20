@@ -292,7 +292,7 @@ def blind_inputs(report, body):
 
 def blind_gemini_score(response, report, body, *, digest, revision, sent_chars, sent_digest):
     """Score a single raw reply before the reader removes unsupported claims."""
-    from v4_archive import single_gemini_answer
+    from v4_archive import matches_schema, single_gemini_answer
     from v4_article_probe import article_digest
     if (report.get('id') != BLIND_ID or report.get('u') != BLIND_URL
             or not isinstance(body, str) or len(body.strip()) < 120
@@ -301,7 +301,7 @@ def blind_gemini_score(response, report, body, *, digest, revision, sent_chars, 
             or sent_digest != article_digest(report, body[:sent_chars])):
         raise ValueError('Invalid blind article input')
     forms = single_gemini_answer(response)
-    if not forms:
+    if not forms or not matches_schema(forms[0], llm.ITEM):
         raise ValueError('Missing complete blind answer')
     visible = body[:sent_chars]
     scores = blind_score(forms[0], GEMINI_MODEL, (report.get('t') or '') + '\n' + visible)

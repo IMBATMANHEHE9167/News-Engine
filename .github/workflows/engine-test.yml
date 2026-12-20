@@ -1449,7 +1449,11 @@ jobs:
           coverage = probe.blind_coverage()
           def blind_reply(answer, reason='STOP'):
               return dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
-          force_claim = dict(example, registering_force='pune_rural')
+          force_claim = dict(example, registering_force='pune_rural', not_reason='none',
+                             incident_date='', incident_date_certain=False, victims=[], accused=[],
+                             case_label='', place='', locality='', time='', part_of_day='unknown',
+                             weapon='none_or_unknown', method='', victim_role='', minor_involved=False,
+                             gang='', police_action=[], summary='', connected=[])
           reply = blind_reply(force_claim)
           original_reply = json.dumps(reply)
           prefix = 'x' * llm.CFG['chars']
@@ -1459,6 +1463,19 @@ jobs:
               inputs = probe.blind_inputs(candidate, body if source is None else source)
               return probe.blind_gemini_score(response, item, body, **dict(inputs, revision=revision))
           unseen = score_blind(reply, candidate, prefix + clue)
+          missing_fields = [{k: v for k, v in force_claim.items() if k != key} for key in llm.ITEM['required']]
+          bad_fields = [dict(force_claim, **change) for change in (
+              dict(incident_date_certain='false'), dict(minor_involved=0), dict(victims=[None]),
+              dict(connected=[{}]), dict(police_action=['invalid']), dict(ambulance_minutes=True),
+              dict(vehicle_classes='car'), dict(part_of_day=None))]
+          for malformed in missing_fields + bad_fields:
+              try:
+                  score_blind(blind_reply(malformed), candidate, prefix)
+              except ValueError:
+                  continue
+              raise AssertionError('Incomplete blind answer scored')
+          assert score_blind(blind_reply(dict(force_claim, victim_age=None)), candidate, prefix)['scores'] == unseen['scores']
+          print(f'::notice title=Blind schema::{len(missing_fields)} missing fields and {len(bad_fields)} malformed controls held')
           visible = score_blind(reply, candidate, prefix[80:] + clue)
           assert unseen['scope'] == 'excerpt' and visible['scope'] == 'full'
           from v4_archive import read_gemini_one
