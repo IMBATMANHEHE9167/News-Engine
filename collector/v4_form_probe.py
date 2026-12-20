@@ -309,10 +309,15 @@ def blind_coverage():
             for scope, keys in [('common', common), ('accident', scoped)]}
 
 
+def keyed_article(report):
+    return ((report.get('id') == BLIND_ID and report.get('u') == BLIND_URL) or
+            (report.get('id') == TEMPLE_ID and report.get('u') == TEMPLE_URL))
+
+
 def blind_inputs(report, body):
     """Capture the scoring boundary before dispatch without retaining article text."""
     from v4_article_probe import article_digest
-    if (report.get('id') != BLIND_ID or report.get('u') != BLIND_URL
+    if (not keyed_article(report)
             or not isinstance(body, str) or len(body.strip()) < 120):
         raise ValueError('Invalid blind article input')
     visible = llm.reader_body(body, minimum_chars=120)
@@ -324,7 +329,7 @@ def blind_gemini_score(response, report, body, *, digest, revision, sent_chars, 
     """Score a single raw reply before the reader removes unsupported claims."""
     from v4_archive import complete_gemini_answer
     from v4_article_probe import article_digest
-    if (report.get('id') != BLIND_ID or report.get('u') != BLIND_URL
+    if (not keyed_article(report)
             or not isinstance(body, str) or len(body.strip()) < 120
             or digest != article_digest(report, body) or revision != llm.form_revision()
             or type(sent_chars) is not int or not 120 <= sent_chars <= len(body)
@@ -334,7 +339,8 @@ def blind_gemini_score(response, report, body, *, digest, revision, sent_chars, 
     if not forms:
         raise ValueError('Missing complete blind answer')
     visible = body[:sent_chars]
-    scores = blind_score(forms[0], GEMINI_MODEL, (report.get('t') or '') + '\n' + visible)
+    scorer = temple_score if report['id'] == TEMPLE_ID else blind_score
+    scores = scorer(forms[0], GEMINI_MODEL, (report.get('t') or '') + '\n' + visible)
     return dict(scope='full' if visible == body else 'excerpt', scores=scores)
 
 

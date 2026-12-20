@@ -1631,6 +1631,24 @@ jobs:
               inputs = probe.blind_inputs(candidate, body if source is None else source)
               return probe.blind_gemini_score(response, item, body, **dict(inputs, revision=revision))
           unseen = score_blind(reply, candidate, prefix + clue)
+          temple_row = dict(id=probe.TEMPLE_ID, u=probe.TEMPLE_URL, t='Synthetic test')
+          temple_answer = dict(force_claim, id=probe.TEMPLE_ID, type='theft', police_action=['arrest'],
+                               police_station='Alandi', outcome='unknown')
+          for field in ('vehicle_classes','road_stretch','registering_force'):
+              temple_answer.pop(field)
+          article = 'Synthetic input for an offline scoring check. ' * 4
+          boundary = probe.blind_inputs(temple_row, article)
+          scored = probe.blind_gemini_score(blind_reply(temple_answer), temple_row, article, **boundary)
+          assert scored['scope'] == 'full' and all(all(g.values()) for g in scored['scores'].values())
+          for row, answer, body in [(temple_row, force_claim, article),
+                                    (dict(temple_row, u=probe.BLIND_URL), temple_answer, article),
+                                    (temple_row, temple_answer, article + 'changed'),
+                                    (temple_row, dict(temple_answer, incident_date_certain='false'), article)]:
+              try:
+                  probe.blind_gemini_score(blind_reply(answer), row, body, **boundary)
+              except ValueError:
+                  continue
+              raise AssertionError('Incorrect source or malformed theft response scored')
           missing_fields = [{k: v for k, v in force_claim.items() if k != key} for key in llm.ITEM['required']]
           bad_fields = [dict(force_claim, **change) for change in (
               dict(incident_date_certain='false'), dict(minor_involved=0), dict(victims=[None]),
