@@ -8,6 +8,31 @@ from v4_archive import GeminiBudget, process_report, read_archive_report, read_g
 from v4_provider_pilot import GEMINI_MODEL
 
 
+def check_gemini_reader():
+    import llm
+    from unittest.mock import patch
+    batch = [(dict(id='sample', d='2026-12-17', t='Synthetic report'), '')]
+    form = dict(id='sample', kind='not_incident')
+    part = dict(text=json.dumps([form]))
+    candidate = dict(finishReason='STOP', content=dict(parts=[part]))
+    with patch.object(llm, 'call', return_value=dict(candidates=[candidate])) as dispatch:
+        for invalid in ([], batch * 2):
+            try:
+                read_gemini_one('synthetic', GEMINI_MODEL, invalid)
+            except ValueError:
+                continue
+            raise AssertionError('Invalid archive batch accepted')
+        dispatch.assert_not_called()
+        assert read_gemini_one('synthetic', GEMINI_MODEL, batch) == {'sample': form}
+        dispatch.assert_called_once()
+    for parts in ([], [part, part], [dict(part, thought=True)], [dict(text='[{"x":NaN}]')],
+                  [dict(text='[{"details":{"n":1,"n":2}}]')], [dict(text='[')], [None]):
+        assert not single_gemini_answer(dict(candidates=[dict(candidate, content=dict(parts=parts))]))
+    for reason in (None, 'SAFETY', 'MAX_TOKENS', 'OTHER'):
+        assert not single_gemini_answer(dict(candidates=[dict(candidate, finishReason=reason)]))
+    print('::notice title=Gemini archive controls::One complete answer accepted, 13 invalid inputs held')
+
+
 def replay_rejections(folder, budget, restoring, *, through_reader=False, malformed=False):
     """Neither a rejected answer nor an ambiguous reply frees a spent request."""
     import sqlite3
@@ -357,6 +382,7 @@ def run():
                  waiting=0, caps={GEMINI_MODEL: 100}, used={GEMINI_MODEL: 72}, rested={})
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     if mode == 'prepare':
+        check_gemini_reader()
         stale_writer_test(budget)
     if mode:
         replay_rejections(folder, budget, mode == 'recover')
