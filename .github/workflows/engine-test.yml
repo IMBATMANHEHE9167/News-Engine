@@ -1835,6 +1835,11 @@ jobs:
           queue_items = [third_item, second_item, first_item]
           from v4_article_probe import rehearse_restart
           assert rehearse_restart(queue_items, set()) == [2, 1]
+          from v4_article_history import publisher_limited_replay
+          assert publisher_limited_replay(queue_items, set(), [0, 5]) == dict(
+              available=3, selected=2, remaining=1, batches_used=1)
+          assert publisher_limited_replay(queue_items, set(), [1, 0, 1, 1])['selected'] == 3
+          assert publisher_limited_replay([], set(), [5])['selected'] == 0
           assert rehearse_restart([], set()) == []
           from v4_article_probe import read_prepared_batch
           with TemporaryDirectory() as fixture_dir:

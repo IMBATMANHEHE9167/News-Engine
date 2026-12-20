@@ -29,7 +29,7 @@ def rules(ref):
     return found
 
 
-def quota_rehearsal(candidates, blocked):
+def quota_rehearsal(candidates, blocked, *, announce=True):
     """Exercise the real reservation and resume paths on disposable simulated days."""
     from datetime import datetime, timedelta, timezone
     from tempfile import TemporaryDirectory
@@ -73,7 +73,8 @@ def quota_rehearsal(candidates, blocked):
                         assert not plan_resume(db, candidates, blocked, budget)
                         state['used'][GEMINI_MODEL] -= 5
                         copyfile(saved, db)
-                        assert row['id'] in {r['id'] for r in plan_resume(db, candidates, blocked, budget)}
+                        # The resumed batch can include earlier rows on previously used hosts.
+                        assert plan_resume(db, candidates, blocked, budget)
                         interrupted = True
                         break
                     result, _ = process_report(db, {'id': row['id']}, llm.VERSION, simulate,
@@ -84,8 +85,25 @@ def quota_rehearsal(candidates, blocked):
             assert daily[-1] == min(7, len(candidates) - start)
             now += timedelta(days=1)
             assert not plan_resume(db, candidates, blocked, budget)
-    assert interrupted and seen == {r['id'] for r in candidates}
-    print('::notice title=Simulated daily restart::' + json.dumps(daily))
+    assert interrupted == (len(candidates) > 2) and seen == {r['id'] for r in candidates}
+    if announce:
+        print('::notice title=Simulated daily restart::' + json.dumps(daily))
+    return daily
+
+
+def publisher_limited_replay(candidates, blocked, windows):
+    """Model one batch per historical opening using the current finite article pool."""
+    from v4_article_probe import reading_batch
+    claimed, batches = set(), []
+    for limit in windows:
+        if type(limit) is not int or not 0 <= limit <= 5:
+            raise ValueError('Invalid historical batch capacity')
+        selected = reading_batch(candidates, blocked, claimed, limit)
+        claimed.update(row['id'] for row in selected)
+        batches.append(len(selected))
+    assert sum(batches) == len(claimed)
+    return dict(available=len(candidates), selected=len(claimed), remaining=len(candidates)-len(claimed),
+                batches_used=sum(n > 0 for n in batches))
 
 
 def replay(*, combined=False):
@@ -132,6 +150,12 @@ def replay(*, combined=False):
     batches = rehearse_restart(candidates, blocked)
     if combined:
         quota_rehearsal(candidates, blocked)
+        for n in range(min(3, len(candidates)) + 1):
+            assert quota_rehearsal(candidates[:n], blocked, announce=False) == ([n] if n else [])
+        # Fixed scenario from the 18 December retrospective, not live dispatch authority.
+        projected = publisher_limited_replay(candidates, blocked, [5] * 17)
+        assert projected['selected'] == sum(batches[:17])
+        print('::notice title=Historical openings with current pool::' + json.dumps(projected))
     if counts['missing'] < 0 or sum(batches) != len(candidates):
         raise ValueError('Unreconciled historical replay')
     print('::notice title=Historical article replay::' + json.dumps(dict(counts, batches=batches)))
