@@ -92,14 +92,14 @@ def retirement_evidence(facts, text):
     # A reference to a witness, adviser or impersonated official is insufficient.
     subjects = re.findall(
         r'(?:^|[.!?\n])\s*(?:(?:a|the)\s+)?' + titles +
-        r'\s+(?:was (?:duped|defrauded|cheated)|lost (?:money|rs\.?|₹)|'
+        r'\s+(?:was (?:duped|defrauded|cheated)\b|lost (?:money\b|(?:rs\.?|₹)\s*\d)|'
         r'reported an online (?:investment|purchase) scam to police[.!?]?(?=\s*(?:\n|$)))',
         text, re.I)
     sectors = {'banking' if title.lower().startswith('bank ') else 'education' for title in subjects}
     prior = facts.get('retired_from_sector')
     if len(sectors) == 1 and (prior is None or prior in sectors):
         facts['retired_from_sector'] = next(iter(sectors))
-    elif prior in ('education', 'banking'):
+    elif prior is not None and (sectors or prior in ('education', 'banking')):
         facts.pop('retired_from_sector')
 
 
