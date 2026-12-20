@@ -238,6 +238,49 @@ def stale_writer_test(budget):
         print('::notice title=Archive writer race::Stale writer stopped before dispatch and fresh writer preserved both reservations')
 
 
+def replay_cyber_review(folder, budget, restoring):
+    """Check separate candidate storage survives a runner change without another reading."""
+    from contextlib import closing
+    import sqlite3
+    import llm
+    from v4_archive import pending_cyber_review
+    from v4_article_probe import article_digest, reading_states
+    db = folder / 'cyber-review.sqlite'
+    row = dict(id='sample', t='Forged sale deeds', d='2026-12-17', u='https://example.invalid/sample')
+    body = 'A fictional report for an offline storage check.'
+    digest = article_digest(row, body)
+    calls, checkpoints = [], []
+    if restoring:
+        assert db.is_file()
+        before = db.read_bytes()
+
+    def fetch(batch):
+        assert not restoring and batch == [(row, body)]
+        calls.append(row['id'])
+        return {'sample': dict(id='sample', type='fraud', kind='new_incident',
+                               cases_solved=1, frozen_rupees=1000, refunded_rupees=0)}
+
+    def attempt(evidence):
+        return read_archive_report(db, row, body, GEMINI_MODEL, fetch, checkpoint=checkpoints.append,
+                                   evidence_digest=evidence, can_claim=budget)
+
+    status, view = attempt(digest)
+    assert status == 'saved' and view['facts'] == {'cases_solved': 1}
+    assert attempt(article_digest(row, body + ' revision')) == ('needs_review', None)
+    assert pending_cyber_review(db, row['id'], digest) == {'frozen_rupees': 1000, 'refunded_rupees': 0}
+    assert pending_cyber_review(db, row['id'], article_digest(row, body + ' revision')) is None
+    saved = reading_states(db, llm.VERSION, revision=llm.form_revision())
+    assert saved['sample']['facts'] == view['facts']
+    with closing(sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True)) as conn:
+        day, model, _ = budget.limits()
+        assert budget.reserved(conn, day, model) == 1
+    if restoring:
+        assert not calls and not checkpoints and db.read_bytes() == before
+    else:
+        assert calls == ['sample'] and checkpoints == [db, db]
+    print(f'::notice title=Separate cyber review::One reservation, two withheld values, {len(calls)} simulated calls')
+
+
 def run():
     previous = os.environ.get('PREVIOUS_RUN')
     mode = os.environ.get('INTERRUPTION_TEST')
@@ -257,6 +300,8 @@ def run():
     budget = GeminiBudget(lambda: (state, [], 0), lambda: now)
     if mode == 'prepare':
         stale_writer_test(budget)
+    if mode:
+        replay_cyber_review(folder, budget, mode == 'recover')
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch
     with (patch('v4_article_probe.current_inventory', return_value=True) as verify,
