@@ -207,6 +207,30 @@ def review_flow(rows, states, entries, out):
     return dict(membership=totals, linked_without_plan=gaps, settled=plans)
 
 
+def case_reach(cases, entries, out):
+    """Estimate possible coverage before fetching any articles. Count each case once."""
+    totals, table, candidates = Counter(), Counter(), 0
+    for case in cases:
+        plans = Counter(entries[r['id']].get('settled_plan', 'held') for r in case['reports'])
+        n = plans['needs_article_check']
+        candidates += n
+        status = case['status']
+        reach = 'multiple candidates' if n > 1 else 'one candidate' if n else 'no candidate'
+        totals[status + ' / ' + reach] += 1
+        if n and case['differences']:
+            totals[status + ' / candidates with differences'] += 1
+        table[status,case['category'],case.get('day','unknown')[:4] if 'day' in case else 'unknown',
+              reach, bool(plans['publisher_paused']), bool(case['differences'])] += 1
+    assert sum(table.values()) == len(cases)
+    assert candidates == sum(e.get('settled_plan') == 'needs_article_check' for e in entries.values())
+    with (out / 'case-article-coverage.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['status','category','incident_year','article_check_candidates',
+                         'includes_paused_source','reports_differ','cases'])
+        writer.writerows([*key,n] for key,n in sorted(table.items()))
+    return totals
+
+
 def checks():
     assert differences([{},dict(period='morning'),dict(period='morning')]) == []
     assert differences([dict(candidate='a',stage='arrest'),dict(candidate='b',stage='verdict')]) == []
@@ -295,6 +319,7 @@ if __name__ == '__main__':
     print('::notice title=Source coverage::'+json.dumps(info['sources']))
     states = {r['id']: c['status'] for c in cases for r in c['reports']}
     print('::notice title=Review flow::'+json.dumps(review_flow(rows, states, archive['reports'], out)))
+    print('::notice title=Possible case coverage::'+json.dumps(case_reach(cases, archive['reports'], out)))
     from v4_queue import stored_fields
     form = Counter()
     with (out / 'reading-coverage.csv').open('w', newline='', encoding='utf-8') as stream:
