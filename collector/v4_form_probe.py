@@ -245,6 +245,8 @@ def field_result(form, field, expected):
         value = form[field]
         if not matches_schema(value, llm.ITEM['properties'][field]):
             return 'invalid'
+        if field == 'offenders' and value is not None and value < 0:
+            return 'invalid'
         missing = value is None or value in ('unknown', 'not_stated')
     if missing:
         return 'omitted' if expected is None else 'missed'

@@ -173,6 +173,20 @@ def check_gemini_reader():
                 assert not decoded(dict(dated, incident_date=day))
         assert not decoded(dict(incident, incident_date_certain=True))
     print('::notice title=Archive date format::Valid leap dates retained, empty certain and impossible dates held')
+    for clock in ('00:00', '10:30', '23:59', ''):
+        for count in (None, 0, 2):
+            raw = dict(incident, time=clock, offenders=count, part_of_day='unknown')
+            assert decoded(raw) == [raw]
+            stored = llm.compact(raw, 'synthetic')
+            assert stored.get('tm','') == clock and stored.get('n') == count
+            assert not stored.get('pd')
+    for clock in ('24:00', '00:60', '12:30 pm', '9:30', '10:30:00', ' ', 'unknown'):
+        assert not decoded(dict(incident, time=clock))
+    for count in (-1, True, '2', 2.5):
+        assert not decoded(dict(incident, offenders=count))
+    from v4_form_probe import field_result
+    assert field_result({'offenders': -1}, 'offenders', 2) == 'invalid'
+    print('::notice title=Archive time and count::12 combinations preserved without inferring period, 11 invalid answers held')
     for reason in llm.WHY:
         if reason != 'none':
             excluded = dict(form, not_reason=reason)

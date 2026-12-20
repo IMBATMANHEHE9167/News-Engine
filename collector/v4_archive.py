@@ -320,6 +320,10 @@ def complete_gemini_answer(response):
         return []
     if not excluded and form['type'] == 'none':
         return []
+    if form.get('offenders') is not None and form['offenders'] < 0:
+        return []
+    if form['time'] and not re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', form['time']):
+        return []
     day = form['incident_date'].strip()
     if (day or form['incident_date_certain']) and not llm.E.valid_day(day):
         return []
