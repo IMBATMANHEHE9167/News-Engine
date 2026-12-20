@@ -665,7 +665,11 @@ jobs:
                       assert f'stages={scored}/{scored}' in result and 'withheld=6/6' in result
                       baseline = score_batch(batch, ['new_incident'] * 6, ['unknown'] * 6)
                       new_count = labels.count('new_incident')
-                      follow_count = scored - new_count - labels.count('none')
+                      roundup_count = labels.count('round_up')
+                      follow_count = scored - new_count - labels.count('none') - roundup_count
+                      assert ('roundup=' + (f'0/{roundup_count}' if roundup_count else 'unobserved')) in baseline
+                      assert baseline.endswith(f'false-new={scored - new_count}')
+                      assert result.endswith('false-new=0')
                       assert f'always-new={new_count}/{scored}' in result
                       assert baseline.startswith(f'stages={new_count}/{scored},')
                       assert ('follow-up=' + (f'0/{follow_count}' if follow_count else 'unobserved')) in baseline

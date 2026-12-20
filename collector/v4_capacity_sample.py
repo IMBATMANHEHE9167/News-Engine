@@ -73,13 +73,16 @@ def score_batch(batch, stages, days):
     # Report the denominators even for one-sided samples. Exclude ambiguous labels
     # from the baseline and distinguish non-incidents from actual follow-ups.
     new = [(a, e) for a, e in pairs if e == 'new_incident']
-    follow = [(a, e) for a, e in pairs if e not in ('new_incident', 'none')]
+    follow = [(a, e) for a, e in pairs if e not in ('new_incident', 'none', 'round_up')]
+    roundups = [(a, e) for a, e in pairs if e == 'round_up']
+    false_new = sum(a == 'new_incident' and e != 'new_incident' for a, e in pairs)
     neither = [(a, e) for a, e in pairs if e == 'none']
     def ratio(group):
         return f'{sum(a == e for a, e in group)}/{len(group)}' if group else 'unobserved'
     return (f'stages={correct}/{len(pairs)}, held={len(batch)-len(pairs)}, '
             f'unknown dates withheld={withheld}/{len(days)}, always-new={len(new)}/{len(pairs)}, '
-            f'new={ratio(new)}, follow-up={ratio(follow)}, non-incident={ratio(neither)}')
+            f'new={ratio(new)}, follow-up={ratio(follow)}, roundup={ratio(roundups)}, '
+            f'non-incident={ratio(neither)}, false-new={false_new}')
 
 
 @lru_cache(maxsize=1)
