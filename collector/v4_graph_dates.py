@@ -80,7 +80,7 @@ def vote(value):
     return {'same':'expert same','diff':'expert different',None:'absent'}.get(value,'other')
 
 
-def shared_profiles(expected, original, cases, verdicts, previous):
+def shared_profiles(expected, original, cases, verdicts, previous, rows):
     """Count links between historical groups, without exposing their identifiers or text."""
     from datetime import date
     from itertools import combinations, product
@@ -124,9 +124,25 @@ def shared_profiles(expected, original, cases, verdicts, previous):
             for field in ('station','period','published','stage'):
                 a,b = fields(left,field),fields(right,field)
                 overlap[field] = 'unknown' if not a or not b else 'shared' if a&b else 'disjoint'
+            def values(keys, field, *, raw=False):
+                found = set()
+                for k in keys:
+                    data = rows[k] if raw else engine.best_reading(rows[k]) or {}
+                    value = data.get(field)
+                    if value and value not in ('none_or_unknown','unknown'):
+                        found.add(value)
+                return found
+            for field in ('c','s','a','w','tm','va','n','o'):
+                a,b = (values(keys,field,raw=field in ('c','s','a')) for keys in (left,right))
+                overlap[field] = 'unknown' if not a or not b else 'shared' if a&b else 'disjoint'
+            for field in ('vn','an'):
+                a,b = ([name for k in keys for name in (engine.best_reading(rows[k]) or {}).get(field,[]) if len(name)>=2]
+                       for keys in (left,right))
+                overlap[field] = 'unknown' if not a or not b else 'shared' if engine.names_meet(a,b,set()) else 'disjoint'
+            categories = sorted({rows[k]['c'] for k in left | right if rows[k].get('c') in {c['id'] for c in engine.CATS}})
             result.append(dict(gap=(date.fromisoformat(d2)-date.fromisoformat(d1)).days,
                                earlier=side(left,d1,d2),later=side(right,d2,d1),extras=len(extra),
-                               links=links,bridges=bridges,overlap=overlap,votes=transitions))
+                               links=links,bridges=bridges,overlap=overlap,votes=transitions,categories=categories))
     return result
 
 
@@ -154,12 +170,13 @@ def main():
         expected = list(csv.DictReader(stream,delimiter='\t'))
     rev = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
     events = load(rev,'events')
-    cases = build(events,load(rev,'incidents'),load(rev,'meta'),stations())
+    rows = load(rev,'incidents')
+    cases = build(events,rows,load(rev,'meta'),stations())
     print('::notice title=Graph reference audit::'+rev+' '+json.dumps(audit(expected, original, events, cases)))
     assert [vote(x) for x in (True, False, 'same','diff',None)] == [
         'fast same','fast different','expert same','expert different','absent']
     previous = load(key,'pairs4')
-    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'),previous)
+    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'),previous,{r['id']:r for r in rows})
     print('::notice title=Shared case evidence::'+json.dumps(profiles))
 
 
