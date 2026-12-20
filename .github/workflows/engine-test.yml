@@ -1417,6 +1417,7 @@ jobs:
           scores = probe.blind_score(changed, 'test', '')
           assert not scores['expected']['vehicle'] and not scores['raw_absent']['registering_force']
           assert scores['filtered_absent']['registering_force'] and not scores['filtered_absent']['ambulance_minutes']
+          import json
           coverage = probe.blind_coverage()
           assert coverage['common']['absent'] == ['registering_force']
           assert len(coverage['accident']['absent']) == 3
