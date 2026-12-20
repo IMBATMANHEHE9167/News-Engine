@@ -261,6 +261,27 @@ if __name__ == '__main__':
     info['sources'] = source_summary(reports,archive['reports'],allowed,out)
     print('::notice title=Source coverage::'+json.dumps(info['sources']))
     states = {r['id']: c['status'] for c in cases for r in c['reports']}
+    from v4_queue import stored_fields
+    form = Counter()
+    with (out / 'reading-coverage.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['case_status','older_headline','incident_reports','confirmed_current_form',
+                         'confirmed_other_or_unknown_form','excluded_or_unconfirmed','with_saved_form_fact'])
+        for status in ('counted','follow-up','pending','outside'):
+            for older in (True, False):
+                group = [row for row in rows if states.get(row['id'], 'outside') == status
+                         and bool(archive['reports'][row['id']].get('history_refs')) == older]
+                if not group:
+                    continue
+                metrics = Counter(stored_fields(group)['totals'])
+                current = metrics['matching_form']
+                other = metrics['confirmed'] - current
+                assert current + other + metrics['excluded_or_unconfirmed'] == len(group)
+                writer.writerow([status,older,len(group),current,other,
+                                 metrics['excluded_or_unconfirmed'],metrics['any_form_fact']])
+                form.update(metrics)
+    assert form == Counter(stored_fields(rows)['totals'])
+    print('::notice title=Incident reading evidence::'+json.dumps(form))
     categories = {c['id'] for c in meta['cats']}
     inventory = Counter()
     for row in rows:
