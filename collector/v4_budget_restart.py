@@ -28,6 +28,23 @@ def check_gemini_reader():
         assert batch[0][1] in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
         llm.read('synthetic', GEMINI_MODEL, batch)
         assert batch[0][1] not in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
+        limit = llm.CFG['chars']
+        assert limit >= 200
+        for size in (199, 200, limit, limit + 1):
+            text = 'क' * (size - 1) + 'अ'
+            fixture = [(batch[0][0], text)]
+            for archive in (True, False):
+                dispatch.reset_mock()
+                reader = read_gemini_one if archive else llm.read
+                assert reader('synthetic', GEMINI_MODEL, fixture) == {'sample': form}
+                dispatch.assert_called_once()
+                prompt = dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
+                supplied = prompt.split('Text: ', 1)[1]
+                if archive or size >= 200:
+                    assert supplied == text[:limit]
+                else:
+                    assert 'not available' in supplied and 'क' not in supplied
+        print(f'::notice title=Article input boundaries::Archive 120, live 200, cap {limit} characters, 8 paired checks')
     for parts in ([], [part, part], [dict(part, thought=True)], [dict(text='[{"x":NaN}]')],
                   [dict(text='[{"details":{"n":1,"n":2}}]')], [dict(text='[')], [None]):
         assert not single_gemini_answer(dict(candidates=[dict(candidate, content=dict(parts=parts))]))
