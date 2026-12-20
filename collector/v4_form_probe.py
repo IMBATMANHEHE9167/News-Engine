@@ -217,6 +217,36 @@ def property_score(form, model):
                 absent={key: omitted(form, key) for key in fields})
 
 
+TEMPLE_ID = '18bdpq9'
+TEMPLE_URL = ('https://www.hindustantimes.com/cities/pune-news/'
+              'servant-held-for-allegedly-stealing-money-from-temple-donation-box-101779560637568.html')
+TEMPLE_ABSENT = ('registering_force', 'cases_solved', 'items_recovered', 'alcohol_involved',
+                 'entry_method', 'entry_period', 'home_occupied', 'reported_absence_reason',
+                 'home_altar_valuables', 'farm_theft_near_water')
+
+
+def temple_score(form, model, body, *, scoped=False):
+    """Use the pre-recorded article key. Score unsupported values before and after filtering."""
+    from v4_archive import archive_view
+    if form.get('id') != TEMPLE_ID or form.get('kind') not in llm.KINDS:
+        raise ValueError('Unmatched temple report')
+    actions = form.get('police_action')
+    if not isinstance(actions, list) or any(a not in llm.ACTIONS for a in actions):
+        raise ValueError('Invalid temple actions')
+    saved = archive_view(llm.compact(form, model), body)
+    def station(value):
+        return isinstance(value, str) and ' '.join(value.casefold().split()) in (
+            'alandi', 'alandi police station', 'आळंदी', 'आळंदी पोलीस ठाणे')
+    return dict(raw=dict(theft=form.get('type') == 'theft' and form['kind'] != 'not_incident',
+                         arrest='arrest' in actions, station=station(form.get('police_station')),
+                         date=form.get('incident_date') == '' and form.get('incident_date_certain') is False),
+                retained=dict(theft=saved['ok'] and saved['c'] == 'theft',
+                              arrest='arrest' in saved['act'], station=station(saved.get('ps')),
+                              date=not saved.get('dt') and saved.get('dc') is False),
+                raw_absent={k:omitted(form, k, scoped=scoped) for k in TEMPLE_ABSENT},
+                filtered_absent={k:k not in saved['facts'] for k in TEMPLE_ABSENT})
+
+
 REVIEW_HOLDS = {
     'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze'},
     'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1'},

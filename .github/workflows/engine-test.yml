@@ -1439,6 +1439,17 @@ jobs:
           office = dict(base, id=probe.PROPERTY_ID, type='theft', police_action=['fir_registered'],
                         police_station='Kharadi Police Station')
           checks = probe.property_score(office, 'test')
+          temple = dict(office, id=probe.TEMPLE_ID, police_action=['arrest'], police_station='Alandi',
+                        incident_date='', incident_date_certain=False)
+          scored = probe.temple_score(temple, 'test', '')
+          assert all(all(fields.values()) for fields in scored.values()), scored
+          assert len(scored['raw_absent']) == 10 and 'cctv_evidence' not in scored['raw_absent']
+          for k in probe.TEMPLE_ABSENT:
+              assert not probe.temple_score(dict(temple, **{k:False}), 'test', '')['raw_absent'][k]
+          wrong = probe.temple_score(dict(temple, items_recovered=15000, cases_solved=1,
+              incident_date='2026-05-22', police_station='Other', police_action=[]), 'test', '')
+          assert not any(wrong['raw'][k] for k in ('date','station','arrest'))
+          assert not any(wrong['raw_absent'][k] for k in ('items_recovered','cases_solved'))
           assert all(checks.values()) and all(checks['absent'].values())
           for invalid in ('', 'not_stated', False, [], -1):
               assert not probe.property_score(dict(office, cases_solved=invalid), 'test')['absent']['cases_solved']
