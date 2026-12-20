@@ -121,6 +121,38 @@ def headline_cues(title):
     return [key for key, pattern in patterns.items() if re.search(pattern, title, re.I)]
 
 
+def review_signals(url, headline, *, opener):
+    """Keep only fixed cues from the same response that passes the archive checks."""
+    from v4_article_probe import probe, classify
+
+    class Capture:
+        def open(self, *args, **kwargs):
+            response = opener.open(*args, **kwargs)
+            read = response.read
+            def capture(limit):
+                self.raw = read(limit)
+                self.encoding = response.headers.get_content_charset() or 'utf-8'
+                return self.raw
+            response.read = capture
+            return response
+
+    capture = Capture()
+    status = probe(url, capture, headline)
+    if status != 'headline_and_body_match':
+        return dict(status=status)
+    signals = {}
+    def summarize(text):
+        signals['topics'] = headline_cues(text)
+        signals['timing'] = [label for label, pattern in (
+            ('weekday', r'\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|सोमवार|मंगळवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार'),
+            ('relative', r'\b(?:yesterday|today|last week)\b|कालच|आजच|गेल्या आठवड्यात'),
+            ('year', r'\b20[0-9]{2}\b'),
+            ('detention', r'\b(?:held|detained|custody)\b|ताब्यात|कोठडी'),
+        ) if re.search(pattern, text, re.I)]
+    assert classify(capture.raw.decode(capture.encoding, 'replace'), headline, on_match=summarize) == status
+    return dict(status=status, **signals)
+
+
 def check_review_pages(candidates, review, blocked, snapshot, *, current, check):
     from v4_article_probe import reviewed_host
     allowed = {'orucnx': 'www.lokmat.com', 'b7a5gh': 'marathi.abplive.com',
@@ -192,6 +224,14 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
+        import os
+        if os.getenv('REVIEW_SIGNALS') == 'true' and os.getenv('GITHUB_RUN_ATTEMPT') == '1':
+            from functools import partial
+            from v4_article_probe import build_opener, StopRedirect, current_inventory
+            signals = check_review_pages(candidates, review & {'orucnx', 'b7a5gh', '18bdpq9'},
+                                         blocked, inventory['snapshot'], current=current_inventory,
+                                         check=partial(review_signals, opener=build_opener(StopRedirect())))
+            print('::notice title=Review signals::' + json.dumps(signals))
         by_id = {row['id']: row for row in candidates}
         provenance = {r['report_id']: r['original_run'] for r in origins}
         for event in events:

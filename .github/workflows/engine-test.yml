@@ -2580,7 +2580,33 @@ jobs:
           PY
       - name: Rehearse historical articles without saved Actions artifacts
         if: contains(github.event.head_commit.message, '[origin-replay]')
-        run: python3 collector/v4_article_history.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_SIGNALS: ${{ contains(github.event.head_commit.message, '[three-signals]') }}
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          from unittest.mock import MagicMock
+          from v4_article_history import review_signals
+          title = 'Vehicle collision near market'
+          body = title + ' on Monday yesterday near central station blocked morning traffic until local teams removed damaged vehicles and opened both lanes again.'
+          page = f'<title>{title}</title><script>{{"articleBody":"{body}"}}</script>'
+          def test(html, status):
+              opener = MagicMock()
+              response = opener.open.return_value
+              response.__enter__.return_value = response
+              response.headers.get_content_type.return_value = 'text/html'
+              response.headers.get_content_charset.return_value = 'utf-8'
+              response.headers.get.return_value = None
+              response.status = status
+              response.read.return_value = html.encode()
+              result = review_signals('https://www.lokmat.com/example', title, opener=opener)
+              opener.open.assert_called_once()
+              return result
+          assert test(page, 200) == dict(status='headline_and_body_match', topics=['road'], timing=['weekday', 'relative'])
+          assert test(page, 206) == dict(status='partial_response')
+          assert test('<title>Access denied</title>', 200) == dict(status='access_check')
+          PY
+          python3 collector/v4_article_history.py
       - name: Estimate remaining Gemini allowance without API calls
         if: contains(github.event.head_commit.message, '[current-inventory]')
         env:
