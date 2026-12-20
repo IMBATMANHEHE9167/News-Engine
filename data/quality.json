@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:24:39.980Z",
+ "updated": "2026-12-20T14:34:48.209Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,26 +1018,26 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 84,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 22473,
-  "pairs_judged_same": 15910,
-  "judge_checked_by_expert": 19269,
-  "judge_overturned_by_expert": 6189,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22514,
+  "pairs_judged_same": 15951,
+  "judge_checked_by_expert": 19369,
+  "judge_overturned_by_expert": 6233,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 400,
-  "placed_neighbourhood": 429,
+  "placed_neighbourhood": 428,
   "placed_area_only": 1515,
-  "named_place_not_spotted": 1308,
+  "named_place_not_spotted": 1307,
   "unverified": 0,
   "ruled_out_by_ai": 1339,
   "future_times": 0,
-  "reports": 6793,
-  "cases": 2479
+  "reports": 6796,
+  "cases": 2478
  },
  "examples": {
   "split_cases": [
@@ -1084,10 +1084,6 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "₹40,000 Bribe Trap Leads Pune ACB to ₹6.69 Crore Cash and Gold Haul at Town Planning Officials’ Homes",
-    "पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले Pune ACB Raid Maharashtra PMC Gold Silver"
-   ],
-   [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
@@ -1102,6 +1098,10 @@
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+   ],
+   [
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1250,6 +1250,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1311,18 +1323,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
     ]
    },
    {
@@ -1408,12 +1408,6 @@
     "d": "2026-12-20"
    },
    {
-    "place": "Khandale Matha, Pune-Ahilyanagar Highway",
-    "area": "Shirur",
-    "t": "Pune-Ahilyanagar Highway Accident : पुणे-अहिल्यानगर महामार्गावर दोन ट्रकची भीषण धडक; तिघां",
-    "d": "2026-12-20"
-   },
-   {
     "place": "Sarkar Complex Building, Daware Vasti, Ambethan, Khed",
     "area": "Sus / Mahalunge",
     "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
@@ -1471,6 +1465,12 @@
     "place": "New Katraj Tunnel",
     "area": "Katraj",
     "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
+    "d": "2026-12-19"
+   },
+   {
+    "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
+    "area": "Wagholi",
+    "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
     "d": "2026-12-19"
    }
   ],
