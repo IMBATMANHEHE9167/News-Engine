@@ -134,7 +134,13 @@ jobs:
           cp collector/v4_date_certainty_check.py "$RUNNER_TEMP/dates.py"
           test -s "$RUNNER_TEMP/reader.patch"
           cp collector/v4_reader_budget_check.py "$RUNNER_TEMP/check.py"
+          git merge-base --is-ancestor 7592ced9ed821ad1971b52becbab63dff44f8cd9 origin/main
           git checkout --detach origin/main
+          live_reader=$(git hash-object collector/llm.py)
+          test "$live_reader" = b4c417f988306deaadaaffb7086843de51bbad5e
+          PYTHONPATH=collector python3 -B "$RUNNER_TEMP/check.py" ids-after
+          PYTHONPATH=collector python3 -B "$RUNNER_TEMP/dates.py" after
+          git checkout --detach 7592ced9ed821ad1971b52becbab63dff44f8cd9^
           echo "::notice title=Reader baseline::$(git rev-parse HEAD) $(git hash-object collector/llm.py)"
           PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" ids-before
           PYTHONPATH=collector python3 -B "$RUNNER_TEMP/dates.py" before
@@ -734,6 +740,35 @@ jobs:
                   fresh += 1
                   texts.add(normalized)
           print(f'::notice title=Unreviewed reserve::{fresh} distinct candidates, at most {fresh // 24} additional slots')
+          from urllib.parse import urlsplit
+          import json, subprocess
+          from v4_form_probe import REVIEW_HOLDS
+          def links(rev):
+              rows = json.loads(subprocess.check_output(['git','show',rev + ':data/incidents.json']))
+              result = {}
+              for row in rows:
+                  u = urlsplit(row.get('u') or '')
+                  if u.scheme in ('http', 'https') and u.hostname and u.path.strip('/'):
+                      result[row['id']] = (u.hostname.removeprefix('www.'), u.path.rstrip('/'))
+              return result
+          rev = '6f075365f76f253d33ce247db47736da4b2e87d4'
+          current = links(rev)
+          blocked = links('0c9847a217587007889acd0e115e39c94c4db844')
+          excluded.update(set().union(*REVIEW_HOLDS.values()))
+          prior = set(blocked.values()) | {current[k] for k in excluded if k in current}
+          used = {' '.join(s.casefold().split()) for _, s in ordered_reports()}
+          eligible = []
+          for key, summary in snapshot_reports(rev):
+              link = current.get(key)
+              normalized = ' '.join(summary.casefold().split())
+              if key in excluded or not link or link in prior or normalized in used:
+                  continue
+              eligible.append(key)
+              prior.add(link)
+              used.add(normalized)
+          assert not excluded.intersection(eligible)
+          assert len(eligible) == len({current[k] for k in eligible})
+          print(f'::notice title=Link screened::{len(eligible)} candidates after URL and hold exclusions, {len(eligible)//24} whole slots before manual review')
           PY
   provider-budget-check:
     if: contains(github.event.head_commit.message, '[provider-budget-check]') || contains(github.event.head_commit.message, '[cohort-preview]')
