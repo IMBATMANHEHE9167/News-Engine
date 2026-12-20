@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:30:32.495Z",
+ "updated": "2026-12-20T14:24:39.980Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,29 +1020,29 @@
   "split_cases": 15,
   "judged_same_kept_apart": 84,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22384,
-  "pairs_judged_same": 15867,
-  "judge_checked_by_expert": 19219,
-  "judge_overturned_by_expert": 6168,
+  "waiting_for_judge": 1,
+  "pairs_judged": 22473,
+  "pairs_judged_same": 15910,
+  "judge_checked_by_expert": 19269,
+  "judge_overturned_by_expert": 6189,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 399,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1516,
+  "placed_spot": 400,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1515,
   "named_place_not_spotted": 1308,
   "unverified": 0,
   "ruled_out_by_ai": 1339,
   "future_times": 0,
-  "reports": 6785,
+  "reports": 6793,
   "cases": 2479
  },
  "examples": {
   "split_cases": [
    [
-    "Additional CP (Crime Branch) Tejaswi Satpute said intruders altered administrative roles in Bank of Maharashtra’s maker-checker system to divert ₹92 crore across 1,100 accounts, primarily hitting the Maharashtra Rural…",
+    "BCCI Breaks Silence on ₹92.5 Crore Bank of Maharashtra Cyber-Attack in Pune; Reveals Status of ₹3.92 Crore Funds",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1084,7 +1084,7 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "Pune Crime News: नगररचना विभागातील दोन अधिकाऱ्यांकडे सापडलं साडेसहा कोटींचं घबाड, पुण्यातील लॉजवर 3 कोटी तर एकाच्या घरी सापडला 3 कोटी मुद्देमाल, अधिकाऱ्यांचे फोटो समोर",
+    "₹40,000 Bribe Trap Leads Pune ACB to ₹6.69 Crore Cash and Gold Haul at Town Planning Officials’ Homes",
     "पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले Pune ACB Raid Maharashtra PMC Gold Silver"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Additional CP (Crime Branch) Tejaswi Satpute said intruders altered administrative roles in Bank of Maharashtra’s maker-checker system to divert ₹92 crore across 1,100 accounts, primarily hitting the Maharashtra Rural…",
+    "t": "BCCI Breaks Silence on ₹92.5 Crore Bank of Maharashtra Cyber-Attack in Pune; Reveals Status of ₹3.92 Crore Funds",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1230,6 +1230,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 2,
     "examples": [
@@ -1302,17 +1334,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1359,30 +1380,15 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Bank of Maharashtra",
+    "area": "Shivajinagar",
+    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
+    "d": "2026-12-20"
+   },
    {
     "place": "Savarkar Chowk",
     "area": "Swargate",
@@ -1393,12 +1399,6 @@
     "place": "Khandale Matha, Pune-Ahilyanagar highway",
     "area": "Shikrapur / Ranjangaon",
     "t": "पुणे अहिल्यानगर महामार्गावर दोन ट्रकचा भीषण अपघात, तीन जणांचा मृत्यू",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "Bank of Maharashtra",
-    "area": "Balewadi",
-    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
     "d": "2026-12-20"
    },
    {
