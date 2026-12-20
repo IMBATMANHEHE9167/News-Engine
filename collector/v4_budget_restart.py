@@ -8,11 +8,11 @@ from v4_archive import GeminiBudget, process_report, read_archive_report
 from v4_provider_pilot import GEMINI_MODEL
 
 
-def replay_rejections(folder, budget, restoring):
+def replay_rejections(folder, budget, restoring, *, through_reader=False):
     """Neither a rejected answer nor an ambiguous reply frees a spent request."""
     import sqlite3
     from contextlib import closing
-    database = folder / 'rejections.sqlite'
+    database = folder / ('reader-rejections.sqlite' if through_reader else 'rejections.sqlite')
     calls, checkpoints = [], []
 
     def fetch(batch):
@@ -21,12 +21,22 @@ def replay_rejections(folder, budget, restoring):
         key = row['id']
         calls.append(key)
         answer = dict(id=key, kind='new_incident', type='accident')
+        if through_reader:
+            import llm
+            from unittest.mock import patch
+            replies = [answer, dict(answer, kind='not_incident')] if key == 'extra' else [dict(answer, id='other')]
+            response = dict(candidates=[dict(finishReason='STOP', content=dict(parts=[dict(text=json.dumps(replies))]))])
+            with patch.object(llm, 'call', return_value=response) as dispatch:
+                forms = llm.read('synthetic', GEMINI_MODEL, batch)
+                dispatch.assert_called_once()
+                assert forms == {}
+                return forms
         if key == 'extra':
             return {key: answer, 'other': dict(answer, id='other')}
         return {key: dict(answer, id='other')}
 
     def attempt(key):
-        return read_archive_report(database, dict(id=key), '', GEMINI_MODEL, fetch,
+        return read_archive_report(database, dict(id=key, d='2026-12-17', t='Synthetic report'), '', GEMINI_MODEL, fetch,
                                    checkpoint=checkpoints.append, can_claim=budget)
 
     for key in ('extra', 'mismatch'):
@@ -38,7 +48,7 @@ def replay_rejections(folder, budget, restoring):
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('SELECT count(*), count(answer) FROM readings').fetchone() == (2, 0)
         assert db.execute('SELECT count(*) FROM archive_requests').fetchone() == (2,)
-    print(f'::notice title=Rejected archive answers::Restoring={restoring}, '
+    print(f'::notice title=Rejected archive answers::Reader={through_reader}, restoring={restoring}, '
           f'{len(calls)} simulated calls, two reservations, zero stored answers')
 
 
@@ -336,6 +346,7 @@ def run():
         stale_writer_test(budget)
     if mode:
         replay_rejections(folder, budget, mode == 'recover')
+        replay_rejections(folder, budget, mode == 'recover', through_reader=True)
         replay_cyber_review(folder, budget, mode == 'recover')
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch
