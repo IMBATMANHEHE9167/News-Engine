@@ -149,6 +149,21 @@ def simulated_hold_slots(state, rows, stamp, waiting, hashes, reserved, *, skipp
     return min(5, room - 1 - reserved)
 
 
+def reserve_profile(states):
+    """Separate arithmetic room from permission to read an archive report."""
+    counts = dict(within_reserve=0, reserve_full=0, unavailable=0)
+    for state in states:
+        cap = state.get('caps', {}).get(GEMINI_MODEL)
+        used = state.get('used', {}).get(GEMINI_MODEL, 0)
+        if any(type(n) is not int or n < 0 for n in (cap, used)) or not cap:
+            counts['unavailable'] += 1
+        elif cap * 4 // 5 - used > 6:
+            counts['within_reserve'] += 1
+        else:
+            counts['reserve_full'] += 1
+    return counts
+
+
 def daily_history(snapshot, now):
     """Replay saved live counters. No estimate here is a provider-side quota measurement."""
     zone = ZoneInfo('America/Los_Angeles')
@@ -198,6 +213,9 @@ def daily_history(snapshot, now):
                     state['caps'].get(GEMINI_MODEL, 0) * 4 // 5)
                 yield state, triage['wait'], stamp
         summary = historical_room(samples())
+        reserve = reserve_profile(states.values())
+        assert sum(reserve.values()) == len(states)
+        print('Archive reserve breakdown ' + day + ' ' + json.dumps(reserve))
         assert sum(reasons.values()) == len(states)
         assert sum(skipped.values()) + simulation['batches'] == reasons['held_single']
         print('Archive room history ' + day + ' ' + json.dumps(dict(summary, second_status=reasons,

@@ -821,6 +821,9 @@ jobs:
                   assert pilot.gemini_deferral(state, now) != 'ready'
                   print('::notice title=Gemini deferrals::Ten denied scenarios distinguished without dispatch')
           from v4_allowance_audit import audit, historical_room
+          from v4_allowance_audit import reserve_profile
+          assert reserve_profile([dict(state, used={model: n}) for n in (73, 74, 75, True, -1)] + [{}]) == dict(
+              within_reserve=1, reserve_full=2, unavailable=3)
           spare_state = dict(state, used={model: 70})
           sample = (spare_state, [], now)
           history = historical_room([sample, sample, (spare_state, [1], now),
