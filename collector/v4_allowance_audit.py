@@ -122,17 +122,31 @@ def second_status(state, waiting, rows):
     return 'held_single' if len(pending) == 1 else 'held_multiple'
 
 
-def simulated_hold_slots(state, rows, stamp, waiting, hashes, reserved):
+def simulated_hold_slots(state, rows, stamp, waiting, hashes, reserved, *, skipped=None):
     """Offline only. Retain six observations and an extra request for the held report."""
     from v4_provider_pilot import held_second_room
-    if len(hashes) != 3 or hashes[0] not in {
+    def reject(reason):
+        if skipped is not None:
+            skipped[reason] += 1
+        return 0
+    if len(hashes) != 3:
+        return reject('missing_revision')
+    if hashes[0] not in {
             '6ea20aff53ef0033226bb48131aeb16198e6f2da', '24b99bcf83e44433de1185ca30a254252a57ae1c',
-            '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'} or hashes[1:] != [
-            'dc7b212e13a2aea13e3526fe3c537483244fca2e', '89cb51e41055aa156b7ad04a401003714a3d51fe']:
-        return 0
+            '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'}:
+        return reject('reader_revision')
+    if hashes[1] != 'dc7b212e13a2aea13e3526fe3c537483244fca2e':
+        return reject('engine_revision')
+    if hashes[2] != '89cb51e41055aa156b7ad04a401003714a3d51fe':
+        return reject('rules_revision')
     if type(reserved) is not int or reserved < 0:
-        return 0
-    return min(5, max(0, held_second_room(state, rows, stamp, waiting) - 1 - reserved))
+        return reject('invalid_reservation')
+    room = held_second_room(state, rows, stamp, waiting)
+    if not room:
+        return reject('hold_or_capacity')
+    if room <= 1 + reserved:
+        return reject('reserved_capacity')
+    return min(5, room - 1 - reserved)
 
 
 def daily_history(snapshot, now):
@@ -162,6 +176,7 @@ def daily_history(snapshot, now):
     for day, states in days.items():
         reasons = Counter()
         simulation = Counter()
+        skipped = Counter()
         def samples():
             for stamp, state in sorted(states.items()):
                 triage = json.loads(subprocess.check_output(
@@ -174,7 +189,8 @@ def daily_history(snapshot, now):
                     hashes = subprocess.check_output(['git', 'rev-parse', *(
                         f'{revisions[stamp]}:collector/{name}' for name in ('llm.py', 'engine.py', 'rules.json')
                     )], text=True).splitlines()
-                    slots = simulated_hold_slots(state, rows, stamp, triage['wait'], hashes, simulation['calls'])
+                    slots = simulated_hold_slots(state, rows, stamp, triage['wait'], hashes, simulation['calls'],
+                                                 skipped=skipped)
                     simulation['batches'] += int(slots > 0)
                     simulation['calls'] += slots
                 simulation['reserve_breaches'] += int(
@@ -183,8 +199,9 @@ def daily_history(snapshot, now):
                 yield state, triage['wait'], stamp
         summary = historical_room(samples())
         assert sum(reasons.values()) == len(states)
+        assert sum(skipped.values()) + simulation['batches'] == reasons['held_single']
         print('Archive room history ' + day + ' ' + json.dumps(dict(summary, second_status=reasons,
-                                                                  simulated_only=simulation)))
+                                                                  simulated_only=simulation, skipped=skipped)))
     import engine
     earlier = [revisions[max(states)] for states in days.values() if states]
     queues = []
