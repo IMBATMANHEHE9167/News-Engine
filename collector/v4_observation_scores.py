@@ -122,7 +122,7 @@ def main():
     by_number = {r['run_number']: r for r in runs}
     samples = defaultdict(list)
     observations = {}
-    for n in range(21, 32):
+    for n in range(21, 33):
         run = by_number[n]
         assert run['conclusion'] == 'success' and run['run_attempt'] == 1
         job, = get(f"actions/runs/{run['id']}/jobs")['jobs']
@@ -135,8 +135,8 @@ def main():
             samples[provider].extend(rows)
             if not batch and provider == 'Groq':
                 samples['Groq shared'].extend(rows)
-    expected = {'Groq':[182,189,235], 'Groq shared':[44,47,57], 'OpenRouter':[40,34,44],
-                'Cloudflare':[35,32,38], 'Gemini':[18,18,24]}
+    expected = {'Groq':[197,205,256], 'Groq shared':[48,51,62], 'OpenRouter':[45,38,49],
+                'Cloudflare':[35,32,38], 'Gemini':[23,22,29]}
     for name, reference in expected.items():
         result = score(samples[name], index, held)
         assert result.get('all') == reference, name

@@ -23,6 +23,18 @@ details.querySelector('summary').click();check(details.open);
 el('query').value='impossible query with no matches';render();
 check(el('page').textContent==='No matches' && el('next').disabled);
 el('reset').click();check(el('list').children.length===25 && !el('query').value);
+const reviewed=cases.filter(c=>c.status==='counted').flatMap(c=>c.reports).find(r=>r.candidate);
+check(reviewed && !reviewed.force && reviewed.publishers.length>=2);
+el('candidate').value=reviewed.candidate;
+el('query').value=reviewed.id;
+el('candidate').dispatchEvent(new Event('input',{bubbles:true}));
+const row=Array.from(el('list').querySelectorAll('article')).find(a=>a.querySelector('strong').textContent.startsWith('#'+reviewed.id+' ·'));
+check(row && row.querySelector('div').textContent.endsWith('Force unknown'));
+check(row.querySelector('small').textContent.includes('Unconfirmed station match'));
+check(reviewed.publishers.every(host=>row.textContent.includes(host)));
+el('candidate').value='no suggestion';render();
+check(!Array.from(el('list').querySelectorAll('strong')).some(n=>n.textContent.startsWith('#'+reviewed.id+' ·')));
+el('reset').click();check(!el('candidate').value);
 document.body.dataset.verified='passed';
 """
 with TemporaryDirectory() as folder:
@@ -33,4 +45,4 @@ with TemporaryDirectory() as folder:
                             capture_output=True, timeout=50)
     if result.returncode or b'data-verified="passed"' not in result.stdout:
         raise RuntimeError(f'Browser check did not finish, exit {result.returncode}')
-print('::notice title=Explorer browser::Filters, source lookup, case details, paging, empty result and reset passed')
+print('::notice title=Explorer browser::Filters, source lookup, case details, paging, empty result, unconfirmed force, publisher evidence and reset passed')
