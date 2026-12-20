@@ -489,7 +489,7 @@ jobs:
             fi
           done
   b1-baseline:
-    if: contains(github.event.head_commit.message, '[b1-baseline]')
+    if: contains(github.event.head_commit.message, '[b1-baseline]') || contains(github.event.head_commit.message, '[e5-paired]')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -497,7 +497,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        snapshot: [b85908a6d7a547c05ffc04ae3b4437b1bb1effe6, origin/main]
+        snapshot: ${{ contains(github.event.head_commit.message, '[e5-paired]') && fromJSON('["0c9847a217587007889acd0e115e39c94c4db844"]') || fromJSON('["b85908a6d7a547c05ffc04ae3b4437b1bb1effe6","origin/main"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -2938,6 +2938,7 @@ jobs:
       - name: Verify archive restart on separate processes
         run: python collector/v4_archive_check.py
       - name: Check provider credentials without reading articles
+        if: "!contains(github.event.head_commit.message, '[e5-paired]')"
         env:
           GROQ_COMPARE_HEADERS: ${{ contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -2976,15 +2977,24 @@ jobs:
           V4_ARTICLE_FRAUD_CHANNELS="$RUNNER_TEMP/fraud-channels.json" V4_TEST_EVENTS="$RUNNER_TEMP/fraud-source-events.json" \
             python collector/selftest.py > "$RUNNER_TEMP/fraud-source-selftest.txt"
           python collector/v4_fraud_source_check.py compare "$RUNNER_TEMP/v4-events.json" "$RUNNER_TEMP/fraud-source-events.json" >> "$GITHUB_STEP_SUMMARY"
-      - name: Compare headline counts on the same live data snapshot
+      - name: Verify the original E5 release and current case protections
         if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
         env:
           LIVE_BASELINE: 0c9847a217587007889acd0e115e39c94c4db844
+          E5_ENGINE: 3309724351794c1f701e08db1a41a77498049bbd
+          PYTHONHASHSEED: '0'
           V4_TRACE_HELD_CASES: '1lhk3ph 1sxjg76 36ibd5 hz4ud3 troglw vpe2fv'
         run: |
           git restore --source="$LIVE_BASELINE" --worktree -- data
-          V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"
-          python collector/v4_date_check.py --counts-only data/events.json "$RUNNER_TEMP/live-events.json" >> "$GITHUB_STEP_SUMMARY"
+          git restore --source="$E5_ENGINE" --worktree -- collector
+          V4_TEST_EVENTS="$RUNNER_TEMP/e5-events.json" python -B collector/selftest.py > "$RUNNER_TEMP/e5-selftest.txt"
+          python -B collector/v4_date_check.py --counts-only data/events.json "$RUNNER_TEMP/e5-events.json" >> "$GITHUB_STEP_SUMMARY"
+          git restore --source=HEAD --worktree -- collector
+          V4_TEST_EVENTS="$RUNNER_TEMP/live-events.json" python -B collector/selftest.py > "$RUNNER_TEMP/live-selftest.txt"
+          git restore --source=origin/main --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
+          V4_COMPARE_EVENTS="$RUNNER_TEMP/main-events.json" python -B collector/v4_pair_baseline.py "$LIVE_BASELINE" "$RUNNER_TEMP/reference.json" > "$RUNNER_TEMP/reference.log"
+          git restore --source=HEAD --worktree -- collector
+          python collector/v4_date_check.py --counts-only "$RUNNER_TEMP/main-events.json" "$RUNNER_TEMP/live-events.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Check first rollout snapshot with a fast rejection
         if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
         run: |

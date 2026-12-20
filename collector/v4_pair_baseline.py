@@ -39,6 +39,8 @@ def replay(snapshot, *, use_vectors=True):
     if use_vectors and (not vectors or len(vectors) != len(judged)):
         raise RuntimeError('Incomplete meaning fingerprints')
     events, pending = cases.build(judged, vectors, verdicts)
+    if os.environ.get('V4_COMPARE_EVENTS'):
+        Path(os.environ['V4_COMPARE_EVENTS']).write_text(json.dumps(events))
     checks = quality.build(rows, events, verdicts, pending)
     original = json.loads(subprocess.check_output(
         ['git', 'show', 'b85908a6d7a547c05ffc04ae3b4437b1bb1effe6:data/events.json']))
