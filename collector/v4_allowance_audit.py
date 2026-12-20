@@ -89,13 +89,25 @@ def historical_room(samples):
     """Count clear snapshots without adding repeated views of the same daily allowance."""
     blocked = {key: 0 for key in ('unread', 'second', 'expert', 'waiting', 'triage')}
     room = []
+    spent = batches = breaches = 0
+    seen = set()
     for state, waiting, stamp in samples:
         estimate = audit(state, waiting, stamp)
         for key, count in estimate['pending'].items():
             blocked[key] += int(count != 0)
         room.append(estimate['archive_upper_bound'])
+        # One hypothetical five-report batch per distinct snapshot. Keep every
+        # earlier reservation charged even when a later live queue is blocked.
+        if stamp not in seen:
+            seen.add(stamp)
+            take = min(5, max(0, room[-1] - spent))
+            spent += take
+            batches += int(take > 0)
+        if spent and estimate['used'] + spent + 6 > estimate['cap'] * 4 // 5:
+            breaches += 1
     return dict(blocked=blocked, positive_snapshots=sum(n > 0 for n in room),
-                peak_upper_bound=max(room, default=0))
+                peak_upper_bound=max(room, default=0),
+                clear_queue_simulation=dict(requests=spent, batches=batches, reserve_breaches=breaches))
 
 
 def second_status(state, waiting, rows):

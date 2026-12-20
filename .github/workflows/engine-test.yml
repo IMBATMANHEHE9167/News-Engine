@@ -831,6 +831,11 @@ jobs:
           assert history['positive_snapshots'] == 2 and history['peak_upper_bound'] == 4
           assert history['blocked'] == dict(unread=0, second=1, expert=1, waiting=0, triage=1)
           assert historical_room([])['peak_upper_bound'] == 0
+          for used, expected in [(69, 0), (70, 1)]:
+              first = dict(state, used={model: 69})
+              last = dict(state, unread=1, used={model: used})
+              trial = historical_room([(first, [], now), (first, [], now), (last, [], now+timedelta(minutes=1))])
+              assert trial['clear_queue_simulation'] == dict(requests=5, batches=1, reserve_breaches=expected)
           from v4_allowance_audit import second_status
           from v4_allowance_audit import simulated_hold_slots
           with patch('engine.verdict', return_value='second'):
