@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T09:28:11.426Z",
+ "updated": "2026-12-20T10:29:58.903Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,28 +1021,28 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22314,
-  "pairs_judged_same": 15806,
-  "judge_checked_by_expert": 19042,
-  "judge_overturned_by_expert": 6130,
+  "pairs_judged": 22339,
+  "pairs_judged_same": 15828,
+  "judge_checked_by_expert": 19067,
+  "judge_overturned_by_expert": 6136,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 399,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1513,
-  "named_place_not_spotted": 1306,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1515,
+  "named_place_not_spotted": 1307,
   "unverified": 0,
   "ruled_out_by_ai": 1337,
   "future_times": 0,
-  "reports": 6775,
-  "cases": 2477
+  "reports": 6779,
+  "cases": 2478
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Attack : 92 कोटी रुपये वळवण्यासाठी तब्बल 1100 बँक खात्यांचा वापर; बँक ऑफ महाराष्ट्रवरील सायबर हल्ल्याप्रकरणी धक्कादायक माहिती उघड ‎",
+    "Additional CP (Crime Branch) Tejaswi Satpute said intruders altered administrative roles in Bank of Maharashtra’s maker-checker system to divert ₹92 crore across 1,100 accounts, primarily hitting the Maharashtra Rural…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Attack : 92 कोटी रुपये वळवण्यासाठी तब्बल 1100 बँक खात्यांचा वापर; बँक ऑफ महाराष्ट्रवरील सायबर हल्ल्याप्रकरणी धक्कादायक माहिती उघड ‎",
+    "t": "Additional CP (Crime Branch) Tejaswi Satpute said intruders altered administrative roles in Bank of Maharashtra’s maker-checker system to divert ₹92 crore across 1,100 accounts, primarily hitting the Maharashtra Rural…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1238,12 +1238,11 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
+    "source": "fpj",
+    "days": 2,
     "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
+     "2026-11-29",
+     "2026-12-16"
     ]
    },
    {
@@ -1259,18 +1258,19 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
     ]
    },
    {
@@ -1384,6 +1384,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bank of Maharashtra",
+    "area": "Balewadi",
+    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
+    "d": "2026-12-20"
+   },
+   {
     "place": "near stream, Rui village limits, Bhigwan Road",
     "area": "Baramati",
     "t": "Baramati Crime News | दुचाकीवरून तलवार घेऊन फिरणाऱ्या तरुणाचा थरार; भिगवण रोडवर पोलिसांचा ",
@@ -1465,12 +1471,6 @@
     "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
     "area": "Wagholi",
     "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Buldhana Cooperative Credit Society, Prabhat Road",
-    "area": "Deccan / FC Road",
-    "t": "Pune court rejects second bail plea in ₹2.5-cr credit society locker theft",
     "d": "2026-12-19"
    }
   ],
