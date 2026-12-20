@@ -133,7 +133,7 @@ def simulated_hold_slots(state, rows, stamp, waiting, hashes, reserved, *, skipp
         return reject('missing_revision')
     if hashes[0] not in {
             '6ea20aff53ef0033226bb48131aeb16198e6f2da', '24b99bcf83e44433de1185ca30a254252a57ae1c',
-            '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'}:
+            '2cbfacdf2f856da899ac65f8de3953701b1d2c8a', 'b4c417f988306deaadaaffb7086843de51bbad5e'}:
         return reject('reader_revision')
     if hashes[1] != 'dc7b212e13a2aea13e3526fe3c537483244fca2e':
         return reject('engine_revision')

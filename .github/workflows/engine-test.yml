@@ -144,6 +144,17 @@ jobs:
           git diff --check
           test "$(git diff --name-only)" = collector/llm.py
           echo "::notice title=Reader candidate::$(git hash-object collector/llm.py)"
+          test "$(git hash-object collector/llm.py)" = b4c417f988306deaadaaffb7086843de51bbad5e
+          python3 - <<'PY'
+          import ast, pathlib, subprocess
+          def without_changes(source):
+              tree = ast.parse(source)
+              return [ast.dump(node) for node in tree.body
+                      if not isinstance(node, ast.FunctionDef) or node.name not in {'read', 'compact'}]
+          path = 'collector/llm.py'
+          assert without_changes(subprocess.check_output(['git', 'show', 'HEAD:' + path])) == without_changes(pathlib.Path(path).read_bytes())
+          print('::notice title=Reader scope::All code outside read and compact unchanged')
+          PY
           PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" ids-after
           PYTHONPATH=collector python3 -B "$RUNNER_TEMP/dates.py" after
   retry-release:
@@ -765,6 +776,7 @@ jobs:
                              '89cb51e41055aa156b7ad04a401003714a3d51fe'])
           corrected = '24b99bcf83e44433de1185ca30a254252a57ae1c' + blobs[40:]
           unique_ids = '2cbfacdf2f856da899ac65f8de3953701b1d2c8a' + blobs[40:]
+          combined = 'b4c417f988306deaadaaffb7086843de51bbad5e' + blobs[40:]
           with patch.object(pilot.subprocess, 'check_output') as read, patch.object(pilot, 'datetime', wraps=datetime) as dt:
               dt.now.return_value = held_now
               with patch('engine.verdict', return_value='second'):
@@ -772,6 +784,9 @@ jobs:
                           (blobs, [], 'completed', 'a', True), ('different', [], 'completed', 'a', False),
                           (corrected, [], 'completed', 'a', True), (corrected[:-1], [], 'completed', 'a', False),
                           (unique_ids, [], 'completed', 'a', True), (unique_ids[:-1], [], 'completed', 'a', False),
+                          (combined, [], 'completed', 'a', True), (combined[:-1], [], 'completed', 'a', False),
+                          (combined, [1], 'completed', 'a', False), (combined, [], 'queued', 'a', False),
+                          (combined, [], 'completed', 'b', False),
                           (unique_ids, [1], 'completed', 'a', False), (unique_ids, [], 'in_progress', 'a', False),
                           (corrected, [1], 'completed', 'a', False), (corrected, [], 'queued', 'a', False),
                           (blobs, [1], 'completed', 'a', False), (blobs, [], 'queued', 'a', False),
@@ -822,6 +837,8 @@ jobs:
                                               versions.splitlines(), count)
               assert [simulate(i) for i in (0, 5, 8)] == [5, 3, 0]
               assert simulate(0, versions=corrected) == 5 and simulate(0, versions=unique_ids) == 5
+              assert simulate(0, versions=combined) == 5 and simulate(0, versions=combined[:-1]) == 0
+              assert simulate(0, versions=combined, expert=1) == 0
               assert simulate(0, versions=blobs[:-1]) == 0 and simulate(0, queue=[1]) == 0
               assert simulate(0, expert=1) == 0 and simulate(0, used={model: 73}) == 0
           held = dict(state, second=1, second_retry_day=state['day'])
