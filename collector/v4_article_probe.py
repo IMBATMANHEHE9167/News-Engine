@@ -696,9 +696,9 @@ def review_holds(rows, events):
 
 def review_exclusions():
     from v4_capacity_sample import distinct_schedule
-    from v4_form_probe import BLIND_ID, ROLE_ID, PROPERTY_ID
+    from v4_form_probe import BLIND_ID, ROLE_ID, PROPERTY_ID, TEMPLE_ID
     reserved = {key for batch in distinct_schedule().values() for key, _ in batch}
-    return reserved | {'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID, PROPERTY_ID}
+    return reserved | {'8o7ukk', '1spf386', '106po6z', 'yys466', '1fxfc4h', BLIND_ID, ROLE_ID, PROPERTY_ID, TEMPLE_ID}
 
 
 def review_sample(rows, events, keys):
