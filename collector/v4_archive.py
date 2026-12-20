@@ -169,7 +169,9 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
 
     def read_one(report):
         forms = fetch_forms([(report, text)])
-        form = forms.get(report['id']) if isinstance(forms, dict) else None
+        if not isinstance(forms, dict) or forms.keys() != {report['id']}:
+            raise UnusableForm('Expected one archive answer for the requested report')
+        form = forms[report['id']]
         if not isinstance(form, dict) or form.get('id') != report['id'] or form.get('kind') not in llm.KINDS:
             raise UnusableForm('Missing or mismatched archive form')
         if form['kind'] != 'not_incident' and form.get('type') not in llm.TYPES:

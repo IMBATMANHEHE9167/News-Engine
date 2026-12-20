@@ -8,6 +8,40 @@ from v4_archive import GeminiBudget, process_report, read_archive_report
 from v4_provider_pilot import GEMINI_MODEL
 
 
+def replay_rejections(folder, budget, restoring):
+    """Neither a rejected answer nor an ambiguous reply frees a spent request."""
+    import sqlite3
+    from contextlib import closing
+    database = folder / 'rejections.sqlite'
+    calls, checkpoints = [], []
+
+    def fetch(batch):
+        assert not restoring
+        (row, _), = batch
+        key = row['id']
+        calls.append(key)
+        answer = dict(id=key, kind='new_incident', type='accident')
+        if key == 'extra':
+            return {key: answer, 'other': dict(answer, id='other')}
+        return {key: dict(answer, id='other')}
+
+    def attempt(key):
+        return read_archive_report(database, dict(id=key), '', GEMINI_MODEL, fetch,
+                                   checkpoint=checkpoints.append, can_claim=budget)
+
+    for key in ('extra', 'mismatch'):
+        assert attempt(key) == ('needs_review', None)
+        assert attempt(key) == ('needs_review', None)
+    assert attempt('overflow') == ('deferred', None)
+    assert calls == ([] if restoring else ['extra', 'mismatch'])
+    assert checkpoints == [database] * len(calls)
+    with closing(sqlite3.connect(database)) as db:
+        assert db.execute('SELECT count(*), count(answer) FROM readings').fetchone() == (2, 0)
+        assert db.execute('SELECT count(*) FROM archive_requests').fetchone() == (2,)
+    print(f'::notice title=Rejected archive answers::Restoring={restoring}, '
+          f'{len(calls)} simulated calls, two reservations, zero stored answers')
+
+
 def replay_forms(folder, budget, state, restoring):
     """Exercise the actual compact form and evidence rules across runners."""
     database = folder / 'forms.sqlite'
@@ -301,6 +335,7 @@ def run():
     if mode == 'prepare':
         stale_writer_test(budget)
     if mode:
+        replay_rejections(folder, budget, mode == 'recover')
         replay_cyber_review(folder, budget, mode == 'recover')
     replay_forms(folder, budget, state, bool(previous) or mode == 'recover')
     from unittest.mock import patch
