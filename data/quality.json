@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:25:11.537Z",
+ "updated": "2026-12-20T09:28:11.426Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,29 +1020,29 @@
   "split_cases": 15,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 22292,
-  "pairs_judged_same": 15787,
-  "judge_checked_by_expert": 19017,
-  "judge_overturned_by_expert": 6124,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22314,
+  "pairs_judged_same": 15806,
+  "judge_checked_by_expert": 19042,
+  "judge_overturned_by_expert": 6130,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 399,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1514,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1513,
   "named_place_not_spotted": 1306,
   "unverified": 0,
-  "ruled_out_by_ai": 1336,
+  "ruled_out_by_ai": 1337,
   "future_times": 0,
-  "reports": 6771,
+  "reports": 6775,
   "cases": 2477
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
+    "Bank of Maharashtra Cyber Attack : 92 कोटी रुपये वळवण्यासाठी तब्बल 1100 बँक खात्यांचा वापर; बँक ऑफ महाराष्ट्रवरील सायबर हल्ल्याप्रकरणी धक्कादायक माहिती उघड ‎",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Maharashtra between December 14 and 17. The targeted accounts included one belonging to the BCCI and another linked to the…",
+    "t": "Bank of Maharashtra Cyber Attack : 92 कोटी रुपये वळवण्यासाठी तब्बल 1100 बँक खात्यांचा वापर; बँक ऑफ महाराष्ट्रवरील सायबर हल्ल्याप्रकरणी धक्कादायक माहिती उघड ‎",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1230,18 +1230,39 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1304,18 +1325,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1370,15 +1379,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    }
   ],
