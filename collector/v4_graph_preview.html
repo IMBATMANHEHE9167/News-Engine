@@ -24,6 +24,7 @@ small{color:#456263}footer{align-items:center;margin:18px 0}
 <label>Category<select id="category"></select></label>
 <label>Incident year<select id="year"></select></label>
 <label>Report stage<select id="stage"></select></label>
+<label>Reported period<select id="period"></select></label>
 <label>Station review<select id="candidate"></select></label>
 <label>Case ID, report ID, area or station<input id="query" type="search"></label>
 <button id="reset">Reset</button>
@@ -43,6 +44,7 @@ function menu(id,values){
 }
 menu('status',cases.map(c=>c.status));menu('category',cases.map(c=>c.category));menu('year',cases.map(year));
 menu('stage',cases.flatMap(c=>c.reports.map(r=>r.stage||'unknown')));
+menu('period',cases.flatMap(c=>c.reports.map(r=>r.period||'unknown')));
 menu('candidate',cases.flatMap(c=>c.reports.map(r=>r.candidate||'no suggestion')));
 el('snapshot').textContent='Snapshot '+info.snapshot.slice(0,8)+' · '+info.reports+' linked reports · '+info.outside+' stored reports outside these cases';
 let offset=0;
@@ -50,6 +52,7 @@ function render(){
  const value=id=>el(id).value, q=value('query').trim().toLowerCase();
  const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
  c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&
+ (!value('period')||(r.period||'unknown')===value('period'))&&
  (!value('candidate')||(r.candidate||'no suggestion')===value('candidate'))&&
  [c.id,c.area,r.id,r.station].some(s=>s&&s.toLowerCase().includes(q))));
  el('count').textContent=matches.length+' cases in view · '+matches.filter(c=>c.status==='counted').length+' counted incidents';
@@ -62,13 +65,14 @@ function render(){
    const row=add(branch,'article','');
    add(row,'strong','#'+r.id+' · '+label(r.stage)+' · published '+r.published);
    add(row,'div','Reported incident day '+label(r.reported)+' · Station '+label(r.station)+' · Force '+label(r.force));
+   add(row,'div','Reported period '+label(r.period)+' · '+(r.clock_recorded?'Clock time recorded':'Clock time unavailable'));
    if(r.candidate)add(row,'small','Unconfirmed station match · '+label(r.candidate)+' · '+r.publishers.join(', '));
   }
  }
  el('prev').disabled=offset===0;el('next').disabled=offset+25>=matches.length;
  el('page').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+25):'No matches';
 }
-function reset(){for(const id of ['status','category','year','stage','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
+function reset(){for(const id of ['status','category','year','stage','period','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
 el('filters').oninput=()=>{offset=0;render()};el('reset').onclick=reset;
 for(const [id,n] of [['prev',-25],['next',25]])el(id).onclick=()=>{offset+=n;render();el('filters').scrollIntoView()};
 reset();

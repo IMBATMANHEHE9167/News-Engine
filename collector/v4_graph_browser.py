@@ -35,6 +35,17 @@ check(reviewed.publishers.every(host=>row.textContent.includes(host)));
 el('candidate').value='no suggestion';render();
 check(!Array.from(el('list').querySelectorAll('strong')).some(n=>n.textContent.startsWith('#'+reviewed.id+' ·')));
 el('reset').click();check(!el('candidate').value);
+for(const clock of [true,false]){
+ const timed=cases.filter(c=>c.status==='counted').flatMap(c=>c.reports).find(r=>r.period&&!!r.clock_recorded===clock);
+ check(timed && !('tm' in timed));
+ el('period').value=timed.period;el('query').value=timed.id;
+ el('period').dispatchEvent(new Event('input',{bubbles:true}));
+ const source=Array.from(el('list').querySelectorAll('article')).find(a=>a.textContent.startsWith('#'+timed.id+' ·'));
+ check(source.textContent.includes('Reported period '+timed.period+' · Clock time '+(clock?'recorded':'unavailable')));
+ el('period').value='unknown';render();
+ check(!Array.from(el('list').querySelectorAll('article')).some(a=>a.textContent.startsWith('#'+timed.id+' ·')));
+ el('reset').click();check(!el('period').value);
+}
 document.body.dataset.verified='passed';
 """
 with TemporaryDirectory() as folder:

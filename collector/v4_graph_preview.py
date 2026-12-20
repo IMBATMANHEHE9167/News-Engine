@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import engine
+from v4_archive import valid_clock
 from v4_station_check import station_key, station_candidate
 
 
@@ -83,6 +84,11 @@ def claim(report, row, names, restricted):
                 item['reported'] = value
         except (ValueError, TypeError):
             pass
+    if reading.get('pd') in ('morning','afternoon','evening','night'):
+        item['period'] = reading['pd']
+    # Never export the exact time or infer a period from a publication timestamp.
+    if reading.get('tm') and valid_clock(reading['tm']):
+        item['clock_recorded'] = True
     review(item, reading, names)
     return item
 
@@ -122,6 +128,14 @@ def checks():
     row = dict(id='abc', d='2025-12-31T20:00:00Z', t='private', stage='arrest', c='theft')
     event = dict(id='abc', c='theft', reports=[row], d=row['d'], stated=False, a='one')
     meta = dict(areas=[dict(id='one', name='Area')], cats=[dict(id='theft'), dict(id='missing_person')])
+    for clock, period, expected in [('10:30','unknown',{'clock_recorded':True}),
+            ('','morning',{'period':'morning'}), ('24:00','private',{}),
+            ('00:00','night',{'period':'night','clock_recorded':True})]:
+        with patch.object(engine, 'verdict', return_value=dict(ok=True, tm=clock, pd=period)):
+            for restricted in (True,False):
+                out = claim(row, row, ({},{},{},{},set()), restricted)
+                assert out == dict(id='abc',published='2026-01-01') | (
+                    {} if restricted else dict(stage='arrest',**expected))
     with patch.object(engine, 'verdict', return_value=dict(ok=True, ps='private', dc='false',
                       dt='2025-12-20', facts=dict(registering_force='private'))):
         result, = build([event], [row], meta, ({},{},{},{},set()))
@@ -160,7 +174,13 @@ if __name__ == '__main__':
     assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']
     assert quality['passed'] == len(quality['tests'])
     reports = [r for c in cases for r in c['reports']]
-    coverage = {k:sum(k in r for r in reports) for k in ('stage','station','force','reported','candidate')}
+    coverage = {k:sum(k in r for r in reports) for k in
+                ('stage','station','force','reported','candidate','period','clock_recorded')}
+    timing = Counter(('both' if 'period' in r else 'clock only') if r.get('clock_recorded')
+                     else ('period only' if 'period' in r else 'neither') for r in reports)
+    assert timing['both'] + timing['period only'] == coverage['period']
+    assert timing['both'] + timing['clock only'] == coverage['clock_recorded']
+    print('::notice title=Graph timing::' + json.dumps(timing))
     assert all(not r.get('force') and len(r['publishers']) >= 2 for r in reports if r.get('candidate'))
     info = dict(snapshot=ref, cases=counts, reports=len(reports), outside=len(rows)-len(reports), coverage=coverage)
     print('::notice title=Graph preview::' + json.dumps(info))
