@@ -72,6 +72,50 @@ def audit(expected, original, events, cases):
                 by_stage=groups, date_disputes=disagreements, overlapping_signals=signals)
 
 
+def shared_profiles(expected, original, cases, verdicts):
+    """Count links between historical groups, without exposing their identifiers or text."""
+    from datetime import date
+    from itertools import combinations, product
+    import engine
+    index = by_report(cases)
+    groups = defaultdict(list)
+    for row in distinct_dates(expected)[0]:
+        keys = {r['id'] for r in original[row['case_id']]['reports']}
+        positions = set().union(*(index[k] for k in keys))
+        if len(positions) == 1:
+            groups[positions.pop()].append((row['incident_date'],keys))
+    result = []
+    for pos, entries in groups.items():
+        reports = {r['id']:r for r in cases[pos]['reports']}
+        for (d1,k1),(d2,k2) in combinations(sorted(entries,key=lambda entry:entry[0]),2):
+            if d1 == d2:
+                continue
+            left, right = k1 & reports.keys(), k2 & reports.keys()
+            if left & right:
+                raise ValueError('Historical groups shared report IDs')
+            extra = set(reports) - left - right
+            def link(a,b):
+                v = verdicts.get('|'.join(sorted((a,b))))
+                return 'same' if engine.same(v) else 'different' if v in (False,'diff') else 'unknown'
+            def fields(keys, field):
+                return {reports[k][field] for k in keys if reports[k].get(field)}
+            def side(keys, own, other):
+                dates = Counter(reports[k].get('reported') for k in keys)
+                return dict(size=len(keys),own=dates[own],other=dates[other],unknown=dates[None],
+                            stages=Counter(reports[k].get('stage','unknown') for k in keys))
+            bridges = sum(all(any(link(k,r)=='same' for r in keys) for keys in (left,right)) for k in extra)
+            links = Counter(link(a,b) for a,b in product(left,right))
+            assert sum(links.values()) == len(left)*len(right)
+            overlap = {}
+            for field in ('station','period','published','stage'):
+                a,b = fields(left,field),fields(right,field)
+                overlap[field] = 'unknown' if not a or not b else 'shared' if a&b else 'disjoint'
+            result.append(dict(gap=(date.fromisoformat(d2)-date.fromisoformat(d1)).days,
+                               earlier=side(left,d1,d2),later=side(right,d2,d1),extras=len(extra),
+                               links=links,bridges=bridges,overlap=overlap))
+    return result
+
+
 def main():
     a = dict(reported='2026-12-01',stage='new_incident')
     b = dict(reported='2026-12-02',stage='arrest')
@@ -98,6 +142,8 @@ def main():
     events = load(rev,'events')
     cases = build(events,load(rev,'incidents'),load(rev,'meta'),stations())
     print('::notice title=Graph reference audit::'+rev+' '+json.dumps(audit(expected, original, events, cases)))
+    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'))
+    print('::notice title=Shared case evidence::'+json.dumps(profiles))
 
 
 if __name__ == '__main__':
