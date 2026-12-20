@@ -1454,8 +1454,12 @@ jobs:
           original_reply = json.dumps(reply)
           prefix = 'x' * llm.CFG['chars']
           clue = ' Report registered by Pune Rural Police.'
-          unseen = probe.blind_gemini_score(reply, candidate, prefix + clue)
-          visible = probe.blind_gemini_score(reply, candidate, prefix[80:] + clue)
+          from v4_article_probe import article_digest
+          def score_blind(response, item, body, *, source=None, revision=llm.form_revision()):
+              digest = article_digest(candidate, body if source is None else source)
+              return probe.blind_gemini_score(response, item, body, digest=digest, revision=revision)
+          unseen = score_blind(reply, candidate, prefix + clue)
+          visible = score_blind(reply, candidate, prefix[80:] + clue)
           assert unseen['scope'] == 'excerpt' and visible['scope'] == 'full'
           assert unseen['scores']['filtered_absent']['registering_force']
           assert not visible['scores']['filtered_absent']['registering_force']
@@ -1465,11 +1469,25 @@ jobs:
                                        (reply, dict(candidate, id='other'), prefix),
                                        (reply, candidate, 'short'), (blind_reply(dict(example, id='other')), candidate, prefix)]:
               try:
-                  probe.blind_gemini_score(response, item, body)
+                  score_blind(response, item, body)
               except ValueError:
                   continue
               raise AssertionError('Unverified blind input received a score')
-          print('::notice title=Blind excerpt scoring::Unseen evidence excluded, raw errors retained, four invalid inputs held')
+          for override in [dict(source=prefix + 'y'), dict(revision='old')]:
+              try:
+                  score_blind(reply, candidate, prefix + 'x', **override)
+              except ValueError:
+                  continue
+              raise AssertionError('Changed source or form received a score')
+          changed_url = dict(candidate, u='https://example.invalid/changed')
+          try:
+              probe.blind_gemini_score(reply, changed_url, prefix, digest=article_digest(changed_url, prefix),
+                                       revision=llm.form_revision())
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('Wrong publisher received a score')
+          print('::notice title=Blind excerpt scoring::Unseen evidence excluded, raw errors retained, seven invalid inputs held')
           assert coverage['common']['absent'] == ['registering_force']
           assert len(coverage['accident']['absent']) == 3
           assert scores['retained']['vehicle'] is False

@@ -279,10 +279,13 @@ def blind_coverage():
             for scope, keys in [('common', common), ('accident', scoped)]}
 
 
-def blind_gemini_score(response, report, body):
+def blind_gemini_score(response, report, body, *, digest, revision):
     """Score a single raw reply before the reader removes unsupported claims."""
     from v4_archive import single_gemini_answer
-    if report.get('id') != BLIND_ID or not isinstance(body, str) or len(body.strip()) < 120:
+    from v4_article_probe import article_digest
+    if (report.get('id') != BLIND_ID or report.get('u') != BLIND_URL
+            or not isinstance(body, str) or len(body.strip()) < 120
+            or digest != article_digest(report, body) or revision != llm.form_revision()):
         raise ValueError('Invalid blind article input')
     forms = single_gemini_answer(response)
     if not forms:
