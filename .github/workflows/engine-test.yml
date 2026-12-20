@@ -1469,6 +1469,21 @@ jobs:
               assert llm.compact(seizure | {'total_seized_weight_grams': invalid}, 'test')['facts'] == expected
           from v4_archive import archive_view
           from v4_provider_pilot import REPORTS
+          from v4_archive_cyber_check import EXAMPLES
+          for summary, sector in EXAMPLES:
+              replay = archive_view({'c': 'cyber'}, summary + '\nPune district. ' + summary)
+              assert replay['facts'].get('retired_from_sector') == sector
+          for text, expected_sector in [
+                  ('A retired bank officer was duped. A retired teacher helped.', 'banking'),
+                  ('The retired lecturer lost money in a scam.', 'education'),
+                  ('A retired bank manager advised the complainant.', None),
+                  ('A caller posed as a retired teacher.', None),
+                  ('A retired teacher was cheated. A retired bank clerk was duped.', None),
+                  ('A retired teacher reported an online purchase scam to police for a friend.', None)]:
+              assert archive_view({'c': 'cyber'}, text)['facts'].get('retired_from_sector') == expected_sector
+          raw_sector = {'c': 'cyber', 'facts': {'retired_from_sector': 'education'}}
+          assert 'retired_from_sector' not in archive_view(raw_sector, 'A retired bank clerk was duped.')['facts']
+          assert raw_sector['facts']['retired_from_sector'] == 'education'
           for force, evidence in [('pune_rural', 'Pune Rural Police'), ('pune_city', 'पुणे शहर पोलीस'),
                                   ('pimpri_chinchwad', 'Pimpri-Chinchwad Police')]:
               candidate = {'c': 'theft', 'facts': {'registering_force': force, 'items_recovered': 9}}

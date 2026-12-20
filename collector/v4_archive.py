@@ -84,6 +84,25 @@ def form_revision():
     return llm.form_revision()
 
 
+def retirement_evidence(facts, text):
+    """Limit the English sector correction to an explicit subject of the report."""
+    titles = r'retired (teacher|lecturer|bank (?:officer|clerk|manager))\b'
+    if not re.search(r'\b' + titles, text, re.I):
+        return
+    # A reference to a witness, adviser or impersonated official is insufficient.
+    subjects = re.findall(
+        r'(?:^|[.!?\n])\s*(?:(?:a|the)\s+)?' + titles +
+        r'\s+(?:was (?:duped|defrauded|cheated)|lost (?:money|rs\.?|₹)|'
+        r'reported an online (?:investment|purchase) scam to police[.!?]?(?=\s*(?:\n|$)))',
+        text, re.I)
+    sectors = {'banking' if title.lower().startswith('bank ') else 'education' for title in subjects}
+    prior = facts.get('retired_from_sector')
+    if len(sectors) == 1 and (prior is None or prior in sectors):
+        facts['retired_from_sector'] = next(iter(sectors))
+    elif prior in ('education', 'banking'):
+        facts.pop('retired_from_sector')
+
+
 def archive_view(answer, text):
     """Reapply evidence checks without changing the provider's stored answer."""
     import engine
@@ -98,10 +117,7 @@ def archive_view(answer, text):
         result['c'] = 'cyber'
     engine.check_registering_force(facts, text)
     if result['c'] == 'cyber':
-        if re.search(r'\bretired (?:teacher|lecturer)\b', text, re.I):
-            facts['retired_from_sector'] = 'education'
-        elif re.search(r'\bretired bank (?:officer|clerk|manager)\b', text, re.I):
-            facts['retired_from_sector'] = 'banking'
+        retirement_evidence(facts, text)
     result['facts'] = facts
     return result
 
