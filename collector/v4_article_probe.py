@@ -206,6 +206,18 @@ def reading_batch(shortlist, blocked, claimed, limit):
     return selected
 
 
+def publisher_holds(database):
+    """Keep publisher restrictions across report versions and quota days."""
+    path = Path(database).with_name('publisher-holds.json')
+    if not path.exists():
+        return path, {}, set()
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    statuses, hosts = restore_checkpoint(payload)
+    if set(statuses.values()) != {'access_check'} or not payload['blocked']:
+        raise ValueError('Invalid publisher hold checkpoint')
+    return path, statuses, hosts
+
+
 def plan_resume(database, shortlist, blocked, budget):
     """Read one consistent checkpoint before selecting pages. Dispatch still rechecks live demand."""
     import llm
@@ -226,7 +238,8 @@ def plan_resume(database, shortlist, blocked, budget):
         if bound != (form_revision(),):
             raise ValueError('Cannot resume an unverified archive form')
         claimed = {key for key, in db.execute('SELECT report FROM readings WHERE version=?', (llm.VERSION,))}
-    return reading_batch(shortlist, blocked, claimed, min(5, max(0, free - reserved)))
+    _, _, holds = publisher_holds(database)
+    return reading_batch(shortlist, set(blocked) | holds, claimed, min(5, max(0, free - reserved)))
 
 
 def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
@@ -237,6 +250,8 @@ def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
             or None in hosts or len(set(hosts)) != len(batch)
             or len({row['id'] for row in batch}) != len(batch)):
         raise ValueError('Invalid prepared article batch')
+    hold_path, held_reports, holds = publisher_holds(database)
+    blocked.update(holds)
     outcomes = {}
     for row in batch:
         key = row['id']
@@ -246,6 +261,8 @@ def read_prepared_batch(database, batch, reports, pages, model, fetch_forms, *,
         outcomes[key] = state
         if state == 'access_check':
             blocked.add(reviewed_host(row['u']))
+            held_reports[key] = state
+            save_checkpoint(hold_path, snapshot, held_reports, blocked)
             break
         if state == 'deferred':
             break

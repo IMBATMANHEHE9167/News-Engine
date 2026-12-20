@@ -455,10 +455,19 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     calls, checkpoints = [], []
     paused = set()
     challenged = dict(pages, complete='<title>Verify you are human</title>')
-    assert read_prepared_batch(database, batch, entries, challenged, GEMINI_MODEL,
-        lambda items: calls.append(items), checkpoint=checkpoints.append, can_spend=budget,
-        blocked=paused, snapshot='a' * 40) == {'complete':'access_check'}
-    assert paused == {'www.hindustantimes.com'} and not calls and not checkpoints
+    hold_dir = folder / (database.stem + '-holds')
+    hold_dir.mkdir(exist_ok=True)
+    def held_batch(items, supplied):
+        return read_prepared_batch(hold_dir / database.name, items, entries, supplied, GEMINI_MODEL,
+            lambda items: calls.append(items), checkpoint=checkpoints.append, can_spend=budget,
+            blocked=paused, snapshot='a' * 40)
+    if not restoring:
+        assert held_batch(batch, challenged) == {'complete':'access_check'}
+        assert paused == {'www.hindustantimes.com'}
+        paused.clear()
+    assert (hold_dir / 'publisher-holds.json').is_file()
+    assert held_batch(batch[:1], pages) == {'complete':'held'}
+    assert 'www.hindustantimes.com' in paused and not calls and not checkpoints
 
     def fetch(items):
         (row, text), = items
@@ -550,6 +559,12 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     assert free == 2
     with patch.object(budget, 'limits', return_value=(day, model, 3)):
         assert plan_resume(database, batch, set(), budget) == [batch[2]]
+        from shutil import copyfile
+        isolated = hold_dir / database.name
+        copyfile(database, isolated)
+        alternate = dict(batch[2], id='another', u='https://www.hindustantimes.com/another')
+        assert not plan_resume(isolated, [alternate], set(), budget)
+        assert plan_resume(isolated, [alternate, batch[2]], set(), budget) == [batch[2]]
         for flag in ('nx', 'uv'):
             stale = dict(batch[2], **{flag: True})
             assert not plan_resume(database, batch + [stale], set(), budget)
