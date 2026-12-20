@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T03:26:55.956Z",
+ "updated": "2026-12-20T04:26:39.534Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,31 +1018,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 105,
+  "judged_same_kept_apart": 112,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22081,
-  "pairs_judged_same": 15618,
+  "pairs_judged": 22135,
+  "pairs_judged_same": 15669,
   "judge_checked_by_expert": 18942,
   "judge_overturned_by_expert": 6111,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 393,
-  "placed_neighbourhood": 427,
-  "placed_area_only": 1518,
+  "placed_spot": 394,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1516,
   "named_place_not_spotted": 1306,
   "unverified": 0,
   "ruled_out_by_ai": 1331,
   "future_times": 0,
-  "reports": 6739,
+  "reports": 6745,
   "cases": 2474
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber Fraud : BCCI च्या बँक खात्यावर सायबर भामट्यांचा अटॅक! क्षणात कोट्यवधी रूपये लंपास, एकच खळबळ…",
+    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1076,16 +1076,24 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Pune ACB Seizes Assets Worth ₹6.69 Crore In Corruption Case; Two Government Officials And Data Entry Operator Booked",
+    "Pune Crime ACB Raid: पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले"
+   ],
+   [
+    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
+    "बँक ऑफ महाराष्ट्रवर सायबर हल्ला, 92 कोटीचा गंडा, ग्राहक चिंतेत, बँकने दिली मोठी माहिती, कोणत्याही.."
+   ],
+   [
+    "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
+    "बँक ऑफ महाराष्ट्रवर सायबर हल्ला, 92 कोटीचा गंडा, ग्राहक चिंतेत, बँकने दिली मोठी माहिती, कोणत्याही.."
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
@@ -1098,30 +1106,22 @@
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
-   ],
-   [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
-   ],
-   [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ]
   ],
   "date_spread": [
+   {
+    "t": "मोठी बातमी! बँक ऑफ महाराष्ट्रवर सायबर अटॅक, मुख्यमंत्री ग्रामसडक योजनेच्या खात्यातून कोट्यवधी रुपये लंपास, थेट..",
+    "days": [
+     "2026-12-14",
+     "2026-12-16",
+     "2026-12-18"
+    ]
+   },
    {
     "t": "SC grants interim arrest protection to sister-in-law in matrimonial death case",
     "days": [
      "2026-09-29",
      "2026-11-02"
-    ]
-   },
-   {
-    "t": "Cyber Fraud : BCCI च्या बँक खात्यावर सायबर भामट्यांचा अटॅक! क्षणात कोट्यवधी रूपये लंपास, एकच खळबळ…",
-    "days": [
-     "2026-12-14",
-     "2026-12-16",
-     "2026-12-18"
     ]
    },
    {
@@ -1229,6 +1229,42 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1244,18 +1280,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1341,18 +1365,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1367,25 +1379,13 @@
      "2026-12-11",
      "2026-12-15"
     ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pune division town planning and valuation department office",
+    "place": "Town Planning Valuation Department",
     "area": "Pune Station / Bund Garden",
-    "t": "3 town planning officials held in ₹40,000 bribery case; ACB seizes ₹6.69 cr",
+    "t": "Pune ACB Seizes Assets Worth ₹6.69 Crore In Corruption Case; Two Government Officials And ",
     "d": "2026-12-20"
    },
    {

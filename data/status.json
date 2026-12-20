@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T03:24:17.934Z",
- "total": 6739,
- "added": 11,
+ "updated": "2026-12-20T04:24:52.905Z",
+ "total": 6745,
+ "added": 6,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -57,7 +57,7 @@
    "name": "Hindustan Times",
    "ok": true,
    "found": 6,
-   "added": 3,
+   "added": 0,
    "note": ""
   },
   {
@@ -72,8 +72,8 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
@@ -88,8 +88,8 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
@@ -112,7 +112,7 @@
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 9,
+   "found": 10,
    "added": 1,
    "note": ""
   },
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 3,
-   "added": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -160,9 +160,9 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 13,
+   "found": 15,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xptm",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -210,15 +210,15 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": true,
-   "found": 2,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtv9",
