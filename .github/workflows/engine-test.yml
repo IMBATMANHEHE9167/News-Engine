@@ -1480,6 +1480,15 @@ jobs:
               assert replayed['c'] == 'cyber' and replayed['facts'][field] == value
           # A rule change cannot recover an answer compacted away under the old scope.
           saved_fraud = llm.compact(dict(base, type='fraud', cases_solved=2, frozen_rupees=1000), 'test')
+          from v4_archive import cyber_candidates
+          for field, value in scoped_values['cyber']:
+              source = dict(base, type='fraud') | {field: value}
+              assert cyber_candidates(source) == {field: value}
+              assert not cyber_candidates(dict(source, kind='not_incident'))
+              assert not cyber_candidates(dict(source, type='cyber'))
+          assert not cyber_candidates(dict(base, type='fraud', frozen_rupees=True, refunded_rupees=-1,
+                                           first_contact_date='2026-02-30', fraud_pretext='private',
+                                           reported_role='other', summary='private'))
           assert 'frozen_rupees' not in saved_fraud['facts']
           promoted = archive_view(saved_fraud, 'A retired lecturer reported an online purchase scam to police.')
           assert promoted['c'] == 'cyber' and promoted['facts']['retired_from_sector'] == 'education'
@@ -2213,6 +2222,26 @@ jobs:
               sample = {'id': 'checkpoint'}
               def no_call(report):
                   raise AssertionError('Duplicate provider call')
+              import sqlite3, json
+              from contextlib import closing
+              review_db = Path(directory) / 'review.sqlite'
+              review_copy = Path(directory) / 'review-copy.sqlite'
+              fraud_row = dict(id='offline', t='Forged sale deeds')
+              def offline_form(batch):
+                  return {'offline': dict(id='offline', kind='new_incident', type='fraud',
+                                          frozen_rupees=1000, refunded_rupees=0, minutes_to_1930=-2,
+                                          fraud_pretext='private', cases_solved=2)}
+              state, view = read_archive_report(review_db, fraud_row, '', 'test', offline_form,
+                                                checkpoint=lambda p: copyfile(p, review_copy))
+              assert state == 'saved' and view['facts'] == {'cases_solved': 2}
+              assert read_archive_report(review_copy, fraud_row, '', 'test', no_call, checkpoint=None) == (state, view)
+              with closing(sqlite3.connect(review_copy)) as conn:
+                  stored, = conn.execute('SELECT answer FROM readings').fetchone()
+                  assert 'frozen_rupees' not in stored and 'refunded_rupees' not in stored
+                  rid, version, rev, payload = conn.execute('SELECT * FROM archive_cyber_review').fetchone()
+                  assert (rid, version, rev) == ('offline', llm.VERSION, revision)
+                  assert json.loads(payload) == {'frozen_rupees': 1000, 'refunded_rupees': 0}
+                  assert archive_view(json.loads(stored), 'An online purchase scam')['facts'] == {'cases_solved': 2}
               for i, reply in enumerate([None, {}, {'id': 'other'}, {'id': 'invalid', 'kind': 'unknown'},
                                          {'id': 'invalid', 'kind': 'development', 'type': 'invalid'}]):
                   invalid_db = Path(directory) / f'invalid-{i}.sqlite'

@@ -129,6 +129,19 @@ def archive_view(answer, text):
     return result
 
 
+def cyber_candidates(form):
+    """Keep only typed, unverified answers that an offline fraud classification would drop."""
+    import llm
+    if form.get('type') != 'fraud' or form.get('kind') not in ('new_incident', 'development'):
+        return {}
+    fields = {k: form[k] for k, spec in llm.CATEGORY_FIELDS['cyber'].items()
+              if k in form and (isinstance(spec, list) or spec in ('date', 'count', 'yes_no'))}
+    if not fields:
+        return {}
+    projected = llm.compact(dict(fields, kind=form['kind'], type='cyber'), 'validation')
+    return {k: v for k, v in projected.get('facts', {}).items() if k in fields}
+
+
 def read_archive_report(database, record, text, model, fetch_forms, *, checkpoint, can_claim=None,
                         evidence_digest=None, dispatch_allowed=None):
     """Use the collector's form format and return only a matching, validated reading."""
@@ -142,6 +155,8 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
     class UnusableForm(ValueError):
         """Only an invalid provider reply may become a held claim here."""
 
+    candidates = {}
+
     def read_one(report):
         forms = fetch_forms([(report, text)])
         form = forms.get(report['id']) if isinstance(forms, dict) else None
@@ -149,12 +164,13 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
             raise UnusableForm('Missing or mismatched archive form')
         if form['kind'] != 'not_incident' and form.get('type') not in llm.TYPES:
             raise UnusableForm('Unknown archive category')
+        candidates.update(cyber_candidates(form))
         return llm.compact(form, model)
 
     try:
         state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
                                       revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest,
-                                      dispatch_allowed=dispatch_allowed)
+                                      dispatch_allowed=dispatch_allowed, cyber_review=candidates)
     except UnusableForm:
         # The request already consumed its reservation. Keep the unanswered claim.
         return 'needs_review', None
@@ -198,7 +214,7 @@ def restored_answer(raw, version):
 
 
 def process_report(database, record, version, read, *, checkpoint=None, revision=None, can_claim=None,
-                   evidence_digest=None, dispatch_allowed=None):
+                   evidence_digest=None, dispatch_allowed=None, cyber_review=None):
     """Claim before calling the provider. An interrupted claim requires reconciliation."""
     key = (record['id'], version)
     with closing(sqlite3.connect(database, timeout=30)) as db:
@@ -268,6 +284,14 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                                  (json.dumps(reading, allow_nan=False), *key)).rowcount
             if updated != 1:
                 raise RuntimeError('Archive claim changed during reading')
+            if cyber_review:
+                if (reading.get('c') != 'fraud' or not revision or reading.get('form_revision') != revision
+                        or cyber_candidates(dict(cyber_review, type='fraud', kind='new_incident')) != cyber_review):
+                    raise ValueError('Invalid unverified cyber fields')
+                db.execute('CREATE TABLE IF NOT EXISTS archive_cyber_review (report TEXT, version INTEGER, '
+                           'revision TEXT NOT NULL, candidates TEXT NOT NULL, PRIMARY KEY(report, version))')
+                db.execute('INSERT INTO archive_cyber_review VALUES (?, ?, ?, ?)',
+                           (*key, revision, json.dumps(cyber_review, allow_nan=False)))
         if checkpoint is not None:
             checkpoint(database)
         return 'saved', reading
