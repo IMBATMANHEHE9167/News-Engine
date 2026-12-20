@@ -263,7 +263,11 @@ def replay(*, combined=False, restrictions=()):
 
 
 def compare_checkpoint(inventory, rows, results, revisions, blocked):
-    """Compare historical evidence in memory only, retaining all current publisher holds."""
+    """Test a reversible overlay in an isolated directory, preserving the source checkpoint."""
+    from tempfile import TemporaryDirectory
+    from v4_article_probe import availability_checkpoint, save_checkpoint, reviewed_host
+    original = Path('previous-articles/article-status.json')
+    before = original.read_bytes()
     recovered = replay(restrictions=blocked)
     additions = {key: digest for key, digest in recovered.items()
                  if key not in revisions and results.get(key) == 'headline_and_body_match'}
@@ -274,6 +278,29 @@ def compare_checkpoint(inventory, rows, results, revisions, blocked):
     proposed = eligible({**revisions, **additions})
     if proposed - current != set(additions) or not current <= proposed:
         raise ValueError('Historical versions changed unrelated eligibility')
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        path = root / 'article-status.json'
+        save_checkpoint(path, inventory['snapshot'], results, blocked, {**revisions, **additions})
+        saved, held, versions = availability_checkpoint(root)
+        if saved != results or held != blocked or versions != {**revisions, **additions}:
+            raise ValueError('Historical rehearsal lost checkpoint evidence')
+        candidates, _ = reading_candidates(rows, inventory['reports'], saved, versions, held)
+        if {row['id'] for row in candidates} != proposed or len(candidates) != len(proposed):
+            raise ValueError('Restart changed the candidate list')
+        if candidates:
+            host = reviewed_host(candidates[0]['u'])
+            remaining, _ = reading_candidates(rows, inventory['reports'], saved, versions, held | {host})
+            assert remaining == [r for r in candidates if reviewed_host(r['u']) != host]
+            quota_rehearsal(candidates, held)
+        for key in additions:
+            del versions[key]
+        save_checkpoint(path, inventory['snapshot'], saved, held, versions)
+        restored = availability_checkpoint(root)
+        if restored != (results, blocked, revisions) or eligible(restored[2]) != current:
+            raise ValueError('Rollback failed to restore original eligibility')
+    if original.read_bytes() != before:
+        raise ValueError('Historical rehearsal changed source checkpoint')
     print('::notice title=Historical revision comparison::' + json.dumps(dict(
         current=len(current), additional=len(additions), possible=len(proposed))))
 
