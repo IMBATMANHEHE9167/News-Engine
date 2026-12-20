@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:29:35.858Z",
+ "updated": "2026-12-20T12:29:15.997Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,13 +1018,13 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22341,
-  "pairs_judged_same": 15831,
-  "judge_checked_by_expert": 19094,
-  "judge_overturned_by_expert": 6144,
+  "pairs_judged": 22369,
+  "pairs_judged_same": 15858,
+  "judge_checked_by_expert": 19194,
+  "judge_overturned_by_expert": 6166,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1034,9 +1034,9 @@
   "placed_area_only": 1514,
   "named_place_not_spotted": 1307,
   "unverified": 0,
-  "ruled_out_by_ai": 1337,
+  "ruled_out_by_ai": 1338,
   "future_times": 0,
-  "reports": 6779,
+  "reports": 6782,
   "cases": 2478
  },
  "examples": {
@@ -1084,8 +1084,8 @@
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+    "Pune Crime News: नगररचना विभागातील दोन अधिकाऱ्यांकडे सापडलं साडेसहा कोटींचं घबाड, पुण्यातील लॉजवर 3 कोटी तर एकाच्या घरी सापडला 3 कोटी मुद्देमाल, अधिकाऱ्यांचे फोटो समोर",
+    "पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले Pune ACB Raid Maharashtra PMC Gold Silver"
    ],
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
@@ -1100,8 +1100,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1230,19 +1230,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
     ]
    },
    {
@@ -1258,19 +1257,20 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 2,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1384,6 +1384,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Savarkar Chowk",
+    "area": "Swargate",
+    "t": "Pune: 17-Year-Old Girl Jumps From Moving Auto-Rickshaw After Driver Takes Wrong Route And ",
+    "d": "2026-12-20"
+   },
+   {
     "place": "Bank of Maharashtra",
     "area": "Balewadi",
     "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
@@ -1399,12 +1405,6 @@
     "place": "Khandale Matha, Pune-Ahilyanagar Highway",
     "area": "Shirur",
     "t": "Pune-Ahilyanagar Highway Accident : पुणे-अहिल्यानगर महामार्गावर दोन ट्रकची भीषण धडक; तिघां",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "Savarkar Chowk",
-    "area": "Swargate",
-    "t": "Pune: 17-Year-Old Girl Jumps From Moving Auto-Rickshaw After Driver Takes Wrong Route And ",
     "d": "2026-12-20"
    },
    {
