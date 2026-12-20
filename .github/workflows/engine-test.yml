@@ -1471,6 +1471,9 @@ jobs:
           from v4_provider_pilot import REPORTS
           from v4_archive_cyber_check import EXAMPLES
           ext = dict(c='extortion', facts=dict(reported_threat_type='official_action', cases_solved=1))
+          mixed_channel = dict(c='fraud', s='A resident reported an online investment scam.')
+          assert archive_view(mixed_channel, 'Forged sale deeds', headline='Complaint filed')['c'] == 'cyber'
+          assert archive_view(dict(c='fraud'), '', headline='Complaint filed', article_channel='cyber')['c'] == 'cyber'
           assert archive_view(ext, '', headline='Official demanded a bribe')['facts'] == {'cases_solved': 1}
           assert archive_view(ext, '', headline='Fake police demanded a bribe')['c'] == 'extortion'
           assert archive_view(ext, 'Unrelated bribery case', headline='Threat reported')['c'] == 'extortion'

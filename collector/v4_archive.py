@@ -112,10 +112,10 @@ def archive_view(answer, text, *, headline=None, article_channel=None):
     if headline is None:
         result['c'] = engine.fraud_category(answer['c'], text)
     else:
+        if article_channel not in ('fraud', 'cyber'):
+            article_channel = engine.fraud_channel(text, include_category_labels=False)
         result['c'] = engine.fraud_category(answer['c'], headline, answer.get('cl') or '',
                                             answer.get('s') or '', article_channel=article_channel)
-        if article_channel is None and answer['c'] in engine.FRAUD_CATEGORIES:
-            result['c'] = engine.fraud_category(result['c'], text)
     if result['c'] == 'accident' and not facts.get('vehicle_classes') and VEHICLE_MENTION.search(text):
         # A mention can concern a bystander or a response vehicle. Flag it for reading, never infer involvement.
         result['review_fields'] = ['vehicle_classes']
