@@ -1461,6 +1461,24 @@ jobs:
           unseen = score_blind(reply, candidate, prefix + clue)
           visible = score_blind(reply, candidate, prefix[80:] + clue)
           assert unseen['scope'] == 'excerpt' and visible['scope'] == 'full'
+          from v4_archive import read_gemini_one
+          report = dict(candidate, t='Synthetic accident report', d='2026-12-18')
+          article_text = prefix + clue
+          sent = probe.blind_inputs(report, article_text)
+          def simulate(key, model, payload):
+              supplied = payload['contents'][0]['parts'][0]['text'].split('Text: ', 1)[1]
+              assert supplied == prefix and article_digest(report, supplied) == sent['sent_digest']
+              assert len(supplied) == sent['sent_chars']
+              llm.CFG['chars'] = len(article_text)
+              return reply
+          with patch.dict(llm.CFG), patch.object(llm, 'call', side_effect=simulate) as dispatch:
+              filtered = read_gemini_one('fixture', probe.GEMINI_MODEL, [(report, article_text)])
+              dispatch.assert_called_once()
+              assert filtered.sent_chars == sent['sent_chars']
+              assert 'registering_force' not in filtered[probe.BLIND_ID]
+              assert probe.blind_gemini_score(reply, report, article_text, **sent) == unseen
+              assert probe.blind_inputs(report, article_text)['sent_digest'] != sent['sent_digest']
+          print('::notice title=Blind excerpt dispatch::Original prompt matched saved boundary through a simulated limit change')
           frozen = json.loads(json.dumps(probe.blind_inputs(candidate, prefix + clue)))
           for cap in (200, len(prefix) + len(clue)):
               with patch.dict(llm.CFG, chars=cap):
