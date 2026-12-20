@@ -15,6 +15,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  graph-preview:
+    if: contains(github.event.head_commit.message, '[graph-preview]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 collector/v4_graph_preview.py
+          sed -n '/^<script>$/,/^<\/script>/p' graph-preview/index.html | sed '1d;$d' | node --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: case-explorer
+          path: graph-preview/
+          retention-days: 14
+          if-no-files-found: error
   combined-release:
     if: contains(github.event.head_commit.message, '[combined-release]')
     runs-on: ubuntu-latest

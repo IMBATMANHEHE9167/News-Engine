@@ -1,0 +1,145 @@
+"""Build a test-only case and report graph. Do not serialize raw reports or article text."""
+import csv
+import json
+import re
+import subprocess
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import engine
+from v4_station_check import station_key
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+FORCES = {'pune_city', 'pune_rural', 'pimpri_chinchwad', 'other'}
+
+
+def stations():
+    def read(name):
+        with Path(__file__).with_name(name).open(encoding='utf-8-sig', newline='') as stream:
+            return list(csv.DictReader(stream))
+    names = {station_key(r['station']): r['station'] for r in read('station_force_evidence.csv')}
+    for row in read('station_name_evidence.csv'):
+        canonical = names[station_key(row['station'])]
+        if names.setdefault(station_key(row['published_name']), canonical) != canonical:
+            raise ValueError('Conflicting station alias')
+    return names
+
+
+def identifier(key):
+    if not isinstance(key, str) or not re.fullmatch('[a-z0-9]{1,16}', key):
+        raise ValueError('Invalid graph identifier')
+    return key
+
+
+def day(value):
+    stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if stamp.tzinfo is None:
+        raise ValueError('Timestamp lacks time zone')
+    return stamp.astimezone(IST).date().isoformat()
+
+
+def claim(report, row, names, restricted):
+    item = dict(id=identifier(report['id']), published=day(report['d']))
+    if restricted or row.get('uv'):
+        return item
+    if row.get('stage') in engine.STORY_STAGES:
+        item['stage'] = row['stage']
+    reading = engine.verdict(row)
+    if not isinstance(reading, dict) or reading.get('ok') is not True:
+        return item
+    station = names.get(station_key(reading.get('ps') or ''))
+    if station:
+        item['station'] = station
+    force = (reading.get('facts') or {}).get('registering_force')
+    if force in FORCES:
+        item['force'] = force
+    if reading.get('dc') is True and reading.get('dt'):
+        try:
+            value = date.fromisoformat(reading['dt']).isoformat()
+            if value <= item['published']:
+                item['reported'] = value
+        except (ValueError, TypeError):
+            pass
+    return item
+
+
+def build(events, rows, meta, names):
+    source = {r['id']: r for r in rows}
+    if len(source) != len(rows):
+        raise ValueError('Duplicate source ID')
+    areas = {r['id']: r['name'] for r in meta['areas']}
+    categories = {c['id'] for c in meta['cats']}
+    cases, linked, case_ids = [], set(), set()
+    for event in events:
+        key = identifier(event['id'])
+        if key in case_ids or event['c'] not in categories or not event['reports']:
+            raise ValueError('Invalid or repeated case')
+        case_ids.add(key)
+        status = 'pending' if event.get('uv') else 'follow-up' if event.get('orphan') else 'counted'
+        restricted = event['c'] == 'missing_person' or status == 'pending'
+        case = dict(id=key, category=event['c'], status=status, reports=[])
+        if event.get('stated') is True and not restricted:
+            case['day'] = day(event['d'])
+        if not restricted and event.get('a') in areas:
+            case['area'] = areas[event['a']]
+        for report in event['reports']:
+            rid = report['id']
+            if rid in linked or rid not in source:
+                raise ValueError('Duplicate membership or missing source')
+            linked.add(rid)
+            row = source[rid]
+            case['reports'].append(claim(report, row, names, restricted or row.get('c') == 'missing_person'))
+        cases.append(case)
+    return cases
+
+
+def checks():
+    from unittest.mock import patch
+    row = dict(id='abc', d='2025-12-31T20:00:00Z', t='private', stage='arrest', c='theft')
+    event = dict(id='abc', c='theft', reports=[row], d=row['d'], stated=False, a='one')
+    meta = dict(areas=[dict(id='one', name='Area')], cats=[dict(id='theft'), dict(id='missing_person')])
+    with patch.object(engine, 'verdict', return_value=dict(ok=True, ps='private', dc='false',
+                      dt='2025-12-20', facts=dict(registering_force='private'))):
+        result, = build([event], [row], meta, {})
+        assert 'private' not in json.dumps(result) and 'day' not in result
+        assert result['reports'] == [dict(id='abc', published='2026-01-01', stage='arrest')]
+        for changes in (dict(c='missing_person'), dict(uv=1)):
+            held, = build([dict(event, **changes)], [row], meta, {})
+            assert 'area' not in held and set(held['reports'][0]) == {'id','published'}
+        for events, rows in [([event], []), ([event], [row, row]), ([event, dict(event,id='two')], [row])]:
+            try:
+                build(events, rows, meta, {})
+            except ValueError:
+                continue
+            raise AssertionError('Invalid source linkage accepted')
+
+
+if __name__ == '__main__':
+    checks()
+    ref = subprocess.check_output(['git','rev-parse','origin/main'], text=True).strip()
+    def load(name):
+        return json.loads(subprocess.check_output(['git','show',f'{ref}:data/{name}.json']))
+    rows = load('incidents')
+    cases = build(load('events'), rows, load('meta'), stations())
+    quality = load('quality')
+    counts = Counter(c['status'] for c in cases)
+    assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']
+    assert quality['passed'] == len(quality['tests'])
+    reports = [r for c in cases for r in c['reports']]
+    coverage = {k:sum(k in r for r in reports) for k in ('stage','station','force','reported')}
+    info = dict(snapshot=ref, cases=counts, reports=len(reports), outside=len(rows)-len(reports), coverage=coverage)
+    print('::notice title=Graph preview::' + json.dumps(info))
+    out = Path('graph-preview')
+    out.mkdir(exist_ok=True)
+    by_year = Counter((c['category'], c.get('day','unknown')[:4] if 'day' in c else 'unknown', c['status'])
+                      for c in cases)
+    assert sum(by_year.values()) == len(cases)
+    with (out / 'cases-by-year.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['category','incident_year','status','cases'])
+        writer.writerows([*k, n] for k,n in sorted(by_year.items()))
+    data = json.dumps(dict(info=info, cases=cases), separators=(',',':')).replace('<', r'\u003c')
+    template = Path(__file__).with_name('v4_graph_preview.html').read_text(encoding='utf-8')
+    (out / 'index.html').write_text(template.replace('/*GRAPH_DATA*/', data), encoding='utf-8')

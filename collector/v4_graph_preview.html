@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>VIDRAKSH · Case explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#142e34;margin:0;font:16px/1.5 system-ui}
+main{max-width:1120px;margin:auto;padding:4vw}header{color:#086554;letter-spacing:.13em;font-size:.8rem;font-weight:750}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0 0}p{color:#465d64;margin:.5rem 0 1rem}
+nav,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{font-size:.84rem;color:#36525a}
+select,input,button{display:block;background:white;color:inherit;padding:10px;border:1px solid #aabdb8;border-radius:6px;font:inherit;max-width:100%}
+button{background:#075e52;color:white;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+details{background:white;margin:10px 0;border-radius:8px;border:1px solid #dae4e0}
+summary{cursor:pointer;padding:16px;font-weight:600}section{border-left:2px solid #67a99e;margin:0 18px 18px 26px}
+article{padding:8px 14px;overflow-wrap:anywhere}article+article{border-top:1px solid #e5ebe9}
+small{color:#456263}footer{align-items:center;margin:18px 0}
+</style>
+<main>
+<header>VIDRAKSH &nbsp; / &nbsp; TEST PREVIEW</header>
+<h1>Cases and sources</h1>
+<p id="snapshot"></p>
+<nav id="filters">
+<label>Case status<select id="status"></select></label>
+<label>Category<select id="category"></select></label>
+<label>Incident year<select id="year"></select></label>
+<label>Report stage<select id="stage"></select></label>
+<label>Case ID, report ID, area or station<input id="query" type="search"></label>
+<button id="reset">Reset</button>
+</nav>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<footer><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></footer>
+<small>Dates use India time. Unknown includes withheld information. Report readings can disagree. A station does not establish the registering force. This preview excludes names, article text and direct links.</small>
+</main>
+<script>
+const {info,cases}=/*GRAPH_DATA*/;
+const el=id=>document.getElementById(id), label=s=>String(s||'unknown').replaceAll('_',' ');
+const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+const year=c=>c.day?.slice(0,4)||'unknown';
+function menu(id,values){
+ for(const v of ['',...Array.from(new Set(values)).sort()])add(el(id),'option',v?label(v):'All').value=v;
+}
+menu('status',cases.map(c=>c.status));menu('category',cases.map(c=>c.category));menu('year',cases.map(year));
+menu('stage',cases.flatMap(c=>c.reports.map(r=>r.stage||'unknown')));
+el('snapshot').textContent='Snapshot '+info.snapshot.slice(0,8)+' · '+info.reports+' linked reports · '+info.outside+' stored reports outside these cases';
+let offset=0;
+function render(){
+ const value=id=>el(id).value, q=value('query').trim().toLowerCase();
+ const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
+ c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&[c.id,c.area,r.id,r.station].some(s=>s&&s.toLowerCase().includes(q))));
+ el('count').textContent=matches.length+' cases in view · '+matches.filter(c=>c.status==='counted').length+' counted incidents';
+ el('list').replaceChildren();
+ for(const c of matches.slice(offset,offset+25)){
+  const card=add(el('list'),'details','');
+  add(card,'summary',[c.day||'Date unknown',label(c.category),c.area||'Area unknown',c.status,'#'+c.id,c.reports.length+' report(s)'].join('  ·  '));
+  const branch=add(card,'section','');
+  for(const r of c.reports){
+   const row=add(branch,'article','');
+   add(row,'strong','#'+r.id+' · '+label(r.stage)+' · published '+r.published);
+   add(row,'div','Reported incident day '+label(r.reported)+' · Station '+label(r.station)+' · Force '+label(r.force));
+  }
+ }
+ el('prev').disabled=offset===0;el('next').disabled=offset+25>=matches.length;
+ el('page').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+25):'No matches';
+}
+function reset(){for(const id of ['status','category','year','stage','query'])el(id).value='';el('status').value='counted';offset=0;render()}
+el('filters').oninput=()=>{offset=0;render()};el('reset').onclick=reset;
+for(const [id,n] of [['prev',-25],['next',25]])el(id).onclick=()=>{offset+=n;render();el('filters').scrollIntoView()};
+reset();
+</script></html>
