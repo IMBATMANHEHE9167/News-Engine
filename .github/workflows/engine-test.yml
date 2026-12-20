@@ -674,7 +674,7 @@ jobs:
                   except ValueError:
                       print(f'::notice title=Pool limit::First incomplete cohort {number}, batch {extra+1}')
                       raise
-                  if 21 <= number <= 36:
+                  if 21 <= number <= 40:
                       labels = REFERENCE[','.join(key for key, _ in batch)].split(',')
                       scored = 6 - labels.count('hold')
                       result = score_batch(batch, labels, ['unknown'] * 6)
@@ -702,7 +702,7 @@ jobs:
                       assert key not in seen
                       seen.add(key)
                       keys.append(key)
-              if 37 <= number <= 40:
+              if 41 <= number <= 46:
                   assert not any(','.join(keys[i:i+6]) in REFERENCE for i in range(0, 24, 6))
                   print(f'::notice title=Cohort {number}::' + ','.join(keys))
           os.environ['GITHUB_RUN_NUMBER'] = str(slots + 1)

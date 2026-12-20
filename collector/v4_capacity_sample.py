@@ -74,6 +74,22 @@ REFERENCE = {
     '1sdeq4f,1sayxwv,1s74bwz,1s5fyjr,1s4sc7p,1s3xky7': 'new_incident,hold,new_incident,new_incident,new_incident,new_incident',
     '1s3lces,1ruz7a1,1rnk7uf,1rm7iyl,1rk24ri,1rjlcy6': 'new_incident,new_incident,new_incident,new_incident,new_incident,new_incident',
     '1rad2lm,1raa50p,1ra57vo,1r7u21m,1r4w3w7,1r4j93l': 'new_incident,new_incident,new_incident,new_incident,hold,new_incident',
+    '1r0lywp,1qxckhz,1qu0apo,1qlc2mk,1qka5ud,1qhhvg0': 'new_incident,new_incident,other_development,new_incident,new_incident,new_incident',
+    '1qh3be,1qgbmex,1qectsw,1qdq8cr,1qcps3w,1q8g4wd': 'other_development,new_incident,new_incident,new_incident,new_incident,hold',
+    '1q7chaa,1q401yl,1q2bhd0,1pzbfey,1pxzqpb,1pwvv82': 'other_development,hold,new_incident,hold,new_incident,new_incident',
+    '1pwtccx,1pnzuxl,1pkqway,1pj7y87,1pivurx,1ph7ahb': 'new_incident,new_incident,new_incident,new_incident,new_incident,hold',
+    '1pf3hz5,1pejnjl,1pc8qfp,1p99ip2,1p85eci,1p7l4p8': 'new_incident,hold,new_incident,new_incident,new_incident,new_incident',
+    '1p3svvr,1owvrjc,1ovrmjy,1ot4vs9,1orxabk,1oqh160': 'round_up,new_incident,other_development,new_incident,new_incident,other_development',
+    '1oqevwv,1ooofo9,1olvezs,1oluzhv,1ogwplu,1ocmooc': 'hold,new_incident,new_incident,none,new_incident,new_incident',
+    '1ob8r89,1oaab1b,1o97uvm,1o3985z,1o0worf,1o02aup': 'new_incident,other_development,new_incident,new_incident,new_incident,new_incident',
+    '1noucyt,1nnmw3b,1nn8dd1,1nml43m,1nlwb7o,1nktb7r': 'new_incident,new_incident,round_up,new_incident,new_incident,hold',
+    '1nknjzb,1niapum,1ngmaqb,1ncyz9r,1ncv9tn,1nbr0ae': 'new_incident,new_incident,new_incident,new_incident,new_incident,new_incident',
+    '1n45fqo,1n39lzj,1n24pl0,1n13ekw,1mxyr84,1mvoegj': 'new_incident,new_incident,new_incident,other_development,new_incident,new_incident',
+    '1mu0xtd,1mqhajt,1mh1bya,1mfpqld,1mbcknu,1mb5nxs': 'new_incident,new_incident,new_incident,new_incident,hold,new_incident',
+    '1madm2t,1m5buag,1m2r9ng,1m2btw4,1m2bfcr,1lzgypb': 'new_incident,new_incident,hold,hold,round_up,new_incident',
+    '1lz5j2w,1lysxls,1lyovd0,1lwn0of,1lshu9i,1lrdvrm': 'hold,new_incident,new_incident,new_incident,new_incident,new_incident',
+    '1ljnmrv,1ljglbn,1liemvi,1ldnhvz,1lbq4uf,1lax94p': 'new_incident,court_or_bail,new_incident,new_incident,hold,other_development',
+    '1l8pd3x,1l6cgeb,1kq5evf,1kn7ucr,1klo8fi,1kl3elk': 'hold,new_incident,new_incident,new_incident,new_incident,new_incident',
 }
 
 
