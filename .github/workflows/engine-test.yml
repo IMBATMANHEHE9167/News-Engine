@@ -3056,7 +3056,7 @@ jobs:
           github-token: ${{ github.token }}
       - run: python3 collector/v4_queue.py
         env:
-          INVENTORY_REF: ${{ contains(github.event.head_commit.message, '[current-inventory]') && 'origin/main' || '9367548c80ee6f0f30d9b967d260b2906c6b9d4a' }}
+          INVENTORY_REF: ${{ (contains(github.event.head_commit.message, '[current-inventory]') || contains(github.event.head_commit.message, '[article-resume]') || contains(github.event.head_commit.message, '[article-probe]')) && 'origin/main' || '9367548c80ee6f0f30d9b967d260b2906c6b9d4a' }}
           REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
           LOCATION_REVIEW: ${{ contains(github.event.head_commit.message, '[location-review]') }}
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
