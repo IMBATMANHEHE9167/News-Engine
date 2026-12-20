@@ -4,6 +4,8 @@ import os
 import re
 import subprocess
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
 
 from v4_capacity_sample import REFERENCE, distinct_schedule
@@ -88,6 +90,20 @@ def matched(samples, providers, index, held):
     return result
 
 
+def daily(samples, zone):
+    """Count completed replies by observation start. Do not infer resets from sample volume."""
+    days = defaultdict(lambda: defaultdict(int))
+    first, last = min(samples), max(samples)
+    for stamp, replies in sorted(samples.items()):
+        day = stamp.astimezone(zone).date()
+        if first.astimezone(zone).date() < day < last.astimezone(zone).date():
+            counts = days[day.isoformat()]
+            counts['starts'] += 1
+            for (provider, _), rows in replies.items():
+                counts[provider] += len(rows)
+    return days
+
+
 def main():
     from itertools import combinations
     example = {'a': [('x','hold','hold'), ('y','none','none'), ('z','none','new_incident')],
@@ -105,12 +121,16 @@ def main():
     runs = get('actions/workflows/provider-test.yml/runs?branch=codex%2Fprovider-test&per_page=100')['workflow_runs']
     by_number = {r['run_number']: r for r in runs}
     samples = defaultdict(list)
+    observations = {}
     for n in range(21, 32):
         run = by_number[n]
         assert run['conclusion'] == 'success' and run['run_attempt'] == 1
         job, = get(f"actions/runs/{run['id']}/jobs")['jobs']
         check = int(job['check_run_url'].split('/')[-1])
         observed = predictions(get(f'check-runs/{check}/annotations?per_page=100'), n)
+        stamp = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
+        assert not observations or stamp - max(observations) >= timedelta(hours=4)
+        observations[stamp] = observed
         for (provider, batch), rows in sorted(observed.items()):
             samples[provider].extend(rows)
             if not batch and provider == 'Groq':
@@ -119,10 +139,12 @@ def main():
                 'Cloudflare':[35,32,38], 'Gemini':[18,18,24]}
     for name, reference in expected.items():
         result = score(samples[name], index, held)
-        print(f'::notice title=Case audit {name}::' + json.dumps(result))
         assert result.get('all') == reference, name
+    print('::notice title=Case audit::' + json.dumps({name:score(rows,index,held) for name,rows in samples.items()}))
+    for zone in (timezone.utc, ZoneInfo('America/Los_Angeles')):
+        print(f'::notice title=Interior days {zone}::' + json.dumps(daily(observations, zone)))
     providers = ('Groq shared', 'OpenRouter', 'Cloudflare', 'Gemini')
-    for group in [*combinations(providers, 2), providers]:
+    for group in [providers, *combinations(providers, 2)]:
         result = matched(samples, group, index, held)
         print('::notice title=Matched ' + ' vs '.join(group) + '::' + json.dumps(result))
 
