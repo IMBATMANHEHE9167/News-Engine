@@ -797,6 +797,24 @@ jobs:
                   assert not event.get('uv') and not event.get('orphan')
           print('::notice title=Case screened::' + json.dumps({k:len(v) for k,v in groups.items()})
                 + f', {len(review)//24} whole slots before manual review')
+          from v4_article_probe import review_holds
+          from v4_form_probe import TEMPLE_ID
+          def safe_reserve(ref, keys):
+              latest = json.loads(subprocess.check_output(['git','show',ref + ':data/events.json']))
+              rows = json.loads(subprocess.check_output(['git','show',ref + ':data/incidents.json']))
+              allowed = {k for k,s in snapshot_reports(ref) if k in keys and source[k] == s}
+              urls = links(ref)
+              allowed = {k for k in allowed if urls.get(k) == current[k]}
+              holds = dict(REVIEW_HOLDS, sensitive=review_holds(rows, latest) | REVIEW_HOLDS['sensitive'])
+              selected = blind_pool(latest, [dict(id=k) for k in sorted(allowed)],
+                                    excluded | {TEMPLE_ID,'orucnx','b7a5gh','195q43q'}, holds=holds)
+              return set(selected.get('review', []))
+          source = dict(snapshot_reports(rev))
+          screened = safe_reserve(rev, review)
+          stable = safe_reserve('origin/main', screened)
+          assert stable <= screened <= review
+          print(f'::notice title=Reserve after sibling checks::{len(screened)} at initial snapshot, '
+                f'{len(stable)} still eligible for review, at most {len(stable)//24} complete slots')
           from collections import defaultdict
           index = defaultdict(set)
           for number, event in enumerate(events):
