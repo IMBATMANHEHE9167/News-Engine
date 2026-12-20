@@ -34,6 +34,13 @@ def check_gemini_reader():
         assert decoded(incident) == [incident]
         assert not decoded(dict(incident, type='none'))
         assert not decoded(dict(incident, not_reason='other'))
+        for certain in (True, False):
+            dated = dict(incident, incident_date='2024-02-29', incident_date_certain=certain)
+            assert decoded(dated) == [dated]
+            for day in ('2026-02-29', '2026-04-31', '2026-01', 'unknown'):
+                assert not decoded(dict(dated, incident_date=day))
+        assert not decoded(dict(incident, incident_date_certain=True))
+    print('::notice title=Archive date format::Valid leap dates retained, empty certain and impossible dates held')
     for reason in llm.WHY:
         if reason != 'none':
             excluded = dict(form, not_reason=reason)

@@ -296,6 +296,9 @@ def complete_gemini_answer(response):
         return []
     if not excluded and form['type'] == 'none':
         return []
+    day = form['incident_date'].strip()
+    if (day or form['incident_date_certain']) and not llm.E.valid_day(day):
+        return []
     return forms
 
 
