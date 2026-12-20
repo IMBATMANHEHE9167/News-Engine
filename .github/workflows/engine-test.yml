@@ -721,6 +721,19 @@ jobs:
               pass
           else:
               raise AssertionError('Exhausted sample pool must stop before requests')
+          # Count only. Never add unreviewed reports to the dispatch schedule.
+          from v4_capacity_sample import snapshot_reports, ordered_reports
+          from v4_article_probe import review_exclusions
+          excluded = review_exclusions() | {key for key, _ in ordered_reports()}
+          assert seen <= excluded
+          texts.update(' '.join(s.casefold().split()) for _, s in ordered_reports())
+          fresh = 0
+          for key, summary in snapshot_reports('6f075365f76f253d33ce247db47736da4b2e87d4'):
+              normalized = ' '.join(summary.casefold().split())
+              if key not in excluded and normalized not in texts:
+                  fresh += 1
+                  texts.add(normalized)
+          print(f'::notice title=Unreviewed reserve::{fresh} distinct candidates, at most {fresh // 24} additional slots')
           PY
   provider-budget-check:
     if: contains(github.event.head_commit.message, '[provider-budget-check]') || contains(github.event.head_commit.message, '[cohort-preview]')

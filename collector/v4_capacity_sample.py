@@ -143,7 +143,10 @@ def score_batch(batch, stages, days):
 
 @lru_cache(maxsize=1)
 def ordered_reports():
-    snapshot = '0c9847a217587007889acd0e115e39c94c4db844'
+    return snapshot_reports('0c9847a217587007889acd0e115e39c94c4db844')
+
+
+def snapshot_reports(snapshot):
     raw = subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json'])
     reports = {}
     for report in json.loads(raw):
