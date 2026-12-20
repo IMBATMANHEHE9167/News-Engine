@@ -1478,7 +1478,9 @@ jobs:
               assert saved_cyber['c'] == 'cyber' and saved_cyber['facts'][field] == value
               replayed = archive_view(saved_cyber, 'A resident reported an online investment scam.')
               assert replayed['c'] == 'cyber' and replayed['facts'][field] == value
-          saved_fraud = llm.compact(dict(base, type='fraud', cases_solved=2), 'test')
+          # A rule change cannot recover an answer compacted away under the old scope.
+          saved_fraud = llm.compact(dict(base, type='fraud', cases_solved=2, frozen_rupees=1000), 'test')
+          assert 'frozen_rupees' not in saved_fraud['facts']
           promoted = archive_view(saved_fraud, 'A retired lecturer reported an online purchase scam to police.')
           assert promoted['c'] == 'cyber' and promoted['facts']['retired_from_sector'] == 'education'
           assert promoted['facts']['cases_solved'] == 2 and 'frozen_rupees' not in promoted['facts']
