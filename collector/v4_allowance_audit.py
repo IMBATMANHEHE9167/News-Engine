@@ -85,6 +85,19 @@ def expert_rests(state, earlier=()):
     return dict(counts)
 
 
+def historical_room(samples):
+    """Count clear snapshots without adding repeated views of the same daily allowance."""
+    blocked = {key: 0 for key in ('unread', 'second', 'expert', 'waiting', 'triage')}
+    room = []
+    for state, waiting, stamp in samples:
+        estimate = audit(state, waiting, stamp)
+        for key, count in estimate['pending'].items():
+            blocked[key] += int(count != 0)
+        room.append(estimate['archive_upper_bound'])
+    return dict(blocked=blocked, positive_snapshots=sum(n > 0 for n in room),
+                peak_upper_bound=max(room, default=0))
+
+
 def daily_history(snapshot, now):
     """Replay saved live counters. No estimate here is a provider-side quota measurement."""
     zone = ZoneInfo('America/Los_Angeles')
@@ -108,6 +121,13 @@ def daily_history(snapshot, now):
             days[day].setdefault(stamp, state)
             revisions.setdefault(stamp, commit)
     print('Expert rest reasons ' + json.dumps(expert_rests(latest, same_day)))
+    for day, states in days.items():
+        def samples():
+            for stamp, state in sorted(states.items()):
+                triage = json.loads(subprocess.check_output(
+                    ['git', 'show', f'{revisions[stamp]}:data/triage.json']))
+                yield state, triage['wait'], stamp
+        print('Archive room history ' + day + ' ' + json.dumps(historical_room(samples())))
     import engine
     earlier = [revisions[max(states)] for states in days.values() if states]
     queues = []

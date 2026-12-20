@@ -774,7 +774,14 @@ jobs:
                       assert pilot.gemini_gate() == reason
                   read.side_effect = [json.dumps(pending_state), json.dumps({'wait': [1]})]
                   assert pilot.gemini_gate() == 'pending triage'
-          from v4_allowance_audit import audit
+          from v4_allowance_audit import audit, historical_room
+          spare_state = dict(state, used={model: 70})
+          sample = (spare_state, [], now)
+          history = historical_room([sample, sample, (spare_state, [1], now),
+                                     (dict(spare_state, second=1, expert=1), [], now)])
+          assert history['positive_snapshots'] == 2 and history['peak_upper_bound'] == 4
+          assert history['blocked'] == dict(unread=0, second=1, expert=1, waiting=0, triage=1)
+          assert historical_room([])['peak_upper_bound'] == 0
           assert audit(state, [], now)['archive_upper_bound'] == 0
           assert audit(state, [], now)['observation_possible']
           assert audit(dict(state, used={model: 70}), [], now)['archive_upper_bound'] == 4
