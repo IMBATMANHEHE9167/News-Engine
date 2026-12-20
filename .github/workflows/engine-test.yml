@@ -815,6 +815,48 @@ jobs:
           from v4_archive import GeminiBudget, process_report
           from tempfile import TemporaryDirectory
           from pathlib import Path
+          # Synthetic only. The normal archive budget must continue blocking all second readings.
+          with TemporaryDirectory() as folder, patch('engine.verdict', return_value='second'):
+              import sqlite3
+              from contextlib import closing
+              ledger_path = Path(folder) / 'held.sqlite'
+              fixture = dict(pending_state, used={model: 71})
+              live = []
+              rows = [dict(pending_row)]
+              versions = corrected.splitlines()
+              clock = [held_now]
+              sent_ids = []
+              def snapshot():
+                  if not simulated_hold_slots(fixture, rows, clock[0], live, versions, 0):
+                      return fixture, live, 1
+                  return dict(fixture, second=0), live, 1
+              assert GeminiBudget(lambda: (fixture, [], 0), lambda: held_now).limits() is None
+              def attempt_hold(key, change=lambda: None, idle=True):
+                  def read(row):
+                      sent_ids.append(row['id'])
+                      return dict(v=1, ok=True)
+                  return process_report(ledger_path, dict(id=key), 1, read,
+                                        checkpoint=lambda _: change(), dispatch_allowed=lambda: idle,
+                                        can_claim=GeminiBudget(snapshot, lambda: clock[0]))[0]
+              assert attempt_hold('first', lambda: live.append(1)) == 'deferred'
+              live.clear()
+              assert attempt_hold('first', lambda: rows[0].update(Lx=2)) == 'deferred'
+              rows[0]['Lx'] = 3
+              assert attempt_hold('first', lambda: versions.clear()) == 'deferred'
+              versions[:] = corrected.splitlines()
+              assert attempt_hold('first', lambda: clock.__setitem__(0, now)) == 'deferred'
+              clock[0] = held_now
+              assert attempt_hold('first', idle=False) == 'deferred'
+              assert not sent_ids
+              with closing(sqlite3.connect(ledger_path)) as conn:
+                  assert conn.execute('SELECT count(*) FROM archive_requests').fetchone() == (0,)
+              assert attempt_hold('first') == attempt_hold('first') == 'saved'
+              assert attempt_hold('next', lambda: fixture.update(used={model: 72})) == 'deferred'
+              fixture['used'] = {model: 71}
+              assert attempt_hold('next') == 'saved'
+              assert attempt_hold('over') == 'deferred'
+              assert sent_ids == ['first', 'next']
+              print('::notice title=Held retry simulation::Five pre-dispatch changes blocked, two saved once, reduced quota respected')
           with TemporaryDirectory() as folder:
               db = Path(folder) / 'budget.sqlite'
               sent = []
