@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T04:26:39.534Z",
+ "updated": "2026-12-20T05:26:23.024Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,25 +1018,25 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 112,
+  "judged_same_kept_apart": 114,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22135,
-  "pairs_judged_same": 15669,
+  "pairs_judged": 22191,
+  "pairs_judged_same": 15713,
   "judge_checked_by_expert": 18942,
   "judge_overturned_by_expert": 6111,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 394,
-  "placed_neighbourhood": 428,
+  "placed_spot": 395,
+  "placed_neighbourhood": 427,
   "placed_area_only": 1516,
   "named_place_not_spotted": 1306,
   "unverified": 0,
-  "ruled_out_by_ai": 1331,
+  "ruled_out_by_ai": 1334,
   "future_times": 0,
-  "reports": 6745,
+  "reports": 6751,
   "cases": 2474
  },
  "examples": {
@@ -1076,7 +1076,7 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Pune ACB Seizes Assets Worth ₹6.69 Crore In Corruption Case; Two Government Officials And Data Entry Operator Booked",
+    "Pune Crime ACB Raid: पुणे महानगरपालिकेच्या लाचखोर अधिकाऱ्यांकडे सापडलं घबाड, एसीबीच्या धाडीची कुणकुण लागताच घरातले पैसे हॉटेलमध्ये लपवले, नेमकं काय घडलं?",
     "Pune Crime ACB Raid: पुणे मनपातील बड्या अधिकाऱ्याच्या घरावर एसीबीची धाड, पाचशेच्या कोऱ्याकरीत नोटांची बंडलं अन् सोन्याची बिस्कीटं पाहून डोळे विस्फारले"
    ],
    [
@@ -1229,6 +1229,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1238,18 +1253,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1265,6 +1268,18 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1273,13 +1288,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1371,21 +1379,13 @@
      "2026-09-25",
      "2026-10-11"
     ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Town Planning Valuation Department",
-    "area": "Pune Station / Bund Garden",
-    "t": "Pune ACB Seizes Assets Worth ₹6.69 Crore In Corruption Case; Two Government Officials And ",
+    "place": "Savarkar Chowk",
+    "area": "Swargate",
+    "t": "Pune: 17-Year-Old Girl Jumps From Moving Auto-Rickshaw After Driver Takes Wrong Route And ",
     "d": "2026-12-20"
    },
    {
