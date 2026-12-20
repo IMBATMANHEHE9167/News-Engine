@@ -166,7 +166,8 @@ def verified_retry_hold(state, now, waiting):
                                      text=True, stderr=subprocess.DEVNULL).splitlines()
     # The second tested reader differs only in the unavailable-model log.
     corrected = dict(expected, **{'collector/llm.py': '24b99bcf83e44433de1185ca30a254252a57ae1c'})
-    if hashes not in (list(expected.values()), list(corrected.values())):
+    unique_ids = dict(expected, **{'collector/llm.py': '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'})
+    if hashes not in (list(expected.values()), list(corrected.values()), list(unique_ids.values())):
         return False
     rows = json.loads(subprocess.check_output(['git', 'show', ref + 'data/incidents.json'],
                                               stderr=subprocess.DEVNULL))
@@ -202,6 +203,23 @@ def gemini_gate():
 
 def gemini_spare():
     return gemini_gate() == 'ready'
+
+
+def groq_extra_allowed(previous):
+    """Require both reported limits before extending a successful observation."""
+    if 'structurally valid' not in previous:
+        return False
+    values = re.findall(r'\b((?:limit|remaining)-(?:requests|tokens))=([0-9]{1,12})(?=,|;|$)', previous)
+    limits = {name: int(value) for name, value in values}
+    if len(values) != 4 or len(limits) != 4:
+        return False
+    # Allow 1,024 estimated input tokens and the full 1,024 output limit.
+    for unit, cost in [('requests', 1), ('tokens', 2048)]:
+        cap = limits['limit-' + unit]
+        left = limits['remaining-' + unit]
+        if left > cap or left - cost < (cap + 4) // 5:
+            return False
+    return limits['remaining-tokens'] >= 3200
 
 
 def valid_pilot_day(value):
@@ -290,6 +308,11 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
             incoming, outgoing = (usage.get(name) for name in names)
             if all(type(n) is int and 0 <= n < 10**9 for n in (incoming, outgoing)):
                 stats.append(f'{incoming} input, {outgoing} output tokens')
+                if provider == 'OpenRouter':
+                    breakdown = usage.get('completion_tokens_details')
+                    count = breakdown.get('reasoning_tokens') if isinstance(breakdown, dict) else None
+                    if type(count) is int and 0 <= count <= outgoing:
+                        stats.append(f'{count} reasoning tokens included in output')
                 if provider == 'Cloudflare Workers AI' and model.endswith('gemma-4-26b-a4b-it'):
                     neurons = (incoming * 9091 + outgoing * 27273) / 1_000_000
                     stats.append(f'{neurons:.2f} estimated neurons at published uncached rates')
@@ -356,10 +379,7 @@ if __name__ == '__main__':
         if batch is not None:
             previous = results['Groq']
             for extra in range(1, 4):
-                limits = dict(re.findall(r'(limit-requests|remaining-requests|remaining-tokens)=(\d+)', previous))
-                if ('structurally valid' not in previous or len(limits) != 3
-                        or int(limits['remaining-requests']) - 1 < (int(limits['limit-requests']) + 4) // 5
-                        or int(limits['remaining-tokens']) < 3200):
+                if not groq_extra_allowed(previous):
                     break
                 previous = request_test('Groq', 'openai/gpt-oss-20b', 'https://api.groq.com/openai/v1/chat/completions',
                                         accounts.get('GROQ_API_KEY'), followup_only=True, batch=select_batch(extra))
