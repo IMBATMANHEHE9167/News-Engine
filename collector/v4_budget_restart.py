@@ -17,6 +17,62 @@ def complete_fixture(key, **changes):
     return form | changes
 
 
+def replay_reduced_allowance(folder, state, now, restoring):
+    """Only release an unsent reservation. Keep uncertain requests across runners."""
+    import sqlite3
+    from contextlib import closing
+    path = folder / 'reduced.sqlite'
+    snapshot = dict(state)
+    budget = GeminiBudget(lambda: (snapshot, [], 0), lambda: now)
+    calls, checkpoints = [], []
+
+    def read(row):
+        calls.append(row['id'])
+        if row['id'] == 'interrupted':
+            raise TimeoutError('Simulated lost response')
+        return dict(v=1, ok=True)
+
+    def reserve(key, checkpoint=checkpoints.append):
+        return process_report(path, dict(id=key), 1, read, checkpoint=checkpoint,
+                              can_claim=budget, evidence_digest='synthetic')
+
+    def ledger():
+        with closing(sqlite3.connect(path)) as db:
+            return tuple(db.execute('SELECT count(*) FROM ' + table).fetchone()[0]
+                         for table in ('readings', 'archive_requests', 'archive_evidence'))
+
+    if not restoring:
+        try:
+            reserve('interrupted')
+        except TimeoutError:
+            pass
+        else:
+            raise AssertionError('Expected simulated timeout')
+        assert ledger() == (1, 1, 1)
+        def reduce(db):
+            checkpoints.append(ledger())
+            snapshot['caps'] = {GEMINI_MODEL: 99}
+        assert reserve('unsent', reduce) == ('deferred', None)
+        assert checkpoints == [path, (2, 2, 2), (1, 1, 1)]
+        assert calls == ['interrupted']
+    else:
+        assert path.is_file()
+        snapshot['caps'] = {GEMINI_MODEL: 99}
+    assert ledger() == (1, 1, 1)
+    assert reserve('interrupted') == ('needs_review', None)
+    assert reserve('unsent') == ('deferred', None)
+    assert ledger() == (1, 1, 1)
+    if restoring:
+        assert not calls and not checkpoints
+        snapshot['caps'] = {GEMINI_MODEL: 100}
+        assert reserve('unsent')[0] == 'saved'
+        assert reserve('interrupted') == ('needs_review', None)
+        assert reserve('overflow') == ('deferred', None)
+        assert calls == ['unsent'] and checkpoints == [path, path]
+        assert ledger() == (2, 2, 2)
+    print(f'::notice title=Reduced allowance::Restoring={restoring}, simulated calls={calls}')
+
+
 def check_gemini_reader():
     import llm
     from v4_archive import complete_gemini_answer
@@ -511,6 +567,7 @@ def run():
         check_gemini_reader()
         stale_writer_test(budget)
     if mode:
+        replay_reduced_allowance(folder, state, now, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover', through_reader=True)
         replay_rejections(folder, budget, mode == 'recover', through_reader=True, malformed=True)
