@@ -1417,6 +1417,19 @@ jobs:
           scores = probe.blind_score(changed, 'test', '')
           assert not scores['expected']['vehicle'] and not scores['raw_absent']['registering_force']
           assert scores['filtered_absent']['registering_force'] and not scores['filtered_absent']['ambulance_minutes']
+          coverage = probe.blind_coverage()
+          assert coverage['common']['absent'] == ['registering_force']
+          assert len(coverage['accident']['absent']) == 3
+          assert scores['retained']['vehicle'] is False
+          assert all(probe.blind_score(dict(example, ambulance_minutes=None, registering_force='not_stated'),
+                                       'test', '')['raw_absent'].values())
+          for invalid in ('', 'not_stated', False, -1):
+              invalid_score = probe.blind_score(dict(example, ambulance_minutes=invalid), 'test', '')
+              assert not invalid_score['raw_absent']['ambulance_minutes']
+              assert invalid_score['filtered_absent']['ambulance_minutes']
+          mismatch = probe.blind_score(dict(example, type='violence'), 'test', '')
+          assert mismatch['expected']['vehicle'] and not mismatch['retained']['vehicle']
+          print('::notice title=Blind field coverage::' + json.dumps(coverage))
           shared = {}
           for key, options in llm.COMMON_CHOICES.items():
               assert llm.ITEM['properties'][key]['enum'] == options + ['not_stated']

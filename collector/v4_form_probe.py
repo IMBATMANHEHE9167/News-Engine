@@ -250,6 +250,22 @@ def blind_eligible(events, shortlist):
             and len(groups[0]['reports']) == 1 and not groups[0].get('orphan') and not groups[0].get('uv'))
 
 
+BLIND_ABSENT = ('registering_force', 'ambulance_minutes', 'traffic_signal_reported', 'pedestrian_crossing_reported')
+
+
+def blind_coverage():
+    """Coverage of added questions with an answer key, independent of any model reply."""
+    common = set(llm.COMMON_CHOICES) | set(llm.COMMON_LISTS) | set(llm.COMMON_COUNTS) | {'prior_incident_date'}
+    scoped = set(llm.CATEGORY_FIELDS['accident'])
+    positive = {'vehicle_classes', 'road_stretch'}
+    absent = set(BLIND_ABSENT)
+    if not (positive | absent) <= (common | scoped):
+        raise ValueError('Blind key does not match form')
+    return {scope: dict(positive=sorted(keys & positive), absent=sorted(keys & absent),
+                        unscored=sorted(keys - positive - absent))
+            for scope, keys in [('common', common), ('accident', scoped)]}
+
+
 def blind_score(form, model, text):
     """Return field checks only. Keep raw omissions separate from evidence filtering."""
     from v4_archive import archive_view
@@ -264,9 +280,18 @@ def blind_score(form, model, text):
                     vehicle=form.get('vehicle_classes') == ['motorcycle_or_scooter'],
                     road=normalized(form.get('road_stretch')) == 'sus road',
                     station=normalized(form.get('police_station')) in ('baner', 'baner police station'))
-    absent = ('registering_force', 'ambulance_minutes', 'traffic_signal_reported', 'pedestrian_crossing_reported')
-    return dict(expected=expected, raw_absent={k: form.get(k) in (None, '', 'not_stated') for k in absent},
-                filtered_absent={k: k not in filtered['facts'] for k in absent})
+    facts = filtered['facts']
+    retained = dict(category=filtered.get('c') == 'accident' and filtered['ok'],
+                    outcome=filtered.get('o') == 'fatal',
+                    vehicle=facts.get('vehicle_classes') == ['motorcycle_or_scooter'],
+                    road=normalized(facts.get('road_stretch')) == 'sus road',
+                    station=normalized(filtered.get('ps')) in ('baner', 'baner police station'))
+    def omitted(key):
+        schema = llm.ITEM['properties'][key]
+        return (key not in form or (form[key] is None and bool(schema.get('nullable')))
+                or (form[key] == 'not_stated' and 'not_stated' in schema.get('enum', [])))
+    return dict(expected=expected, retained=retained, raw_absent={k: omitted(k) for k in BLIND_ABSENT},
+                filtered_absent={k: k not in facts for k in BLIND_ABSENT})
 
 
 def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', expected_force='pune_rural',
