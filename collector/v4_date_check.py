@@ -473,6 +473,9 @@ def case_audit_id(event):
 
 if __name__ == '__main__':
     paths = sys.argv[2:] if sys.argv[1] == '--counts-only' else sys.argv[1:]
+    historical = None
+    if sys.argv[1] == '--counts-only' and len(paths) == 3:
+        historical = json.loads(Path(paths.pop()).read_text(encoding='utf-8'))
     baseline, candidate = [json.loads(Path(path).read_text(encoding='utf-8')) for path in paths]
     headline_counts(baseline, candidate)
     if sys.argv[1] == '--counts-only':
@@ -483,6 +486,15 @@ if __name__ == '__main__':
             return {e['id']: {r['id'] for r in e['reports']} for e in events
                     if not e.get('orphan') and not e.get('uv')}
         before, after = counted_members(baseline), counted_members(candidate)
+        if historical is not None:
+            check_intoxicants_migration(historical, candidate)
+            original = counted_members(historical)
+            if not original.keys() <= after.keys():
+                raise SystemExit('A historically counted E5 case disappeared')
+            if not reviewed <= original.keys() or any(original[k] != after.get(k) for k in reviewed):
+                raise SystemExit('Historical E5 membership changed')
+            print(f'::notice title=E5 historical coverage::{len(original)} original IDs preserved, '
+                  f'{len(after.keys() - original.keys())} additional IDs', file=sys.stderr)
         if not reviewed <= before.keys() or any(before[k] != after.get(k) for k in reviewed):
             raise SystemExit('Reviewed E5 cases must remain counted with the same member reports')
         if before.keys() != after.keys():

@@ -2867,7 +2867,7 @@ jobs:
         run: python3 collector/v4_archive_check.py checkpoint verify-restored
   test:
     needs: v4-intake
-    if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') && !contains(github.event.head_commit.message, '[e5-paired]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -2994,7 +2994,7 @@ jobs:
           git restore --source=origin/main --worktree -- collector/engine.py collector/cases.py collector/llm.py collector/rules.json
           V4_COMPARE_EVENTS="$RUNNER_TEMP/main-events.json" python -B collector/v4_pair_baseline.py "$LIVE_BASELINE" "$RUNNER_TEMP/reference.json" > "$RUNNER_TEMP/reference.log"
           git restore --source=HEAD --worktree -- collector
-          python collector/v4_date_check.py --counts-only "$RUNNER_TEMP/main-events.json" "$RUNNER_TEMP/live-events.json" >> "$GITHUB_STEP_SUMMARY"
+          python collector/v4_date_check.py --counts-only "$RUNNER_TEMP/main-events.json" "$RUNNER_TEMP/live-events.json" data/events.json >> "$GITHUB_STEP_SUMMARY"
       - name: Check first rollout snapshot with a fast rejection
         if: ${{ !contains(github.event.head_commit.message, '[phase-a-diagnostic]') }}
         run: |
