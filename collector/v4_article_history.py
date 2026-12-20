@@ -106,6 +106,21 @@ def publisher_limited_replay(candidates, blocked, windows):
                 batches_used=sum(n > 0 for n in batches))
 
 
+def headline_cues(title):
+    """Return only fixed review labels. Never use model answers or publish headline text."""
+    patterns = {
+        'road': r'\b(?:crash|accident|collision|hit.and.run)\b|अपघात|धडक',
+        'fire': r'\b(?:fire|blaze|explosion)\b|आग|स्फोट',
+        'property': r'\b(?:stolen|theft|burglary|robbery|robbed)\b|चोरी|घरफोडी|दरोडा',
+        'fraud': r'\b(?:fraud|scam|duped|cheated|cybercrime)\b|फसवणूक|सायबर',
+        'violence': r'\b(?:murder|assault|attack|stabbed|shooting)\b|हत्या|खून|हल्ला|मारहाण',
+        'seizure': r'\b(?:drugs|seized|narcotics|liquor)\b|जप्त|अमली|अंमली',
+        'arrest': r'\b(?:arrests?|arrested)\b|अटक',
+        'legal': r'\b(?:bail|court|convicted|acquitted)\b|जामीन|न्यायालय',
+    }
+    return [key for key, pattern in patterns.items() if re.search(pattern, title, re.I)]
+
+
 def replay(*, combined=False):
     with Path(__file__).with_name('v4_article_origins.tsv').open(encoding='utf-8') as stream:
         origins = list(csv.DictReader(stream, delimiter='\t'))
@@ -159,7 +174,7 @@ def replay(*, combined=False):
         review = set(pool.get('review', []))
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
-        # Only opaque IDs and prior check references for the manual comparison.
+        by_id = {row['id']: row for row in candidates}
         provenance = {r['report_id']: r['original_run'] for r in origins}
         for event in events:
             members = {r['id'] for r in event['reports']}
@@ -170,7 +185,10 @@ def replay(*, combined=False):
             if (len(members) > 30 or not all(re.fullmatch('[a-z0-9]{1,16}', k) for k in members)
                     or not provenance[key].isdigit()):
                 continue
-            print('Review provenance ' + json.dumps(dict(key=key, run=provenance[key], members=sorted(members))))
+            row = by_id[key]
+            print('Review provenance ' + json.dumps(dict(
+                key=key, run=provenance[key], members=sorted(members), publisher=reviewed_host(row['u']),
+                devanagari=bool(re.search(r'[\u0900-\u097f]', row['t'])), cues=headline_cues(row['t']))))
         print('::notice title=Historical case review::' + json.dumps(dict(
             reasons={k: len(v) for k, v in pool.items()}, publishers=publishers)))
         quota_rehearsal(candidates, blocked)

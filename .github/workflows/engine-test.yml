@@ -1835,7 +1835,10 @@ jobs:
           queue_items = [third_item, second_item, first_item]
           from v4_article_probe import rehearse_restart
           assert rehearse_restart(queue_items, set()) == [2, 1]
-          from v4_article_history import publisher_limited_replay
+          from v4_article_history import publisher_limited_replay, headline_cues
+          assert headline_cues('Vehicle collision near market') == ['road']
+          assert headline_cues('चोरीप्रकरणी अटक') == ['property', 'arrest']
+          assert headline_cues('Private unrelated headline') == []
           assert publisher_limited_replay(queue_items, set(), [0, 5]) == dict(
               available=3, selected=2, remaining=1, batches_used=1)
           assert publisher_limited_replay(queue_items, set(), [1, 0, 1, 1])['selected'] == 3
