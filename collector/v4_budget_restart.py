@@ -468,6 +468,16 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     assert (hold_dir / 'publisher-holds.json').is_file()
     assert held_batch(batch[:1], pages) == {'complete':'held'}
     assert 'www.hindustantimes.com' in paused and not calls and not checkpoints
+    from v4_article_probe import availability_checkpoint, save_checkpoint, reading_candidates
+    matches = {row['id']:'headline_and_body_match' for row in batch}
+    revisions = {row['id']:article_revision(row) for row in batch}
+    if not restoring:
+        save_checkpoint(hold_dir / 'article-status.json', 'a' * 40, matches, {'www.lokmat.com'}, revisions)
+    saved, restrictions, versions = availability_checkpoint(hold_dir)
+    assert saved == matches and versions == revisions
+    assert {'www.hindustantimes.com', 'www.lokmat.com'} <= restrictions
+    selectable, counts = reading_candidates(batch, entries, saved, versions, restrictions)
+    assert selectable == batch[2:] and counts['held_host'] == 2
 
     def fetch(items):
         (row, text), = items

@@ -789,6 +789,19 @@ def uncovered_selection(events, reports, matched, candidates):
     return selected
 
 
+def availability_checkpoint(folder):
+    """Keep article matches intact while enforcing holds from later reading attempts."""
+    path = folder / 'article-status.json'
+    prior = json.loads(path.read_text(encoding='utf-8'))
+    results, blocked = restore_checkpoint(prior)
+    _, challenged, holds = publisher_holds(path)
+    blocked.update(holds)
+    # Never give a previously unrecorded challenged ID a fresh check under another URL.
+    for key in challenged:
+        results.setdefault(key, 'access_check')
+    return results, blocked, prior.get('revisions', {})
+
+
 def run(dry_run=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
@@ -797,9 +810,7 @@ def run(dry_run=False):
     if snapshot != subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip():
         raise RuntimeError('Stale inventory')
     rows = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/incidents.json']))
-    prior = json.loads(Path('previous-articles/article-status.json').read_text())
-    results, blocked = restore_checkpoint(prior)
-    revisions = prior.get('revisions', {})
+    results, blocked, revisions = availability_checkpoint(Path('previous-articles'))
     if not isinstance(revisions, dict) or any(
             key not in results or not isinstance(value, str) or not re.fullmatch('[0-9a-f]{64}', value)
             for key, value in revisions.items()):
@@ -810,7 +821,8 @@ def run(dry_run=False):
         entry = inventory['reports'][row['id']]
         if alternate and entry.get('shares_counted_case_with_paused') is not True:
             continue
-        if row['id'] in results or entry.get('settled_plan') != 'needs_article_check' or entry['live_waiting']:
+        if (row.get('nx') or row.get('uv') or row['id'] in results
+                or entry.get('settled_plan') != 'needs_article_check' or entry.get('live_waiting') is not False):
             continue
         if entry.get('article_revision') != article_revision(row):
             raise ValueError('Rebuild inventory before checking a changed report')
