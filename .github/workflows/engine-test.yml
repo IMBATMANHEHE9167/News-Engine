@@ -15,6 +15,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  alandi-once:
+    if: github.event.before == '3d5d4beff704b76dfd80d22dc6926773c929cdb0' && contains(github.event.head_commit.message, '[alandi-once]') && github.run_attempt == 1
+    needs: accident-form-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Score one paraphrase after verifying source and live priority
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import json, subprocess, time
+          from datetime import datetime
+          from v4_form_probe import alandi_trial
+          from v4_provider_pilot import collector_idle, current_inventory
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/{owner}/{repo}/'+path], timeout=15))
+          def note(run, name, title):
+              job, = [j for j in api(f'actions/runs/{run}/jobs?per_page=100')['jobs'] if j['name']==name]
+              assert job['conclusion']=='success'
+              items = api('check-runs/'+job['check_run_url'].split('/')[-1]+'/annotations?per_page=100')
+              result, = [n['message'] for n in items if n['title']==title]
+              return result
+          source = note(50664565267,'archive-inventory','Marathi key source')
+          runs = api('actions/runs?branch=codex%2Fprovider-test&per_page=10')['workflow_runs']
+          last = runs[0]
+          assert last['id']==50661327288 and last['conclusion']=='success'
+          msg = note(last['id'],'observe','Groq batch 4 real-report category pilot')
+          idle = collector_idle() and current_inventory('1403ea45f47fe77daca317131b5fa01966d4905d')
+          age = int(time.time()-datetime.fromisoformat(last['created_at'].replace('Z','+00:00')).timestamp())
+          result = alandi_trial(msg, age, eligible=source=='1403ea45f47fe77daca317131b5fa01966d4905d eligible for review=True',
+                                prior_calls=0, free_confirmed=True, collector_idle=idle,
+                                observation_idle=all(r['status']=='completed' for r in runs))
+          print('::notice title=Marathi trial::'+json.dumps(result))
+          PY
   graph-preview:
     if: contains(github.event.head_commit.message, '[graph-preview]')
     runs-on: ubuntu-latest
