@@ -350,16 +350,29 @@ def check_registering_force(fields, text):
         registration = (
             rf'{agency}\s+(?:have |has )?registered (?:an? |the )?(?:case|FIR)\b|'
             rf'{agency}ांनी\s+गुन्हा\s+दाखल\s+केला|'
-            rf'(?:registered by|FIR lodged with|case registered with)\s+(?:the )?{agency}|'
+            rf'\b(?:registered by|FIR lodged with|case registered with)\s+(?:the )?{agency}|'
             rf'(?:FIR|case)\b[^.\n]{{0,50}}?\b(?:filed|registered) at [^.\n]{{1,80}}police station'
             rf'(?: under |\.\s+(?:This station is|The report identifies this station as) part of ){agency}'
         )
         for match in re.finditer(registration, text, re.I):
             prefix = text[max(0, match.start() - 100):match.start()]
             clause = re.split(r'[.!?;।\n]|\b(?:but|however)\b', prefix, flags=re.I)[-1]
+            if re.match('registered by', match.group(), re.I):
+                # A vehicle or complaint portal registration is not an incident registration.
+                subject = re.split(r'[.!?;।\n]', prefix)[-1].strip()
+                if subject and not re.search(
+                        r'\b(?:FIR|case|report)\s*(?:(?:was|is|has been|had been)\s*)?$',
+                        subject, re.I):
+                    if not (re.search(r'\b(?:FIR|case|report)\b', subject, re.I)
+                            and re.search(r'\bbut$', subject, re.I)):
+                        continue
+            if re.search(r'\b(?:if|whether|unless|unconfirmed)\b', clause, re.I):
+                continue
+            if re.match(r'\s*\?', text[match.end():]):
+                continue
             if re.search(r"\b(?:not|never|no|denied|denies|without)\b|n['’]t\b", clause + match.group(), re.I):
                 continue
-            if re.match(r'\s*(?:नाही|नसल्याचे|नसल्याचं|नसून)', text[match.end():]):
+            if re.match(r'\s*(?:नाही|नसल्याचे|नसल्याचं|नसून|नव्हता|का\s*\?)', text[match.end():]):
                 continue
             supported.add(key)
             break

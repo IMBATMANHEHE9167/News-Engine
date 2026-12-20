@@ -2181,6 +2181,17 @@ jobs:
           assert force_after_review('pune_rural', conflict) is None
           corrected = 'The FIR was not registered by Pune City Police but registered by Pune Rural Police.'
           assert force_after_review('pune_rural', corrected) == 'pune_rural'
+          for unsupported in ('A vehicle was registered by Pune City Police.',
+                              'The case involved a vehicle registered by Pune City Police.',
+                              'If Pune City Police registered the case, the file will follow.',
+                              'It is unclear whether Pune City Police registered an FIR.',
+                              'Pune City Police registered the case?',
+                              'पुणे शहर पोलिसांनी गुन्हा दाखल केला नव्हता.',
+                              'पुणे शहर पोलिसांनी गुन्हा दाखल केला का?'):
+              assert force_after_review('pune_city', unsupported) is None
+          for supported in ('An FIR has been registered by Pune City Police.',
+                            'The case was registered by the Pune City Police.'):
+              assert force_after_review('pune_city', supported) == 'pune_city'
           from v4_form_probe import body
           assert force_after_review('pune_rural', body) == 'pune_rural'
           truck_summary = next(summary for rid, summary, _ in REPORTS if rid == '106po6z')
