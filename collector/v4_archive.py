@@ -116,18 +116,25 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         if model != GEMINI_MODEL or checkpoint is None:
             raise ValueError('Gemini reservation requires the matching model and a checkpoint')
 
+    class UnusableForm(ValueError):
+        """Only an invalid provider reply may become a held claim here."""
+
     def read_one(report):
         forms = fetch_forms([(report, text)])
-        form = forms.get(report['id'])
+        form = forms.get(report['id']) if isinstance(forms, dict) else None
         if not isinstance(form, dict) or form.get('id') != report['id'] or form.get('kind') not in llm.KINDS:
-            raise ValueError('Missing or mismatched archive form')
+            raise UnusableForm('Missing or mismatched archive form')
         if form['kind'] != 'not_incident' and form.get('type') not in llm.TYPES:
-            raise ValueError('Unknown archive category')
+            raise UnusableForm('Unknown archive category')
         return llm.compact(form, model)
 
-    state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
-                                  revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest,
-                                  dispatch_allowed=dispatch_allowed)
+    try:
+        state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
+                                      revision=form_revision(), can_claim=can_claim, evidence_digest=evidence_digest,
+                                      dispatch_allowed=dispatch_allowed)
+    except UnusableForm:
+        # The request already consumed its reservation. Keep the unanswered claim.
+        return 'needs_review', None
     if saved is None:
         return state, None
     if not compatible_form(saved, form_revision()):

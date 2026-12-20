@@ -1769,12 +1769,7 @@ jobs:
                                              can_spend=trial_budget, blocked=set(), snapshot='a'*40)
               duplicate = [dict(id='test', kind='not_incident'), dict(id='test', kind='development', type='theft')]
               with patch('v4_article_probe.collector_idle', return_value=True), patch('v4_article_probe.current_inventory', return_value=True), patch.object(llm, 'call') as request, patch.object(llm, 'answer', return_value=duplicate):
-                  try:
-                      ambiguous_batch()
-                  except ValueError as exc:
-                      assert 'Missing or mismatched archive form' in str(exc)
-                  else:
-                      raise AssertionError('Duplicate answer was saved')
+                  assert ambiguous_batch() == {'test': 'needs_review', 'third': 'deferred'}
                   copyfile(ambiguous_save, ambiguous_db)
                   assert ambiguous_batch() == {'test': 'needs_review', 'third': 'deferred'}
                   request.assert_called_once()
@@ -2169,6 +2164,12 @@ jobs:
               sample = {'id': 'checkpoint'}
               def no_call(report):
                   raise AssertionError('Duplicate provider call')
+              for i, reply in enumerate([None, {}, {'id': 'other'}, {'id': 'invalid', 'kind': 'unknown'},
+                                         {'id': 'invalid', 'kind': 'development', 'type': 'invalid'}]):
+                  invalid_db = Path(directory) / f'invalid-{i}.sqlite'
+                  item = {'id': 'invalid'}
+                  for fetch in (lambda batch: {'invalid': reply} if reply else reply, no_call):
+                      assert read_archive_report(invalid_db, item, '', 'test', fetch, checkpoint=None) == ('needs_review', None)
               saved = ('saved', {'v': llm.VERSION, 'ok': False})
               assert process_report(old, sample, llm.VERSION, lambda _: saved[1]) == saved
               for attempt in range(2):
