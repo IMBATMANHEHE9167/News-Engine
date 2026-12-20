@@ -243,7 +243,10 @@ def read_gemini_one(key, model, batch):
     import llm
     if len(batch) != 1:
         raise ValueError('Expected one archive report')
-    return llm.read(key, model, batch, decode=single_gemini_answer)
+    # Structured bodies verified by the archive can be shorter than live extracts.
+    if not isinstance(batch[0][1], str) or len(batch[0][1].strip()) < 120:
+        raise ValueError('Archive reader requires a verified article body')
+    return llm.read(key, model, batch, decode=single_gemini_answer, minimum_chars=120)
 
 
 def pending_cyber_review(database, report_id, evidence_digest):

@@ -11,12 +11,12 @@ from v4_provider_pilot import GEMINI_MODEL
 def check_gemini_reader():
     import llm
     from unittest.mock import patch
-    batch = [(dict(id='sample', d='2026-12-17', t='Synthetic report'), '')]
+    batch = [(dict(id='sample', d='2026-12-17', t='Synthetic report'), 'x' * 120)]
     form = dict(id='sample', kind='not_incident')
     part = dict(text=json.dumps([form]))
     candidate = dict(finishReason='STOP', content=dict(parts=[part]))
     with patch.object(llm, 'call', return_value=dict(candidates=[candidate])) as dispatch:
-        for invalid in ([], batch * 2):
+        for invalid in ([], batch * 2, [(batch[0][0], 'x' * 119)]):
             try:
                 read_gemini_one('synthetic', GEMINI_MODEL, invalid)
             except ValueError:
@@ -25,12 +25,15 @@ def check_gemini_reader():
         dispatch.assert_not_called()
         assert read_gemini_one('synthetic', GEMINI_MODEL, batch) == {'sample': form}
         dispatch.assert_called_once()
+        assert batch[0][1] in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
+        llm.read('synthetic', GEMINI_MODEL, batch)
+        assert batch[0][1] not in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
     for parts in ([], [part, part], [dict(part, thought=True)], [dict(text='[{"x":NaN}]')],
                   [dict(text='[{"details":{"n":1,"n":2}}]')], [dict(text='[')], [None]):
         assert not single_gemini_answer(dict(candidates=[dict(candidate, content=dict(parts=parts))]))
     for reason in (None, 'SAFETY', 'MAX_TOKENS', 'OTHER'):
         assert not single_gemini_answer(dict(candidates=[dict(candidate, finishReason=reason)]))
-    print('::notice title=Gemini archive controls::One complete answer accepted, 13 invalid inputs held')
+    print('::notice title=Gemini archive controls::Short archive body retained, live fallback unchanged, 14 invalid inputs held')
 
 
 def replay_rejections(folder, budget, restoring, *, through_reader=False, malformed=False):
@@ -75,7 +78,7 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False, malfor
         return {key: dict(answer, id='other')}
 
     def attempt(key):
-        return read_archive_report(database, dict(id=key, d='2026-12-17', t='Synthetic report'), '', GEMINI_MODEL, fetch,
+        return read_archive_report(database, dict(id=key, d='2026-12-17', t='Synthetic report'), 'x' * 120, GEMINI_MODEL, fetch,
                                    checkpoint=checkpoints.append, can_claim=budget)
 
     for key in ('extra', 'mismatch'):
@@ -190,14 +193,14 @@ def replay_article(folder, budget, restoring):
     print(f'::notice title=Budget article replay::Four changes held, {len(calls)} simulated calls')
 
 
-def replay_prepared(folder, budget, restoring):
+def replay_prepared(folder, budget, restoring, *, strict=False):
     """Carry a completed answer and an interrupted second dispatch across runners."""
     from contextlib import closing
     import sqlite3
     import llm
     from v4_article_probe import read_prepared_batch, reading_states, plan_resume
     from v4_queue import article_revision
-    database = folder / 'prepared.sqlite'
+    database = folder / ('strict.sqlite' if strict else 'prepared.sqlite')
     if restoring and not database.is_file():
         raise RuntimeError('Missing prepared batch checkpoint')
     title = 'Bridge repairs divert traffic near market'
@@ -215,6 +218,16 @@ def replay_prepared(folder, budget, restoring):
         (row, text), = items
         assert not restoring and text == body
         calls.append(row['id'])
+        if strict:
+            answer = dict(id=row['id'], kind='not_incident')
+            reason = 'STOP' if row['id'] == 'complete' else 'MAX_TOKENS'
+            response = dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
+            with patch.object(llm, 'call', return_value=response) as dispatch:
+                result = read_gemini_one('fixture', GEMINI_MODEL, items)
+                dispatch.assert_called_once()
+                assert 120 <= len(body) < 200
+                assert body in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
+                return result
         if row['id'] == 'timeout':
             raise TimeoutError('Synthetic timeout')
         return {row['id']: dict(id=row['id'], kind='not_incident')}
@@ -224,7 +237,13 @@ def replay_prepared(folder, budget, restoring):
                                    checkpoint=checkpoints.append, can_spend=budget,
                                    blocked=set(), snapshot='a' * 40)
 
-    if not restoring:
+    from unittest.mock import patch
+    if not restoring and strict:
+        batch[:2] = batch[1::-1]
+        assert attempt() == dict(timeout='needs_review', complete='saved', later='deferred')
+        assert calls == ['timeout', 'complete'] and len(checkpoints) == 3
+        checkpoints.clear()
+    elif not restoring:
         try:
             attempt()
         except TimeoutError:
@@ -233,13 +252,12 @@ def replay_prepared(folder, budget, restoring):
             raise AssertionError('Missing simulated timeout')
         checkpoints.clear()
     assert attempt() == dict(complete='saved', timeout='needs_review', later='deferred')
-    assert not checkpoints and calls == ([] if restoring else ['complete', 'timeout'])
+    assert not checkpoints and calls == ([] if restoring else [row['id'] for row in batch[:2]])
     states = reading_states(database, llm.VERSION, revision=llm.form_revision())
     assert reading_states(database, llm.VERSION, revision='unrelated') == {'complete': None, 'timeout': None}
     assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
     before = database.read_bytes()
     assert plan_resume(database, batch, set(), budget) == []
-    from unittest.mock import patch
     day, model, free = budget.limits()
     assert free == 2
     with patch.object(budget, 'limits', return_value=(day, model, 3)):
@@ -273,7 +291,7 @@ def replay_prepared(folder, budget, restoring):
     with closing(sqlite3.connect(database)) as db:
         assert db.execute('SELECT report FROM archive_requests ORDER BY report').fetchall() == [('complete',), ('timeout',)]
         assert db.execute('SELECT count(*) FROM archive_evidence').fetchone() == (2,)
-    print(f'::notice title=Prepared batch restart::Restoring={restoring}, {len(calls)} simulated calls, two reservations')
+    print(f'::notice title=Prepared batch restart::Strict={strict}, restoring={restoring}, {len(calls)} simulated calls, two reservations')
 
 
 def stale_writer_test(budget):
@@ -395,6 +413,8 @@ def run():
           patch('v4_article_probe.collector_idle', return_value=True) as idle):
         replay_article(folder, budget, bool(previous) or mode == 'recover')
         replay_prepared(folder, budget, bool(previous) or mode == 'recover')
+        if mode:
+            replay_prepared(folder, budget, mode == 'recover', strict=True)
         if previous or mode == 'recover':
             verify.assert_not_called()
             idle.assert_not_called()
