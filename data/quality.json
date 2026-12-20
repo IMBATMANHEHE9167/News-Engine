@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:04:53.113Z",
+ "updated": "2026-12-20T05:48:07.096Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -928,13 +928,13 @@
   {
    "name": "Place: 'Mahatma Phule Wada in Ganj Peth' is Phule Wada",
    "ok": true,
-   "detail": "Mahatma Phule Wada (x, ovt:defdc909-7da9-4f2f-8412-cdb2a3203530), 0 m off",
+   "detail": "Mahatma Phule Wada (x, alias:phule-wada), 0 m off",
    "bad": []
   },
   {
    "name": "Place: 'Harneshwar Multispeciality Hospital, Talegaon Dabhade' is that hospital",
    "ok": true,
-   "detail": "Harneshwar Multispeciality Hospital (x, ovt:d41ad2ee-8306-45dc-97e5-d032bee1339f), 0 m off",
+   "detail": "Harneshwar Multispeciality Hospital (x, alias:harneshwar-hospital), 0 m off",
    "bad": []
   },
   {
@@ -1017,27 +1017,27 @@
   }
  ],
  "detectors": {
-  "split_cases": 9,
+  "split_cases": 11,
   "judged_same_kept_apart": 42,
-  "date_spread": 20,
-  "waiting_for_judge": 359,
+  "date_spread": 16,
+  "waiting_for_judge": 297,
   "pairs_judged": 18226,
   "pairs_judged_same": 13190,
   "judge_checked_by_expert": 7160,
   "judge_overturned_by_expert": 3050,
   "non_incident_wording": 9,
-  "area_disagreement": 87,
+  "area_disagreement": 83,
   "silent_days": 1,
-  "source_gap_days": 86,
-  "placed_spot": 336,
-  "placed_neighbourhood": 379,
-  "placed_area_only": 1366,
-  "named_place_not_spotted": 1162,
-  "unverified": 53,
+  "source_gap_days": 139,
+  "placed_spot": 285,
+  "placed_neighbourhood": 392,
+  "placed_area_only": 1421,
+  "named_place_not_spotted": 1228,
+  "unverified": 45,
   "ruled_out_by_ai": 1150,
   "future_times": 0,
-  "reports": 5855,
-  "cases": 2192
+  "reports": 5847,
+  "cases": 2209
  },
  "examples": {
   "split_cases": [
@@ -1047,11 +1047,19 @@
    ],
    [
     "Senior citizen loses ₹32 lakh in digital arrest fraud",
-    "Pune: Woman Allegedly Forced Into Occult Ritual To ‘Remove’ Husband’s Manglik Dosha; Five Booked"
+    "Doc held for allegedly molesting woman patient in Chinchwad"
    ],
    [
     "Scooterist dies in hit-and-run",
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
+   ],
+   [
+    "Mother Sentenced to Double Life Imprisonment for Murdering Two Young Children in Pune",
+    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण"
+   ],
+   [
+    "Two held for six chain-snatching cases in Pune Rural",
+    "शेतात पाला तोडणाऱ्या ज्येष्ठ महिलेचे दागिने हिसकावले"
    ],
    [
     "Property dispute: Man held for grandson’s murder in Lonavla",
@@ -1064,15 +1072,6 @@
    [
     "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
     "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
-   ],
-   [
-    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage",
-    "Porsche car crash: Mother of juvenile accused seeks blood and viscera reports of two deceased"
-   ],
-   [
-    "Pune Porsche crash case: Hearing on plea seeking cancellation of juvenile’s father’s bail adjourned to July 8",
-    "Pune Porsche Crash Case: Viral Video of Vishal Agarwal Family Dancing After Bail Sparks Fresh Outrage"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1111,13 +1110,6 @@
   ],
   "date_spread": [
    {
-    "t": "मैत्रिणीशी वादातून दोन तरुणांचे अपहरण; डांबून आठ दिवस छळ, विजेचे झटके देऊन चित्रफीत",
-    "days": [
-     "2026-08-22",
-     "2026-10-13"
-    ]
-   },
-   {
     "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
     "days": [
      "2026-11-21",
@@ -1154,17 +1146,24 @@
     ]
    },
    {
-    "t": "हडपसरमध्ये रुग्णालयात एकाला मारहाण",
-    "days": [
-     "2026-08-25",
-     "2026-10-03"
-    ]
-   },
-   {
     "t": "Pune: ‘Bigg Boss’ Fame Divya Shinde’s Police Custody Extended Till October 2 in Extortion, Attack Case",
     "days": [
      "2026-09-17",
      "2026-09-24"
+    ]
+   },
+   {
+    "t": "Pune: 17-Year-Old Worker Dies After Getting Trapped In Stone Crusher At Lonikand",
+    "days": [
+     "2026-09-12",
+     "2026-09-28"
+    ]
+   },
+   {
+    "t": "Pune: After fatal Mohammedwadi crash, PMC carries out overnight road repairs",
+    "days": [
+     "2026-09-14",
+     "2026-09-21"
     ]
    }
   ],
@@ -1230,125 +1229,87 @@
   ],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 4,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 7,
-    "examples": [
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 4,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 3,
-    "examples": [
-     "2026-11-22",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
     "source": "ptm",
-    "days": 15,
+    "days": 25,
     "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-07",
-     "2026-12-08"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 9,
-    "examples": [
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12",
-     "2026-12-07",
-     "2026-12-08"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    },
    {
     "source": "ht",
-    "days": 24,
+    "days": 34,
     "examples": [
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11",
-     "2026-12-07",
-     "2026-12-08"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 19,
+    "examples": [
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    },
    {
     "source": "pkn",
-    "days": 11,
+    "days": 21,
     "examples": [
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-07",
-     "2026-12-08"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    },
    {
-    "source": "xpkn",
-    "days": 2,
+    "source": "skl",
+    "days": 14,
     "examples": [
-     "2026-11-29",
-     "2026-12-06"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    },
    {
     "source": "xptm",
-    "days": 2,
+    "days": 12,
     "examples": [
-     "2026-12-07",
-     "2026-12-08"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    },
    {
-    "source": "xlkm",
-    "days": 2,
+    "source": "lkm",
+    "days": 14,
     "examples": [
-     "2026-12-07",
-     "2026-12-08"
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
     ]
    }
   ],
@@ -1363,6 +1324,12 @@
     "place": "Pune airport",
     "area": "Dhanori",
     "t": "Pune Airport Bomb Threat Case: 16-Year-Old Student Taken Into Custody Over Emergency Helpl",
+    "d": "2026-12-06"
+   },
+   {
+    "place": "Kalepadal and Loni Kalbhor",
+    "area": "Hadapsar",
+    "t": "In a special operation, Pune Police arrested two people, including a blacksmith and a woma",
     "d": "2026-12-06"
    },
    {
@@ -1435,12 +1402,6 @@
     "place": "Janata Vasahat",
     "area": "Parvati / Sahakarnagar",
     "t": "Pune News : दहशत माजविण्यासाठी देशी पिस्तूल बाळगणारा तरुण अटकेत; पर्वती पोलिसांची कारवाई",
-    "d": "2026-12-05"
-   },
-   {
-    "place": "Vishrambaug Police Station",
-    "area": "Old city peths",
-    "t": "The State Council of Educational Research and Training (SCERT) has registered an FIR at Pu",
     "d": "2026-12-05"
    }
   ],
