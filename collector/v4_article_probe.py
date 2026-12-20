@@ -95,6 +95,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
         # A publisher pause or change to the report during a checkpoint cancels dispatch.
         return (host is not None and isinstance(blocked, (set, frozenset))
                 and blocked <= ARTICLE_HOSTS and host not in blocked
+                and not row.get('nx') and not row.get('uv')
                 and entry.get('settled_plan') == 'needs_article_check'
                 and entry.get('live_waiting') is False
                 and entry.get('article_revision') == revision == article_revision(row))
@@ -174,7 +175,7 @@ def reading_candidates(rows, reports, results, revisions, blocked):
             counts['live_or_unknown'] += 1
         elif not host or host in blocked:
             counts['held_host'] += 1
-        elif entry.get('settled_plan') != 'needs_article_check':
+        elif row.get('nx') or row.get('uv') or entry.get('settled_plan') != 'needs_article_check':
             counts['other_plan'] += 1
         elif not revisions.get(key) or revisions[key] != entry.get('article_revision') or revisions[key] != article_revision(row):
             counts['unverified_version'] += 1

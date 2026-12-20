@@ -369,7 +369,7 @@ def replay_forms(folder, budget, state, restoring):
 
 
 def replay_article(folder, budget, restoring):
-    from v4_article_probe import read_checked_article
+    from v4_article_probe import read_checked_article, reading_candidates
     from v4_queue import article_revision
 
     title = 'Bridge repairs divert traffic near market'
@@ -392,6 +392,14 @@ def replay_article(folder, budget, restoring):
                                     fetch, checkpoint=checkpoint, can_spend=budget, blocked=blocked,
                                     snapshot='a' * 40)
 
+    # A matching revision and a mistaken positive plan must never override a hold.
+    for flag in ('nx', 'uv'):
+        held = dict(report, **{flag: True})
+        revision = article_revision(held)
+        selected, counts = reading_candidates([held], {'bridge':dict(entry, article_revision=revision)},
+            {'bridge':'headline_and_body_match'}, {'bridge':revision}, blocked)
+        assert not selected and counts['other_plan'] == 1
+        assert attempt(held) == ('held', None) and not checkpoints and not calls
     if not restoring:
         def pause(path):
             checkpoints.append(path)
