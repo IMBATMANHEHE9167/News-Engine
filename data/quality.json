@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:29:15.997Z",
+ "updated": "2026-12-20T13:30:32.495Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,23 +1021,23 @@
   "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22369,
-  "pairs_judged_same": 15858,
-  "judge_checked_by_expert": 19194,
-  "judge_overturned_by_expert": 6166,
+  "pairs_judged": 22384,
+  "pairs_judged_same": 15867,
+  "judge_checked_by_expert": 19219,
+  "judge_overturned_by_expert": 6168,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 399,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1514,
-  "named_place_not_spotted": 1307,
+  "placed_neighbourhood": 428,
+  "placed_area_only": 1516,
+  "named_place_not_spotted": 1308,
   "unverified": 0,
-  "ruled_out_by_ai": 1338,
+  "ruled_out_by_ai": 1339,
   "future_times": 0,
-  "reports": 6782,
-  "cases": 2478
+  "reports": 6785,
+  "cases": 2479
  },
  "examples": {
   "split_cases": [
@@ -1230,10 +1230,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "fpj",
+    "days": 2,
     "examples": [
-     "2026-11-22"
+     "2026-11-29",
+     "2026-12-16"
     ]
    },
    {
@@ -1242,6 +1243,21 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1254,14 +1270,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 2,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16"
     ]
    },
    {
@@ -1291,14 +1299,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1390,6 +1390,12 @@
     "d": "2026-12-20"
    },
    {
+    "place": "Khandale Matha, Pune-Ahilyanagar highway",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "पुणे अहिल्यानगर महामार्गावर दोन ट्रकचा भीषण अपघात, तीन जणांचा मृत्यू",
+    "d": "2026-12-20"
+   },
+   {
     "place": "Bank of Maharashtra",
     "area": "Balewadi",
     "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
@@ -1465,12 +1471,6 @@
     "place": "New Katraj Tunnel",
     "area": "Katraj",
     "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
-    "area": "Wagholi",
-    "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
     "d": "2026-12-19"
    }
   ],
