@@ -3,7 +3,7 @@ import json
 import os
 import re
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
@@ -104,6 +104,26 @@ def daily(samples, zone):
     return days
 
 
+def delivery(notes, observed, counts):
+    """Separate unusable replies and live-priority deferrals from incorrect answers."""
+    for name in ('Groq', 'OpenRouter', 'Cloudflare', 'Gemini'):
+        if (name, 0) in observed:
+            counts[name]['valid'] += 1
+            continue
+        messages = [part for note in notes for part in note['message'].split(' | ')
+                    if (note['title'] == 'Cloudflare and Gemini' and part.startswith(name + ' '))
+                    or note['title'].startswith(name + ' real-report')]
+        if len(messages) != 1:
+            counts[name]['unverified'] += 1
+            continue
+        message = messages[0].lower()
+        reason = ('deferred' if 'no request sent' in message else
+                  'truncated' if 'finish: length' in message else
+                  'timeout' if 'timed out' in message or 'timeout' in message else
+                  'rate_limit' if '429' in message else 'other')
+        counts[name][reason] += 1
+
+
 def main():
     from itertools import combinations
     example = {'a': [('x','hold','hold'), ('y','none','none'), ('z','none','new_incident')],
@@ -122,12 +142,20 @@ def main():
     by_number = {r['run_number']: r for r in runs}
     samples = defaultdict(list)
     observations = {}
+    outcomes = defaultdict(Counter)
+    scheduled = defaultdict(list)
     for n in range(21, 34):
         run = by_number[n]
         assert run['conclusion'] == 'success' and run['run_attempt'] == 1
         job, = get(f"actions/runs/{run['id']}/jobs")['jobs']
         check = int(job['check_run_url'].split('/')[-1])
-        observed = predictions(get(f'check-runs/{check}/annotations?per_page=100'), n)
+        notes = get(f'check-runs/{check}/annotations?per_page=100')
+        observed = predictions(notes, n)
+        delivery(notes, observed, outcomes)
+        shared = observed['Groq', 0]
+        for provider in outcomes:
+            reply = observed.get((provider, 0))
+            scheduled[provider].extend(reply or [(key, None, label) for key, _, label in shared])
         stamp = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
         assert not observations or stamp - max(observations) >= timedelta(hours=4)
         observations[stamp] = observed
@@ -141,6 +169,16 @@ def main():
         result = score(samples[name], index, held)
         assert result.get('all') == reference, name
     print('::notice title=Case audit::' + json.dumps({name:score(rows,index,held) for name,rows in samples.items()}))
+    coverage = {}
+    for name, rows in scheduled.items():
+        assert len(rows) == 6 * len(observations) == 6 * sum(outcomes[name].values())
+        assert len({key for key, _, _ in rows}) == len(rows)
+        result = score(rows, index, held)
+        coverage[name] = dict(batches=outcomes[name], correct=result['all'][0],
+                              scorable=result['all'][2], first=result['first'],
+                              unanswered=sum(a is None and label != 'hold' for _, a, label in rows))
+    assert len({(v['scorable'], *v['first'][1:]) for v in coverage.values()}) == 1
+    print('::notice title=Shared scheduled coverage::' + json.dumps(coverage))
     for zone in (timezone.utc, ZoneInfo('America/Los_Angeles')):
         print(f'::notice title=Interior days {zone}::' + json.dumps(daily(observations, zone)))
     providers = ('Groq shared', 'OpenRouter', 'Cloudflare', 'Gemini')
