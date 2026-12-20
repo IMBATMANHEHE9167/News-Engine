@@ -208,6 +208,8 @@ def evidence_delta(saved, headline, body):
     """Compare rule outputs without importing a previously inferred channel."""
     if input_scope(saved) not in ('full', 'excerpt') or saved['body_chars'] != len(body):
         raise ValueError('Unverified reader input length')
+    if saved['sent_chars'] == len(body):
+        return dict(category_changed=False, changed_facts=[], added_review=[], removed_review=[])
     visible = archive_view(saved, headline + '\n' + body[:saved['sent_chars']], headline=headline)
     complete = archive_view(saved, headline + '\n' + body, headline=headline)
     a, b = visible['facts'], complete['facts']

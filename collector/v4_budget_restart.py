@@ -299,6 +299,25 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
         assert view['evidence_delta'] == dict(category_changed=False, changed_facts=[],
                                              added_review=['vehicle_classes'] if excerpt else [], removed_review=[])
         assert 'evidence_delta' not in states['complete'] and 'vehicle_classes' not in view['facts']
+        if excerpt:
+            from v4_archive import evidence_delta
+            altered = page.replace('truck', 'crate')
+            assert altered != page and len(altered) == len(page)
+            assert read_checked_article(database, row, entries['complete'], altered, GEMINI_MODEL,
+                                        fetch, checkpoint=checkpoints.append, can_spend=budget,
+                                        blocked=set(), snapshot='a' * 40) == ('needs_review', None)
+            assert not checkpoints
+            start = 'Neutral wording. ' * 10
+            for category, suffix, facts, changed, fields in [
+                    ('fraud', ' An online purchase scam.', {}, True, []),
+                    ('accident', ' Report registered by Pune Rural Police.',
+                     {'registering_force': 'pune_rural'}, False, ['registering_force'])]:
+                saved = dict(c=category, facts=facts, body_chars=len(start + suffix), sent_chars=len(start))
+                prior = json.dumps(saved)
+                delta = evidence_delta(saved, title, start + suffix)
+                assert delta['category_changed'] is changed and delta['changed_facts'] == fields
+                assert json.dumps(saved) == prior
+            print('::notice title=Excerpt checks::Changed tail held, category and force differences detected')
         print(f'::notice title=Evidence delta {scope}::Restoring={restoring}, added review fields '
               f'{len(view["evidence_delta"]["added_review"])}')
     print(f'::notice title=Archive input {scope}::Restoring={restoring}, one {scope}, one held')
