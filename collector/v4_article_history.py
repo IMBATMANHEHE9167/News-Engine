@@ -222,16 +222,12 @@ def replay(*, combined=False):
         pool = blind_pool(events, candidates, review_exclusions(), holds=holds)
         assert sum(map(len, pool.values())) == len(candidates)
         review = set(pool.get('review', []))
-        from v4_form_probe import TEMPLE_ID
-        assert TEMPLE_ID in review_exclusions()
-        from v4_form_probe import ALANDI_ID, ALANDI_URL
-        matches = [row for row in candidates if row['id'] == ALANDI_ID]
-        independent = (ALANDI_ID in review and len(matches) == 1 and matches[0]['u'] == ALANDI_URL
-                       and inventory['reports'][ALANDI_ID].get('live_waiting') is False)
-        print(f'::notice title=Marathi key source::{inventory["snapshot"]} eligible for review={independent}')
+        from v4_form_probe import TEMPLE_ID, ALANDI_ID
+        exposed = {TEMPLE_ID, ALANDI_ID}
+        assert exposed <= review_exclusions()
         for event in events:
             siblings = {row['id'] for row in event['reports']}
-            if TEMPLE_ID in siblings:
+            if exposed & siblings:
                 assert review.isdisjoint(siblings)
         publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
         assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
