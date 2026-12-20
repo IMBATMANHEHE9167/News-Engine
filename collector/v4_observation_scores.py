@@ -124,6 +124,23 @@ def delivery(notes, observed, counts):
         counts[name][reason] += 1
 
 
+def fallback_scores(scheduled, index, held):
+    """Replay fixed orders using availability only. Never consult labels to select an answer."""
+    from itertools import permutations
+    result = {}
+    for order in permutations(scheduled, 2):
+        primary, backup = order
+        rows, recovered = [], 0
+        for one, two in zip(scheduled[primary], scheduled[backup], strict=True):
+            assert one[0] == two[0] and one[2] == two[2]
+            rows.append(two if one[1] is None else one)
+            recovered += one[1] is None and two[1] is not None and one[2] != 'hold'
+        outcome = score(rows, index, held)
+        result[primary + '/' + backup] = [outcome['all'][0], outcome['first'][0], recovered,
+            sum(a is None and label != 'hold' for _, a, label in rows)]
+    return result
+
+
 def main():
     from itertools import combinations
     example = {'a': [('x','hold','hold'), ('y','none','none'), ('z','none','new_incident')],
@@ -179,6 +196,7 @@ def main():
                               unanswered=sum(a is None and label != 'hold' for _, a, label in rows))
     assert len({(v['scorable'], *v['first'][1:]) for v in coverage.values()}) == 1
     print('::notice title=Shared scheduled coverage::' + json.dumps(coverage))
+    print('::notice title=Fixed fallback replay::' + json.dumps(fallback_scores(scheduled, index, held)))
     for zone in (timezone.utc, ZoneInfo('America/Los_Angeles')):
         print(f'::notice title=Interior days {zone}::' + json.dumps(daily(observations, zone)))
     providers = ('Groq shared', 'OpenRouter', 'Cloudflare', 'Gemini')
