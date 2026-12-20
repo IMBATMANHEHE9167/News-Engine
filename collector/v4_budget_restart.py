@@ -230,7 +230,8 @@ def check_gemini_reader():
     print('::notice title=Gemini archive controls::Short archive body retained, live fallback unchanged, 14 invalid inputs held')
 
 
-def replay_rejections(folder, budget, restoring, *, through_reader=False, malformed=False, incomplete=False):
+def replay_rejections(folder, budget, restoring, *, through_reader=False, malformed=False, incomplete=False,
+                      invalid_values=False):
     """Neither a rejected answer nor an ambiguous reply frees a spent request."""
     import sqlite3
     from contextlib import closing
@@ -241,6 +242,9 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False, malfor
     if incomplete:
         assert through_reader and not malformed
         database = folder / 'incomplete.sqlite'
+    if invalid_values:
+        assert through_reader and not malformed and not incomplete
+        database = folder / 'invalid-values.sqlite'
     calls, checkpoints = [], []
 
     def fetch(batch):
@@ -254,6 +258,10 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False, malfor
             from unittest.mock import patch
             replies = [answer, dict(answer, kind='not_incident')] if key == 'extra' else [dict(answer, id='other')]
             response = dict(candidates=[dict(finishReason='STOP', content=dict(parts=[dict(text=json.dumps(replies))]))])
+            if invalid_values:
+                answer.update({'time':'24:61'} if key == 'extra' else {'offenders':-1})
+                response['candidates'][0]['content']['parts'][0]['text'] = json.dumps([answer])
+                assert single_gemini_answer(response) == [answer]
             if incomplete:
                 if key == 'extra':
                     del answer['incident_date_certain']
@@ -295,6 +303,8 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False, malfor
         assert db.execute('SELECT count(*), count(answer) FROM readings').fetchone() == (2, 0)
         assert db.execute('SELECT count(*) FROM archive_requests').fetchone() == (2,)
     title = 'Incomplete archive answers' if incomplete else 'Rejected archive answers'
+    if invalid_values:
+        title = 'Invalid clock and count'
     print(f'::notice title={title}::Reader={through_reader}, malformed={malformed}, restoring={restoring}, '
           f'{len(calls)} simulated calls, two reservations, zero stored answers')
 
@@ -668,6 +678,7 @@ def run():
         check_gemini_reader()
         stale_writer_test(budget)
     if mode:
+        replay_rejections(folder, budget, mode == 'recover', through_reader=True, invalid_values=True)
         replay_falling_counter(folder, state, now, mode == 'recover')
         replay_reduced_allowance(folder, state, now, mode == 'recover')
         replay_lost_release(folder, state, now, mode == 'recover')

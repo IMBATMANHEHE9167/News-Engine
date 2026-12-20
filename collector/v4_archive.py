@@ -309,6 +309,10 @@ def single_gemini_answer(response):
         return []
 
 
+def valid_clock(value):
+    return isinstance(value, str) and (value == '' or bool(re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value)))
+
+
 def complete_gemini_answer(response):
     import llm
     forms = single_gemini_answer(response)
@@ -322,7 +326,7 @@ def complete_gemini_answer(response):
         return []
     if form.get('offenders') is not None and form['offenders'] < 0:
         return []
-    if form['time'] and not re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', form['time']):
+    if not valid_clock(form['time']):
         return []
     day = form['incident_date'].strip()
     if (day or form['incident_date_certain']) and not llm.E.valid_day(day):

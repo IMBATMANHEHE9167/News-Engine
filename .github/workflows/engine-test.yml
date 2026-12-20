@@ -15,6 +15,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  archive-clock-audit:
+    if: contains(github.event.head_commit.message, '[archive-clock]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Count historical time formats without logging values
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import json, subprocess, re
+          from collections import Counter
+          from v4_archive import valid_clock
+          import engine
+          def classify(value):
+              if valid_clock(value):
+                  return 'valid' if value else 'empty'
+              if not isinstance(value, str):
+                  return 'invalid_type'
+              if valid_clock(value.strip()) and value.strip():
+                  return 'extra_spaces'
+              if re.fullmatch('[0-9]:[0-5][0-9]',value):
+                  return 'single_hour_digit'
+              if re.fullmatch('[0-9]{2}:[0-9]{2}',value):
+                  return 'impossible'
+              return 'other'
+          assert [classify(v) for v in ('09:05','9:05',' 09:05','24:00',None,'','noon')] == [
+              'valid','single_hour_digit','extra_spaces','impossible','invalid_type','empty','other']
+          rev = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
+          rows = json.loads(subprocess.check_output(['git','show',rev+':data/incidents.json']))
+          for role in ('L','L2','X','deciding'):
+              clocks, counts = Counter(), Counter()
+              for row in rows:
+                  form = engine.verdict(row) if role == 'deciding' else row.get(role)
+                  if not isinstance(form,dict) or form.get('ok') is not True:
+                      continue
+                  clocks[classify(form.get('tm',''))] += 1
+                  value = form.get('n')
+                  counts['missing' if value is None else 'invalid' if type(value) is not int or value<0 else 'valid'] += 1
+              assert sum(clocks.values()) == sum(counts.values())
+              print(f'::notice title=Stored formats {role}::' + json.dumps(dict(snapshot=rev,clock=clocks,offenders=counts)))
+          PY
   graph-preview:
     if: contains(github.event.head_commit.message, '[graph-preview]')
     runs-on: ubuntu-latest
