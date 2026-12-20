@@ -442,7 +442,20 @@ def coverage_rollups(groups, totals):
     return dimensions
 
 
-def write_availability(reports, results, revisions, rows):
+def availability_view(reports, rows, blocked):
+    """Apply newer checkpoint pauses to the inventory without changing its saved decisions."""
+    view = reports.copy()
+    for row in rows:
+        key = row['id']
+        entry = reports[key]
+        if (entry.get('settled_plan') == 'needs_article_check'
+                and reviewed_host(row.get('u')) in blocked):
+            view[key] = dict(entry, settled_plan='publisher_paused')
+    return view
+
+
+def write_availability(reports, results, revisions, rows, blocked):
+    reports = availability_view(reports, rows, blocked)
     index = {row['id']: row for row in rows}
     expected = len(index)
     reasons = other_reasons(reports, index)
@@ -450,7 +463,8 @@ def write_availability(reports, results, revisions, rows):
     holds = revision_holds(reports, results, revisions)
     if sum(holds.values()) != totals['unverified_version']:
         raise ValueError('Unverified article checks do not reconcile')
-    print('Archive revision holds ' + json.dumps(holds))
+    print('::notice title=Archive revision holds::' + json.dumps(holds))
+    print('::notice title=Archive current availability::' + json.dumps(totals))
     columns = ('live', 'paused', 'unchecked', 'unverified_version', 'matched', 'other_result', 'other')
     if (sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals
             or sum(reasons.values()) != totals['other']):
@@ -868,7 +882,7 @@ def run(dry_run=False):
         if dry_run:
             coverage()
     if dry_run:
-        write_availability(inventory['reports'], results, revisions, rows)
+        write_availability(inventory['reports'], results, revisions, rows, blocked)
         shortlist, reasons = reading_candidates(rows, inventory['reports'], results, revisions, blocked)
         if len({row['id'] for row in shortlist}) != len(shortlist):
             raise ValueError('Duplicate article reading candidate')
@@ -936,7 +950,7 @@ def run(dry_run=False):
             blocked.remove(host)
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
-    write_availability(inventory['reports'], results, revisions, rows)
+    write_availability(inventory['reports'], results, revisions, rows, blocked)
     if alternate:
         coverage()
         print('::notice title=Article alternate matches::' +

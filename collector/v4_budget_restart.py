@@ -478,6 +478,17 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     assert {'www.hindustantimes.com', 'www.lokmat.com'} <= restrictions
     selectable, counts = reading_candidates(batch, entries, saved, versions, restrictions)
     assert selectable == batch[2:] and counts['held_host'] == 2
+    from v4_article_probe import availability_view, archive_availability
+    merged = hold_dir / 'merged'
+    if not restoring:
+        merged.mkdir(exist_ok=True)
+        save_checkpoint(merged / 'article-status.json', 'a' * 40, saved, restrictions, versions)
+    assert availability_checkpoint(merged) == (saved, restrictions, versions)
+    sample = {k: dict(v, sources={'incidents':dict(year='2026', bucket='test')})
+              for k,v in entries.items()}
+    view = availability_view(sample, batch, restrictions)
+    assert archive_availability(view, saved, versions)[1] == {'paused':2, 'matched':1}
+    assert archive_availability(sample, saved, versions)[1] == {'matched':3}
 
     def fetch(items):
         (row, text), = items
