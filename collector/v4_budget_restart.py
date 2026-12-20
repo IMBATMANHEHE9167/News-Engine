@@ -17,6 +17,37 @@ def complete_fixture(key, **changes):
     return form | changes
 
 
+def replay_falling_counter(folder, state, now, restoring):
+    from datetime import timedelta
+    path = folder / 'falling.sqlite'
+    calls = []
+    def attempt(key, used, when=now, change=None):
+        snapshot = dict(state, used={GEMINI_MODEL: used}, updated=when.isoformat(),
+                        day=when.date().isoformat())
+        budget = GeminiBudget(lambda: (snapshot, [], 0), lambda: when)
+        def checkpoint(_):
+            if change is not None:
+                snapshot['used'] = {GEMINI_MODEL: change}
+        def read(row):
+            calls.append(row['id'])
+            return dict(v=1, ok=True)
+        return process_report(path, dict(id=key), 1, read, checkpoint=checkpoint, can_claim=budget)[0]
+    if not restoring:
+        assert attempt('first', 72) == 'saved'
+        assert attempt('next', 72, change=73) == 'deferred'
+        assert calls == ['first']
+    else:
+        assert path.is_file()
+        assert attempt('first', 0) == 'saved'
+        assert attempt('next', 0) == 'deferred'
+        assert calls == []
+        tomorrow = now + timedelta(days=1)
+        assert attempt('next', 73, tomorrow) == 'saved'
+        assert attempt('third', 0, tomorrow) == 'deferred'
+        assert calls == ['next']
+    print(f'::notice title=Daily peak::Restoring={restoring}, simulated calls={calls}')
+
+
 def replay_reduced_allowance(folder, state, now, restoring):
     """Only release an unsent reservation. Keep uncertain requests across runners."""
     import sqlite3
@@ -612,6 +643,7 @@ def run():
         check_gemini_reader()
         stale_writer_test(budget)
     if mode:
+        replay_falling_counter(folder, state, now, mode == 'recover')
         replay_reduced_allowance(folder, state, now, mode == 'recover')
         replay_lost_release(folder, state, now, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover')

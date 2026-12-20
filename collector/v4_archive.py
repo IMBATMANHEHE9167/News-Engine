@@ -31,25 +31,42 @@ class GeminiBudget:
         self.snapshot = snapshot
         self.clock = clock
 
-    def limits(self):
+    def limits(self, db=None):
         from v4_provider_pilot import gemini_headroom, GEMINI_MODEL
         try:
             state, waiting, extra = self.snapshot()
+            now = self.clock()
+            if db is not None:
+                from zoneinfo import ZoneInfo
+                day = now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
+                used = state['used'].get(GEMINI_MODEL, 0)
+                if now.tzinfo is None or state['day'] != day or type(used) is not int or used < 0:
+                    return None
+                db.execute('CREATE TABLE IF NOT EXISTS archive_live_peak (day TEXT, model TEXT, '
+                           'used INTEGER NOT NULL CHECK(used >= 0), PRIMARY KEY(day, model))')
+                db.execute('INSERT INTO archive_live_peak VALUES (?, ?, ?) '
+                           'ON CONFLICT(day, model) DO UPDATE SET used=excluded.used '
+                           'WHERE excluded.used > archive_live_peak.used', (day, GEMINI_MODEL, used))
+                peak, = db.execute('SELECT used FROM archive_live_peak WHERE day=? AND model=?',
+                                   (day, GEMINI_MODEL)).fetchone()
+                state = dict(state, used={GEMINI_MODEL: peak})
             if isinstance(waiting, list):
                 # Keep room for six separate scheduled observations each day.
                 if type(extra) is int and extra >= 0:
-                    free = gemini_headroom(state, self.clock(), additional_used=extra + 6,
+                    free = gemini_headroom(state, now, additional_used=extra + 6,
                                            live_pending=len(waiting))
                     if free:
                         return state['day'], GEMINI_MODEL, free
-        except (OSError, ValueError, TypeError, KeyError):
+        except (AttributeError, OSError, ValueError, TypeError, KeyError):
             pass
         return None
 
     def check(self, db, key, *, reserve):
-        limits = self.limits()
+        before = db.total_changes
+        limits = self.limits(db)
+        changed = db.total_changes > before
         if not limits:
-            return False
+            return False, changed
         day, model, free = limits
         db.execute('CREATE TABLE IF NOT EXISTS archive_requests (report TEXT, version INTEGER, '
                    'day TEXT NOT NULL, model TEXT NOT NULL, PRIMARY KEY(report, version))')
@@ -57,8 +74,11 @@ class GeminiBudget:
             db.execute('INSERT INTO archive_requests VALUES (?, ?, ?, ?)', (*key, day, model))
         elif not db.execute('SELECT 1 FROM archive_requests WHERE report=? AND version=? AND day=? AND model=?',
                             (*key, day, model)).fetchone():
-            return False
-        return self.reserved(db, day, model) <= free
+            return False, changed
+        allowed = self.reserved(db, day, model) <= free
+        if reserve and not allowed:
+            db.execute('DELETE FROM archive_requests WHERE report=? AND version=?', key)
+        return allowed, changed
 
     @staticmethod
     def reserved(db, day, model):
@@ -416,7 +436,15 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
                 restored = restored_answer(answer, version)
                 return ('saved', restored) if restored is not None else ('needs_review', None)
             if isinstance(can_claim, GeminiBudget):
-                allowed = can_claim.check(db, key, reserve=True)
+                allowed, changed = can_claim.check(db, key, reserve=True)
+                if not allowed and changed:
+                    # Keep observed live use even when this report cannot be sent.
+                    db.execute('DELETE FROM archive_evidence WHERE report=? AND version=?', key)
+                    db.execute('DELETE FROM readings WHERE report=? AND version=?', key)
+                    db.commit()
+                    if checkpoint is not None:
+                        checkpoint(database)
+                    return 'deferred', None
             else:
                 allowed = can_claim is None or can_claim() is True
             if not allowed:
@@ -427,7 +455,10 @@ def process_report(database, record, version, read, *, checkpoint=None, revision
         # A live request may have arrived while the claim was being persisted.
         # Release only before invoking the reader. Later errors remain uncertain.
         if isinstance(can_claim, GeminiBudget):
-            allowed = can_claim.check(db, key, reserve=False)
+            with db:
+                allowed, changed = can_claim.check(db, key, reserve=False)
+                # A new peak must be checkpointed before another dispatch.
+                allowed = allowed and not changed
         else:
             allowed = can_claim is None or can_claim() is True
         if not allowed or (dispatch_allowed is not None and dispatch_allowed() is not True):

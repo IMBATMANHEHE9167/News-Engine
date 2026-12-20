@@ -989,6 +989,8 @@ jobs:
               assert attempt_hold('first') == attempt_hold('first') == 'saved'
               assert attempt_hold('next', lambda: fixture.update(used={model: 72})) == 'deferred'
               fixture['used'] = {model: 71}
+              assert attempt_hold('next') == 'deferred'
+              fixture['caps'] = {model: 102}
               assert attempt_hold('next') == 'saved'
               assert attempt_hold('over') == 'deferred'
               assert sent_ids == ['first', 'next']
