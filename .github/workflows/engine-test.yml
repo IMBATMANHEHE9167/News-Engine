@@ -2242,6 +2242,23 @@ jobs:
                   assert (rid, version, rev) == ('offline', llm.VERSION, revision)
                   assert json.loads(payload) == {'frozen_rupees': 1000, 'refunded_rupees': 0}
                   assert archive_view(json.loads(stored), 'An online purchase scam')['facts'] == {'cases_solved': 2}
+              # If the separate write fails, keep only the claim, never half a saved answer.
+              with closing(sqlite3.connect(review_db)) as conn, conn:
+                  conn.execute("CREATE TRIGGER stop_review BEFORE INSERT ON archive_cyber_review "
+                               "BEGIN SELECT RAISE(ABORT, 'simulated storage failure'); END")
+              other_row = dict(fraud_row, id='other')
+              def other_form(batch):
+                  return {'other': dict(offline_form(batch)['offline'], id='other')}
+              try:
+                  read_archive_report(review_db, other_row, '', 'test', other_form, checkpoint=None)
+              except sqlite3.IntegrityError as exc:
+                  assert 'simulated storage failure' in str(exc)
+              else:
+                  raise AssertionError('Separate storage failure ignored')
+              assert read_archive_report(review_db, other_row, '', 'test', no_call, checkpoint=None) == ('needs_review', None)
+              with closing(sqlite3.connect(review_db)) as conn:
+                  assert conn.execute('SELECT report FROM archive_cyber_review').fetchall() == [('offline',)]
+                  assert conn.execute("SELECT answer FROM readings WHERE report='other'").fetchone() == (None,)
               for i, reply in enumerate([None, {}, {'id': 'other'}, {'id': 'invalid', 'kind': 'unknown'},
                                          {'id': 'invalid', 'kind': 'development', 'type': 'invalid'}]):
                   invalid_db = Path(directory) / f'invalid-{i}.sqlite'
