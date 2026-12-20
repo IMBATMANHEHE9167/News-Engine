@@ -262,6 +262,37 @@ def replay(*, combined=False, restrictions=()):
     return {row['id']: revisions[row['id']] for row in candidates}
 
 
+def review_reach(events, rows, candidates, current):
+    """Measure added case coverage, excluding exposed cases from blind review."""
+    from v4_article_probe import review_exclusions, review_holds
+    from v4_form_probe import REVIEW_HOLDS, blind_pool
+    excluded = review_exclusions()
+    holds = dict(REVIEW_HOLDS)
+    holds['sensitive'] = set(holds.get('sensitive', ())) | review_holds(rows, events)
+    def scope(sample):
+        keys = {r['id'] for r in sample}
+        pool = blind_pool(events, sample, excluded, holds=holds)
+        picked = set(pool.get('review', []))
+        counted, review = set(), set()
+        for i, event in enumerate(events):
+            ids = {r['id'] for r in event['reports']}
+            if not keys.intersection(ids):
+                continue
+            if not event.get('uv') and not event.get('orphan'):
+                counted.add(i)
+            if picked.intersection(ids):
+                assert i in counted and len(picked.intersection(ids)) == 1
+                assert ids.isdisjoint(excluded | holds['sensitive'])
+                review.add(i)
+        assert len(review) == len(picked) and sum(map(len, pool.values())) == len(keys)
+        return counted, review, {k:len(v) for k,v in pool.items()}
+    base, first, _ = scope([r for r in candidates if r['id'] in current])
+    all_cases, review, groups = scope(candidates)
+    assert base <= all_cases and first <= review
+    return dict(original_cases=len(base), additional_cases=len(all_cases - base),
+                original_review=len(first), additional_review=len(review - first), groups=groups)
+
+
 def compare_checkpoint(inventory, rows, results, revisions, blocked):
     """Test a reversible overlay in an isolated directory, preserving the source checkpoint."""
     from tempfile import TemporaryDirectory
@@ -288,6 +319,9 @@ def compare_checkpoint(inventory, rows, results, revisions, blocked):
         candidates, _ = reading_candidates(rows, inventory['reports'], saved, versions, held)
         if {row['id'] for row in candidates} != proposed or len(candidates) != len(proposed):
             raise ValueError('Restart changed the candidate list')
+        events = json.loads(subprocess.check_output(['git','show',inventory['snapshot']+':data/events.json']))
+        reach = review_reach(events, rows, candidates, current)
+        print('::notice title=Recovered case coverage::' + json.dumps(reach))
         if candidates:
             host = reviewed_host(candidates[0]['u'])
             remaining, _ = reading_candidates(rows, inventory['reports'], saved, versions, held | {host})
