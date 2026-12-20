@@ -25,7 +25,9 @@ def predictions(notes, number):
     groups = [distinct_schedule()[number - 1, i] for i in range(4)]
     actual = {note['message'].split()[-1] for note in notes if note['title'] == 'Phase A cohort'}
     expected = [','.join(k for k, _ in group) for group in groups]
-    assert actual == set(expected), number
+    # Later observations may stop Groq extras to conserve free allowance.
+    assert actual == set(expected[:len(actual)]) and actual, number
+    assert number >= 34 or len(actual) == 4
     result = {}
     for note in notes:
         title, message = note['title'], note['message']
@@ -43,6 +45,7 @@ def predictions(notes, number):
             stages = re.search(r'stage/day=([^; ]+)', part)
             if not stages:
                 continue
+            assert expected[offset] in actual
             labels = REFERENCE[expected[offset]].split(',')
             answers = [x.split('/')[0] for x in stages[1].split(',')]
             assert len(answers) == len(labels) == 6 and (name, offset) not in result
@@ -141,7 +144,66 @@ def fallback_scores(scheduled, index, held):
     return result
 
 
+def prospective(rows, prior, index, held):
+    """Fixed OpenRouter then Groq order selected after round 33. Keep misses in denominators."""
+    seen = set(prior)
+    groups = defaultdict(Counter)
+    for key, primary, backup, label in rows:
+        if label == 'hold':
+            continue
+        cases = index.get(key, set())
+        if len(cases) != 1 or cases & held:
+            bucket = 'unresolved'
+        else:
+            bucket = 'prior' if cases & prior else 'repeat' if cases & seen else 'first'
+            seen.update(cases)
+        answer = backup if primary is None else primary
+        for name in ('all', bucket):
+            stats = groups[name]
+            stats['scorable'] += 1
+            stats['route'] += answer == label
+            stats['groq'] += backup == label
+            stats['always_new'] += label == 'new_incident'
+            stats['unanswered'] += answer is None
+            stats['fallback'] += primary is None and backup is not None
+    return groups
+
+
+def prospective_audit(runs, index, held):
+    schedule = distinct_schedule()
+    prior = {case for (n, _), batch in schedule.items() if n < 33
+             for key, _ in batch for case in index.get(key, ())}
+    rows = []
+    completed = []
+    for n in range(34, 47):
+        keys = [key for key, _ in schedule[n-1, 0]]
+        labels = REFERENCE[','.join(keys)].split(',')
+        assert len(labels) == len(keys) == 6
+        run = runs.get(n)
+        if not run or run['status'] != 'completed':
+            continue
+        assert run['run_attempt'] == 1 and run['conclusion'] == 'success'
+        job, = get(f"actions/runs/{run['id']}/jobs")['jobs']
+        check = int(job['check_run_url'].split('/')[-1])
+        replies = predictions(get(f'check-runs/{check}/annotations?per_page=100'), n)
+        for provider in ('OpenRouter', 'Groq'):
+            if (provider, 0) in replies:
+                assert [(k, l) for k, _, l in replies[provider, 0]] == list(zip(keys, labels))
+        def answers(provider):
+            return [a for _, a, _ in replies[provider, 0]] if (provider, 0) in replies else [None]*6
+        rows.extend(zip(keys, answers('OpenRouter'), answers('Groq'), labels, strict=True))
+        completed.append(n)
+    assert len({r[0] for r in rows}) == len(rows)
+    print('::notice title=Prospective fallback::' + json.dumps(dict(
+        rounds=completed, scores=prospective(rows, prior, index, held))))
+
+
 def main():
+    test = prospective([('a','none','arrest','arrest'), ('b',None,'none','none'),
+                        ('c',None,None,'none'), ('d','none',None,'hold')],
+                       {1}, {'a':{1},'b':{2},'c':{2}}, set())
+    assert test['all'] == dict(scorable=3, route=1, groq=2, always_new=0, unanswered=1, fallback=1)
+    assert test['prior']['route'] == 0 and test['first']['route'] == test['repeat']['unanswered'] == 1
     from itertools import combinations
     example = {'a': [('x','hold','hold'), ('y','none','none'), ('z','none','new_incident')],
                'b': [('z','new_incident','new_incident'), ('y','new_incident','none'), ('x','none','hold')]}
@@ -157,6 +219,7 @@ def main():
             index[row['id']].add(i)
     runs = get('actions/workflows/provider-test.yml/runs?branch=codex%2Fprovider-test&per_page=100')['workflow_runs']
     by_number = {r['run_number']: r for r in runs}
+    prospective_audit(by_number, index, held)
     samples = defaultdict(list)
     observations = {}
     outcomes = defaultdict(Counter)
