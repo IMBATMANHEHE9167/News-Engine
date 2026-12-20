@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
       - run: |
           python3 collector/v4_graph_preview.py
+          python3 collector/v4_graph_browser.py
           sed -n '/^<script>$/,/^<\/script>/p' graph-preview/index.html | sed '1d;$d' | node --check
       - uses: actions/upload-artifact@v4
         with:

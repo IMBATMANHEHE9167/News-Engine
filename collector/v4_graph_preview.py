@@ -122,7 +122,8 @@ if __name__ == '__main__':
     def load(name):
         return json.loads(subprocess.check_output(['git','show',f'{ref}:data/{name}.json']))
     rows = load('incidents')
-    cases = build(load('events'), rows, load('meta'), stations())
+    meta = load('meta')
+    cases = build(load('events'), rows, meta, stations())
     quality = load('quality')
     counts = Counter(c['status'] for c in cases)
     assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']
@@ -133,6 +134,25 @@ if __name__ == '__main__':
     print('::notice title=Graph preview::' + json.dumps(info))
     out = Path('graph-preview')
     out.mkdir(exist_ok=True)
+    states = {r['id']: c['status'] for c in cases for r in c['reports']}
+    categories = {c['id'] for c in meta['cats']}
+    inventory = Counter()
+    for row in rows:
+        category = row.get('c') if row.get('c') in categories else 'other'
+        state = states.get(row['id'])
+        if state is None:
+            state = 'excluded by reader' if row.get('nx') else 'outside category' if category == 'other' else 'unlinked'
+        inventory[category,day(row['d'])[:4],state] += 1
+    reasons = Counter()
+    for (_,_,status), n in inventory.items():
+        reasons[status] += n
+    assert sum(reasons.values()) == len(rows)
+    assert sum(reasons[k] for k in ('excluded by reader','outside category','unlinked')) == info['outside']
+    print('::notice title=Report coverage::' + json.dumps(reasons))
+    with (out / 'reports-by-publication-year.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['report_category','publication_year','membership','reports'])
+        writer.writerows([*k,n] for k,n in sorted(inventory.items()))
     by_year = Counter((c['category'], c.get('day','unknown')[:4] if 'day' in c else 'unknown', c['status'])
                       for c in cases)
     assert sum(by_year.values()) == len(cases)

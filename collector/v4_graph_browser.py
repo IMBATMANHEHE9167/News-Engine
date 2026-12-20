@@ -1,0 +1,36 @@
+"""Exercise the generated explorer offline in the runner's browser."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess
+
+
+source = Path('graph-preview/index.html').read_text(encoding='utf-8')
+test = """
+function check(ok){if(!ok)throw Error('Graph control failed')}
+check(el('list').children.length===25 && el('status').value==='counted');
+el('next').click();check(offset===25);
+el('prev').click();check(offset===0);
+const first=cases.find(c=>c.status==='follow-up');
+el('status').value='follow-up';
+el('category').value=first.category;
+el('year').value=year(first);
+el('stage').value=first.reports[0].stage||'unknown';
+el('query').value=first.reports[0].id;
+el('query').dispatchEvent(new Event('input',{bubbles:true}));
+check(el('list').textContent.includes('#'+first.id));
+const details=el('list').querySelector('details');
+details.querySelector('summary').click();check(details.open);
+el('query').value='impossible query with no matches';render();
+check(el('page').textContent==='No matches' && el('next').disabled);
+el('reset').click();check(el('list').children.length===25 && !el('query').value);
+document.body.dataset.verified='passed';
+"""
+with TemporaryDirectory() as folder:
+    path = Path(folder) / 'check.html'
+    path.write_text(source.replace('</script>', test + '</script>'), encoding='utf-8')
+    result = subprocess.run(['google-chrome', '--headless', '--disable-background-networking',
+                             '--user-data-dir=' + folder + '/profile', '--dump-dom', path.as_uri()],
+                            capture_output=True, timeout=50)
+    if result.returncode or b'data-verified="passed"' not in result.stdout:
+        raise RuntimeError(f'Browser check did not finish, exit {result.returncode}')
+print('::notice title=Explorer browser::Filters, source lookup, case details, paging, empty result and reset passed')
