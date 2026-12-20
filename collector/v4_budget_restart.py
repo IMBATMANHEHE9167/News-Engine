@@ -310,6 +310,17 @@ def replay_forms(folder, budget, state, restoring):
         state['unread'] = 1
         try:
             assert attempt('complete', evidence) == ('deferred', None)
+            import sqlite3
+            from contextlib import closing
+            assert checkpoints == [database] and not calls
+            with closing(sqlite3.connect(database)) as db:
+                assert db.execute('SELECT day, model, used FROM archive_live_peak').fetchall() == [
+                    (state['day'], GEMINI_MODEL, state['used'][GEMINI_MODEL])]
+                assert not db.execute('SELECT 1 FROM readings').fetchone()
+                assert not db.execute('SELECT 1 FROM archive_evidence').fetchone()
+                assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='archive_requests'").fetchone()
+            checkpoints.clear()
+            assert attempt('complete', evidence) == ('deferred', None)
             assert not checkpoints and not calls
         finally:
             state['unread'] = 0
