@@ -149,6 +149,18 @@ def replay(*, combined=False):
     counts['missing'] = len(origins) - sum(counts.values())
     batches = rehearse_restart(candidates, blocked)
     if combined:
+        from v4_article_probe import review_exclusions, review_holds, reviewed_host
+        from v4_form_probe import REVIEW_HOLDS, blind_pool
+        events = json.loads(subprocess.check_output(['git', 'show', inventory['snapshot'] + ':data/events.json']))
+        holds = dict(REVIEW_HOLDS)
+        holds['sensitive'] = set(holds.get('sensitive', ())) | review_holds(rows, events)
+        pool = blind_pool(events, candidates, review_exclusions(), holds=holds)
+        assert sum(map(len, pool.values())) == len(candidates)
+        review = set(pool.get('review', []))
+        publishers = Counter(reviewed_host(r['u']) for r in candidates if r['id'] in review)
+        assert sum(publishers.values()) == len(review) and not blocked.intersection(publishers)
+        print('::notice title=Historical case review::' + json.dumps(dict(
+            reasons={k: len(v) for k, v in pool.items()}, publishers=publishers)))
         quota_rehearsal(candidates, blocked)
         for n in range(min(3, len(candidates)) + 1):
             assert quota_rehearsal(candidates[:n], blocked, announce=False) == ([n] if n else [])
