@@ -133,7 +133,7 @@ def build(events, rows, meta, names):
 def source_summary(reports, entries, categories, out):
     """Join by report ID only. Do not equate shared source membership with a second incident."""
     labels = {'incidents':'Incident feed', 'organised':'Organised crime',
-              'situations':'Situations', 'history':'Screening queue'}
+              'situations':'Current Situations', 'past_situations':'Archived Situations', 'history':'Screening queue'}
     linked = {r['id']:r for r in reports}
     assert len(linked) == len(reports) and linked.keys() <= entries.keys()
     totals, connected, combinations, states = Counter(), Counter(), Counter(), Counter()
@@ -253,6 +253,11 @@ if __name__ == '__main__':
         archive = archive_inventory(ref)
     allowed = {v['id'] for v in meta['cats'] + meta['sitkinds']}
     assert all(re.fullmatch('[a-zA-Z0-9_-]+',name) and not name.startswith('-') for name in allowed)
+    from v4_situation_history import extend
+    before = len(archive['reports'])
+    history = extend(ref, archive['reports'], {v['id'] for v in meta['sitkinds']}, out)
+    assert len(archive['reports']) == before + history['archived'] - history['already_in_other_sources']
+    print('::notice title=Situations history::'+json.dumps(history))
     info['sources'] = source_summary(reports,archive['reports'],allowed,out)
     print('::notice title=Source coverage::'+json.dumps(info['sources']))
     states = {r['id']: c['status'] for c in cases for r in c['reports']}
