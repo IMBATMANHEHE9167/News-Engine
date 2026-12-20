@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:30:11.729Z",
+ "updated": "2026-12-20T16:25:30.864Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,24 +1020,24 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22514,
+  "waiting_for_judge": 1,
+  "pairs_judged": 22527,
   "pairs_judged_same": 15951,
-  "judge_checked_by_expert": 19444,
-  "judge_overturned_by_expert": 6246,
+  "judge_checked_by_expert": 19494,
+  "judge_overturned_by_expert": 6259,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
   "placed_spot": 400,
-  "placed_neighbourhood": 428,
-  "placed_area_only": 1515,
-  "named_place_not_spotted": 1307,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1514,
+  "named_place_not_spotted": 1308,
   "unverified": 0,
   "ruled_out_by_ai": 1339,
   "future_times": 0,
-  "reports": 6796,
-  "cases": 2478
+  "reports": 6798,
+  "cases": 2480
  },
  "examples": {
   "split_cases": [
@@ -1241,6 +1241,15 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1317,15 +1326,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1383,6 +1383,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Khed-Shivapur police outpost",
+    "area": "Bhor",
+    "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
+    "d": "2026-12-20"
+   },
    {
     "place": "Bank of Maharashtra",
     "area": "Shivajinagar",
@@ -1465,12 +1471,6 @@
     "place": "New Katraj Tunnel",
     "area": "Katraj",
     "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Indian petrol pump area, Pune-Ahilyanagar Highway",
-    "area": "Wagholi",
-    "t": "Wagholi Dumper Extortion Case: पत्रकार असल्याचे सांगून डंपरचालकांकडून हप्तावसुलीचा आरोप; व",
     "d": "2026-12-19"
    }
   ],
