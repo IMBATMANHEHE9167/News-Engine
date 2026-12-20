@@ -1447,6 +1447,29 @@ jobs:
           assert scores['filtered_absent']['registering_force'] and not scores['filtered_absent']['ambulance_minutes']
           import json
           coverage = probe.blind_coverage()
+          def blind_reply(answer, reason='STOP'):
+              return dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
+          force_claim = dict(example, registering_force='pune_rural')
+          reply = blind_reply(force_claim)
+          original_reply = json.dumps(reply)
+          prefix = 'x' * llm.CFG['chars']
+          clue = ' Report registered by Pune Rural Police.'
+          unseen = probe.blind_gemini_score(reply, candidate, prefix + clue)
+          visible = probe.blind_gemini_score(reply, candidate, prefix[80:] + clue)
+          assert unseen['scope'] == 'excerpt' and visible['scope'] == 'full'
+          assert unseen['scores']['filtered_absent']['registering_force']
+          assert not visible['scores']['filtered_absent']['registering_force']
+          assert not any(r['scores']['raw_absent']['registering_force'] for r in (unseen, visible))
+          assert json.dumps(reply) == original_reply
+          for response, item, body in [(blind_reply(force_claim, 'MAX_TOKENS'), candidate, prefix),
+                                       (reply, dict(candidate, id='other'), prefix),
+                                       (reply, candidate, 'short'), (blind_reply(dict(example, id='other')), candidate, prefix)]:
+              try:
+                  probe.blind_gemini_score(response, item, body)
+              except ValueError:
+                  continue
+              raise AssertionError('Unverified blind input received a score')
+          print('::notice title=Blind excerpt scoring::Unseen evidence excluded, raw errors retained, four invalid inputs held')
           assert coverage['common']['absent'] == ['registering_force']
           assert len(coverage['accident']['absent']) == 3
           assert scores['retained']['vehicle'] is False

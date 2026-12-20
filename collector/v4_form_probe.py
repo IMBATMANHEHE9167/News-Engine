@@ -279,6 +279,19 @@ def blind_coverage():
             for scope, keys in [('common', common), ('accident', scoped)]}
 
 
+def blind_gemini_score(response, report, body):
+    """Score a single raw reply before the reader removes unsupported claims."""
+    from v4_archive import single_gemini_answer
+    if report.get('id') != BLIND_ID or not isinstance(body, str) or len(body.strip()) < 120:
+        raise ValueError('Invalid blind article input')
+    forms = single_gemini_answer(response)
+    if not forms:
+        raise ValueError('Missing complete blind answer')
+    visible = llm.reader_body(body, minimum_chars=120)
+    scores = blind_score(forms[0], GEMINI_MODEL, (report.get('t') or '') + '\n' + visible)
+    return dict(scope='full' if visible == body else 'excerpt', scores=scores)
+
+
 def blind_score(form, model, text, *, scoped=False):
     """Return field checks only. Keep raw omissions separate from evidence filtering."""
     from v4_archive import archive_view
