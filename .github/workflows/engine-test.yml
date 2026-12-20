@@ -789,6 +789,22 @@ jobs:
                       assert pilot.gemini_gate() == reason
                   read.side_effect = [json.dumps(pending_state), json.dumps({'wait': [1]})]
                   assert pilot.gemini_gate() == 'pending triage'
+                  for changes, reason in [
+                          (dict(unread=1), 'pending unread'),
+                          (dict(second=2), 'pending second'),
+                          (dict(expert=1, waiting=2), 'pending expert, pending waiting'),
+                          (dict(rested={model: True}), 'model resting'),
+                          (dict(used={model: 75}), 'reserve reached'),
+                          (dict(used={model: 75}, unread=1), 'pending unread, reserve reached'),
+                          (dict(used={model: True}), 'invalid quota counters'),
+                          (dict(unread=-1), 'invalid live counters'),
+                          (dict(day='2026-12-16'), 'snapshot from another quota day'),
+                          (dict(updated=(held_now - timedelta(hours=2)).isoformat()), 'stale or future snapshot')]:
+                      blocked = dict(state, updated=held_now.isoformat()) | changes
+                      read.side_effect = [json.dumps(blocked), json.dumps({'wait': []})]
+                      assert pilot.gemini_gate() == reason
+                  assert pilot.gemini_deferral(state, now) != 'ready'
+                  print('::notice title=Gemini deferrals::Ten denied scenarios distinguished without dispatch')
           from v4_allowance_audit import audit, historical_room
           spare_state = dict(state, used={model: 70})
           sample = (spare_state, [], now)
