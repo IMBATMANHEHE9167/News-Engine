@@ -782,6 +782,17 @@ jobs:
           assert history['positive_snapshots'] == 2 and history['peak_upper_bound'] == 4
           assert history['blocked'] == dict(unread=0, second=1, expert=1, waiting=0, triage=1)
           assert historical_room([])['peak_upper_bound'] == 0
+          from v4_allowance_audit import second_status
+          held = dict(state, second=1, second_retry_day=state['day'])
+          item = dict(L={'ok': True}, Lx=3)
+          with patch('engine.verdict', return_value='second'):
+              assert second_status(held, [], [item]) == 'held_single'
+              assert second_status(held, [1], [item]) == 'held_with_other_work'
+              assert second_status(held, [], [dict(item, Lx=2)]) == 'below_retry_limit'
+              assert second_status(held, [], [dict(item, Lx=True)]) == 'invalid_counter'
+              assert second_status(held, [], []) == 'count_mismatch'
+              assert second_status(dict(held, second=2), [], [item, item]) == 'held_multiple'
+              assert second_status(dict(held, second_retry_day=None), [], [item]) == 'retry_due'
           assert audit(state, [], now)['archive_upper_bound'] == 0
           assert audit(state, [], now)['observation_possible']
           assert audit(dict(state, used={model: 70}), [], now)['archive_upper_bound'] == 4

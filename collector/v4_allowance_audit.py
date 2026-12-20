@@ -98,6 +98,28 @@ def historical_room(samples):
                 peak_upper_bound=max(room, default=0))
 
 
+def second_status(state, waiting, rows):
+    """Retrospective only. Do not grant dispatch permission from historical evidence."""
+    import engine
+    pending = [row for row in rows if engine.verdict(row) == 'second']
+    if len(pending) != state.get('second'):
+        return 'count_mismatch'
+    if not pending:
+        return 'no_second'
+    if any(type(row.get('Lx', 0)) is not int or row.get('Lx', 0) < 0 for row in pending):
+        return 'invalid_counter'
+    if any(row.get('Lx', 0) < 3 for row in pending):
+        return 'below_retry_limit'
+    if not state.get('day') or state.get('second_retry_day') != state['day']:
+        return 'retry_due'
+    if waiting or any(state.get(k) != 0 for k in ('unread', 'expert', 'waiting')):
+        return 'held_with_other_work'
+    if any(not row.get('L') or (not isinstance(v := engine.verdict(row), dict) and v != 'second')
+           for row in rows):
+        return 'unresolved_other_rows'
+    return 'held_single' if len(pending) == 1 else 'held_multiple'
+
+
 def daily_history(snapshot, now):
     """Replay saved live counters. No estimate here is a provider-side quota measurement."""
     zone = ZoneInfo('America/Los_Angeles')
@@ -121,13 +143,20 @@ def daily_history(snapshot, now):
             days[day].setdefault(stamp, state)
             revisions.setdefault(stamp, commit)
     print('Expert rest reasons ' + json.dumps(expert_rests(latest, same_day)))
+    from collections import Counter
     for day, states in days.items():
+        reasons = Counter()
         def samples():
             for stamp, state in sorted(states.items()):
                 triage = json.loads(subprocess.check_output(
                     ['git', 'show', f'{revisions[stamp]}:data/triage.json']))
+                rows = json.loads(subprocess.check_output(
+                    ['git', 'show', f'{revisions[stamp]}:data/incidents.json']))
+                reasons[second_status(state, triage['wait'], rows)] += 1
                 yield state, triage['wait'], stamp
-        print('Archive room history ' + day + ' ' + json.dumps(historical_room(samples())))
+        summary = historical_room(samples())
+        assert sum(reasons.values()) == len(states)
+        print('Archive room history ' + day + ' ' + json.dumps(dict(summary, second_status=reasons)))
     import engine
     earlier = [revisions[max(states)] for states in days.values() if states]
     queues = []
