@@ -285,6 +285,12 @@ def single_gemini_answer(response):
         return []
 
 
+def complete_gemini_answer(response):
+    import llm
+    forms = single_gemini_answer(response)
+    return forms if forms and matches_schema(forms[0], llm.ITEM) else []
+
+
 class ArchiveForms(dict):
     """Local request measurements kept outside provider-controlled JSON."""
     def __init__(self, forms, body_chars, sent_chars):
@@ -311,7 +317,7 @@ def read_gemini_one(key, model, batch):
         raise ValueError('Archive reader requires a verified article body')
     size = len(batch[0][1])
     sent = len(llm.reader_body(batch[0][1], minimum_chars=120))
-    forms = llm.read(key, model, batch, decode=single_gemini_answer, minimum_chars=120)
+    forms = llm.read(key, model, batch, decode=complete_gemini_answer, minimum_chars=120)
     return ArchiveForms(forms, size, sent)
 
 

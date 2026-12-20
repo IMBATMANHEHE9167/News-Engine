@@ -8,11 +8,20 @@ from v4_archive import GeminiBudget, process_report, read_archive_report, read_g
 from v4_provider_pilot import GEMINI_MODEL
 
 
+def complete_fixture(key, **changes):
+    form = dict(id=key, kind='not_incident', type='none', not_reason='no_specific_incident',
+                incident_date='', incident_date_certain=False, victims=[], accused=[], case_label='',
+                place='', locality='', police_station='', time='', part_of_day='unknown', outcome='unknown',
+                weapon='none_or_unknown', method='', victim_role='', minor_involved=False,
+                gang='', police_action=[], summary='', connected=[])
+    return form | changes
+
+
 def check_gemini_reader():
     import llm
     from unittest.mock import patch
     batch = [(dict(id='sample', d='2026-12-17', t='Synthetic report'), 'x' * 120)]
-    form = dict(id='sample', kind='not_incident')
+    form = complete_fixture('sample')
     part = dict(text=json.dumps([form]))
     candidate = dict(finishReason='STOP', content=dict(parts=[part]))
     with patch.object(llm, 'call', return_value=dict(candidates=[candidate])) as dispatch:
@@ -68,7 +77,7 @@ def replay_rejections(folder, budget, restoring, *, through_reader=False, malfor
         (row, _), = batch
         key = row['id']
         calls.append(key)
-        answer = dict(id=key, kind='new_incident', type='accident')
+        answer = complete_fixture(key, kind='new_incident', type='accident', not_reason='none')
         if through_reader:
             import llm
             from unittest.mock import patch
@@ -242,9 +251,9 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
         assert not restoring and text == body
         calls.append(row['id'])
         if strict:
-            answer = dict(id=row['id'], kind='not_incident', body_chars=120, sent_chars=120)
+            answer = complete_fixture(row['id'], body_chars=120, sent_chars=120)
             if excerpt:
-                answer.update(kind='new_incident', type='accident')
+                answer.update(kind='new_incident', type='accident', not_reason='none')
             reason = 'STOP' if row['id'] == 'complete' else 'MAX_TOKENS'
             response = dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
             with patch.object(llm, 'call', return_value=response) as dispatch:
