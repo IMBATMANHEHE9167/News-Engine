@@ -402,10 +402,13 @@ def resolve_models(key):
     return out
 
 
+def reader_body(text, minimum_chars=200):
+    return text[:CFG['chars']] if len((text or '').strip()) >= minimum_chars else ''
+
+
 def read(key, model, batch, *, decode=None, minimum_chars=200):
     """One request: several articles -> {id: filled form}."""
-    bodies = {rec['id']: text[:CFG['chars']] if len((text or '').strip()) >= minimum_chars else ''
-              for rec, text in batch}
+    bodies = {rec['id']: reader_body(text, minimum_chars) for rec, text in batch}
     missing = '(not available: the page could not be read; decide from the headline)'
     parts = ['ARTICLE id=%s\nPublished: %s\nHeadline: %s\nText: %s' %
              (rec['id'], E.day_str(E.day_of(rec['d'])), rec['t'], bodies[rec['id']] or missing)

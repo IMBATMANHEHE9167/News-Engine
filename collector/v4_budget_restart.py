@@ -324,6 +324,7 @@ def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
         assert db.execute('SELECT report FROM archive_requests ORDER BY report').fetchall() == [('complete',), ('timeout',)]
         assert db.execute('SELECT count(*) FROM archive_evidence').fetchone() == (2,)
     print(f'::notice title=Prepared batch restart::Strict={strict}, restoring={restoring}, {len(calls)} simulated calls, two reservations')
+    return scope
 
 
 def stale_writer_test(budget):
@@ -444,10 +445,13 @@ def run():
     with (patch('v4_article_probe.current_inventory', return_value=True) as verify,
           patch('v4_article_probe.collector_idle', return_value=True) as idle):
         replay_article(folder, budget, bool(previous) or mode == 'recover')
-        replay_prepared(folder, budget, bool(previous) or mode == 'recover')
+        ordinary = replay_prepared(folder, budget, bool(previous) or mode == 'recover')
         if mode:
-            replay_prepared(folder, budget, mode == 'recover', strict=True)
-            replay_prepared(folder, budget, mode == 'recover', strict=True, excerpt=True)
+            from collections import Counter
+            scopes = Counter([ordinary, replay_prepared(folder, budget, mode == 'recover', strict=True),
+                              replay_prepared(folder, budget, mode == 'recover', strict=True, excerpt=True)])
+            assert scopes == {'unknown': 1, 'full': 1, 'excerpt': 1}
+            print(f'::notice title=Archive input totals::{mode} saved {json.dumps(scopes)}, three held separately')
         if previous or mode == 'recover':
             verify.assert_not_called()
             idle.assert_not_called()

@@ -268,7 +268,7 @@ def read_gemini_one(key, model, batch):
     if not isinstance(batch[0][1], str) or len(batch[0][1].strip()) < 120:
         raise ValueError('Archive reader requires a verified article body')
     size = len(batch[0][1])
-    sent = min(size, llm.CFG['chars'])
+    sent = len(llm.reader_body(batch[0][1], minimum_chars=120))
     forms = llm.read(key, model, batch, decode=single_gemini_answer, minimum_chars=120)
     return ArchiveForms(forms, size, sent)
 
