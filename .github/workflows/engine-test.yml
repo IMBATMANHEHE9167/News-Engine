@@ -769,6 +769,18 @@ jobs:
           assert not excluded.intersection(eligible)
           assert len(eligible) == len({current[k] for k in eligible})
           print(f'::notice title=Link screened::{len(eligible)} candidates after URL and hold exclusions, {len(eligible)//24} whole slots before manual review')
+          from v4_form_probe import blind_pool
+          events = json.loads(subprocess.check_output(['git','show',rev + ':data/events.json']))
+          groups = blind_pool(events, [{'id': k} for k in eligible], excluded, holds=REVIEW_HOLDS)
+          assert sorted(k for group in groups.values() for k in group) == sorted(eligible)
+          review = set(groups.get('review', []))
+          for event in events:
+              members = {r['id'] for r in event['reports']}
+              if review & members:
+                  assert len(review & members) == 1 and not excluded & members
+                  assert not event.get('uv') and not event.get('orphan')
+          print('::notice title=Case screened::' + json.dumps({k:len(v) for k,v in groups.items()})
+                + f', {len(review)//24} whole slots before manual review')
           PY
   provider-budget-check:
     if: contains(github.event.head_commit.message, '[provider-budget-check]') || contains(github.event.head_commit.message, '[cohort-preview]')
