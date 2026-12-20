@@ -73,6 +73,51 @@ def replay_reduced_allowance(folder, state, now, restoring):
     print(f'::notice title=Reduced allowance::Restoring={restoring}, simulated calls={calls}')
 
 
+def replay_lost_release(folder, state, now, restoring):
+    """A failed publication of an unsent release leaves the remote claim uncertain."""
+    import sqlite3
+    from contextlib import closing
+    from shutil import copyfile
+    remote = folder / 'unpublished-release.sqlite'
+    snapshot = dict(state)
+    budget = GeminiBudget(lambda: (snapshot, [], 0), lambda: now)
+    history = []
+
+    def never_send(row):
+        raise AssertionError('Unverified release was dispatched')
+
+    def publish(path):
+        history.append('attempt')
+        if len(history) == 2:
+            raise OSError('Simulated remote publication failure')
+        copyfile(path, remote)
+        snapshot['caps'] = {GEMINI_MODEL: 97}
+
+    def attempt(path):
+        return process_report(path, dict(id='ambiguous'), 1, never_send,
+                              can_claim=budget, checkpoint=publish)
+
+    if not restoring:
+        local = folder / 'local-release.sqlite'
+        try:
+            attempt(local)
+        except OSError as exc:
+            assert str(exc) == 'Simulated remote publication failure'
+        else:
+            raise AssertionError('Lost publication went unnoticed')
+        with closing(sqlite3.connect(local)) as db:
+            assert db.execute('SELECT count(*) FROM readings').fetchone() == (0,)
+        assert len(history) == 2
+    assert remote.is_file()
+    assert attempt(remote) == ('needs_review', None)
+    with closing(sqlite3.connect(remote)) as db:
+        assert db.execute('SELECT report, answer FROM readings').fetchall() == [('ambiguous', None)]
+        assert db.execute('SELECT report FROM archive_requests').fetchall() == [('ambiguous',)]
+    if restoring:
+        assert not history
+    print(f'::notice title=Lost release::Restoring={restoring}, remote claim held, zero dispatches')
+
+
 def check_gemini_reader():
     import llm
     from v4_archive import complete_gemini_answer
@@ -568,6 +613,7 @@ def run():
         stale_writer_test(budget)
     if mode:
         replay_reduced_allowance(folder, state, now, mode == 'recover')
+        replay_lost_release(folder, state, now, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover', through_reader=True)
         replay_rejections(folder, budget, mode == 'recover', through_reader=True, malformed=True)
