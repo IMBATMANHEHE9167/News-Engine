@@ -663,7 +663,7 @@ jobs:
           seen = set()
           texts = set()
           slots = len(distinct_schedule()) // 4
-          assert slots >= 32
+          assert slots >= 40
           for number in range(1, slots + 1):
               os.environ['GITHUB_RUN_NUMBER'] = str(number)
               keys = []
@@ -702,7 +702,8 @@ jobs:
                       assert key not in seen
                       seen.add(key)
                       keys.append(key)
-              if 33 <= number <= 36:
+              if 37 <= number <= 40:
+                  assert not any(','.join(keys[i:i+6]) in REFERENCE for i in range(0, 24, 6))
                   print(f'::notice title=Cohort {number}::' + ','.join(keys))
           os.environ['GITHUB_RUN_NUMBER'] = str(slots + 1)
           try:
