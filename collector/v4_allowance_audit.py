@@ -93,9 +93,6 @@ def historical_room(samples):
     grouped = {}
     for state, waiting, stamp in samples:
         estimate = audit(state, waiting, stamp)
-        for key, count in estimate['pending'].items():
-            blocked[key] += int(count != 0)
-        room.append(estimate['archive_upper_bound'])
         grouped.setdefault(stamp.timestamp(), []).append(estimate)
     if len({e['day'] for group in grouped.values() for e in group}) > 1:
         raise ValueError('Replay one quota day at a time')
@@ -104,11 +101,14 @@ def historical_room(samples):
         # A blocked view at the same instant vetoes a batch. A lower live
         # counter cannot release earlier usage before the daily reset.
         group = grouped[stamp]
+        for key in blocked:
+            blocked[key] += int(any(e['pending'][key] != 0 for e in group))
         if any(type(e[k]) is not int or e[k] < 0 for e in group for k in ('used', 'cap')):
             raise ValueError('Unverified quota counters')
         peak_used = max(peak_used, max(e['used'] for e in group))
         remaining = min(e['cap'] for e in group) * 4 // 5 - peak_used - 6
         available = min(remaining, min(e['archive_upper_bound'] for e in group))
+        room.append(max(0, available))
         take = min(5, max(0, available - spent))
         spent += take
         batches += int(take > 0)
@@ -190,6 +190,7 @@ def daily_history(snapshot, now):
     today = now.astimezone(zone).date()
     days = {(today - timedelta(days=i)).isoformat(): {} for i in (2, 1)}
     revisions = {}
+    overlaps = {}
     commits = subprocess.check_output(['git', 'log', '--first-parent', '--format=%H',
                                        '--since=4 days ago', snapshot, '--', 'data/llmstate.json'],
                                       text=True).splitlines()
@@ -204,8 +205,11 @@ def daily_history(snapshot, now):
             continue
         stamp = datetime.fromisoformat(state['updated'].replace('Z', '+00:00')).astimezone(zone)
         if stamp.date().isoformat() == day:
-            days[day].setdefault(stamp, state)
-            revisions.setdefault(stamp, commit)
+            if stamp in revisions:
+                overlaps.setdefault(stamp, []).append((state, commit))
+            else:
+                days[day][stamp] = state
+                revisions[stamp] = commit
     print('Expert rest reasons ' + json.dumps(expert_rests(latest, same_day)))
     from collections import Counter
     for day, states in days.items():
@@ -214,13 +218,19 @@ def daily_history(snapshot, now):
         skipped = Counter()
         def samples():
             for stamp, state in sorted(states.items()):
+                for earlier, commit in overlaps.get(stamp, []):
+                    earlier_queue = json.loads(subprocess.check_output(
+                        ['git', 'show', f'{commit}:data/triage.json']))
+                    yield earlier, earlier_queue['wait'], stamp
                 triage = json.loads(subprocess.check_output(
                     ['git', 'show', f'{revisions[stamp]}:data/triage.json']))
                 rows = json.loads(subprocess.check_output(
                     ['git', 'show', f'{revisions[stamp]}:data/incidents.json']))
                 status = second_status(state, triage['wait'], rows)
                 reasons[status] += 1
-                if status == 'held_single':
+                if status == 'held_single' and stamp in overlaps:
+                    skipped['overlapping_snapshots'] += 1
+                elif status == 'held_single':
                     hashes = subprocess.check_output(['git', 'rev-parse', *(
                         f'{revisions[stamp]}:collector/{name}' for name in ('llm.py', 'engine.py', 'rules.json')
                     )], text=True).splitlines()
