@@ -1478,10 +1478,22 @@ jobs:
                       merged = probe.groq_category_form({'id': 'sample'}, '')
                       assert llm.compact(merged, 'test')['facts'][field] == value, (category, field)
               invalid = [None, {'id': 'sample'}, dict(details, extra=True), dict(details, id='wrong')]
+              for key, spec in fields.items():
+                  if spec == 'date':
+                      invalid.extend(details | {key: v} for v in ('2026-02-29', '2025-13-01', ''))
+                  if spec == 'place_label':
+                      invalid.extend(details | {key: v} for v in (' ', 'unknown', 'x' * 121))
+                  if 'not_stated' in llm.ITEM['properties'][key].get('enum', []):
+                      unknown = details | {key: 'not_stated'}
+                      with patch.object(probe, 'groq_form', side_effect=[initial, unknown]):
+                          assert probe.groq_category_form({'id': 'sample'}, '') == (initial | unknown)
+              if 'reported_absence_reason' in fields and 'home_occupied' in fields:
+                  invalid.append(dict(details, home_occupied='yes', reported_absence_reason='travel'))
               if category == 'intoxicants':
                   invalid.extend(dict(details, total_seized_weight_grams=v)
-                                 for v in (True, -1.5, float('inf'), float('nan')))
+                                 for v in (True, 0, -0.0, -1.5, float('inf'), float('nan')))
               if category == 'accident':
+                  invalid.extend(dict(details, road_stretch=v) for v in ('highway', 'रस्ता'))
                   invalid.extend([dict(details, vehicle_classes=None), dict(details, vehicle_classes=['invalid']),
                                   dict(details, ambulance_minutes=True), dict(details, ambulance_minutes=-1)])
               for bad in invalid:

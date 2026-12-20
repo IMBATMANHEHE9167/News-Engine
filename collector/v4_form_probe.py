@@ -412,15 +412,21 @@ def groq_category_form(report, text):
             valid = type(value) is int and value >= 0
         elif kind == 'number':
             import math
-            valid = (type(value) is int or (type(value) is float and math.isfinite(value))) and value >= 0
+            valid = (type(value) is int or (type(value) is float and math.isfinite(value))) and value > 0
         elif kind == 'boolean':
             valid = type(value) is bool
         else:
             valid = kind == 'string' and isinstance(value, str) and ('enum' not in prop or value in prop['enum'])
         if not valid:
             raise ValueError('Invalid category field value')
-    return {**{k: v for k, v in form.items() if k not in fields},
-            **{k: details[k] for k in fields}}
+    merged = {**{k: v for k, v in form.items() if k not in fields},
+              **{k: details[k] for k in fields}}
+    # Validate against the actual storage rules before counting a complete response.
+    # A missing required answer differs from a permitted null or empty list.
+    retained = llm.compact(merged, GROQ_MODEL).get('facts', {})
+    if any(key not in retained and not omitted(merged, key, scoped=True) for key in fields):
+        raise ValueError('Category answer would be lost during storage')
+    return merged
 
 
 if __name__ == '__main__':
