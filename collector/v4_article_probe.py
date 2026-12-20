@@ -210,13 +210,13 @@ def plan_resume(database, shortlist, blocked, budget):
     from v4_archive import GeminiBudget, form_revision
     if not isinstance(budget, GeminiBudget):
         raise ValueError('Missing verified Gemini budget')
-    limits = budget.limits()
-    if not limits:
-        return []
-    day, model, free = limits
     uri = Path(database).resolve().as_uri() + '?mode=ro'
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.execute('BEGIN')
+        limits = budget.limits(db, read_only=True)
+        if not limits:
+            return []
+        day, model, free = limits
         reserved = budget.reserved(db, day, model)
         bound = db.execute('SELECT revision FROM archive_forms WHERE version=?', (llm.VERSION,)).fetchone()
         if bound != (form_revision(),):

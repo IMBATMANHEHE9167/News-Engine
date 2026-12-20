@@ -31,7 +31,7 @@ class GeminiBudget:
         self.snapshot = snapshot
         self.clock = clock
 
-    def limits(self, db=None):
+    def limits(self, db=None, *, read_only=False):
         from v4_provider_pilot import gemini_headroom, GEMINI_MODEL
         try:
             state, waiting, extra = self.snapshot()
@@ -42,14 +42,18 @@ class GeminiBudget:
                 used = state['used'].get(GEMINI_MODEL, 0)
                 if now.tzinfo is None or state['day'] != day or type(used) is not int or used < 0:
                     return None
-                db.execute('CREATE TABLE IF NOT EXISTS archive_live_peak (day TEXT, model TEXT, '
-                           'used INTEGER NOT NULL CHECK(used >= 0), PRIMARY KEY(day, model))')
-                db.execute('INSERT INTO archive_live_peak VALUES (?, ?, ?) '
-                           'ON CONFLICT(day, model) DO UPDATE SET used=excluded.used '
-                           'WHERE excluded.used > archive_live_peak.used', (day, GEMINI_MODEL, used))
-                peak, = db.execute('SELECT used FROM archive_live_peak WHERE day=? AND model=?',
-                                   (day, GEMINI_MODEL)).fetchone()
-                state = dict(state, used={GEMINI_MODEL: peak})
+                if not read_only:
+                    db.execute('CREATE TABLE IF NOT EXISTS archive_live_peak (day TEXT, model TEXT, '
+                               'used INTEGER NOT NULL CHECK(used >= 0), PRIMARY KEY(day, model))')
+                    db.execute('INSERT INTO archive_live_peak VALUES (?, ?, ?) '
+                               'ON CONFLICT(day, model) DO UPDATE SET used=excluded.used '
+                               'WHERE excluded.used > archive_live_peak.used', (day, GEMINI_MODEL, used))
+                elif not db.execute("SELECT 1 FROM sqlite_master WHERE name='archive_live_peak'").fetchone():
+                    return None
+                previous = db.execute('SELECT used FROM archive_live_peak WHERE day=? AND model=?',
+                                      (day, GEMINI_MODEL)).fetchone()
+                if previous:
+                    state = dict(state, used={GEMINI_MODEL: max(used, previous[0])})
             if isinstance(waiting, list):
                 # Keep room for six separate scheduled observations each day.
                 if type(extra) is int and extra >= 0:

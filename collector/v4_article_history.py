@@ -73,8 +73,8 @@ def quota_rehearsal(candidates, blocked, *, announce=True):
                         assert not plan_resume(db, candidates, blocked, budget)
                         state['used'][GEMINI_MODEL] -= 5
                         copyfile(saved, db)
-                        # The resumed batch can include earlier rows on previously used hosts.
-                        assert plan_resume(db, candidates, blocked, budget)
+                        # A counter rollback cannot re-open today's five spent slots.
+                        assert not plan_resume(db, candidates, blocked, budget)
                         interrupted = True
                         break
                     result, _ = process_report(db, {'id': row['id']}, llm.VERSION, simulate,
@@ -82,7 +82,7 @@ def quota_rehearsal(candidates, blocked, *, announce=True):
                                                revision=llm.form_revision(), can_claim=budget)
                     assert result == 'saved'
             daily.append(len(seen) - start)
-            assert daily[-1] == min(7, len(candidates) - start)
+            assert daily[-1] == min(2 if start == 0 else 7, len(candidates) - start)
             now += timedelta(days=1)
             assert not plan_resume(db, candidates, blocked, budget)
     assert interrupted == (len(candidates) > 2) and seen == {r['id'] for r in candidates}
@@ -248,7 +248,7 @@ def replay(*, combined=False):
             reasons={k: len(v) for k, v in pool.items()}, publishers=publishers)))
         quota_rehearsal(candidates, blocked)
         for n in range(min(3, len(candidates)) + 1):
-            assert quota_rehearsal(candidates[:n], blocked, announce=False) == ([n] if n else [])
+            assert quota_rehearsal(candidates[:n], blocked, announce=False) == ([2, 1] if n == 3 else [n] if n else [])
         # Fixed scenario from the 18 December retrospective, not live dispatch authority.
         projected = publisher_limited_replay(candidates, blocked, [5] * 17)
         assert projected['selected'] == sum(batches[:17])
