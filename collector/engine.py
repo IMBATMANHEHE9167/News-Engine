@@ -1317,6 +1317,11 @@ def parse_gnews(xml):
 _HONORIFIC = set('mr mrs ms shri smt sri dr adv advocate alias urf alias kumar bhau dada anna tai bai rao'.split())
 
 
+def valid_clock(value):
+    """Allow an omitted clock or a stated time in 24-hour HH:MM format."""
+    return isinstance(value, str) and (value == '' or bool(re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value)))
+
+
 def valid_day(s):
     s = str(s or '').strip()
     if not re.match(r'^20\d\d-\d\d-\d\d$', s):

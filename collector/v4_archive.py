@@ -310,7 +310,8 @@ def single_gemini_answer(response):
 
 
 def valid_clock(value):
-    return isinstance(value, str) and (value == '' or bool(re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value)))
+    import engine
+    return engine.valid_clock(value)
 
 
 def complete_gemini_answer(response):

@@ -460,6 +460,13 @@ def compact(f, model):
                rel=[{k: v for k, v in dict(r=c.get('relation'), cl=(c.get('description') or '')[:120], dt=E.valid_day(c.get('date', '')),
                                           vn=E.name_keys(c.get('victims') or []), an=E.name_keys(c.get('accused') or [])).items() if v}
                     for c in (f.get('connected') or [])[:2] if ok and c.get('relation')])
+    # Retain unrelated answers when an individual optional field is malformed.
+    if not E.valid_clock(out['tm']):
+        out.pop('tm')
+    if out['pd'] not in PARTS:
+        out.pop('pd')
+    if type(out['n']) is not int or out['n'] < 0:
+        out.pop('n')
     out['form_revision'] = form_revision()
     if ok and f.get('story_stage') in E.STORY_STAGES:
         out['stage'] = f['story_stage']

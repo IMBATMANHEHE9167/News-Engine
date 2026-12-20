@@ -182,8 +182,15 @@ def check_gemini_reader():
             assert not stored.get('pd')
     for clock in ('24:00', '00:60', '12:30 pm', '9:30', '10:30:00', ' ', 'unknown'):
         assert not decoded(dict(incident, time=clock))
+        stored = llm.compact(dict(incident, time=clock, part_of_day='morning', offenders=2), 'synthetic')
+        assert 'tm' not in stored and stored['pd'] == 'morning' and stored['n'] == 2
     for count in (-1, True, '2', 2.5):
         assert not decoded(dict(incident, offenders=count))
+        stored = llm.compact(dict(incident, time='00:00', offenders=count), 'synthetic')
+        assert 'n' not in stored and stored['tm'] == '00:00'
+    for period in ('dawn', 'Morning', None, 1, []):
+        stored = llm.compact(dict(incident, time='10:30', part_of_day=period, offenders=0), 'synthetic')
+        assert 'pd' not in stored and stored['tm'] == '10:30' and stored['n'] == 0
     from v4_form_probe import field_result
     assert field_result({'offenders': -1}, 'offenders', 2) == 'invalid'
     print('::notice title=Archive time and count::12 combinations preserved without inferring period, 11 invalid answers held')
