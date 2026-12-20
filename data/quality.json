@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:26:44.274Z",
+ "updated": "2026-12-20T03:26:55.956Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1017,30 +1017,34 @@
   }
  ],
  "detectors": {
-  "split_cases": 14,
-  "judged_same_kept_apart": 79,
+  "split_cases": 15,
+  "judged_same_kept_apart": 105,
   "date_spread": 22,
-  "waiting_for_judge": 6,
-  "pairs_judged": 21982,
-  "pairs_judged_same": 15566,
-  "judge_checked_by_expert": 18893,
-  "judge_overturned_by_expert": 6088,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22081,
+  "pairs_judged_same": 15618,
+  "judge_checked_by_expert": 18942,
+  "judge_overturned_by_expert": 6111,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 96,
-  "placed_spot": 392,
+  "placed_spot": 393,
   "placed_neighbourhood": 427,
-  "placed_area_only": 1515,
-  "named_place_not_spotted": 1305,
+  "placed_area_only": 1518,
+  "named_place_not_spotted": 1306,
   "unverified": 0,
-  "ruled_out_by_ai": 1330,
+  "ruled_out_by_ai": 1331,
   "future_times": 0,
-  "reports": 6728,
-  "cases": 2468
+  "reports": 6739,
+  "cases": 2474
  },
  "examples": {
   "split_cases": [
+   [
+    "Cyber Fraud : BCCI च्या बँक खात्यावर सायबर भामट्यांचा अटॅक! क्षणात कोट्यवधी रूपये लंपास, एकच खळबळ…",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+   ],
    [
     "Lohgad Case Ketan Agrawal : हात पाय तोडू मग लग्न होणार नाही; त्यापेक्षा संपवून टाकू, लग्न थांबवण्यासाठी सिया, चेतनने आखलेला भयानक कट पण शेवटी..., विशेष सरकारी वकील उज्ज्वल निकमांनी माहिती देताना पुणे पोलिसांचं केलं…",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
@@ -1068,10 +1072,6 @@
    [
     "Scooterist dies in hit-and-run",
     "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
-   ],
-   [
-    "MCOCA Invoked Against Liquor Syndicate Behind Pune Tragedy That Killed 22, Chargesheet Filed",
-    "शिक्रापुरात कौटुंबिक वादातून सासरच्यांकडून जावयाला मारहाण"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1101,27 +1101,27 @@
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law"
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law"
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ]
   ],
   "date_spread": [
+   {
+    "t": "SC grants interim arrest protection to sister-in-law in matrimonial death case",
+    "days": [
+     "2026-09-29",
+     "2026-11-02"
+    ]
+   },
    {
     "t": "Cyber Fraud : BCCI च्या बँक खात्यावर सायबर भामट्यांचा अटॅक! क्षणात कोट्यवधी रूपये लंपास, एकच खळबळ…",
     "days": [
      "2026-12-14",
      "2026-12-16",
      "2026-12-18"
-    ]
-   },
-   {
-    "t": "Pune Payal Zambare Death Case: SC Grants Interim Protection From Arrest to Sister-in-Law",
-    "days": [
-     "2026-09-29",
-     "2026-11-02"
     ]
    },
    {
@@ -1229,6 +1229,36 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1273,17 +1303,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1318,13 +1337,6 @@
     "days": 2,
     "examples": [
      "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
      "2026-11-22"
     ]
    },
@@ -1367,25 +1379,19 @@
      "2026-12-11",
      "2026-12-16"
     ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Town Planning and Valuation Department office",
+    "place": "Pune division town planning and valuation department office",
     "area": "Pune Station / Bund Garden",
-    "t": "From ₹40,000 Bribe To ₹6.69 Crore Haul: ACB Raid Exposes Officials’ Wealth, Three Arrested",
+    "t": "3 town planning officials held in ₹40,000 bribery case; ACB seizes ₹6.69 cr",
+    "d": "2026-12-20"
+   },
+   {
+    "place": "Sarkar Complex Building, Daware Vasti, Ambethan, Khed",
+    "area": "Sus / Mahalunge",
+    "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
     "d": "2026-12-20"
    },
    {
@@ -1465,12 +1471,6 @@
     "area": "Deccan / FC Road",
     "t": "Pune court rejects second bail plea in ₹2.5-cr credit society locker theft",
     "d": "2026-12-19"
-   },
-   {
-    "place": "Juni Elite Chowk, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan Accident : उरुळी कांचन येथे भरधाव टेम्पोने जोरदार धडक दिल्याने तरुण वायरमनचा",
-    "d": "2026-12-18"
    }
   ],
   "future_times": []
