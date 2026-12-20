@@ -125,17 +125,29 @@ def marathi_trial(message, age, *, prior_calls=None, **gates):
     return role_score(groq_form(report, text), GROQ_MODEL, expected_id=MARATHI_ID)
 
 
+def omitted(form, key):
+    """Only a missing optional field or schema-compatible omission earns credit."""
+    schema = llm.ITEM['properties'][key]
+    if key not in form:
+        return key not in llm.ITEM['required']
+    value = form[key]
+    return ((value is None and bool(schema.get('nullable')))
+            or (value == 'not_stated' and 'not_stated' in schema.get('enum', []))
+            or (value == [] and schema['type'] == 'ARRAY'))
+
+
 def role_score(form, model, *, expected_id=ROLE_ID):
     """Score the pre-recorded paraphrase key without logging any free text."""
     if form.get('id') != expected_id or form.get('kind') not in llm.KINDS:
         raise ValueError('Unmatched role test form')
     actions = form.get('police_action')
-    if not isinstance(actions, list) or type(form.get('minor_involved')) is not bool:
+    if (not isinstance(actions, list) or any(a not in llm.ACTIONS for a in actions)
+            or type(form.get('minor_involved')) is not bool):
         raise ValueError('Incomplete role test form')
     saved = llm.compact(form, model)
     facts = saved.get('facts', {})
     role = form.get('offender_public_role')
-    role_result = ('omitted' if role in (None, '', 'not_stated') else
+    role_result = ('omitted' if omitted(form, 'offender_public_role') else
                    'correct' if role == 'neither' else
                    'reversed' if role == 'police_officer' else 'unsupported')
     expected = dict(category=saved['ok'] and saved['c'] == 'women',
@@ -143,12 +155,12 @@ def role_score(form, model, *, expected_id=ROLE_ID):
                     relationship=facts.get('offender_relationship') == 'partner_or_ex',
                     motive=facts.get('reported_motive') == 'domestic_dispute',
                     venue=facts.get('venue_type') == 'home')
-    absent = dict(no_death=form.get('outcome') != 'fatal',
-                  no_child_role=not form['minor_involved'] and form.get('minor_roles') in (None, []),
-                  no_solved_count=form.get('cases_solved') is None,
-                  no_item_count=form.get('items_recovered') is None)
+    absent = dict(no_death=form.get('outcome') in ('injured', 'none', 'unknown'),
+                  no_child_role=not form['minor_involved'] and omitted(form, 'minor_roles'),
+                  no_solved_count=omitted(form, 'cases_solved'),
+                  no_item_count=omitted(form, 'items_recovered'))
     raw = form.get('offender_relationship')
-    if raw in (None, '', 'not_stated'):
+    if omitted(form, 'offender_relationship'):
         relationship = 'omitted'
     elif raw not in llm.COMMON_CHOICES['offender_relationship']:
         relationship = 'invalid'
@@ -201,7 +213,7 @@ def property_score(form, model):
                 registered='fir_registered' in actions, no_arrest='arrest' not in actions,
                 station=isinstance(station, str) and ' '.join(station.casefold().split()) in
                 ('kharadi', 'kharadi police station', 'खराडी', 'खराडी पोलीस ठाणे'),
-                absent={key: form.get(key) in (None, '', 'not_stated') for key in fields})
+                absent={key: omitted(form, key) for key in fields})
 
 
 REVIEW_HOLDS = {
@@ -286,11 +298,7 @@ def blind_score(form, model, text):
                     vehicle=facts.get('vehicle_classes') == ['motorcycle_or_scooter'],
                     road=normalized(facts.get('road_stretch')) == 'sus road',
                     station=normalized(filtered.get('ps')) in ('baner', 'baner police station'))
-    def omitted(key):
-        schema = llm.ITEM['properties'][key]
-        return (key not in form or (form[key] is None and bool(schema.get('nullable')))
-                or (form[key] == 'not_stated' and 'not_stated' in schema.get('enum', [])))
-    return dict(expected=expected, retained=retained, raw_absent={k: omitted(k) for k in BLIND_ABSENT},
+    return dict(expected=expected, retained=retained, raw_absent={k: omitted(form, k) for k in BLIND_ABSENT},
                 filtered_absent={k: k not in facts for k in BLIND_ABSENT})
 
 
