@@ -1,14 +1,12 @@
 {
- "scanned": "2026-12-20T01:15:33.344Z",
+ "scanned": "2026-12-20T01:30:35.004Z",
  "every": 15,
- "sources_ok": 32,
+ "sources_ok": 34,
  "sources_failed": [
-  "ie",
-  "lks",
   "ppl",
   "xppl"
  ],
- "reports": 906,
- "situations": 429,
- "new": 5
+ "reports": 908,
+ "situations": 431,
+ "new": 7
 }
