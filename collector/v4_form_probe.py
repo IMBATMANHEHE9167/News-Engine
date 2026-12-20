@@ -342,6 +342,28 @@ def verify(form, model, *, expected_id=record['id'], expected_vehicle='car', exp
 GROQ_MODEL = 'openai/gpt-oss-20b'
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('Repeated response field')
+    return result
+
+
+def completed_form(result):
+    choices = result.get('choices') if isinstance(result, dict) else None
+    if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
+        raise ValueError('Expected one response')
+    choice = choices[0]
+    message = choice.get('message')
+    if (choice.get('finish_reason') != 'stop' or not isinstance(message, dict)
+            or message.get('refusal') or not isinstance(message.get('content'), str)):
+        raise ValueError('Incomplete provider response')
+    form = json.loads(message['content'], object_pairs_hook=unique_object)
+    if not isinstance(form, dict):
+        raise ValueError('Expected an answer object')
+    return form
+
+
 def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=False, readable=True):
     model = GROQ_MODEL
     payload = {'model': model, 'temperature': 0, 'reasoning_effort': 'low', 'max_completion_tokens': 2048,
@@ -356,16 +378,22 @@ def groq_form(report, text, *, instructions=llm.SYSTEM, schema=llm.ITEM, strict=
                       headers={'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY'],
                                'Content-Type': 'application/json', 'User-Agent': 'VIDRAKSH-provider-check/1.0'})
     with build_opener(NoRedirect()).open(request, timeout=60) as response:
-        result = json.load(response)
-    return json.loads(result['choices'][0]['message']['content'])
+        result = json.load(response, object_pairs_hook=unique_object)
+    return completed_form(result)
 
 
 def groq_category_form(report, text):
     form = groq_form(report, text)
     if not isinstance(form, dict) or form.get('id') != report['id']:
         raise ValueError('Category reader received a mismatched initial report')
+    if form.get('kind') not in llm.KINDS:
+        raise ValueError('Invalid report kind')
+    if form['kind'] == 'not_incident':
+        return form
+    if form.get('type') not in llm.TYPES:
+        raise ValueError('Invalid incident category')
     fields = llm.CATEGORY_FIELDS.get(form.get('type'), {})
-    if form.get('kind') == 'not_incident' or not fields:
+    if not fields:
         return form
     properties = {'id': {'type': 'string', 'enum': [report['id']]}}
     for key in fields:
