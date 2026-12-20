@@ -171,7 +171,7 @@ def check_review_pages(candidates, review, blocked, snapshot, *, current, check)
     return statuses
 
 
-def replay(*, combined=False):
+def replay(*, combined=False, restrictions=()):
     with Path(__file__).with_name('v4_article_origins.tsv').open(encoding='utf-8') as stream:
         origins = list(csv.DictReader(stream, delimiter='\t'))
     if len(origins) != 22 or len({r['report_id'] for r in origins}) != len(origins):
@@ -185,6 +185,7 @@ def replay(*, combined=False):
                                   'www.esakal.com', 'www.freepressjournal.in', 'www.loksatta.com',
                                   'www.punekarnews.in'})
     inventory = json.loads(Path('archive-inventory.json').read_text())
+    blocked = blocked.union(restrictions)
     current = rules('HEAD')
     if len(current) != 15:
         raise ValueError('Incomplete rule comparison')
@@ -259,6 +260,22 @@ def replay(*, combined=False):
         raise ValueError('Unreconciled historical replay')
     print('::notice title=Historical article replay::' + json.dumps(dict(counts, batches=batches)))
     return {row['id']: revisions[row['id']] for row in candidates}
+
+
+def compare_checkpoint(inventory, rows, results, revisions, blocked):
+    """Compare historical evidence in memory only, retaining all current publisher holds."""
+    recovered = replay(restrictions=blocked)
+    additions = {key: digest for key, digest in recovered.items()
+                 if key not in revisions and results.get(key) == 'headline_and_body_match'}
+    def eligible(versions):
+        selected, _ = reading_candidates(rows, inventory['reports'], results, versions, blocked)
+        return {r['id'] for r in selected}
+    current = eligible(revisions)
+    proposed = eligible({**revisions, **additions})
+    if proposed - current != set(additions) or not current <= proposed:
+        raise ValueError('Historical versions changed unrelated eligibility')
+    print('::notice title=Historical revision comparison::' + json.dumps(dict(
+        current=len(current), additional=len(additions), possible=len(proposed))))
 
 
 if __name__ == '__main__':

@@ -883,6 +883,8 @@ def run(dry_run=False):
             coverage()
     if dry_run:
         write_availability(inventory['reports'], results, revisions, rows, blocked)
+        from v4_article_history import compare_checkpoint
+        compare_checkpoint(inventory, rows, results, revisions, blocked)
         shortlist, reasons = reading_candidates(rows, inventory['reports'], results, revisions, blocked)
         if len({row['id'] for row in shortlist}) != len(shortlist):
             raise ValueError('Duplicate article reading candidate')
