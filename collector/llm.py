@@ -447,7 +447,7 @@ def compact(f, model):
     ok = kind != 'not_incident'
     out = dict(v=VERSION, m=model, ok=ok, k={'new_incident': 'n', 'development': 'd'}.get(kind, 'x'),
                why=f.get('not_reason') if not ok else '', c=E.category_id(f.get('type')) if ok else 'none', fu=kind == 'development',
-               dt=E.valid_day(f.get('incident_date', '')), dc=bool(f.get('incident_date_certain')),
+               dt=E.valid_day(f.get('incident_date', '')), dc=f.get('incident_date_certain') is True,
                vn=E.name_keys(f.get('victims') or []), an=E.name_keys(f.get('accused') or []), cl=(f.get('case_label') or '')[:140],
                o=f.get('outcome'), pl=f.get('place', ''), lo=f.get('locality', ''), ps=f.get('police_station', ''),
                tm=f.get('time', ''), pd=f.get('part_of_day', ''), w=f.get('weapon', ''), mo=f.get('method', ''),
