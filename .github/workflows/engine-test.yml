@@ -2413,6 +2413,37 @@ jobs:
           REVIEW_PAGES: ${{ contains(github.event.head_commit.message, '[review-pages]') }}
           LOCATION_REVIEW: ${{ contains(github.event.head_commit.message, '[location-review]') }}
           LOCATION_CONTEXT: ${{ contains(github.event.head_commit.message, '[location-context]') }}
+      - name: Measure question scope changes on stored readings without sending articles
+        if: contains(github.event.head_commit.message, '[scope-audit]')
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import json, subprocess
+          from collections import Counter
+          import engine, llm
+          ref = subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip()
+          records = json.loads(subprocess.check_output(['git', 'show', ref + ':data/incidents.json']))
+          changes, questions = Counter(), Counter()
+          eligible = 0
+          for row in records:
+              if row.get('uv') or row.get('nx'):
+                  continue
+              form = engine.verdict(row)
+              if not isinstance(form, dict) or form.get('ok') is not True:
+                  continue
+              old, new = engine.category_id(form.get('c')), row.get('c')
+              if old not in llm.TYPES or new not in llm.TYPES:
+                  continue
+              eligible += 1
+              if old == new:
+                  continue
+              changes[old + ' to ' + new] += 1
+              added = llm.CATEGORY_FIELDS.get(new, {}).keys() - llm.CATEGORY_FIELDS.get(old, {}).keys()
+              if added:
+                  questions[old + ' to ' + new] += 1
+          assert sum(questions.values()) <= sum(changes.values()) <= eligible
+          print('::notice title=Stored category scope::' + json.dumps(dict(
+              snapshot=ref, reports=len(records), eligible=eligible, different=changes, added_questions=questions)))
+          PY
       - name: Rehearse historical articles without saved Actions artifacts
         if: contains(github.event.head_commit.message, '[origin-replay]')
         run: python3 collector/v4_article_history.py
