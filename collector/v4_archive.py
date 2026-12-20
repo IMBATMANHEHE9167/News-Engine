@@ -194,16 +194,51 @@ def valid_compact(answer, version):
             and answer['v'] == version and type(answer.get('ok')) is bool)
 
 
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError('Duplicate field in saved reading')
+    return fields
+
+
+def pending_cyber_review(database, report_id, evidence_digest):
+    """Return unverified suggestions only for the same article and current form."""
+    from pathlib import Path
+    import llm
+    if not isinstance(evidence_digest, str) or not re.fullmatch('[0-9a-f]{64}', evidence_digest):
+        return None
+    revision = form_revision()
+    uri = Path(database).resolve().as_uri() + '?mode=ro'
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        db.execute('BEGIN')
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='archive_cyber_review'").fetchone():
+            return None
+        rows = db.execute(
+            'SELECT r.answer, c.candidates FROM archive_cyber_review c '
+            'JOIN readings r USING(report, version) JOIN archive_evidence e USING(report, version) '
+            'JOIN archive_forms f ON f.version=c.version AND f.revision=c.revision '
+            'WHERE c.report=? AND c.version=? AND c.revision=? AND e.digest=? LIMIT 2',
+            (report_id, llm.VERSION, revision, evidence_digest)).fetchall()
+    if len(rows) != 1:
+        return None
+    answer = restored_answer(rows[0][0], llm.VERSION)
+    if not compatible_form(answer, revision) or answer['c'] != 'fraud':
+        return None
+    try:
+        values = json.loads(rows[0][1], object_pairs_hook=unique_fields)
+        if not isinstance(values, dict) or not values:
+            return None
+        checked = cyber_candidates(dict(values, type='fraud', kind='new_incident'))
+        return checked if checked == values else None
+    except (ValueError, TypeError, RecursionError):
+        return None
+
+
 def restored_answer(raw, version):
     """Invalid or unfinished claims remain held, never sent to the reader again."""
     if not isinstance(raw, str):
         return None
     try:
-        def unique_fields(pairs):
-            fields = dict(pairs)
-            if len(fields) != len(pairs):
-                raise ValueError('Duplicate field in saved reading')
-            return fields
         answer = json.loads(raw, object_pairs_hook=unique_fields)
         if not valid_compact(answer, version):
             return None

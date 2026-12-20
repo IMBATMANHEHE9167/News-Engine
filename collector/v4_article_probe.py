@@ -74,6 +74,11 @@ def classify(html, headline, *, on_match=None):
     return 'headline_and_body_match'
 
 
+def article_digest(row, body):
+    inputs = json.dumps([row['u'], row.get('t'), row.get('d'), body], ensure_ascii=True)
+    return hashlib.sha256(inputs.encode('ascii')).hexdigest()
+
+
 def read_checked_article(database, row, entry, html, model, fetch_forms, *, checkpoint, can_spend,
                          blocked, snapshot):
     """Replay saved readings without a new request. Check live priority at dispatch."""
@@ -101,8 +106,7 @@ def read_checked_article(database, row, entry, html, model, fetch_forms, *, chec
     if not evidence:
         return status, None
     # Ignore page furniture. Keep only a digest of the source and reading inputs.
-    inputs = json.dumps([row['u'], row.get('t'), row.get('d'), evidence[0]], ensure_ascii=True)
-    digest = hashlib.sha256(inputs.encode('ascii')).hexdigest()
+    digest = article_digest(row, evidence[0])
     return read_archive_report(database, row, evidence[0], model, fetch_forms, checkpoint=checkpoint,
                                can_claim=can_spend, evidence_digest=digest,
                                dispatch_allowed=lambda: collector_idle() and current_inventory(snapshot) and eligible())

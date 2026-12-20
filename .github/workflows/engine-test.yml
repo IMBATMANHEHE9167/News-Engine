@@ -2226,15 +2226,30 @@ jobs:
               from contextlib import closing
               review_db = Path(directory) / 'review.sqlite'
               review_copy = Path(directory) / 'review-copy.sqlite'
-              fraud_row = dict(id='offline', t='Forged sale deeds')
+              from v4_archive import pending_cyber_review
+              from v4_article_probe import article_digest
+              fraud_row = dict(id='offline', t='Forged sale deeds', u='https://example.invalid/item')
+              digest = article_digest(fraud_row, '')
               def offline_form(batch):
                   return {'offline': dict(id='offline', kind='new_incident', type='fraud',
                                           frozen_rupees=1000, refunded_rupees=0, minutes_to_1930=-2,
                                           fraud_pretext='private', cases_solved=2)}
               state, view = read_archive_report(review_db, fraud_row, '', 'test', offline_form,
+                                                evidence_digest=digest,
                                                 checkpoint=lambda p: copyfile(p, review_copy))
               assert state == 'saved' and view['facts'] == {'cases_solved': 2}
-              assert read_archive_report(review_copy, fraud_row, '', 'test', no_call, checkpoint=None) == (state, view)
+              assert read_archive_report(review_copy, fraud_row, '', 'test', no_call, checkpoint=None,
+                                         evidence_digest=digest) == (state, view)
+              before_review = review_copy.read_bytes()
+              def pending():
+                  return pending_cyber_review(review_copy, 'offline', digest)
+              assert pending() == {'frozen_rupees': 1000, 'refunded_rupees': 0}
+              for wrong in (None, '', article_digest(fraud_row, 'changed'), article_digest(dict(fraud_row, t='changed'), '')):
+                  assert pending_cyber_review(review_copy, 'offline', wrong) is None
+              assert pending_cyber_review(review_copy, 'other', digest) is None
+              with patch.object(llm, 'SYSTEM', llm.SYSTEM + ' changed'):
+                  assert pending() is None
+              assert review_copy.read_bytes() == before_review
               with closing(sqlite3.connect(review_copy)) as conn:
                   stored, = conn.execute('SELECT answer FROM readings').fetchone()
                   assert 'frozen_rupees' not in stored and 'refunded_rupees' not in stored
@@ -2242,6 +2257,11 @@ jobs:
                   assert (rid, version, rev) == ('offline', llm.VERSION, revision)
                   assert json.loads(payload) == {'frozen_rupees': 1000, 'refunded_rupees': 0}
                   assert archive_view(json.loads(stored), 'An online purchase scam')['facts'] == {'cases_solved': 2}
+                  for invalid in ['{}', '[]', '{', '{"frozen_rupees":false}', '{"extra":"private"}',
+                                  '{"frozen_rupees":1,"frozen_rupees":2}']:
+                      with conn:
+                          conn.execute('UPDATE archive_cyber_review SET candidates=?', (invalid,))
+                      assert pending() is None
               # If the separate write fails, keep only the claim, never half a saved answer.
               with closing(sqlite3.connect(review_db)) as conn, conn:
                   conn.execute("CREATE TRIGGER stop_review BEFORE INSERT ON archive_cyber_review "
