@@ -167,11 +167,37 @@ def verified_retry_hold(state, now, waiting):
     # The second tested reader differs only in the unavailable-model log.
     corrected = dict(expected, **{'collector/llm.py': '24b99bcf83e44433de1185ca30a254252a57ae1c'})
     unique_ids = dict(expected, **{'collector/llm.py': '2cbfacdf2f856da899ac65f8de3953701b1d2c8a'})
-    if hashes not in (list(expected.values()), list(corrected.values()), list(unique_ids.values())):
+    combined = dict(expected, **{'collector/llm.py': 'b4c417f988306deaadaaffb7086843de51bbad5e'})
+    if hashes not in (list(expected.values()), list(corrected.values()), list(unique_ids.values()), list(combined.values())):
         return False
     rows = json.loads(subprocess.check_output(['git', 'show', ref + 'data/incidents.json'],
                                               stderr=subprocess.DEVNULL))
     return held_second_room(state, rows, now, waiting) > 0
+
+
+def gemini_deferral(state, now):
+    """Explain an already denied request. Never authorize a dispatch here."""
+    try:
+        updated = datetime.fromisoformat(state['updated'].replace('Z', '+00:00'))
+        if not timedelta(0) <= now - updated <= timedelta(minutes=90):
+            return 'stale or future snapshot'
+        if state['day'] != now.astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat():
+            return 'snapshot from another quota day'
+        queues = ('unread', 'second', 'expert', 'waiting')
+        if any(type(state[k]) is not int or state[k] < 0 for k in queues):
+            return 'invalid live counters'
+        reasons = ['pending ' + key for key in queues if state[key]]
+        if state['rested'].get(GEMINI_MODEL):
+            reasons.append('model resting')
+        cap = state['caps'][GEMINI_MODEL]
+        used = state['used'].get(GEMINI_MODEL, 0)
+        if any(type(n) is not int or n < 0 for n in (cap, used)):
+            reasons.append('invalid quota counters')
+        elif cap * 4 // 5 - used <= 5:
+            reasons.append('reserve reached')
+        return ', '.join(reasons) or 'retry policy unverified'
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return 'unverified snapshot'
 
 
 def gemini_gate():
@@ -190,7 +216,7 @@ def gemini_gate():
         # five even if their Gemini requests were deferred.
         if (gemini_headroom(state, now, additional_used=5, live_pending=len(triage['wait'])) <= 0
                 and not verified_retry_hold(state, now, triage['wait'])):
-            return 'live demand, quota or retry policy'
+            return gemini_deferral(state, now)
         snapshot = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
         if not collector_idle():
             return 'collector busy or status unavailable'
