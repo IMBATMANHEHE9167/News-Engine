@@ -210,7 +210,7 @@ def replay_article(folder, budget, restoring):
     print(f'::notice title=Budget article replay::Four changes held, {len(calls)} simulated calls')
 
 
-def replay_prepared(folder, budget, restoring, *, strict=False):
+def replay_prepared(folder, budget, restoring, *, strict=False, excerpt=False):
     """Carry a completed answer and an interrupted second dispatch across runners."""
     from contextlib import closing
     import sqlite3
@@ -218,10 +218,15 @@ def replay_prepared(folder, budget, restoring, *, strict=False):
     from v4_article_probe import read_prepared_batch, reading_states, plan_resume
     from v4_queue import article_revision
     database = folder / ('strict.sqlite' if strict else 'prepared.sqlite')
+    if excerpt:
+        assert strict
+        database = folder / 'excerpt.sqlite'
     if restoring and not database.is_file():
         raise RuntimeError('Missing prepared batch checkpoint')
     title = 'Bridge repairs divert traffic near market'
     body = title + ' until Friday while local crews replace damaged concrete barriers along both sides of this busy road.'
+    if excerpt:
+        body += ' Synthetic continuation.' * (llm.CFG['chars'] // 20)
     page = '<title>' + title + '</title>' + json.dumps({'articleBody': body})
     batch = [dict(id=key, t=title, d='2026-12-17', u=f'https://{host}/example')
              for key, host in [('complete', 'www.hindustantimes.com'), ('timeout', 'www.lokmat.com'),
@@ -236,14 +241,15 @@ def replay_prepared(folder, budget, restoring, *, strict=False):
         assert not restoring and text == body
         calls.append(row['id'])
         if strict:
-            answer = dict(id=row['id'], kind='not_incident')
+            answer = dict(id=row['id'], kind='not_incident', body_chars=120, sent_chars=120)
             reason = 'STOP' if row['id'] == 'complete' else 'MAX_TOKENS'
             response = dict(candidates=[dict(finishReason=reason, content=dict(parts=[dict(text=json.dumps([answer]))]))])
             with patch.object(llm, 'call', return_value=response) as dispatch:
                 result = read_gemini_one('fixture', GEMINI_MODEL, items)
                 dispatch.assert_called_once()
-                assert 120 <= len(body) < 200
-                assert body in dispatch.call_args.args[2]['contents'][0]['parts'][0]['text']
+                supplied = dispatch.call_args.args[2]['contents'][0]['parts'][0]['text'].split('Text: ', 1)[1]
+                assert supplied == body[:llm.CFG['chars']]
+                assert (len(supplied) < len(body)) == excerpt
                 return result
         if row['id'] == 'timeout':
             raise TimeoutError('Synthetic timeout')
@@ -273,6 +279,15 @@ def replay_prepared(folder, budget, restoring, *, strict=False):
     states = reading_states(database, llm.VERSION, revision=llm.form_revision())
     assert reading_states(database, llm.VERSION, revision='unrelated') == {'complete': None, 'timeout': None}
     assert set(states) == {'complete', 'timeout'} and states['timeout'] is None and states['complete']['ok'] is False
+    from v4_archive import input_scope
+    scope = input_scope(states['complete'])
+    assert scope == ('excerpt' if excerpt else 'full' if strict else 'unknown')
+    assert input_scope(states['timeout']) == 'held'
+    assert input_scope(dict(body_chars=120, sent_chars=121)) == 'unknown'
+    if strict:
+        assert states['complete']['body_chars'] == len(body)
+        assert states['complete']['sent_chars'] == min(len(body), llm.CFG['chars'])
+    print(f'::notice title=Archive input {scope}::Restoring={restoring}, one {scope}, one held')
     before = database.read_bytes()
     assert plan_resume(database, batch, set(), budget) == []
     day, model, free = budget.limits()
@@ -432,6 +447,7 @@ def run():
         replay_prepared(folder, budget, bool(previous) or mode == 'recover')
         if mode:
             replay_prepared(folder, budget, mode == 'recover', strict=True)
+            replay_prepared(folder, budget, mode == 'recover', strict=True, excerpt=True)
         if previous or mode == 'recover':
             verify.assert_not_called()
             idle.assert_not_called()

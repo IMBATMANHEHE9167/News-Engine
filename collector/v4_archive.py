@@ -177,7 +177,11 @@ def read_archive_report(database, record, text, model, fetch_forms, *, checkpoin
         if form['kind'] != 'not_incident' and form.get('type') not in llm.TYPES:
             raise UnusableForm('Unknown archive category')
         candidates.update(cyber_candidates(form))
-        return llm.compact(form, model)
+        saved = llm.compact(form, model)
+        if isinstance(forms, ArchiveForms):
+            saved['body_chars'] = forms.body_chars
+            saved['sent_chars'] = forms.sent_chars
+        return saved
 
     try:
         state, saved = process_report(database, record, llm.VERSION, read_one, checkpoint=checkpoint,
@@ -239,6 +243,23 @@ def single_gemini_answer(response):
         return []
 
 
+class ArchiveForms(dict):
+    """Local request measurements kept outside provider-controlled JSON."""
+    def __init__(self, forms, body_chars, sent_chars):
+        super().__init__(forms)
+        self.body_chars = body_chars
+        self.sent_chars = sent_chars
+
+
+def input_scope(saved):
+    if saved is None:
+        return 'held'
+    size, sent = saved.get('body_chars'), saved.get('sent_chars')
+    if type(size) is not int or type(sent) is not int or not 120 <= sent <= size:
+        return 'unknown'
+    return 'full' if sent == size else 'excerpt'
+
+
 def read_gemini_one(key, model, batch):
     import llm
     if len(batch) != 1:
@@ -246,7 +267,10 @@ def read_gemini_one(key, model, batch):
     # Structured bodies verified by the archive can be shorter than live extracts.
     if not isinstance(batch[0][1], str) or len(batch[0][1].strip()) < 120:
         raise ValueError('Archive reader requires a verified article body')
-    return llm.read(key, model, batch, decode=single_gemini_answer, minimum_chars=120)
+    size = len(batch[0][1])
+    sent = min(size, llm.CFG['chars'])
+    forms = llm.read(key, model, batch, decode=single_gemini_answer, minimum_chars=120)
+    return ArchiveForms(forms, size, sent)
 
 
 def pending_cyber_review(database, report_id, evidence_digest):
