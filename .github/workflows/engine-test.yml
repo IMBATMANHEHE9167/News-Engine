@@ -783,6 +783,16 @@ jobs:
           assert history['blocked'] == dict(unread=0, second=1, expert=1, waiting=0, triage=1)
           assert historical_room([])['peak_upper_bound'] == 0
           from v4_allowance_audit import second_status
+          from v4_allowance_audit import simulated_hold_slots
+          with patch('engine.verdict', return_value='second'):
+              def simulate(count, versions=blobs, queue=None, **changes):
+                  fixture = dict(pending_state, used={model: 65}) | changes
+                  return simulated_hold_slots(fixture, [pending_row], held_now, queue or [],
+                                              versions.splitlines(), count)
+              assert [simulate(i) for i in (0, 5, 8)] == [5, 3, 0]
+              assert simulate(0, versions=corrected) == 5 and simulate(0, versions=unique_ids) == 5
+              assert simulate(0, versions=blobs[:-1]) == 0 and simulate(0, queue=[1]) == 0
+              assert simulate(0, expert=1) == 0 and simulate(0, used={model: 73}) == 0
           held = dict(state, second=1, second_retry_day=state['day'])
           item = dict(L={'ok': True}, Lx=3)
           with patch('engine.verdict', return_value='second'):
