@@ -110,7 +110,9 @@ def second_status(state, waiting, rows):
         return 'invalid_counter'
     if any(row.get('Lx', 0) < 3 for row in pending):
         return 'below_retry_limit'
-    if not state.get('day') or state.get('second_retry_day') != state['day']:
+    if not state.get('day') or not state.get('second_retry_day'):
+        return 'retry_day_unverified'
+    if state['second_retry_day'] != state['day']:
         return 'retry_due'
     if waiting or any(state.get(k) != 0 for k in ('unread', 'expert', 'waiting')):
         return 'held_with_other_work'
