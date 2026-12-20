@@ -212,6 +212,9 @@ if __name__ == '__main__':
     assert candidate({'ok': True, 'ps': 'Police Station Lonikand'}) is None
     current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/incidents.json']))
     current_counts, mapped, dates = coverage(current, evidence, aliases, mapped_names, transferred)
+    current_registration = registration_replay(current)
+    assert current_registration['settled'] == sum(current_counts.values())
+    print('::notice title=Current registration evidence::' + json.dumps(current_registration))
     groups, places = unmatched_summary(current, evidence, aliases, mapped_names)
     assert sum(groups.values()) == current_counts['no exact station match']
     print('::notice title=Current unmatched station groups::' + json.dumps({
