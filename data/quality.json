@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:31:31.496Z",
+ "updated": "2026-12-20T22:27:26.897Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,10 +1021,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22528,
-  "pairs_judged_same": 15951,
-  "judge_checked_by_expert": 19869,
-  "judge_overturned_by_expert": 6272,
+  "pairs_judged": 22551,
+  "pairs_judged_same": 15974,
+  "judge_checked_by_expert": 19969,
+  "judge_overturned_by_expert": 6274,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1036,13 +1036,13 @@
   "unverified": 0,
   "ruled_out_by_ai": 1339,
   "future_times": 0,
-  "reports": 6799,
+  "reports": 6800,
   "cases": 2481
  },
  "examples": {
   "split_cases": [
    [
-    "BCCI Breaks Silence on ₹92.5 Crore Bank of Maharashtra Cyber-Attack in Pune; Reveals Status of ₹3.92 Crore Funds",
+    "Cyber Fraud | ५७ बँकांतील खात्यांवर वळविले ९२ कोटी रुपये",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,10 +1110,11 @@
   ],
   "date_spread": [
    {
-    "t": "BCCI Breaks Silence on ₹92.5 Crore Bank of Maharashtra Cyber-Attack in Pune; Reveals Status of ₹3.92 Crore Funds",
+    "t": "Cyber Fraud | ५७ बँकांतील खात्यांवर वळविले ९२ कोटी रुपये",
     "days": [
      "2026-12-14",
      "2026-12-16",
+     "2026-12-17",
      "2026-12-18",
      "2026-12-19"
     ]
@@ -1230,6 +1231,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1308,13 +1316,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1385,15 +1386,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Khed-Shivapur police outpost",
-    "area": "Bhor",
-    "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
-    "d": "2026-12-20"
-   },
-   {
     "place": "Bank of Maharashtra",
     "area": "Shivajinagar",
     "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
+    "d": "2026-12-20"
+   },
+   {
+    "place": "Khed-Shivapur police outpost",
+    "area": "Bhor",
+    "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
     "d": "2026-12-20"
    },
    {
