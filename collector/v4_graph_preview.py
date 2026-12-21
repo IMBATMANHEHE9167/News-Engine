@@ -145,7 +145,7 @@ def station_review_list(rows, catalog, out):
     """Group undecided readings using known labels only, never arbitrary extracted strings."""
     names, evidence, aliases, _, transfers = catalog
     labels = {
-        'airport':'Airport', 'lonavala':'Lonavala', 'baramati':'Baramati', 'supa':'Supa',
+        'airport':'Airport', 'lonavala':'Lonavala', 'baramati':'Baramati',
         'lohegaon':'Lohegaon', 'mahalunge':'Mahalunge', 'dattawadi':'Dattawadi',
         'viman nagar':'Viman Nagar', 'mulshi':'Mulshi', 'baramati rural':'Baramati Rural',
     }

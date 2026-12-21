@@ -216,6 +216,9 @@ if __name__ == '__main__':
         assert candidate({'ok': True, 'ps': label}) is None
     assert candidate({'ok': True, 'ps': 'Police Chowki Ravet'}) is None
     assert candidate({'ok': True, 'ps': 'Police Station Khed'}) is None
+    assert {item['force_as_reported'] for item in evidence['supa']} == {'Pune Rural','Ahmednagar district'}
+    assert candidate({'ok': True, 'ps': 'Supa Police Station'}) is None
+    assert candidate({'ok': True, 'ps': 'Supa', 'a':'baramati'}) is None
     assert candidate({'ok': True, 'ps': 'Police Station Lonikand'}) is None
     current = json.loads(subprocess.check_output(['git', 'show', 'origin/main:data/incidents.json']))
     current_counts, mapped, dates = coverage(current, evidence, aliases, mapped_names, transferred)
