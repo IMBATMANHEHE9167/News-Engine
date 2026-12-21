@@ -91,7 +91,7 @@ def date_guard(report, form, target):
         return 'rules_only'
     if gap < 0:
         return 'after_publication'
-    if gap == 0 and not form.get('tm') and engine.FOOTAGE_UPDATE.search(report['t']):
+    if gap == 0 and not engine.reading_clock(form) and engine.FOOTAGE_UPDATE.search(report['t']):
         return 'footage'
     if gap > 60 and report.get('k') != 'f':
         return 'older_than_60_days'

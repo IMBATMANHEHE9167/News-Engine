@@ -192,6 +192,23 @@ def check_gemini_reader():
         stored = llm.compact(dict(incident, time='10:30', part_of_day=period, offenders=0), 'synthetic')
         assert 'pd' not in stored and stored['tm'] == '10:30' and stored['n'] == 0
     from v4_form_probe import field_result
+    from v4_date_check import date_guard
+    for clock in ('00:00', '23:59', '12:60', '24:00', '9:30', [], 123, None, 'unknown'):
+        valid = clock in ('00:00', '23:59')
+        reading = dict(ok=True, c='theft', dt='2026-12-17', dc=True, tm=clock, pd='morning')
+        report = dict(id='time-check', t='CCTV footage goes viral', d='2026-12-17T08:00:00Z',
+                      c='theft', L=reading)
+        original = dict(reading)
+        with patch.object(llm.E, 'verdict', return_value=reading):
+            llm.E.apply_llm(report)
+            assert bool(report.get('ip')) == valid
+            assert (' about ' in llm._side(report)) == valid
+            assert (date_guard(report, reading, reading['dt']) == 'footage') == (not valid)
+            if valid:
+                assert report['h'] == int(clock[:2])
+            else:
+                assert 'h' not in report and report['b'] == 'morning'
+        assert reading == original
     assert field_result({'offenders': -1}, 'offenders', 2) == 'invalid'
     print('::notice title=Archive time and count::12 combinations preserved without inferring period, 11 invalid answers held')
     for reason in llm.WHY:

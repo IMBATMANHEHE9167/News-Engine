@@ -528,7 +528,7 @@ def _side(r):
     L = E.best_reading(r) or {}
     return 'published %s | headline: %s | summary: %s | case: %s | happened: %s%s | where: %s | outcome: %s' % (
         E.day_str(E.day_of(r['d'])), r['t'], L.get('s', ''), L.get('cl', ''), r.get('i', ''),
-        ' about %s' % L['tm'] if L.get('tm') else '',
+        ' about %s' % L['tm'] if E.reading_clock(L) else '',
         ', '.join(x for x in (L.get('pl', ''), L.get('lo', ''), E.AREA[r['a']]['name'] if r.get('a') in E.AREA else '') if x),
         r.get('o') or L.get('o') or 'not stated')
 
