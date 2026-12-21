@@ -16,7 +16,7 @@ def insert_guard():
     source.write_bytes(live.replace(marker, guard + marker))
 
 
-def compare(candidate):
+def compare(candidate, ordering_only=False):
     import engine
     import llm
     failures = dict(clock=0, period=0, count=0, footage=0, judge=0)
@@ -57,6 +57,24 @@ def compare(candidate):
             if not clock or engine.valid_clock(clock) or not fields <= {'h','b','ip','i','pair_input'}:
                 changes['unexplained'] += 1
     assert len(rows) == len(outputs)
+    if not candidate:
+        # Compare unchanged main with itself. Only field names and totals leave the runner.
+        baseline = reference.with_name('time-order.json')
+        if not baseline.exists():
+            baseline.write_text(json.dumps(outputs))
+        else:
+            prior = json.loads(baseline.read_text())
+            assert prior.keys() == outputs.keys()
+            changed = Counter()
+            for key, rec in outputs.items():
+                if prior[key] != rec:
+                    changed['reports'] += 1
+                    for field in prior[key].keys() | rec.keys():
+                        if field not in prior[key] or field not in rec or prior[key][field] != rec[field]:
+                            changed[field] += 1
+            print('::notice title=Unchanged main ordering::' + json.dumps(changed))
+        if ordering_only:
+            return
     if candidate:
         print('::notice title=Saved replay differences::' + json.dumps(changes))
         assert previous == outputs, 'Saved replay changed, review before release'
@@ -71,4 +89,4 @@ if __name__ == '__main__':
     if sys.argv[1] == 'insert':
         insert_guard()
     else:
-        compare(sys.argv[1] == 'after')
+        compare(sys.argv[1] == 'after', sys.argv[1] == 'ordering')
