@@ -17,6 +17,8 @@ concurrency:
 jobs:
   link-trial:
     if: contains(github.event.head_commit.message, '[link-trial]')
+    env:
+      PUBLICATION_TRIAL: ${{ contains(github.event.head_commit.message, '[publication-trial]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

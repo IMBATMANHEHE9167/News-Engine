@@ -1,6 +1,7 @@
 """Counterfactual replay for B1. Consume saved judgments only. Print aggregate measurements."""
 import csv
 import json
+import os
 import subprocess
 from collections import Counter, defaultdict
 from copy import deepcopy
@@ -40,6 +41,47 @@ def membership(events):
     return {frozenset(r['id'] for r in event['reports']) for event in events}
 
 
+def publication_changes(events, records):
+    """Select from baseline evidence only, before consulting any reference answers."""
+    from datetime import date
+    minimum = engine.R['llm'].get('valid_from', engine.R['llm']['version'])
+    changes = {}
+    for event in events:
+        if event.get('uv') or event.get('orphan') or not event.get('stated') or event['c'] == 'missing_person':
+            continue
+        dated = []
+        for report in event['reports']:
+            row = records[report['id']]
+            chosen = engine.verdict(row)
+            if (row.get('uv') or row.get('nx') or row.get('c') == 'missing_person'
+                    or not isinstance(chosen, dict) or chosen.get('ok') is not True or chosen.get('dc') is not True):
+                continue
+            stamp = engine.valid_day(chosen.get('dt'))
+            pub = engine.day_str(engine.day_of(report['d']))
+            if stamp and stamp <= pub:
+                dated.append((row, stamp, pub))
+        if len(dated) != 1:
+            continue
+        row, stamp, pub = dated[0]
+        if not row.get('ip') or not stamp == pub == row.get('i') == engine.day_str(engine.day_of(event['d'])):
+            continue
+        rules = row.get('R0') or {}
+        alternate = engine.valid_day(rules.get('i'))
+        if not rules.get('ip') or not alternate or alternate >= pub:
+            continue
+        gap = (date.fromisoformat(pub) - date.fromisoformat(alternate)).days
+        if gap > 60 and row.get('k') != 'f':
+            continue
+        for key in ('L','L2','X'):
+            form = row.get(key) or {}
+            if (form.get('ok') is True and form.get('dc') is True and form.get('dt') == alternate
+                    and (form.get('v') or 0) >= minimum and engine.fam(form.get('c')) == engine.fam(row['c'])):
+                assert row['id'] not in changes
+                changes[row['id']] = alternate
+                break
+    return changes
+
+
 def run():
     ref = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
     original = {r['id']:r for r in load(KEY,'events')}
@@ -65,19 +107,28 @@ def run():
     assert vectors and len(vectors) == len(judged)
     print('::notice title=Trial scope::'+json.dumps(dict(snapshot=ref,groups=len(groups),links=len(changes))))
     base, queue = None, None
-    for mode in ('live','prior negatives only','prior absent only','restore all six'):
+    dates_only = os.getenv('PUBLICATION_TRIAL') == 'true'
+    modes = ('live','publication alternative') if dates_only else ('live','prior negatives only','prior absent only','restore all six')
+    for mode in modes:
         votes = live.copy()
         for key in changes:
             if prior.get(key) is False and mode in ('prior negatives only','restore all six'):
                 votes[key] = False
             if key not in prior and mode in ('prior absent only','restore all six'):
                 del votes[key]
-        events, pending = cases.build(deepcopy(judged),vectors,votes)
-        checks = quality.build(deepcopy(rows),events,votes,pending)
+        replay = deepcopy(rows)
+        if mode == 'publication alternative':
+            records = {r['id']:r for r in replay}
+            replacements = publication_changes(baseline_events, records)
+            for key, stamp in replacements.items():
+                records[key]['i'] = stamp
+        events, pending = cases.build([r for r in replay if r.get('c') in categories and not r.get('nx')],vectors,votes)
+        checks = quality.build(replay,events,votes,pending)
         current = membership(events)
         waiting = {p[0] for p in pending}
         if base is None:
             base, queue = current, waiting
+            baseline_events = events
         index = by_report(events)
         outcomes = Counter()
         for left,right in groups:
@@ -90,6 +141,16 @@ def run():
                       reference=distinct_score(reference,original,events),
                       published_difference=len(current.symmetric_difference(membership(published))))
         assert result['counted'] + result['followups'] == checks['detectors']['cases']
+        if dates_only:
+            def days(batch):
+                return {frozenset(r['id'] for r in e['reports']): (e.get('stated'),e['d']) for e in batch}
+            before, after = days(baseline_events), days(events)
+            result.update(replacements=len(replacements) if mode != 'live' else 0,
+                          changed_days=sum(before[k]!=after[k] for k in before.keys() & after.keys()),
+                          dropped_pending=len(queue-waiting))
+            assert checks['passed'] == len(checks['tests'])
+            if mode == 'live':
+                assert before == days(published)
         print('::notice title=Link trial '+mode+'::'+json.dumps(result))
 
 
