@@ -2448,6 +2448,13 @@ jobs:
           from v4_article_probe import sample_summary
           from v4_queue import article_revision
           from v4_article_probe import reading_candidates
+          from v4_article_probe import review_holds
+          example_rows = [dict(id=k, t='Reported theft') for k in ('a','b')]
+          example_case = dict(reports=[dict(id=k) for k in ('a','b')])
+          assert not review_holds(example_rows, [example_case])
+          for changed in (dict(c='missing_person'), dict(uv=True), dict(nx=True), dict(t=''), dict(t='minor')):
+              assert review_holds([example_rows[0], dict(example_rows[1], **changed)], [example_case]) == {'a','b'}
+          assert review_holds(example_rows, [dict(example_case, c='missing_person')]) == {'a','b'}
           candidate = dict(id='test', u='https://www.hindustantimes.com/example')
           hashes_test = {'test': article_revision(candidate)}
           entry_test = dict(live_waiting=False, settled_plan='needs_article_check', article_revision=hashes_test['test'])
