@@ -388,8 +388,13 @@ def december_score(key, form, model):
     return dict(raw=raw, retained=retained)
 
 
+FOLLOWUP_SOURCES = {
+    'amoybp': 'https://www.hindustantimes.com/cities/pune-news/police-bust-transformer-theft-gang-linked-to-48-cases-101779820167808.html',
+    'v2xpzu': 'https://marathi.abplive.com/crime/pune-crime-news-youth-abducted-following-a-dispute-over-a-car-forcibly-taken-from-a-hotel-threatened-with-a-revolver-brutally-beaten-incident-in-pune-1446031',
+}
+
 REVIEW_HOLDS = {
-    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze', 'orucnx', '1sfe3jd'},
+    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze', 'orucnx', '1sfe3jd','1h5cyne'},
     'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1', 'c8iwru', 'lqdgcv'},
 }
 

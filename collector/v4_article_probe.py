@@ -998,7 +998,14 @@ def run(dry_run=False, *, restore_versions=False):
             review_index = {r['id']: reviewed_host(r['u']) for r in shortlist if r['id'] in approved}
             assert set(review_index) == approved and not set(review_index.values()).intersection(blocked | {None})
             print('Manual review candidates ' + json.dumps(review_index, sort_keys=True))
-            from v4_form_probe import DECEMBER_KEYS
+            from v4_form_probe import DECEMBER_KEYS, FOLLOWUP_SOURCES
+            assert not set(DECEMBER_KEYS).intersection(FOLLOWUP_SOURCES)
+            second = {row['id'] for row in shortlist if row['id'] in approved and row['id'] in FOLLOWUP_SOURCES
+                      and row.get('u') == FOLLOWUP_SOURCES[row['id']]
+                      and article_revision(row) == revisions[row['id']]}
+            Path('followup-verification.json').write_text(json.dumps(dict(
+                eligible=len(second), expected=len(FOLLOWUP_SOURCES), snapshot=snapshot,
+                all_verified=second == set(FOLLOWUP_SOURCES))), encoding='utf-8')
             checked = {row['id'] for row in shortlist if row['id'] in approved and row['id'] in DECEMBER_KEYS
                        and row.get('u') == DECEMBER_KEYS[row['id']][0]
                        and article_revision(row) == revisions[row['id']]}

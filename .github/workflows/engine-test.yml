@@ -3281,7 +3281,7 @@ jobs:
               opener.open.assert_called_once()
               return result
           assert test(page, 200) == dict(status='headline_and_body_match', topics=['road'], timing=['weekday', 'relative'])
-          for marker in ('three minors','17-year-old','अल्पवयीन','१६ वर्षीय','POCSO','sexual assault'):
+          for marker in ('three minors','17-year-old','अल्पवयीन','१६ वर्षीय','POCSO','sexual assault','अश्लील मेसेज'):
               assert test(page.replace('yesterday', marker), 200) == dict(status='review_hold')
           assert test(page.replace('yesterday', '27-year-old'), 200)['status'] == 'headline_and_body_match'
           assert test(page, 206) == dict(status='partial_response')
@@ -3505,6 +3505,8 @@ jobs:
           set -eu
           test -s december-verification.json
           echo "::notice title=December source verification::$(cat december-verification.json)"
+          test -s followup-verification.json
+          echo "::notice title=Second source verification::$(cat followup-verification.json)"
       - name: Check one older article per reviewed publisher
         env:
           INDEPENDENT_ARTICLES: ${{ contains(github.event.head_commit.message, '[independent-articles]') }}
