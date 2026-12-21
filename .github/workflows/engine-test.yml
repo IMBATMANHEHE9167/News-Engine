@@ -21,6 +21,7 @@ jobs:
       PUBLICATION_TRIAL: ${{ contains(github.event.head_commit.message, '[publication-trial]') }}
       CONFLICT_TRIAL: ${{ contains(github.event.head_commit.message, '[conflict-trial]') }}
       SINGLE_LINK_TRIAL: ${{ contains(github.event.head_commit.message, '[single-link-trial]') }}
+      DATED_LINK_TRIAL: ${{ contains(github.event.head_commit.message, '[dated-link-trial]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -1645,6 +1646,7 @@ jobs:
                       assert key not in llm.compact(dict(item, kind='not_incident'), 'test').get('facts', {})
                       checks += 1
                   assert key not in llm.compact(dict(base, type=category) | {key: 'not_stated'}, 'test').get('facts', {})
+          assert llm.form_revision() == '8ef3c842a017d139', 'Review changes against the frozen 21 December test form before continuing'
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe

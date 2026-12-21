@@ -135,6 +135,30 @@ def evidence(key, records, prior):
     return result
 
 
+def dated_links(rows, votes):
+    """Select from all expert matches using the current evidence only."""
+    eligible = {}
+    for row in rows:
+        if (row.get('stage') != 'new_incident' or row.get('nx') or row.get('uv')
+                or row.get('c') == 'missing_person' or not row.get('ip')):
+            continue
+        stamp = engine.valid_day(row.get('i'))
+        rules = row.get('R0') or {}
+        reader = engine.verdict(row)
+        if (stamp and rules.get('ip') and rules.get('i') == stamp
+                and isinstance(reader, dict) and reader.get('ok') is True
+                and reader.get('dc') is True and reader.get('dt') == stamp):
+            eligible[row['id']] = stamp
+    result = set()
+    for key, vote in votes.items():
+        if vote != 'same' or key in cases.REVIEWED_DISTINCT_PAIRS:
+            continue
+        a,b = key.split('|')
+        if a in eligible and b in eligible and eligible[a] != eligible[b]:
+            result.add(key)
+    return result
+
+
 def run():
     ref = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
     original = {r['id']:r for r in load(KEY,'events')}
@@ -164,6 +188,11 @@ def run():
     modes = ('live','publication alternative') if dates_only else ('live','prior negatives only','prior absent only','restore all six')
     conflict = os.getenv('CONFLICT_TRIAL') == 'true'
     individual = os.getenv('SINGLE_LINK_TRIAL') == 'true'
+    dated = os.getenv('DATED_LINK_TRIAL') == 'true'
+    if dated:
+        assert not individual and not conflict and not dates_only
+        selected_links = dated_links(rows, live)
+        modes = ('live', 'dated matches', 'outside discovery')
     if individual:
         assert not conflict and not dates_only
         records = {r['id']:r for r in rows}
@@ -174,6 +203,9 @@ def run():
         modes = ('live','expert veto','first veto','unbridged first veto')
     for mode in modes:
         votes = live.copy()
+        if dated and mode != 'live':
+            modified = selected_links if mode == 'dated matches' else selected_links - pairs
+            votes.update(dict.fromkeys(modified, False))
         if individual and mode != 'live':
             selected = labels[mode]
             if selected in prior:
@@ -216,7 +248,10 @@ def run():
         if individual and mode != 'live':
             result['evidence'] = evidence(selected, records, prior)
             result['requeued'] = selected in waiting
-        if dates_only or conflict or individual:
+        if dated and mode != 'live':
+            result.update(modified=len(modified), discovery=len(modified & pairs),
+                          new_reviews=len(modified & waiting))
+        if dates_only or conflict or individual or dated:
             def days(batch):
                 return {frozenset(r['id'] for r in e['reports']): (e.get('stated'),e['d']) for e in batch}
             before, after = days(baseline_events), days(events)
