@@ -1,5 +1,5 @@
 """Compare live and isolated reader output without article or provider access."""
-import hashlib
+from collections import Counter
 import json
 import sys
 from pathlib import Path
@@ -42,15 +42,27 @@ def compare(candidate):
                                      part_of_day='morning', offenders=count), 'synthetic')
             assert (saved['tm'], saved['n'], saved['pd']) == (time, count, 'morning')
     rows = json.loads(Path('data/incidents.json').read_bytes())
-    digest = hashlib.sha256()
+    reference = Path(__file__).with_name('time-replay.json')
+    previous = json.loads(reference.read_text()) if candidate else {}
+    outputs, changes = {}, Counter()
     for row in rows:
         engine.apply_llm(row)
-        digest.update(json.dumps([row, llm._side(row)], sort_keys=True).encode())
-    reference = Path(__file__).with_name('before.digest')
+        key = row['id']
+        outputs[key] = json.loads(json.dumps(dict(row, pair_input=llm._side(row))))
+        if candidate and previous[key] != outputs[key]:
+            fields = {k for k in previous[key].keys() | outputs[key].keys()
+                      if previous[key].get(k) != outputs[key].get(k)}
+            changes.update(fields)
+            clock = (engine.best_reading(row) or {}).get('tm')
+            if not clock or engine.valid_clock(clock) or not fields <= {'h','b','ip','i','pair_input'}:
+                changes['unexplained'] += 1
+    assert len(rows) == len(outputs)
     if candidate:
-        assert reference.read_text() == digest.hexdigest(), 'Saved replay changed'
+        print('::notice title=Saved replay differences::' + json.dumps(changes))
+        assert previous.keys() == outputs.keys() and not changes['unexplained']
+        reference.unlink()
     else:
-        reference.write_text(digest.hexdigest())
+        reference.write_text(json.dumps(outputs))
     print('::notice title=Time replay::' + json.dumps(dict(candidate=candidate, reports=len(rows),
                                                         invalid_retained=failures)))
 

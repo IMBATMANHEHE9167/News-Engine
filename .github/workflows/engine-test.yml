@@ -249,7 +249,7 @@ jobs:
           git diff -U1 87ef25f9^ 52b9c561 -- collector/engine.py > "$RUNNER_TEMP/time.patch"
           git diff -U1 52b9c561^ 52b9c561 -- collector/llm.py >> "$RUNNER_TEMP/time.patch"
           git checkout --detach origin/main
-          export PYTHONPATH=collector PYTHONDONTWRITEBYTECODE=1
+          export PYTHONPATH=collector PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
           python3 "$RUNNER_TEMP/v4_time_release.py" before
           git apply "$RUNNER_TEMP/time.patch"
           python3 "$RUNNER_TEMP/v4_time_release.py" insert
