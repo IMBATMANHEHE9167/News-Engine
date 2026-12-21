@@ -169,7 +169,31 @@ def prospective(rows, prior, index, held):
     return groups
 
 
-def prospective_audit(runs, index, held):
+def free_route(notes, replies, models):
+    messages = [note['message'] for note in notes if note['title'].startswith('OpenRouter real-report')]
+    message = messages[0] if len(messages) == 1 else ''
+    model = message.partition(',')[0]
+    if not re.fullmatch(r'[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+:free', model):
+        model = 'unattributed'
+    stats = models[model]
+    stats['batches'] += 1
+    rows = replies.get(('OpenRouter', 0))
+    if rows:
+        stats['valid'] += 1
+        for _, answer, label in rows:
+            if label != 'hold':
+                stats['scorable'] += 1
+                stats['correct'] += answer == label
+                stats['always_new'] += label == 'new_incident'
+    elif 'finish: length' in message:
+        stats['truncated'] += 1
+        if '3072 output tokens; 3072 reasoning tokens' in message:
+            stats['all_reasoning'] += 1
+    else:
+        stats['other'] += 1
+
+
+def prospective_audit(runs, index, held, models):
     schedule = distinct_schedule()
     prior = {case for (n, _), batch in schedule.items() if n < 33
              for key, _ in batch for case in index.get(key, ())}
@@ -193,6 +217,7 @@ def prospective_audit(runs, index, held):
         notes = get(f'check-runs/{check}/annotations?per_page=100')
         replies = predictions(notes, n)
         delivery(notes, replies, delivery_counts)
+        free_route(notes, replies, models)
         for provider in ('OpenRouter', 'Groq'):
             if (provider, 0) in replies:
                 assert [(k, l) for k, _, l in replies[provider, 0]] == list(zip(keys, labels))
@@ -203,6 +228,7 @@ def prospective_audit(runs, index, held):
     assert len({r[0] for r in rows}) == len(rows)
     print('::notice title=Prospective fallback::' + json.dumps(dict(
         rounds=completed, scores=prospective(rows, prior, index, held), delivery=delivery_counts)))
+    return len(completed)
 
 
 def main():
@@ -226,7 +252,8 @@ def main():
             index[row['id']].add(i)
     runs = get('actions/workflows/provider-test.yml/runs?branch=codex%2Fprovider-test&per_page=100')['workflow_runs']
     by_number = {r['run_number']: r for r in runs}
-    prospective_audit(by_number, index, held)
+    models = defaultdict(Counter)
+    fresh = prospective_audit(by_number, index, held, models)
     samples = defaultdict(list)
     observations = {}
     outcomes = defaultdict(Counter)
@@ -239,6 +266,7 @@ def main():
         notes = get(f'check-runs/{check}/annotations?per_page=100')
         observed = predictions(notes, n)
         delivery(notes, observed, outcomes)
+        free_route(notes, observed, models)
         shared = observed['Groq', 0]
         for provider in outcomes:
             reply = observed.get((provider, 0))
@@ -250,6 +278,9 @@ def main():
             samples[provider].extend(rows)
             if not batch and provider == 'Groq':
                 samples['Groq shared'].extend(rows)
+    assert sum(v['batches'] for v in models.values()) == len(observations) + fresh
+    assert all(v['batches'] == v['valid'] + v['truncated'] + v['other'] for v in models.values())
+    print('::notice title=Free route delivery::' + json.dumps(models))
     expected = {'Groq':[218,224,279], 'Groq shared':[54,56,68], 'OpenRouter':[45,38,49],
                 'Cloudflare':[41,37,44], 'Gemini':[29,27,35]}
     for name, reference in expected.items():
