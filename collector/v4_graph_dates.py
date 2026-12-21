@@ -92,6 +92,57 @@ def single_evidence(case, event, rows, target, outcome, totals):
         count('no alternative')
 
 
+def publication_probe(events, cases, rows, targets, hits):
+    """Select without the answer key, then score and separate out-of-sample cases."""
+    import engine
+    from datetime import date
+    minimum = engine.R['llm'].get('valid_from', engine.R['llm']['version'])
+    counts = defaultdict(Counter)
+    for pos, (event, case) in enumerate(zip(events, cases, strict=True)):
+        dated = [r for r in case['reports'] if r.get('reported')]
+        if len(dated) != 1 or not event.get('stated') or not event.get('d'):
+            continue
+        chosen = day(event['d'])
+        if chosen != dated[0]['published']:
+            continue
+        proposals = defaultdict(set)
+        for report in case['reports']:
+            row = rows[report['id']]
+            rules = row.get('R0') or {}
+            other = rules.get('i')
+            if not rules.get('ip') or not other or not engine.valid_day(other) or other == chosen:
+                continue
+            gap = (date.fromisoformat(report['published']) - date.fromisoformat(other)).days
+            if gap < 0:
+                continue
+            for field in ('L','L2','X'):
+                reading = row.get(field) or {}
+                if reading.get('ok') is not True or reading.get('dc') is not True or reading.get('dt') != other:
+                    continue
+                checks = {
+                    'different report': report['id'] != dated[0]['id'],
+                    'not accepted': not dated[0].get('date_accepted') or dated[0]['reported'] != chosen,
+                    'not counted': case['status'] != 'counted' or row.get('nx') or row.get('uv'),
+                    'old reading': (reading.get('v') or 0) < minimum,
+                    'category mismatch': engine.fam(reading.get('c')) != engine.fam(row.get('c')),
+                    'outside window': gap > 60 and row.get('k') != 'f',
+                    'footage': gap == 0 and not engine.reading_clock(reading) and engine.FOOTAGE_UPDATE.search(row['t']),
+                }
+                proposals[other].add(tuple(k for k,v in checks.items() if v))
+        if len(proposals) != 1:
+            continue
+        candidate, alternatives = next(iter(proposals.items()))
+        outcome = ('unscored' if not hits.get(pos) else 'shared' if len(hits[pos]) != 1 else
+                   'would fix' if candidate in targets[pos] else 'would break' if chosen in targets[pos] else 'still wrong')
+        counts['all'][outcome] += 1
+        if () in alternatives:
+            counts['eligible'][outcome] += 1
+        else:
+            for reason in set().union(*alternatives):
+                counts[reason][outcome] += 1
+    print('::notice title=Publication alternate guards::'+json.dumps(counts))
+
+
 def audit(expected, original, events, cases, rows=None):
     assert len(cases) == len(events)
     index = by_report(events)
@@ -142,6 +193,7 @@ def audit(expected, original, events, cases, rows=None):
             signals[case['date_dispute']][outcome] += 1
     assert signals['accepted_dates'] + signals['unconfirmed_dates'] == signals['reported']
     if rows is not None:
+        publication_probe(events, cases, rows, targets, hits)
         assert single['one source'] + single['multiple sources'] == groups['single report']
         print('::notice title=Single date evidence::'+json.dumps(single))
     collisions = sum(len(v) for v in hits.values() if len(v)>1)
