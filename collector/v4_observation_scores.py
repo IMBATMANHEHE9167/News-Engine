@@ -193,7 +193,41 @@ def free_route(notes, replies, models):
         stats['other'] += 1
 
 
-def prospective_audit(runs, index, held, models):
+def completed_days(history):
+    """Use whole UTC calendar days between observations, with no rolling-window overlap."""
+    start, end = min(history).date(), max(history).date()
+    day = start + timedelta(days=1)
+    summary = {}
+    while day < end:
+        starts = sorted(stamp for stamp in history if stamp.date() == day)
+        assert len(starts) <= 6
+        outcomes = defaultdict(Counter)
+        stats = defaultdict(Counter)
+        seen = defaultdict(set)
+        for stamp in starts:
+            notes, replies = history[stamp]
+            delivery(notes, replies, outcomes)
+            for (provider, _), rows in replies.items():
+                for key, answer, label in rows:
+                    assert key not in seen[provider]
+                    seen[provider].add(key)
+                    stats[provider]['valid'] += 1
+                    if label != 'hold':
+                        stats[provider]['scored'] += 1
+                        stats[provider]['correct'] += answer == label
+                        stats[provider]['always_new'] += label == 'new_incident'
+        for name in ('Groq','OpenRouter','Cloudflare','Gemini'):
+            assert sum(outcomes[name].values()) == len(starts)
+            stats[name]['valid'] += 0
+            for reason, n in outcomes[name].items():
+                if reason != 'valid':
+                    stats[name][reason] = n
+        summary[day.isoformat()] = dict(starts=len(starts), unused_starts=6-len(starts), providers=stats)
+        day += timedelta(days=1)
+    print('::notice title=Whole UTC samples::' + json.dumps(summary))
+
+
+def prospective_audit(runs, index, held, models, history):
     schedule = distinct_schedule()
     prior = {case for (n, _), batch in schedule.items() if n < 33
              for key, _ in batch for case in index.get(key, ())}
@@ -216,6 +250,7 @@ def prospective_audit(runs, index, held, models):
         previous = stamp
         notes = get(f'check-runs/{check}/annotations?per_page=100')
         replies = predictions(notes, n)
+        history[stamp] = (notes, replies)
         delivery(notes, replies, delivery_counts)
         free_route(notes, replies, models)
         for provider in ('OpenRouter', 'Groq'):
@@ -253,7 +288,8 @@ def main():
     runs = get('actions/workflows/provider-test.yml/runs?branch=codex%2Fprovider-test&per_page=100')['workflow_runs']
     by_number = {r['run_number']: r for r in runs}
     models = defaultdict(Counter)
-    fresh = prospective_audit(by_number, index, held, models)
+    history = {}
+    fresh = prospective_audit(by_number, index, held, models, history)
     samples = defaultdict(list)
     observations = {}
     outcomes = defaultdict(Counter)
@@ -274,6 +310,7 @@ def main():
         stamp = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
         assert not observations or stamp - max(observations) >= timedelta(hours=4)
         observations[stamp] = observed
+        history[stamp] = (notes, observed)
         for (provider, batch), rows in sorted(observed.items()):
             samples[provider].extend(rows)
             if not batch and provider == 'Groq':
@@ -281,6 +318,7 @@ def main():
     assert sum(v['batches'] for v in models.values()) == len(observations) + fresh
     assert all(v['batches'] == v['valid'] + v['truncated'] + v['other'] for v in models.values())
     print('::notice title=Free route delivery::' + json.dumps(models))
+    completed_days(history)
     expected = {'Groq':[218,224,279], 'Groq shared':[54,56,68], 'OpenRouter':[45,38,49],
                 'Cloudflare':[41,37,44], 'Gemini':[29,27,35]}
     for name, reference in expected.items():
