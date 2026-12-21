@@ -994,9 +994,9 @@ def run(dry_run=False, *, restore_versions=False):
             checked = {row['id'] for row in shortlist if row['id'] in approved and row['id'] in DECEMBER_KEYS
                        and row.get('u') == DECEMBER_KEYS[row['id']][0]
                        and article_revision(row) == revisions[row['id']]}
-            print('::notice title=December source verification::' + json.dumps(dict(
+            Path('december-verification.json').write_text(json.dumps(dict(
                 eligible=len(checked), expected=len(DECEMBER_KEYS), snapshot=snapshot,
-                all_verified=checked == set(DECEMBER_KEYS))))
+                all_verified=checked == set(DECEMBER_KEYS))), encoding='utf-8')
             matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]
             print('::notice title=Blind article checks::' + json.dumps(dict(
                 link=any(r['id'] == BLIND_ID and r.get('u') == BLIND_URL for r in shortlist),

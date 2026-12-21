@@ -339,6 +339,22 @@ DECEMBER_KEYS = {
 }
 
 
+def december_trial(key, message, age, *, verification, snapshot, prior_calls, **gates):
+    """Send one fixed paraphrase only after checking both source records."""
+    import re
+    if (key not in DECEMBER_KEYS or not isinstance(snapshot, str)
+            or not re.fullmatch('[a-f0-9]{40}', snapshot)
+            or not isinstance(verification, dict) or verification.get('all_verified') is not True
+            or verification.get('snapshot') != snapshot
+            or any(verification.get(k) != len(DECEMBER_KEYS) for k in ('eligible','expected'))
+            or llm.form_revision() != '8ef3c842a017d139'
+            or not trial_room(message, age, prior_calls, **gates)):
+        return {'deferred':True}
+    _, publication, _, title, text = DECEMBER_KEYS[key]
+    answer = groq_form(dict(id=key, d=publication, t=title), text)
+    return december_score(key, answer, GROQ_MODEL)
+
+
 def december_score(key, form, model):
     """Grade the pre-recorded fields only. Preserve invalid raw answers as failures."""
     from v4_archive import archive_view, matches_schema, valid_clock
