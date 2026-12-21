@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:21:13.490Z",
+ "updated": "2026-12-21T06:25:56.659Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,26 +1018,26 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 88,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22627,
-  "pairs_judged_same": 16036,
+  "pairs_judged": 22642,
+  "pairs_judged_same": 16050,
   "judge_checked_by_expert": 20019,
   "judge_overturned_by_expert": 6287,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 401,
+  "placed_spot": 402,
   "placed_neighbourhood": 429,
   "placed_area_only": 1515,
   "named_place_not_spotted": 1308,
   "unverified": 1,
-  "ruled_out_by_ai": 1342,
+  "ruled_out_by_ai": 1343,
   "future_times": 0,
-  "reports": 6815,
-  "cases": 2482
+  "reports": 6820,
+  "cases": 2484
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,21 @@
     ]
    },
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1255,18 +1270,23 @@
     ]
    },
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1335,32 +1355,12 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1385,6 +1385,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Nimone",
+    "area": "Shirur",
+    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
+    "d": "2026-12-21"
+   },
    {
     "place": "Kharadi data center",
     "area": "Kharadi",
@@ -1432,12 +1438,6 @@
     "area": "Sus / Mahalunge",
     "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
     "d": "2026-12-20"
-   },
-   {
-    "place": "Nimone",
-    "area": "Shirur",
-    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
-    "d": "2026-12-19"
    },
    {
     "place": "HP petrol pump on Chakan-Shikrapur Highway",
