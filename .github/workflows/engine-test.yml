@@ -3276,6 +3276,9 @@ jobs:
           fixture='{"artifacts":[{"id":99,"created_at":"2026-12-18T12:55:35Z","expired":false,"workflow_run":{"head_branch":"engine-test","head_repository_id":1,"repository_id":1,"id":1}},{"id":88,"created_at":"2026-12-18T13:10:55Z","expired":false,"workflow_run":{"head_branch":"engine-test","head_repository_id":1,"repository_id":1,"id":2}}]}'
           [[ "$(jq -r "$choose" <<< "$fixture")" == 2 ]]
           prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=article-status&per_page=100" --jq "$choose")
+          if [[ "${{ contains(github.event.head_commit.message, '[verify-versions]') }}" == true ]]; then
+            prior=50728943637
+          fi
           [[ "$prior" =~ ^[0-9]+$ && "$prior" -ge 50302124416 ]]
           echo "prior=$prior" >> "$GITHUB_OUTPUT"
           echo "::notice title=Article checkpoint::$prior"
@@ -3286,6 +3289,31 @@ jobs:
           run-id: ${{ steps.article_checkpoint.outputs.prior }}
           path: previous-articles
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: contains(github.event.head_commit.message, '[verify-versions]') && steps.article_checkpoint.outputs.prior != ''
+        with:
+          name: article-status
+          run-id: 50728213286
+          path: before-recovery
+          github-token: ${{ github.token }}
+      - name: Compare recovered December versions against the original checkpoint
+        if: contains(github.event.head_commit.message, '[verify-versions]') && steps.article_checkpoint.outputs.prior != ''
+        run: |
+          PYTHONPATH=collector python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          from v4_article_probe import availability_checkpoint
+          from v4_article_history import replay
+          old, holds, versions = availability_checkpoint(Path('before-recovery'))
+          current, paused, restored = availability_checkpoint(Path('previous-articles'))
+          assert old == current and holds == paused and len(old) == 62
+          additions = {k:v for k,v in replay(restrictions=paused).items()
+                       if k not in versions and old.get(k) == 'headline_and_body_match'}
+          assert additions and restored == versions | additions
+          assert all(re.fullmatch('[a-f0-9]{64}', v) for v in restored.values())
+          print('::notice title=Verified restored versions::'+json.dumps(dict(
+                checks=len(old), holds=len(paused), previous=len(versions), recovered=len(additions), final=len(restored))))
+          PY
       - name: Audit first recorded article matches without publisher requests
         if: contains(github.event.head_commit.message, '[article-history]') && steps.article_checkpoint.outputs.prior != ''
         env:
