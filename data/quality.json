@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T16:32:36.558Z",
+ "updated": "2026-12-21T17:31:18.529Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1028,23 +1028,23 @@
   "split_cases": 15,
   "judged_same_kept_apart": 102,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22987,
-  "pairs_judged_same": 16302,
+  "waiting_for_judge": 1,
+  "pairs_judged": 22999,
+  "pairs_judged_same": 16314,
   "judge_checked_by_expert": 20344,
   "judge_overturned_by_expert": 6388,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 404,
+  "placed_spot": 405,
   "placed_neighbourhood": 430,
-  "placed_area_only": 1522,
-  "named_place_not_spotted": 1315,
+  "placed_area_only": 1521,
+  "named_place_not_spotted": 1314,
   "unverified": 0,
-  "ruled_out_by_ai": 1350,
+  "ruled_out_by_ai": 1351,
   "future_times": 0,
-  "reports": 6889,
+  "reports": 6895,
   "cases": 2496
  },
  "examples": {
@@ -1239,6 +1239,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1320,11 +1340,15 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
+    "source": "lks",
+    "days": 8,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
     ]
    },
    {
@@ -1356,18 +1380,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1378,25 +1390,13 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pimpri Colony",
+    "place": "SRA project, Pimpri Colony",
     "area": "Pimpri",
-    "t": "पुणे हादरलं! मजुराच्या घरात घुसून महिलेवर अत्याचार, मंगळसूत्रही चोरलं",
+    "t": "Pimpri Crime News : पिंपरीत महिलेवर अत्याचार; अवघ्या तीन तासांत तीन आरोपी पोलिसांच्या ताब्",
     "d": "2026-12-21"
    },
    {
@@ -1412,9 +1412,9 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Shirur Criti Care Multispeciality Hospital, Shirur",
-    "area": "Shirur",
-    "t": "Three directors of Shirur Criti Care Multispeciality Hospital, Dr Shubham Ashok Bhutkar, D",
+    "place": "Wakdewadi Flyover, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "A commuter, Mandar Waste, sustained a minor neck injury after allegedly coming into contac",
     "d": "2026-12-21"
    },
    {
@@ -1448,12 +1448,6 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Wakdewadi Flyover",
-    "area": "Shivajinagar",
-    "t": "Banned Nylon Manja Injures Commuter At Wakdewadi Flyover In Pune; Eyewitnesses Demand Stri",
-    "d": "2026-12-21"
-   },
-   {
     "place": "near Khandale village in Shirur taluka",
     "area": "Shikrapur / Ranjangaon",
     "t": "Teen Among Three Killed in Head-On Truck Collision On Pune-Nagar Highway",
@@ -1481,6 +1475,12 @@
     "place": "near stream, Rui village limits, Bhigwan Road",
     "area": "Baramati",
     "t": "Baramati Crime News | दुचाकीवरून तलवार घेऊन फिरणाऱ्या तरुणाचा थरार; भिगवण रोडवर पोलिसांचा ",
+    "d": "2026-12-20"
+   },
+   {
+    "place": "Sarkar Complex Building, Daware Vasti, Ambethan, Khed",
+    "area": "Sus / Mahalunge",
+    "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
     "d": "2026-12-20"
    }
   ],
