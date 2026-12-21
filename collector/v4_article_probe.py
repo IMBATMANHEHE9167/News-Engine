@@ -931,7 +931,7 @@ def run(dry_run=False, *, restore_versions=False):
         print('::notice title=Article reading shortlist::' + json.dumps(reasons))
         # Keep model answers, article text and links out of the blind review index.
         keys = sorted(row['id'] for row in shortlist if re.fullmatch('[a-z0-9]{1,16}', row['id']))
-        print('::notice title=Blind article candidates::' + json.dumps(keys))
+        print('::notice title=Blind article candidates::' + str(len(keys)))
         if alternate:
             from v4_form_probe import blind_eligible, blind_pool, BLIND_ID, BLIND_URL, ROLE_ID
             from v4_form_probe import REVIEW_HOLDS, PROPERTY_ID
@@ -954,7 +954,11 @@ def run(dry_run=False, *, restore_versions=False):
                 print('Blind property sample ' + label + ' ' + json.dumps(dict(sample=sample, flagged=flagged)))
             print('::notice title=Blind article unchecked::' + json.dumps({k: len(v) for k, v in pending_pool.items()}))
             assert sorted(k for group in pool.values() for k in group) == keys
-            print('::notice title=Blind article pool::' + json.dumps(pool))
+            print('::notice title=Blind article pool::' + json.dumps({k:len(v) for k,v in pool.items()}))
+            approved = set(pool.get('review', []))
+            review_index = {r['id']: reviewed_host(r['u']) for r in shortlist if r['id'] in approved}
+            assert set(review_index) == approved and not set(review_index.values()).intersection(blocked | {None})
+            print('Manual review candidates ' + json.dumps(review_index, sort_keys=True))
             matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]
             print('::notice title=Blind article checks::' + json.dumps(dict(
                 link=any(r['id'] == BLIND_ID and r.get('u') == BLIND_URL for r in shortlist),
