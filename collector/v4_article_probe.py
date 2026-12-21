@@ -454,6 +454,25 @@ def availability_view(reports, rows, blocked):
     return view
 
 
+def export_availability(groups, columns, totals):
+    """Export only aggregate counts and validate the file as another reader sees it."""
+    import csv
+    path = Path('archive-availability.csv')
+    with path.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(['publication_year','category',*columns,'reports'])
+        for (year, category), counts in sorted(groups.items()):
+            if not all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', str(key)) for key in (year, category)):
+                raise ValueError('Unexpected availability label')
+            writer.writerow([year, category, *(counts[k] for k in columns), sum(counts.values())])
+    with path.open(encoding='utf-8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len(groups)
+    assert len({(row['publication_year'], row['category']) for row in rows}) == len(groups)
+    assert all(sum(int(row[k]) for k in columns) == int(row['reports']) for row in rows)
+    assert all(sum(int(row[k]) for row in rows) == totals[k] for k in columns)
+
+
 def write_availability(reports, results, revisions, rows, blocked):
     reports = availability_view(reports, rows, blocked)
     index = {row['id']: row for row in rows}
@@ -469,6 +488,7 @@ def write_availability(reports, results, revisions, rows, blocked):
     if (sum(totals.values()) != expected or sum(groups.values(), Counter()) != totals
             or sum(reasons.values()) != totals['other']):
         raise ValueError('Article availability does not reconcile')
+    export_availability(groups, columns, totals)
     for axis, values in coverage_rollups(groups, totals).items():
         for label, counts in sorted(values.items()):
             print('Archive coverage ' + axis + ' ' + json.dumps([label, sum(counts.values()),

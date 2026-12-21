@@ -3412,6 +3412,13 @@ jobs:
           name: article-status
           path: article-status.json
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('archive-availability.csv') != ''
+        with:
+          name: archive-availability
+          path: archive-availability.csv
+          retention-days: 14
+          if-no-files-found: error
   archive-cyber:
     if: contains(github.event.head_commit.message, '[archive-cyber]') && github.run_attempt == 1
     runs-on: ubuntu-latest
