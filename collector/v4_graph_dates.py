@@ -155,14 +155,9 @@ def conflict_summary(cases, hits, targets):
         label = ('unscored' if not outcomes else outcomes[0] if len(outcomes) == 1
                  else 'shared different dates' if len(targets[pos]) > 1 else 'shared same date')
         group[label] += 1
-        neighbors = defaultdict(set)
-        for edge in case['links']:
-            if edge['same']:
-                neighbors[edge['left']].add(edge['right'])
-                neighbors[edge['right']].add(edge['left'])
         conflicts = [edge for edge in case['links'] if not edge['same']]
         assert conflicts
-        bridged = sum(bool(neighbors[e['left']] & neighbors[e['right']]) for e in conflicts)
+        bridged = sum(bool(e['common']) for e in conflicts)
         group['opposing pairs'] += len(conflicts)
         group['pairs with common match'] += bridged
         if bridged == len(conflicts):

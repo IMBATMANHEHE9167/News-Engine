@@ -151,6 +151,7 @@ def run():
             if key not in prior and mode in ('prior absent only','restore all six'):
                 del votes[key]
         replay = deepcopy(rows)
+        replacements = {}
         if mode == 'publication alternative':
             records = {r['id']:r for r in replay}
             replacements = publication_changes(baseline_events, records)
@@ -180,7 +181,7 @@ def run():
             def days(batch):
                 return {frozenset(r['id'] for r in e['reports']): (e.get('stated'),e['d']) for e in batch}
             before, after = days(baseline_events), days(events)
-            result.update(replacements=len(replacements) if mode != 'live' else 0,
+            result.update(replacements=len(replacements),
                           changed_days=sum(before[k]!=after[k] for k in before.keys() & after.keys()),
                           dropped_pending=len(queue-waiting))
             if dates_only or mode == 'live':

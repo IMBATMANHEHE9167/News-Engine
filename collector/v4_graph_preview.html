@@ -94,8 +94,11 @@ function render(){
    links.addEventListener('toggle',()=>{
     if(!links.open||links.dataset.loaded)return;
     links.dataset.loaded='yes';
-    for(const edge of [...c.links].sort((a,b)=>Number(a.same)-Number(b.same)))
-     add(links,'div','#'+edge.left+' and #'+edge.right+' · '+edge.review+' · '+(edge.same?'same incident':'different incidents'));
+    for(const edge of [...c.links].sort((a,b)=>Number(a.same)-Number(b.same))){
+     const item=add(links,'div','#'+edge.left+' and #'+edge.right+' · '+edge.review+' · '+(edge.same?'same incident':'different incidents'));
+     if(!edge.same)add(item,'small',edge.common.length?
+       ' · Both matched '+edge.common.map(id=>'#'+id).join(', '):' · No shared match in this group');
+    }
    });
   }
   if(c.differences.length)add(branch,'p','Reports differ on '+c.differences.map(k=>k==='reported'?'incident day':k).join(', ')+'. They may describe different stages.');

@@ -166,6 +166,14 @@ def link_evidence(cases, rows, votes):
                 else:
                     continue
                 links.append(dict(left=a,right=b,review=label,same=same))
+            matches = defaultdict(set)
+            for edge in links:
+                if edge['same']:
+                    matches[edge['left']].add(edge['right'])
+                    matches[edge['right']].add(edge['left'])
+            for edge in links:
+                if not edge['same']:
+                    edge['common'] = sorted(matches[edge['left']] & matches[edge['right']])
             if any(not edge['same'] and edge['review']=='expert review' for edge in links):
                 status = 'expert disagreement'
             elif any(not edge['same'] for edge in links):
@@ -286,6 +294,10 @@ def checks():
     votes = {'a|b':False,'a|c':'same','a|z':True}
     assert link_evidence([sample], [], votes) == {'first review disagreement':1}
     assert len(sample['links']) == 2 and sample['links'][0]['same'] is False
+    assert sample['links'][0]['common'] == []
+    link_evidence([sample], [], {**votes, 'b|c':True, 'b|z':'same'})
+    assert sample['links'][0]['common'] == ['c']
+    assert all('common' not in edge for edge in sample['links'] if edge['same'])
     assert link_evidence([sample], [], dict(votes, **{'b|c':'diff'})) == {'expert disagreement':1}
     assert link_evidence([sample], [dict(id='a',uv=True)], votes) == {'withheld':1}
     assert sample['links'] == []

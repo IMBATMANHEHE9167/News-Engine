@@ -23,8 +23,10 @@ details.querySelector('summary').click();check(details.open);
 el('query').value='impossible query with no matches';render();
 check(el('page').textContent==='No matches' && el('next').disabled);
 el('reset').click();check(el('list').children.length===25 && !el('query').value);
-const linkedCase=cases.find(c=>c.status==='counted'&&c.links.some(l=>!l.same));
-const edge=linkedCase.links.find(l=>!l.same);
+for(const shared of [true,false]){
+const fits=l=>!l.same&&Boolean(l.common.length)===shared;
+const linkedCase=cases.find(c=>c.status==='counted'&&c.links.some(fits));
+const edge=linkedCase.links.find(fits);
 el('links').value=linkedCase.link_status;el('query').value=linkedCase.id;
 el('links').dispatchEvent(new Event('input',{bubbles:true}));
 const linkPanel=el('list').querySelector('section details');
@@ -34,9 +36,12 @@ linkPanel.querySelector('summary').click();check(linkPanel.open);
 linkPanel.dispatchEvent(new Event('toggle'));
 check(linkPanel.textContent.includes('#'+edge.left+' and #'+edge.right+' · '+edge.review));
 check(linkPanel.querySelector('div').textContent.includes('different incidents'));
+const pair=[...linkPanel.querySelectorAll('div')].find(d=>d.textContent.startsWith('#'+edge.left+' and #'+edge.right+' ·'));
+check(pair.querySelector('small').textContent.includes(shared?'Both matched #'+edge.common[0]:'No shared match'));
 linkPanel.dispatchEvent(new Event('toggle'));
 check(linkPanel.querySelectorAll('div').length===linkedCase.links.length);
 el('reset').click();check(!el('links').value);
+}
 const reviewed=cases.filter(c=>c.status==='counted').flatMap(c=>c.reports).find(r=>r.candidate);
 check(reviewed && !reviewed.force && reviewed.publishers.length>=2);
 el('candidate').value=reviewed.candidate;
