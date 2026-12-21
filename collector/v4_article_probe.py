@@ -1022,7 +1022,11 @@ def run(dry_run=False, *, restore_versions=False):
         revisions[row['id']] = article_revision(row)
         blocked.add(host)
         save()
-        status = probe(row['u'], opener, row.get('t') or '')
+        if independent:
+            from v4_article_history import review_signals
+            status = review_signals(row['u'], row.get('t') or '', opener=opener)['status']
+        else:
+            status = probe(row['u'], opener, row.get('t') or '')
         results[row['id']] = latest[row['s']] = status
         if status == 'headline_and_body_match':
             matched.add(row['id'])

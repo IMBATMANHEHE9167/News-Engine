@@ -142,6 +142,13 @@ def review_signals(url, headline, *, opener):
         return dict(status=status)
     signals = {}
     def summarize(text):
+        if re.search(r'\b(?:minors?|children|child|juveniles?|students?|school\w*|girls?|boys?|teen\w*|'
+                     r'rape\w*|sexual\w*|molest\w*|pocso)\b|'
+                     r'(?<!\d)(?:[0-9]|1[0-7])[- ]year[- ]old\b|'
+                     r'अल्पवयीन|बालक|बालिका|मुलग|मुली|विद्यार्थ|बलात्कार|विनयभंग|लैंगिक|पोक्सो|'
+                     r'(?<!\d)(?:[0-9०-९]|[1१][0-7०-७])\s*वर्षीय', text, re.I):
+            signals['withhold'] = True
+            return
         signals['topics'] = headline_cues(text)
         signals['timing'] = [label for label, pattern in (
             ('weekday', r'\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|सोमवार|मंगळवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार'),
@@ -150,7 +157,7 @@ def review_signals(url, headline, *, opener):
             ('detention', r'\b(?:held|detained|custody)\b|ताब्यात|कोठडी'),
         ) if re.search(pattern, text, re.I)]
     assert classify(capture.raw.decode(capture.encoding, 'replace'), headline, on_match=summarize) == status
-    return dict(status=status, **signals)
+    return dict(status='review_hold') if signals.get('withhold') else dict(status=status, **signals)
 
 
 def check_review_pages(candidates, review, blocked, snapshot, *, current, check):

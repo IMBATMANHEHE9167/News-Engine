@@ -3233,6 +3233,9 @@ jobs:
               opener.open.assert_called_once()
               return result
           assert test(page, 200) == dict(status='headline_and_body_match', topics=['road'], timing=['weekday', 'relative'])
+          for marker in ('three minors','17-year-old','अल्पवयीन','१६ वर्षीय','POCSO','sexual assault'):
+              assert test(page.replace('yesterday', marker), 200) == dict(status='review_hold')
+          assert test(page.replace('yesterday', '27-year-old'), 200)['status'] == 'headline_and_body_match'
           assert test(page, 206) == dict(status='partial_response')
           assert test('<title>Access denied</title>', 200) == dict(status='access_check')
           PY
