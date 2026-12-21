@@ -5,7 +5,7 @@ import subprocess
 from collections import Counter, defaultdict
 
 from v4_date_check import FIXTURE, by_report, distinct_dates, distinct_score
-from v4_graph_preview import build, day, stations
+from v4_graph_preview import build, day, stations, link_evidence
 
 
 def comparison_value(data, field):
@@ -143,6 +143,35 @@ def publication_probe(events, cases, rows, targets, hits):
     print('::notice title=Publication alternate guards::'+json.dumps(counts))
 
 
+def conflict_summary(cases, hits, targets):
+    """Separate reference coverage from agreement about report identity."""
+    counts = defaultdict(Counter)
+    for pos, case in enumerate(cases):
+        if not case.get('link_status', '').endswith('disagreement'):
+            continue
+        group = counts[case['status'] + ' ' + case['link_status']]
+        group['cases'] += 1
+        outcomes = hits.get(pos, [])
+        label = ('unscored' if not outcomes else outcomes[0] if len(outcomes) == 1
+                 else 'shared different dates' if len(targets[pos]) > 1 else 'shared same date')
+        group[label] += 1
+        neighbors = defaultdict(set)
+        for edge in case['links']:
+            if edge['same']:
+                neighbors[edge['left']].add(edge['right'])
+                neighbors[edge['right']].add(edge['left'])
+        conflicts = [edge for edge in case['links'] if not edge['same']]
+        assert conflicts
+        bridged = sum(bool(neighbors[e['left']] & neighbors[e['right']]) for e in conflicts)
+        group['opposing pairs'] += len(conflicts)
+        group['pairs with common match'] += bridged
+        if bridged == len(conflicts):
+            group['all conflicts have common match'] += 1
+        if case.get('date_dispute') == 'accepted_dates':
+            group['accepted dates ' + label] += 1
+    return counts
+
+
 def audit(expected, original, events, cases, rows=None):
     assert len(cases) == len(events)
     index = by_report(events)
@@ -193,6 +222,7 @@ def audit(expected, original, events, cases, rows=None):
             signals[case['date_dispute']][outcome] += 1
     assert signals['accepted_dates'] + signals['unconfirmed_dates'] == signals['reported']
     if rows is not None:
+        print('::notice title=Conflicting pair references::'+json.dumps(conflict_summary(cases, hits, targets)))
         publication_probe(events, cases, rows, targets, hits)
         assert single['one source'] + single['multiple sources'] == groups['single report']
         print('::notice title=Single date evidence::'+json.dumps(single))
@@ -309,12 +339,21 @@ def main():
     events = load(rev,'events')
     rows = load(rev,'incidents')
     cases = build(events,rows,load(rev,'meta'),stations())
+    votes = load(rev,'pairs4')
+    link_evidence(cases, rows, votes)
+    sample = [dict(status='counted',category='theft',reports=[dict(id=k) for k in 'abc'])]
+    link_evidence(sample, [], {'a|b':'diff','a|c':True,'b|c':'same'})
+    test = conflict_summary(sample, {0:['wrong','correct']}, {0:{'x','y'}})['counted expert disagreement']
+    assert test['shared different dates'] == test['all conflicts have common match'] == 1
+    link_evidence(sample, [], {'a|b':False,'b|c':'same'})
+    test = conflict_summary(sample, {}, {})['counted first review disagreement']
+    assert test['unscored'] == 1 and not test['pairs with common match']
     print('::notice title=Graph reference audit::'+rev+' '+json.dumps(
         audit(expected, original, events, cases, {r['id']:r for r in rows})))
     assert [vote(x) for x in (True, False, 'same','diff',None)] == [
         'fast same','fast different','expert same','expert different','absent']
     previous = load(key,'pairs4')
-    profiles = shared_profiles(expected, original, cases, load(rev,'pairs4'),previous,{r['id']:r for r in rows})
+    profiles = shared_profiles(expected, original, cases, votes,previous,{r['id']:r for r in rows})
     print('::notice title=Shared case evidence::'+json.dumps(profiles))
 
 
