@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:27:51.122Z",
+ "updated": "2026-12-21T10:28:55.903Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -657,9 +657,13 @@
   },
   {
    "name": "Mandar Kiwale attacked outside Shivajinagar court (25 Nov 2026), heavily covered for days, is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
+   "ok": false,
+   "detail": "2 cases",
+   "bad": [
+    [
+     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+    ]
+   ]
   },
   {
    "name": "Bopdev Ghat tempo crash into students at a bus stop (25 Nov 2026) is one case",
@@ -825,9 +829,13 @@
   },
   {
    "name": "Pune court attack on Mandar Kivale (Nov 2026): every report, on X or in print, is one case",
-   "ok": true,
-   "detail": "one case",
-   "bad": []
+   "ok": false,
+   "detail": "2 cases",
+   "bad": [
+    [
+     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+    ]
+   ]
   },
   {
    "name": "Court attack: the Shubham Chavan revenge story, the lawyers' account (ABP) and the Shivajinagar court firing report are one case (founder, 25 Nov 2026)",
@@ -1018,13 +1026,13 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 89,
+  "judged_same_kept_apart": 97,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22771,
-  "pairs_judged_same": 16140,
-  "judge_checked_by_expert": 20119,
-  "judge_overturned_by_expert": 6322,
+  "waiting_for_judge": 3,
+  "pairs_judged": 22864,
+  "pairs_judged_same": 16213,
+  "judge_checked_by_expert": 20169,
+  "judge_overturned_by_expert": 6337,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1032,17 +1040,17 @@
   "placed_spot": 403,
   "placed_neighbourhood": 430,
   "placed_area_only": 1515,
-  "named_place_not_spotted": 1309,
-  "unverified": 2,
-  "ruled_out_by_ai": 1347,
+  "named_place_not_spotted": 1310,
+  "unverified": 0,
+  "ruled_out_by_ai": 1349,
   "future_times": 0,
-  "reports": 6845,
-  "cases": 2488
+  "reports": 6858,
+  "cases": 2489
  },
  "examples": {
   "split_cases": [
    [
-    "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore into multiple accounts between December 14 and 17. The funds reportedly included ₹88 crore from the Chief Minister Gram Sadak…",
+    "Bank of Maharashtra Cyberattack: Six in Custody, Rs 15 Crore Frozen, Says Pune Police Commissioner",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1118,7 @@
   ],
   "date_spread": [
    {
-    "t": "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore into multiple accounts between December 14 and 17. The funds reportedly included ₹88 crore from the Chief Minister Gram Sadak…",
+    "t": "Bank of Maharashtra Cyberattack: Six in Custody, Rs 15 Crore Frozen, Says Pune Police Commissioner",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1231,6 +1239,64 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1260,67 +1326,9 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -1386,6 +1394,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center",
+    "area": "Shivajinagar",
+    "t": "धक्कादायक! ग्राहकांना OTP गेलाच नाही, तरीही... खराडी डेटा सेंटरमधून सायबर चोरांनी केला मोठ",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Wakdewadi Flyover",
+    "area": "Shivajinagar",
+    "t": "Pune: Two-Wheeler Rider Injured By Banned Nylon Manja At Wakdewadi Flyover",
+    "d": "2026-12-21"
+   },
+   {
     "place": "near Khandale village in Shirur taluka",
     "area": "Shikrapur / Ranjangaon",
     "t": "Teen Among Three Killed in Head-On Truck Collision On Pune-Nagar Highway",
@@ -1401,12 +1421,6 @@
     "place": "a lodge in Koregaon Park and residential house",
     "area": "Loni Kalbhor",
     "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Bank of Maharashtra",
-    "area": "Shivajinagar",
-    "t": "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore in",
     "d": "2026-12-21"
    },
    {
@@ -1468,15 +1482,9 @@
     "area": "Shikrapur / Ranjangaon",
     "t": "Shikrapur Sandalwood Seizure: शिक्रापुरात १६.८४ लाखांचे चंदन जप्त; विक्रीच्या तयारीत असलेल",
     "d": "2026-12-19"
-   },
-   {
-    "place": "Salisbury Park",
-    "area": "Market Yard",
-    "t": "Pune: Worker Falls to Death From 11th Floor At Salisbury Park Construction Site, Builder a",
-    "d": "2026-12-19"
    }
   ],
   "future_times": []
  },
- "passed": 169
+ "passed": 167
 }
