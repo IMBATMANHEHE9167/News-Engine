@@ -990,6 +990,13 @@ def run(dry_run=False, *, restore_versions=False):
             review_index = {r['id']: reviewed_host(r['u']) for r in shortlist if r['id'] in approved}
             assert set(review_index) == approved and not set(review_index.values()).intersection(blocked | {None})
             print('Manual review candidates ' + json.dumps(review_index, sort_keys=True))
+            from v4_form_probe import DECEMBER_KEYS
+            checked = {row['id'] for row in shortlist if row['id'] in approved and row['id'] in DECEMBER_KEYS
+                       and row.get('u') == DECEMBER_KEYS[row['id']][0]
+                       and article_revision(row) == revisions[row['id']]}
+            print('::notice title=December source verification::' + json.dumps(dict(
+                eligible=len(checked), expected=len(DECEMBER_KEYS), snapshot=snapshot,
+                all_verified=checked == set(DECEMBER_KEYS))))
             matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]
             print('::notice title=Blind article checks::' + json.dumps(dict(
                 link=any(r['id'] == BLIND_ID and r.get('u') == BLIND_URL for r in shortlist),

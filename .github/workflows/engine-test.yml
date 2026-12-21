@@ -1656,6 +1656,30 @@ jobs:
           print(f'::notice title=Form coverage::{len(llm.CATEGORY_FIELDS)} category groups, {len(specs)} unique fields, {checks} value checks, revision {llm.form_revision()}')
           from unittest.mock import patch
           import v4_form_probe as probe
+          from v4_budget_restart import complete_fixture
+          for key, (_, _, target, _, _) in probe.DECEMBER_KEYS.items():
+              home = key == probe.GAHUNJE_ID
+              answer = complete_fixture(key, kind='new_incident', type='violence', story_stage='new_incident',
+                                        incident_date=target, incident_date_certain=True,
+                                        time='02:45' if home else '', police_station='Shirgaon Police Station' if home else '',
+                                        offenders=4 if home else None)
+              result = probe.december_score(key, answer, 'fixture')
+              assert result['raw'] == result['retained']
+              assert all(v is True or v in ('omitted','matched') for v in result['raw'].values())
+              bad = probe.december_score(key, dict(answer, time='25:00', offenders=-1, police_action=['arrest'],
+                                                incident_date_certain=False, registering_force='pune_city'), 'fixture')
+              assert not bad['raw']['day'] and not bad['raw']['no_arrest']
+              assert bad['raw']['offenders'] == 'invalid' and bad['raw']['registering_force'] == 'unsupported'
+              assert bad['retained']['registering_force'] == 'omitted'
+              if not home:
+                  assert bad['raw']['clock'] == 'invalid' and bad['retained']['clock'] == 'omitted'
+              for invalid in (dict(answer, id='other'),dict(answer, incident_date_certain=1),dict(answer, offenders=True)):
+                  try:
+                      probe.december_score(key, invalid, 'fixture')
+                  except ValueError:
+                      continue
+                  raise AssertionError('Invalid form accepted')
+          print('::notice title=December form scoring::Two simulated keys checked, no provider calls')
           alandi = dict(base, id=probe.ALANDI_ID, type='violence', weapon='koyta', offenders=2,
                         police_action=[], incident_date='2026-11-13', incident_date_certain=True,
                         part_of_day='morning', outcome='unknown')

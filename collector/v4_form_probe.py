@@ -325,9 +325,56 @@ def temple_score(form, model, body, *, scoped=False):
                 filtered_absent={k:k not in saved['facts'] for k in TEMPLE_ABSENT})
 
 
+GAHUNJE_ID = '1lxdy9'
+EMAIL_ID = '1ncafel'
+DECEMBER_KEYS = {
+    GAHUNJE_ID: ('https://www.hindustantimes.com/cities/pune-news/elderly-man-assaulted-in-upscale-building-in-gahunje-101779820046498.html',
+                 '2026-05-27', '2026-05-24', 'Assault reported at a home in Gahunje',
+                 'Four people allegedly entered a flat and assaulted a resident at about 2:45 am on Sunday. '
+                 'Shirgaon police station recorded the case. The motive remains under investigation.'),
+    EMAIL_ID: ('https://www.tv9marathi.com/maharashtra/an-email-threatening-to-blow-up-the-pune-court-with-bomb-has-been-received-1814059.html',
+               '2026-11-26', '2026-11-26', 'पुण्यात ईमेलद्वारे धमकी',
+               'कालच्या वेगळ्या घटनेनंतर आज पुण्यातील न्यायालयाला आणखी एक धमकीचा ईमेल आला. '
+               'तपासणी सुरू असताना आलेला हा तिसरा ईमेल होता. परिसर रिकामा करण्यात आला.'),
+}
+
+
+def december_score(key, form, model):
+    """Grade the pre-recorded fields only. Preserve invalid raw answers as failures."""
+    from v4_archive import archive_view, matches_schema, valid_clock
+    if (key not in DECEMBER_KEYS or not isinstance(form, dict) or form.get('id') != key
+            or llm.form_revision() != '8ef3c842a017d139' or not matches_schema(form, llm.ITEM)):
+        raise ValueError('Invalid December form or identity')
+    _, _, target, _, body = DECEMBER_KEYS[key]
+    saved = archive_view(llm.compact(form, model), body)
+    def station(value):
+        return ' '.join((value or '').casefold().split()) in (
+            'shirgaon', 'shirgaon police station', 'शिरगाव', 'शिरगाव पोलीस ठाणे')
+    def grade(ok, day, certain, actions, clock, category, stage, ps):
+        result = dict(day=ok and day == target and certain is True,
+                      no_arrest='arrest' not in actions)
+        if key == GAHUNJE_ID:
+            result.update(violence=ok and category == 'violence', initial=ok and stage == 'new_incident',
+                          clock=clock == '02:45', station=station(ps))
+        else:
+            result['clock'] = 'omitted' if not clock else 'unsupported' if valid_clock(clock) else 'invalid'
+        return result
+    raw = grade(form['kind'] != 'not_incident', form['incident_date'], form['incident_date_certain'],
+                form['police_action'], form['time'], form['type'], form.get('story_stage'), form['police_station'])
+    retained = grade(saved['ok'], saved.get('dt'), saved.get('dc'), saved.get('act', []), saved.get('tm'),
+                     saved.get('c'), saved.get('stage'), saved.get('ps'))
+    expected = 4 if key == GAHUNJE_ID else None
+    raw['offenders'] = field_result(form, 'offenders', expected)
+    retained['offenders'] = field_result({'offenders':saved.get('n')}, 'offenders', expected)
+    for field in (['registering_force','reported_motive'] if key == GAHUNJE_ID else ['registering_force']):
+        raw[field] = field_result(form, field, None)
+        retained[field] = 'unsupported' if field in saved.get('facts', {}) else 'omitted'
+    return dict(raw=raw, retained=retained)
+
+
 REVIEW_HOLDS = {
-    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze', 'orucnx'},
-    'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1', 'c8iwru'},
+    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze', 'orucnx', '1sfe3jd'},
+    'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1', 'c8iwru', 'lqdgcv'},
 }
 
 
