@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T03:21:09.745Z",
+ "updated": "2026-12-21T04:21:02.130Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22596,
-  "pairs_judged_same": 16007,
+  "pairs_judged": 22618,
+  "pairs_judged_same": 16027,
   "judge_checked_by_expert": 20019,
   "judge_overturned_by_expert": 6287,
   "non_incident_wording": 10,
@@ -1030,19 +1030,19 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 401,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1515,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1514,
   "named_place_not_spotted": 1308,
   "unverified": 1,
-  "ruled_out_by_ai": 1341,
+  "ruled_out_by_ai": 1342,
   "future_times": 0,
-  "reports": 6809,
+  "reports": 6814,
   "cases": 2482
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra cyber fraud: Police freeze over ₹15cr; BCCI gets ₹3.92cr back",
+    "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra cyber fraud: Police freeze over ₹15cr; BCCI gets ₹3.92cr back",
+    "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1231,6 +1231,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1252,13 +1279,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1340,26 +1360,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1386,9 +1386,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Bank of Maharashtra",
-    "area": "Shivajinagar",
-    "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
+    "place": "Aaskhed Budruk, Khed taluka",
+    "area": "Chakan",
+    "t": "Pune News: पुण्यातील आसखेड बुद्रुकमध्ये विषबाधेचा संशय; एकाच कुटुंबातील 7 जणांना उलट्यांचा",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Kharadi data center",
+    "area": "Kharadi",
+    "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकर",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Shri Potoba Maharaj Temple, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "Potoba Maharaj Temple Theft: श्री पोटोबा महाराज मंदिर चोरीचा तपास अद्याप निष्फळ; ७.२७ लाखा",
     "d": "2026-12-21"
    },
    {
@@ -1440,12 +1452,6 @@
     "d": "2026-12-19"
    },
    {
-    "place": "Potoba Maharaj temple, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "वडगावात पोटोबा महाराज मंदिरात चोरी; सव्वासात लाखांचे चांदीचे दागिने लंपास",
-    "d": "2026-12-19"
-   },
-   {
     "place": "Nande",
     "area": "Bavdhan",
     "t": "Pimpri-Chinchwad Police Foil ‘Special 26’-Inspired Kidnapping, Rescue Two Brothers; Four H",
@@ -1467,12 +1473,6 @@
     "place": "near Dhobi Talim, Rasta Peth",
     "area": "Old city peths",
     "t": "Crime News : पतंग उडवण्याच्या वादातून रविवार पेठेत कुटुंबाला मारहाण",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "New Katraj Tunnel",
-    "area": "Katraj",
-    "t": "Katraj Tunnel Ambulance Accident: नव्या कात्रज बोगद्यात रुग्णवाहिकेची एसयूव्हीला धडक; स्ट्",
     "d": "2026-12-19"
    }
   ],
