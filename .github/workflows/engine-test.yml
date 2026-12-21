@@ -969,6 +969,10 @@ jobs:
                 + f', {len(review)//24} whole slots before manual review')
           from v4_article_probe import review_holds
           from v4_article_probe import independent_selection
+          from v4_article_probe import unavailable_publishers
+          host_rows = [dict(id='sample',u='https://www.tv9marathi.com/example')]
+          assert unavailable_publishers(host_rows, {'sample':'http_503'}) == {'www.tv9marathi.com'}
+          assert not unavailable_publishers(host_rows, {'sample':'redirect'})
           items = [dict(id=k,t='Reported theft') for k in 'abcdefg']
           sample_events = [dict(reports=[dict(id=k) for k in group]) for group in ('ab','c','de','fg')]
           candidates = list(zip('XXYYZZW', items))

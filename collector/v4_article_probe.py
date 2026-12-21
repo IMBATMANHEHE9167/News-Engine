@@ -821,6 +821,12 @@ def independent_selection(events, rows, candidates, checked, reserved):
     return selected
 
 
+def unavailable_publishers(rows, results):
+    """Keep a 503 out of subsequent sampling until reviewed, without losing saved matches."""
+    return {host for row in rows if results.get(row['id']) == 'http_503'
+            and (host := reviewed_host(row.get('u')))}
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -889,6 +895,8 @@ def run(dry_run=False, *, restore_versions=False):
             article_requests=0, provider_requests=0)))
         return
     selected, candidates = {}, []
+    unavailable = unavailable_publishers(rows, results)
+    print('::notice title=Unavailable publishers::' + str(len(unavailable)))
     alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
     independent = os.environ.get('INDEPENDENT_ARTICLES') == 'true'
     if independent and alternate:
@@ -903,7 +911,7 @@ def run(dry_run=False, *, restore_versions=False):
         if entry.get('article_revision') != article_revision(row):
             raise ValueError('Rebuild inventory before checking a changed report')
         host = reviewed_host(row.get('u'))
-        if host and host not in blocked:
+        if host and host not in blocked and host not in unavailable:
             if alternate or independent:
                 candidates.append((host, row))
             else:
@@ -1006,6 +1014,7 @@ def run(dry_run=False, *, restore_versions=False):
                   str(blind_eligible(events, shortlist)))
         assert not any(row['id'] in results for row in selected.values())
         assert not blocked.intersection(selected)
+        assert not unavailable.intersection(selected)
         print('Article live collector: ' +
               ('idle' if collector_idle() else 'defer AI until live collector is clear'))
         print('::notice title=Article remote revision::' +
@@ -1022,6 +1031,7 @@ def run(dry_run=False, *, restore_versions=False):
     matched = set()
     save()
     for host, row in selected.items():
+        assert host not in unavailable and row['id'] not in original
         if not current_inventory(snapshot):
             print('::notice title=Article remote revision::deferred until fresh inventory')
             break
