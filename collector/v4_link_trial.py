@@ -82,6 +82,36 @@ def publication_changes(events, records):
     return changes
 
 
+def trial_builder(mode):
+    """Change only the join veto, preserving votes and review priorities."""
+    from pathlib import Path
+    import importlib.util
+    source = Path(cases.__file__).read_text(encoding='utf-8')
+    anchor = '        inside = {ids[m] for m in members[ri]}\n'
+    assert source.count(anchor) == 1
+    veto = {
+        'expert veto': 'hard',
+        'first veto': 'soft',
+        'unbridged first veto': 'soft',
+    }[mode]
+    added = f'''        for m in members[rj]:
+            for other in {veto}.get(ids[m], set()) & inside:
+'''
+    if mode == 'unbridged first veto':
+        added += '''                if any(E.same(verdicts.get(pair_key(ids[m], ids[k]))) and
+                       E.same(verdicts.get(pair_key(other, ids[k])))
+                       for k in members[ri] + members[rj] if ids[k] not in (ids[m], other)):
+                    continue
+'''
+    added += '                return False\n'
+    path = Path(os.environ['RUNNER_TEMP']) / (mode.replace(' ', '_') + '.py')
+    path.write_text(source.replace(anchor, anchor + added), encoding='utf-8')
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    trial = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(trial)
+    return trial.build
+
+
 def run():
     ref = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
     original = {r['id']:r for r in load(KEY,'events')}
@@ -109,6 +139,10 @@ def run():
     base, queue = None, None
     dates_only = os.getenv('PUBLICATION_TRIAL') == 'true'
     modes = ('live','publication alternative') if dates_only else ('live','prior negatives only','prior absent only','restore all six')
+    conflict = os.getenv('CONFLICT_TRIAL') == 'true'
+    if conflict:
+        assert not dates_only
+        modes = ('live','expert veto','first veto','unbridged first veto')
     for mode in modes:
         votes = live.copy()
         for key in changes:
@@ -122,7 +156,8 @@ def run():
             replacements = publication_changes(baseline_events, records)
             for key, stamp in replacements.items():
                 records[key]['i'] = stamp
-        events, pending = cases.build([r for r in replay if r.get('c') in categories and not r.get('nx')],vectors,votes)
+        builder = trial_builder(mode) if conflict and mode != 'live' else cases.build
+        events, pending = builder([r for r in replay if r.get('c') in categories and not r.get('nx')],vectors,votes)
         checks = quality.build(replay,events,votes,pending)
         current = membership(events)
         waiting = {p[0] for p in pending}
@@ -141,14 +176,15 @@ def run():
                       reference=distinct_score(reference,original,events),
                       published_difference=len(current.symmetric_difference(membership(published))))
         assert result['counted'] + result['followups'] == checks['detectors']['cases']
-        if dates_only:
+        if dates_only or conflict:
             def days(batch):
                 return {frozenset(r['id'] for r in e['reports']): (e.get('stated'),e['d']) for e in batch}
             before, after = days(baseline_events), days(events)
             result.update(replacements=len(replacements) if mode != 'live' else 0,
                           changed_days=sum(before[k]!=after[k] for k in before.keys() & after.keys()),
                           dropped_pending=len(queue-waiting))
-            assert checks['passed'] == len(checks['tests'])
+            if dates_only or mode == 'live':
+                assert checks['passed'] == len(checks['tests'])
             if mode == 'live':
                 assert before == days(published)
         print('::notice title=Link trial '+mode+'::'+json.dumps(result))
