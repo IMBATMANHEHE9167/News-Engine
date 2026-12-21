@@ -231,6 +231,34 @@ jobs:
           test "$(git diff --name-only)" = collector/llm.py
           echo "::notice title=Rest candidate::$(git hash-object collector/llm.py)"
           PYTHONPATH=collector python3 "$RUNNER_TEMP/check.py" rest-after
+  time-release:
+    if: contains(github.event.head_commit.message, '[time-release]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare current main and isolated time and count safeguards
+        run: |
+          set -eu
+          cp collector/v4_time_release.py collector/v4_date_certainty_check.py collector/v4_reader_budget_check.py "$RUNNER_TEMP/"
+          git show 87ef25f9:collector/llm.py > "$RUNNER_TEMP/tested.py"
+          git diff -U1 87ef25f9^ 52b9c561 -- collector/engine.py > "$RUNNER_TEMP/time.patch"
+          git diff -U1 52b9c561^ 52b9c561 -- collector/llm.py >> "$RUNNER_TEMP/time.patch"
+          git checkout --detach origin/main
+          export PYTHONPATH=collector PYTHONDONTWRITEBYTECODE=1
+          python3 "$RUNNER_TEMP/v4_time_release.py" before
+          git apply "$RUNNER_TEMP/time.patch"
+          python3 "$RUNNER_TEMP/v4_time_release.py" insert
+          git diff --check
+          test "$(git diff --name-only)" = "$(printf 'collector/engine.py\ncollector/llm.py')"
+          python3 "$RUNNER_TEMP/v4_time_release.py" after
+          python3 "$RUNNER_TEMP/v4_date_certainty_check.py" after
+          python3 "$RUNNER_TEMP/v4_reader_budget_check.py" ids-after
+          echo "::notice title=Isolated candidate::$(git rev-parse HEAD) $(git hash-object collector/engine.py) $(git hash-object collector/llm.py)"
   reader-id-release:
     if: contains(github.event.head_commit.message, '[reader-id-release]')
     runs-on: ubuntu-latest
