@@ -256,6 +256,14 @@ jobs:
           git diff --check
           test "$(git diff --name-only)" = "$(printf 'collector/engine.py\ncollector/llm.py')"
           python3 "$RUNNER_TEMP/v4_time_release.py" after
+          # Repeat with a second, matched hash seed to expose ordering-dependent differences.
+          git diff -- collector/engine.py collector/llm.py > "$RUNNER_TEMP/isolated.patch"
+          git apply -R "$RUNNER_TEMP/isolated.patch"
+          git diff --exit-code --quiet
+          export PYTHONHASHSEED=91
+          python3 "$RUNNER_TEMP/v4_time_release.py" before
+          git apply "$RUNNER_TEMP/isolated.patch"
+          python3 "$RUNNER_TEMP/v4_time_release.py" after
           python3 "$RUNNER_TEMP/v4_date_certainty_check.py" after
           python3 "$RUNNER_TEMP/v4_reader_budget_check.py" ids-after
           echo "::notice title=Isolated candidate::$(git rev-parse HEAD) $(git hash-object collector/engine.py) $(git hash-object collector/llm.py)"

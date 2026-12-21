@@ -59,7 +59,7 @@ def compare(candidate):
     assert len(rows) == len(outputs)
     if candidate:
         print('::notice title=Saved replay differences::' + json.dumps(changes))
-        assert previous.keys() == outputs.keys() and not changes['unexplained']
+        assert previous == outputs, 'Saved replay changed, review before release'
         reference.unlink()
     else:
         reference.write_text(json.dumps(outputs))
