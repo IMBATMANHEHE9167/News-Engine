@@ -112,6 +112,29 @@ def trial_builder(mode):
     return trial.build
 
 
+def evidence(key, records, prior):
+    """Compare only presence and agreement. Never print identifying values."""
+    from datetime import date
+    pair = [records[rid] for rid in key.split('|')]
+    result = {'previous': 'different' if prior.get(key) is False else 'absent'}
+    if any(row.get('uv') or row.get('nx') or row.get('c') == 'missing_person' for row in pair):
+        return dict(result, withheld=True)
+    readings = [engine.best_reading(row) or {} for row in pair]
+    for field in ('c','a','stage','pd','tm','w','n','o'):
+        sources = pair if field in ('c','a','stage') else readings
+        a,b = [engine.reading_clock(r) if field == 'tm' else r.get(field) for r in sources]
+        if any(v in (None,'','none_or_unknown','unknown') or
+               (field == 'n' and (type(v) is not int or v < 0)) for v in (a,b)):
+            continue
+        result[field] = 'same' if a == b else 'different'
+    if all(r.get('ip') and engine.valid_day(r.get('i')) for r in pair):
+        a,b = (date.fromisoformat(r['i']) for r in pair)
+        result['accepted_gap'] = abs((a-b).days)
+        result['rules_support'] = sum(bool((r.get('R0') or {}).get('ip')) and
+                                      r['R0'].get('i') == r['i'] for r in pair)
+    return result
+
+
 def run():
     ref = subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()
     original = {r['id']:r for r in load(KEY,'events')}
@@ -140,11 +163,24 @@ def run():
     dates_only = os.getenv('PUBLICATION_TRIAL') == 'true'
     modes = ('live','publication alternative') if dates_only else ('live','prior negatives only','prior absent only','restore all six')
     conflict = os.getenv('CONFLICT_TRIAL') == 'true'
+    individual = os.getenv('SINGLE_LINK_TRIAL') == 'true'
+    if individual:
+        assert not conflict and not dates_only
+        records = {r['id']:r for r in rows}
+        labels = {f'pair {n}':key for n,key in enumerate(sorted(changes),1)}
+        modes = ('live', *labels)
     if conflict:
         assert not dates_only
         modes = ('live','expert veto','first veto','unbridged first veto')
     for mode in modes:
         votes = live.copy()
+        if individual and mode != 'live':
+            selected = labels[mode]
+            if selected in prior:
+                votes[selected] = prior[selected]
+            else:
+                del votes[selected]
+            assert {k for k in changes if votes.get(k) != live[k]} == {selected}
         for key in changes:
             if prior.get(key) is False and mode in ('prior negatives only','restore all six'):
                 votes[key] = False
@@ -177,7 +213,10 @@ def run():
                       reference=distinct_score(reference,original,events),
                       published_difference=len(current.symmetric_difference(membership(published))))
         assert result['counted'] + result['followups'] == checks['detectors']['cases']
-        if dates_only or conflict:
+        if individual and mode != 'live':
+            result['evidence'] = evidence(selected, records, prior)
+            result['requeued'] = selected in waiting
+        if dates_only or conflict or individual:
             def days(batch):
                 return {frozenset(r['id'] for r in e['reports']): (e.get('stated'),e['d']) for e in batch}
             before, after = days(baseline_events), days(events)

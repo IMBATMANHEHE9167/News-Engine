@@ -20,6 +20,7 @@ jobs:
     env:
       PUBLICATION_TRIAL: ${{ contains(github.event.head_commit.message, '[publication-trial]') }}
       CONFLICT_TRIAL: ${{ contains(github.event.head_commit.message, '[conflict-trial]') }}
+      SINGLE_LINK_TRIAL: ${{ contains(github.event.head_commit.message, '[single-link-trial]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
