@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:28:23.349Z",
+ "updated": "2026-12-21T22:28:51.122Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,10 +1033,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23006,
-  "pairs_judged_same": 16321,
-  "judge_checked_by_expert": 20451,
-  "judge_overturned_by_expert": 6396,
+  "pairs_judged": 23018,
+  "pairs_judged_same": 16332,
+  "judge_checked_by_expert": 20526,
+  "judge_overturned_by_expert": 6404,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1048,7 +1048,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1351,
   "future_times": 0,
-  "reports": 6899,
+  "reports": 6901,
   "cases": 2498
  },
  "examples": {
@@ -1058,7 +1058,7 @@
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
-    "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
+    "सहा संशयितांच्या खात्यात १५ कोटी; बँक ऑफ महाराष्ट्र सायबर हल्ल्याप्रकरणी पोलिसांचा शोध",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
+    "t": "सहा संशयितांच्या खात्यात १५ कोटी; बँक ऑफ महाराष्ट्र सायबर हल्ल्याप्रकरणी पोलिसांचा शोध",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1251,6 +1251,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1344,18 +1356,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1398,21 +1398,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "construction site, Pimpri",
+    "place": "a construction site in Pimpri",
     "area": "Pimpri",
-    "t": "पतीला शस्त्राचा धाक दाखवून महिलेवर सामूहिक अत्याचार; पिंपरीतील घटना; दोघांना अटक",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "a hotel in Sus area",
-    "area": "Chinchwad",
-    "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
+    "t": "पिंपरीत हत्याराचा धाक दाखवून बलात्कार; दोघांना अटक, अल्पवयीन आरोपीचाही सहभाग",
     "d": "2026-12-21"
    },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "a hotel in Sus area",
+    "area": "Chinchwad",
+    "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
     "d": "2026-12-21"
    },
    {
