@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:29:21.521Z",
+ "updated": "2026-12-21T14:27:00.700Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1026,26 +1026,26 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 100,
+  "judged_same_kept_apart": 102,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22963,
-  "pairs_judged_same": 16290,
-  "judge_checked_by_expert": 20294,
-  "judge_overturned_by_expert": 6366,
+  "pairs_judged": 22987,
+  "pairs_judged_same": 16302,
+  "judge_checked_by_expert": 20319,
+  "judge_overturned_by_expert": 6368,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 404,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1519,
-  "named_place_not_spotted": 1313,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1520,
+  "named_place_not_spotted": 1314,
   "unverified": 0,
   "ruled_out_by_ai": 1350,
   "future_times": 0,
-  "reports": 6880,
-  "cases": 2491
+  "reports": 6885,
+  "cases": 2494
  },
  "examples": {
   "split_cases": [
@@ -1108,7 +1108,7 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune Police have detained a 17-year-old minor accused in the knife attack on another 17-year-old near Pune Court. He was apprehended at the Uruli Kanchan bus stop. Police are searching for the second accused, who was…",
+    "Pune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained",
     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
    ],
    [
@@ -1239,6 +1239,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1329,15 +1338,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1393,6 +1393,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "a hotel in Sus area",
+    "area": "Chinchwad",
+    "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
+    "d": "2026-12-21"
+   },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
@@ -1476,12 +1482,6 @@
     "area": "Sus / Mahalunge",
     "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
     "d": "2026-12-20"
-   },
-   {
-    "place": "HP petrol pump on Chakan-Shikrapur Highway",
-    "area": "Chakan",
-    "t": "An unidentified person allegedly filled the tank of a black Swift car at an HP petrol pump",
-    "d": "2026-12-19"
    }
   ],
   "future_times": []
