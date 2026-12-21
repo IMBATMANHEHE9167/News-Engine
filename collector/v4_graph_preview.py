@@ -44,7 +44,8 @@ def review(item, reading, catalog):
         return
     item['station'] = names[key]
     candidate = station_candidate(reading, evidence, aliases, transfers)
-    if not candidate or not item.get('reported') or since.get(key,'') > item['reported']:
+    if (not candidate or not item.get('reported') or item.get('date_accepted') is not True
+            or since.get(key,'') > item['reported']):
         return
     sources = {urlsplit(r['source']).hostname.removeprefix('www.') for r in evidence[aliases.get(key,key)]
                if date.fromisoformat(r['source_date']).isoformat() <= item['reported']}
@@ -82,6 +83,7 @@ def claim(report, row, names, restricted):
             value = date.fromisoformat(reading['dt']).isoformat()
             if value <= item['published']:
                 item['reported'] = value
+                item['date_accepted'] = bool(row.get('ip')) and row.get('i') == value
         except (ValueError, TypeError):
             pass
     if reading.get('pd') in ('morning','afternoon','evening','night'):
@@ -267,10 +269,16 @@ def checks():
     for stamp, transfers, force, allowed in [('2025-01-31',set(),None,False),
             ('2025-02-01',set(),None,True), ('2025-03-01',{'example'},None,False),
             ('2025-03-01',set(),'pune_rural',False), (None,set(),None,False)]:
-        item = dict(reported=stamp,published='2025-03-01')
+        item = dict(reported=stamp,published='2025-03-01',date_accepted=True)
         review(item, dict(ok=True,ps='Example',facts=dict(registering_force=force)),
                ({'example':'Example'}, {'example':refs}, {}, {}, transfers))
         assert ('candidate' in item) == allowed and 'force' not in item
+    with patch.object(engine, 'verdict', return_value=dict(ok=True,dc=True,dt='2025-03-01',ps='Example')):
+        for explicit, stamp, expected in [(1,'2025-03-01',True),(0,'2025-03-01',False),(1,'2025-02-28',False)]:
+            source = claim(row, dict(row, i=stamp, ip=explicit),
+                           ({'example':'Example'}, {'example':refs}, {}, {}, set()), False)
+            assert source['reported'] == '2025-03-01' and source['date_accepted'] is expected
+            assert ('candidate' in source) == expected
 
 
 if __name__ == '__main__':
@@ -286,6 +294,10 @@ if __name__ == '__main__':
     assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']
     assert quality['passed'] == len(quality['tests'])
     reports = [r for c in cases for r in c['reports']]
+    dates = Counter('accepted' if r.get('date_accepted') else 'unconfirmed' if 'reported' in r
+                    else 'unavailable' for r in reports)
+    assert all(r.get('date_accepted') for r in reports if r.get('candidate'))
+    print('::notice title=Graph date evidence::'+json.dumps(dates))
     coverage = {k:sum(k in r for r in reports) for k in
                 ('stage','station','force','reported','candidate','period','clock_recorded')}
     timing = Counter(('both' if 'period' in r else 'clock only') if r.get('clock_recorded')

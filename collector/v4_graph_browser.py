@@ -31,6 +31,8 @@ el('candidate').dispatchEvent(new Event('input',{bubbles:true}));
 const row=Array.from(el('list').querySelectorAll('article')).find(a=>a.querySelector('strong').textContent.startsWith('#'+reviewed.id+' ·'));
 check(row && row.querySelector('div').textContent.endsWith('Force unknown'));
 check(row.textContent.includes('Unconfirmed station match'));
+check(reviewed.date_accepted && row.textContent.includes('(accepted for this report)'));
+check(cases.every(c=>c.reports.every(r=>!r.candidate||r.date_accepted===true)));
 check(reviewed.publishers.every(host=>row.textContent.includes(host)));
 el('candidate').value='no suggestion';render();
 check(!Array.from(el('list').querySelectorAll('strong')).some(n=>n.textContent.startsWith('#'+reviewed.id+' ·')));

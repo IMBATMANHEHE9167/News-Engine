@@ -87,7 +87,7 @@ function render(){
    const row=add(branch,'article','');
    add(row,'strong','#'+r.id+' · '+label(r.stage)+' · published '+r.published);
    add(row,'small',' · '+r.sources.join(' / '));
-   add(row,'div','Reported incident day '+label(r.reported)+' · Station '+label(r.station)+' · Force '+label(r.force));
+   add(row,'div','Reported incident day '+label(r.reported)+(r.reported?(r.date_accepted?' (accepted for this report)':' (unconfirmed for this report)'):'')+' · Station '+label(r.station)+' · Force '+label(r.force));
    add(row,'div','Reported period '+label(r.period)+' · '+(r.clock_recorded?'Clock time recorded':'Clock time unavailable'));
    if(r.candidate)add(row,'small','Unconfirmed station match · '+label(r.candidate)+' · '+r.publishers.join(', '));
   }
