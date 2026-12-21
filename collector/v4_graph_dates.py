@@ -32,13 +32,54 @@ def stage_group(reports):
     return 'within and across' if any(len(v)>1 for v in stages.values()) else 'across only'
 
 
-def audit(expected, original, events, cases):
+def single_evidence(case, event, rows, target, outcome, totals):
+    """One reported day can still come from a case with several reports."""
+    from datetime import date
+    dated, = [r for r in case['reports'] if r.get('reported')]
+    selected = day(event['d']) if event.get('stated') and event.get('d') else None
+    def count(name):
+        totals[name][outcome] += 1
+    count('one source' if len(case['reports']) == 1 else 'multiple sources')
+    count('chosen from single claim' if selected == dated['reported'] else 'other or missing')
+    if selected == dated['published']:
+        count('publication day selected')
+    if dated.get('date_accepted'):
+        count('accepted claim')
+    if selected and abs((date.fromisoformat(selected)-date.fromisoformat(target)).days) == 1:
+        count('one day error')
+    proposals = defaultdict(set)
+    for report in case['reports']:
+        row = rows[report['id']]
+        for field in ('L', 'L2', 'X'):
+            reading = row.get(field) or {}
+            value = reading.get('dt')
+            if reading.get('ok') is not True or not value or value == selected:
+                continue
+            try:
+                if date.fromisoformat(value).isoformat() != value or value > report['published']:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            proposals['certain reader' if reading.get('dc') is True else 'uncertain reader'].add(value)
+        rules = row.get('R0') or {}
+        if rules.get('ip') and rules.get('i') and rules['i'] != selected:
+            proposals['explicit rules'].add(rules['i'])
+    for label, values in proposals.items():
+        count(label + ' differs')
+        if values == {target}:
+            count(label + ' uniquely matches reference')
+    if not proposals:
+        count('no alternative')
+
+
+def audit(expected, original, events, cases, rows=None):
     assert len(cases) == len(events)
     index = by_report(events)
     totals, hits = Counter(), defaultdict(list)
     targets = defaultdict(set)
     groups, disagreements = defaultdict(Counter), defaultdict(Counter)
     signals = defaultdict(Counter)
+    single = defaultdict(Counter)
     for item in distinct_dates(expected)[0]:
         matches = set().union(*(index[r['id']] for r in original[item['case_id']]['reports']))
         if len(matches) != 1:
@@ -69,13 +110,20 @@ def audit(expected, original, events, cases):
             continue
         case = cases[pos]
         outcome, = outcomes
-        groups[stage_group(case['reports'])][outcome] += 1
+        group = stage_group(case['reports'])
+        groups[group][outcome] += 1
+        if group == 'single report' and rows is not None:
+            target, = targets[pos]
+            single_evidence(case, events[pos], rows, target, outcome, single)
         for field in case['differences']:
             signals[field][outcome] += 1
         if 'reported' in case['differences']:
             disagreements[case['status']][outcome] += 1
             signals[case['date_dispute']][outcome] += 1
     assert signals['accepted_dates'] + signals['unconfirmed_dates'] == signals['reported']
+    if rows is not None:
+        assert single['one source'] + single['multiple sources'] == groups['single report']
+        print('::notice title=Single date evidence::'+json.dumps(single))
     collisions = sum(len(v) for v in hits.values() if len(v)>1)
     for outcome in ('correct','wrong','unknown'):
         assert sum(v[outcome] for v in shared.values()) + sum(v[outcome] for v in groups.values()) == totals[outcome]
@@ -189,7 +237,8 @@ def main():
     events = load(rev,'events')
     rows = load(rev,'incidents')
     cases = build(events,rows,load(rev,'meta'),stations())
-    print('::notice title=Graph reference audit::'+rev+' '+json.dumps(audit(expected, original, events, cases)))
+    print('::notice title=Graph reference audit::'+rev+' '+json.dumps(
+        audit(expected, original, events, cases, {r['id']:r for r in rows})))
     assert [vote(x) for x in (True, False, 'same','diff',None)] == [
         'fast same','fast different','expert same','expert different','absent']
     previous = load(key,'pairs4')
