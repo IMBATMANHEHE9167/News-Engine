@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T00:23:43.505Z",
- "total": 6800,
- "added": 0,
+ "updated": "2026-12-21T01:22:04.218Z",
+ "total": 6806,
+ "added": 6,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -65,7 +65,7 @@
    "name": "Times of India",
    "ok": true,
    "found": 3,
-   "added": 0,
+   "added": 3,
    "note": ""
   },
   {
@@ -183,50 +183,50 @@
   {
    "id": "xpkn",
    "name": "Punekar News on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 11,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 13,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 15,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 34,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 6,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xprp",
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtrf",
@@ -242,7 +242,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xmet",
@@ -258,7 +258,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpmp",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
@@ -295,10 +295,10 @@
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }

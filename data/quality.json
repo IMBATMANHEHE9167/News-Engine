@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T00:25:49.886Z",
+ "updated": "2026-12-21T01:24:00.637Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22551,
-  "pairs_judged_same": 15974,
+  "pairs_judged": 22568,
+  "pairs_judged_same": 15982,
   "judge_checked_by_expert": 20019,
   "judge_overturned_by_expert": 6287,
   "non_incident_wording": 10,
@@ -1033,16 +1033,16 @@
   "placed_neighbourhood": 429,
   "placed_area_only": 1515,
   "named_place_not_spotted": 1308,
-  "unverified": 0,
-  "ruled_out_by_ai": 1339,
+  "unverified": 1,
+  "ruled_out_by_ai": 1340,
   "future_times": 0,
-  "reports": 6800,
-  "cases": 2481
+  "reports": 6806,
+  "cases": 2482
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber Fraud | ५७ बँकांतील खात्यांवर वळविले ९२ कोटी रुपये",
+    "BoM Cyber Heist: Hackers bypass payment checks, route ₹92.5cr via 1k transfers to a/cs",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber Fraud | ५७ बँकांतील खात्यांवर वळविले ९२ कोटी रुपये",
+    "t": "BoM Cyber Heist: Hackers bypass payment checks, route ₹92.5cr via 1k transfers to a/cs",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1230,6 +1230,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1370,26 +1382,20 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
+    "place": "Khandale Matha, Pune-Ahilyanagar highway",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "पुणे अहिल्यानगर महामार्गावर दोन ट्रकचा भीषण अपघात, तीन जणांचा मृत्यू",
+    "d": "2026-12-21"
+   },
+   {
     "place": "Bank of Maharashtra",
     "area": "Shivajinagar",
     "t": "Cyber fraudsters allegedly siphoned off ₹92.54 crore from corporate accounts at Bank of Ma",
-    "d": "2026-12-20"
+    "d": "2026-12-21"
    },
    {
     "place": "Khed-Shivapur police outpost",
@@ -1401,12 +1407,6 @@
     "place": "Savarkar Chowk",
     "area": "Swargate",
     "t": "Pune: 17-Year-Old Girl Jumps From Moving Auto-Rickshaw After Driver Takes Wrong Route And ",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "Khandale Matha, Pune-Ahilyanagar highway",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "पुणे अहिल्यानगर महामार्गावर दोन ट्रकचा भीषण अपघात, तीन जणांचा मृत्यू",
     "d": "2026-12-20"
    },
    {
