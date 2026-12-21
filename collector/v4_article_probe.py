@@ -951,7 +951,7 @@ def run(dry_run=False, *, restore_versions=False):
             assert sum(map(len, pending_pool.values())) == len(pending)
             for label, group in [('matched', pool), ('unchecked', pending_pool)]:
                 sample, flagged = review_sample(rows, events, group.get('review', []))
-                print('Blind property sample ' + label + ' ' + json.dumps(dict(sample=sample, flagged=flagged)))
+                print('Blind property sample ' + label + ' ' + json.dumps(dict(publishers=len(sample), flagged=flagged)))
             print('::notice title=Blind article unchecked::' + json.dumps({k: len(v) for k, v in pending_pool.items()}))
             assert sorted(k for group in pool.values() for k in group) == keys
             print('::notice title=Blind article pool::' + json.dumps({k:len(v) for k,v in pool.items()}))
@@ -962,7 +962,7 @@ def run(dry_run=False, *, restore_versions=False):
             matches = [e for e in events if any(r['id'] == BLIND_ID for r in e['reports'])]
             print('::notice title=Blind article checks::' + json.dumps(dict(
                 link=any(r['id'] == BLIND_ID and r.get('u') == BLIND_URL for r in shortlist),
-                groups=[dict(ids=[r['id'] for r in e['reports']], orphan=bool(e.get('orphan')),
+                groups=[dict(reports=len(e['reports']), orphan=bool(e.get('orphan')),
                              pending=bool(e.get('uv'))) for e in matches])))
             print('::notice title=Blind article membership::' + snapshot[:8] + ' eligible=' +
                   str(blind_eligible(events, shortlist)))
