@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:27:00.700Z",
+ "updated": "2026-12-21T15:28:57.651Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1039,23 +1039,23 @@
   "source_gap_days": 97,
   "placed_spot": 404,
   "placed_neighbourhood": 430,
-  "placed_area_only": 1520,
+  "placed_area_only": 1521,
   "named_place_not_spotted": 1314,
   "unverified": 0,
   "ruled_out_by_ai": 1350,
   "future_times": 0,
-  "reports": 6885,
-  "cases": 2494
+  "reports": 6888,
+  "cases": 2495
  },
  "examples": {
   "split_cases": [
    [
-    "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "Pune Ketan Agarwal Murder Case: Court Allows Accused Access to Electronic Evidence; Next Hearing on Jan 4",
+    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
-    "Lohgad Case Ketan Agrawal : हात पाय तोडू मग लग्न होणार नाही; त्यापेक्षा संपवून टाकू, लग्न थांबवण्यासाठी सिया, चेतनने आखलेला भयानक कट पण शेवटी..., विशेष सरकारी वकील उज्ज्वल निकमांनी माहिती देताना पुणे पोलिसांचं केलं…",
-    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
+    "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
     "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
@@ -1084,6 +1084,10 @@
   ],
   "judged_same_kept_apart": [
    [
+    "Pune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained",
+    "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+   ],
+   [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
@@ -1110,10 +1114,6 @@
    [
     "Pune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained",
     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
-   ],
-   [
-    "17-Year-Old Jumps From Moving Autorickshaw In Swargate To Escape Alleged Abduction; Driver Arrested",
-    "Pune: 17-Year-Old Girl Jumps Out Of Moving Autorickshaw To Escape Alleged Kidnapping Bid"
    ]
   ],
   "date_spread": [
@@ -1196,26 +1196,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
-    "case_area": "Sus / Mahalunge",
-    "reading": "Chakan"
-   },
-   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1234,10 +1214,51 @@
     "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
+   },
+   {
+    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
+   },
+   {
+    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
+   },
+   {
+    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
+   },
+   {
+    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
    {
     "source": "fpj",
     "days": 3,
@@ -1245,6 +1266,17 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
     ]
    },
    {
@@ -1317,27 +1349,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1366,17 +1377,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
