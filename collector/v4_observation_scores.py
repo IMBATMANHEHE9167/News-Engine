@@ -175,6 +175,8 @@ def prospective_audit(runs, index, held):
              for key, _ in batch for case in index.get(key, ())}
     rows = []
     completed = []
+    delivery_counts = defaultdict(Counter)
+    previous = datetime.fromisoformat(runs[33]['created_at'].replace('Z', '+00:00'))
     for n in range(34, 47):
         keys = [key for key, _ in schedule[n-1, 0]]
         labels = REFERENCE[','.join(keys)].split(',')
@@ -185,7 +187,12 @@ def prospective_audit(runs, index, held):
         assert run['run_attempt'] == 1 and run['conclusion'] == 'success'
         job, = get(f"actions/runs/{run['id']}/jobs")['jobs']
         check = int(job['check_run_url'].split('/')[-1])
-        replies = predictions(get(f'check-runs/{check}/annotations?per_page=100'), n)
+        stamp = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
+        assert stamp - previous >= timedelta(hours=4)
+        previous = stamp
+        notes = get(f'check-runs/{check}/annotations?per_page=100')
+        replies = predictions(notes, n)
+        delivery(notes, replies, delivery_counts)
         for provider in ('OpenRouter', 'Groq'):
             if (provider, 0) in replies:
                 assert [(k, l) for k, _, l in replies[provider, 0]] == list(zip(keys, labels))
@@ -195,7 +202,7 @@ def prospective_audit(runs, index, held):
         completed.append(n)
     assert len({r[0] for r in rows}) == len(rows)
     print('::notice title=Prospective fallback::' + json.dumps(dict(
-        rounds=completed, scores=prospective(rows, prior, index, held))))
+        rounds=completed, scores=prospective(rows, prior, index, held), delivery=delivery_counts)))
 
 
 def main():
