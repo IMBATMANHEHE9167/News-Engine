@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:6px;bor
 <label>Incident year<select id="year"></select></label>
 <label>Report stage<select id="stage"></select></label>
 <label>Reported period<select id="period"></select></label>
-<label>Reports differ on<select id="difference"><option value="">Any or none</option><option value="any">Any difference</option><option value="reported">Incident day</option><option value="period">Period</option><option value="station">Station</option><option value="force">Recorded force</option></select></label>
+<label>Reports differ on<select id="difference"><option value="">Any or none</option><option value="any">Any difference</option><option value="reported">Incident day</option><option value="accepted_dates">Accepted days differ</option><option value="unconfirmed_dates">Difference depends on an unconfirmed day</option><option value="period">Period</option><option value="station">Station</option><option value="force">Recorded force</option></select></label>
 <label>Station review<select id="candidate"></select></label>
 <label>Case ID, report ID, area or station<input id="query" type="search"></label>
 <button id="reset">Reset</button>
@@ -70,7 +70,7 @@ let offset=0;
 function render(){
  const value=id=>el(id).value, q=value('query').trim().toLowerCase();
  const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
- (!value('difference')||(value('difference')==='any'?c.differences.length:c.differences.includes(value('difference'))))&&
+ (!value('difference')||c.date_dispute===value('difference')||(value('difference')==='any'?c.differences.length:c.differences.includes(value('difference'))))&&
  c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&
  (!value('origin')||r.sources.includes(value('origin')))&&
  (!value('period')||(r.period||'unknown')===value('period'))&&

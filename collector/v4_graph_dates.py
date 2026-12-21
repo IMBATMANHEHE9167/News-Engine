@@ -74,6 +74,8 @@ def audit(expected, original, events, cases):
             signals[field][outcome] += 1
         if 'reported' in case['differences']:
             disagreements[case['status']][outcome] += 1
+            signals[case['date_dispute']][outcome] += 1
+    assert signals['accepted_dates'] + signals['unconfirmed_dates'] == signals['reported']
     collisions = sum(len(v) for v in hits.values() if len(v)>1)
     for outcome in ('correct','wrong','unknown'):
         assert sum(v[outcome] for v in shared.values()) + sum(v[outcome] for v in groups.values()) == totals[outcome]

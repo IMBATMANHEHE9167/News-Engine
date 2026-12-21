@@ -101,6 +101,13 @@ def differences(reports):
             if len({r[field] for r in reports if r.get(field)}) > 1]
 
 
+def date_dispute(reports):
+    if len({r['reported'] for r in reports if r.get('reported')}) < 2:
+        return None
+    confirmed = {r['reported'] for r in reports if r.get('reported') and r.get('date_accepted') is True}
+    return 'accepted_dates' if len(confirmed) >= 2 else 'unconfirmed_dates'
+
+
 def build(events, rows, meta, names):
     source = {r['id']: r for r in rows}
     if len(source) != len(rows):
@@ -128,6 +135,8 @@ def build(events, rows, meta, names):
             row = source[rid]
             case['reports'].append(claim(report, row, names, restricted or row.get('c') == 'missing_person'))
         case['differences'] = differences(case['reports'])
+        case['date_dispute'] = date_dispute(case['reports'])
+        assert bool(case['date_dispute']) == ('reported' in case['differences'])
         cases.append(case)
     return cases
 
@@ -234,6 +243,11 @@ def case_reach(cases, entries, out):
 
 
 def checks():
+    a = dict(reported='2026-01-01',date_accepted=True)
+    b = dict(reported='2026-01-02',date_accepted=False)
+    assert date_dispute([a,{},a]) is None
+    assert date_dispute([a,b,a]) == 'unconfirmed_dates'
+    assert date_dispute([a,b,dict(b,date_accepted=True)]) == 'accepted_dates'
     assert differences([{},dict(period='morning'),dict(period='morning')]) == []
     assert differences([dict(candidate='a',stage='arrest'),dict(candidate='b',stage='verdict')]) == []
     assert differences([dict(period='night',reported='2026-01-01'),dict(period='morning',
@@ -306,6 +320,8 @@ if __name__ == '__main__':
     assert timing['both'] + timing['clock only'] == coverage['clock_recorded']
     print('::notice title=Graph timing::' + json.dumps(timing))
     changed = [c for c in cases if c['differences']]
+    print('::notice title=Date dispute groups::'+json.dumps(Counter(
+        c['status']+' '+c['date_dispute'] for c in changed if c['date_dispute'])))
     print('::notice title=Graph differences::' + json.dumps(dict(
         total=len(changed), by_status=Counter(c['status'] for c in changed),
         fields=Counter(k for c in changed for k in c['differences']))))

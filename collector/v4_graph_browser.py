@@ -56,6 +56,13 @@ for(const key of ['any','reported','period','station','force']){
  check(el('list').querySelectorAll('section p').length===Math.min(expected.length,25));
  el('reset').click();check(!el('difference').value);
 }
+for(const key of ['accepted_dates','unconfirmed_dates']){
+ el('difference').value=key;el('difference').dispatchEvent(new Event('input',{bubbles:true}));
+ const expected=cases.filter(c=>c.status==='counted'&&c.differences.includes('reported')&&
+  (new Set(c.reports.filter(r=>r.date_accepted).map(r=>r.reported)).size>=2)===(key==='accepted_dates'));
+ check(el('count').textContent.startsWith(expected.length+' cases in view'));
+ el('reset').click();
+}
 el('coverage').querySelector('summary').click();check(el('coverage').open);
 check(el('sources').children.length===Object.keys(info.sources.counts).length);
 check(Array.from(el('older').children).reduce((n,r)=>n+Number(r.lastChild.textContent),0)===info.sources.counts['Older headlines']);
