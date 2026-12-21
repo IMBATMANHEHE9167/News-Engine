@@ -968,6 +968,12 @@ jobs:
           print('::notice title=Case screened::' + json.dumps({k:len(v) for k,v in groups.items()})
                 + f', {len(review)//24} whole slots before manual review')
           from v4_article_probe import review_holds
+          from v4_article_probe import independent_selection
+          items = [dict(id=k,t='Reported theft') for k in 'abcdefg']
+          sample_events = [dict(reports=[dict(id=k) for k in group]) for group in ('ab','c','de','fg')]
+          candidates = list(zip('XXYYZZW', items))
+          assert independent_selection(sample_events, items, candidates, {'a'}, {'e'}) == {'Y':items[2], 'Z':items[5]}
+          assert independent_selection(sample_events, items[:-1], candidates, {'a'}, {'e'}) == {'Y':items[2]}
           from v4_form_probe import TEMPLE_ID
           def safe_reserve(ref, keys):
               latest = json.loads(subprocess.check_output(['git','show',ref + ':data/events.json']))
@@ -3436,6 +3442,7 @@ jobs:
         run: python3 collector/v4_article_probe.py --restore-versions
       - name: Verify checkpoint selection without fetching articles
         env:
+          INDEPENDENT_ARTICLES: ${{ contains(github.event.head_commit.message, '[independent-articles]') }}
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
@@ -3443,6 +3450,7 @@ jobs:
         run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
         env:
+          INDEPENDENT_ARTICLES: ${{ contains(github.event.head_commit.message, '[independent-articles]') }}
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}

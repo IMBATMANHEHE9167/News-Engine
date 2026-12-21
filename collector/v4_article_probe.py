@@ -800,6 +800,27 @@ def property_source(inventory, rows, events, excluded, blocked, current):
     return dict(id=PROPERTY_ID, u=row['u'], independent=True, current=True, live_waiting=False)
 
 
+def independent_selection(events, rows, candidates, checked, reserved):
+    """Choose one unexposed case per publisher without reading provider answers."""
+    from v4_form_probe import REVIEW_HOLDS, blind_pool
+    holds = dict(REVIEW_HOLDS, sensitive=review_holds(rows, events) | REVIEW_HOLDS['sensitive'])
+    excluded = set(checked) | set(reserved)
+    pool = blind_pool(events, [row for _,row in candidates], excluded, holds=holds)
+    eligible = set(pool.get('review', []))
+    selected = {}
+    for host, row in candidates:
+        if row['id'] in eligible:
+            selected.setdefault(host, row)
+    ids = {r['id'] for r in selected.values()}
+    assert len(ids) == len(selected)
+    assert ids.isdisjoint(holds['sensitive'] | excluded)
+    for event in events:
+        members = {r['id'] for r in event['reports']}
+        if ids & members:
+            assert len(ids & members) == 1 and members.isdisjoint(excluded | holds['sensitive'])
+    return selected
+
+
 def uncovered_selection(events, reports, matched, candidates):
     """Prefer cases with more paused reports, using oldest first to break ties."""
     paused = {key for key, entry in reports.items() if entry.get('settled_plan') == 'publisher_paused'}
@@ -869,6 +890,9 @@ def run(dry_run=False, *, restore_versions=False):
         return
     selected, candidates = {}, []
     alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
+    independent = os.environ.get('INDEPENDENT_ARTICLES') == 'true'
+    if independent and alternate:
+        raise ValueError('Select a single sampling strategy')
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
         entry = inventory['reports'][row['id']]
         if alternate and entry.get('shares_counted_case_with_paused') is not True:
@@ -880,10 +904,17 @@ def run(dry_run=False, *, restore_versions=False):
             raise ValueError('Rebuild inventory before checking a changed report')
         host = reviewed_host(row.get('u'))
         if host and host not in blocked:
-            if alternate:
+            if alternate or independent:
                 candidates.append((host, row))
             else:
                 selected.setdefault(host, row)
+    if independent:
+        events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
+        feeds = paired_redirect_holds(sample_summary(rows, results, revisions, candidates))
+        candidates = [(host,r) for host,r in candidates if r['s'] not in feeds]
+        selected = independent_selection(events, rows, candidates, results, review_exclusions())
+        print('::notice title=Independent selection::' + json.dumps(dict(
+            candidates=len(candidates), selected=len(selected), redirect_holds=len(feeds))))
     if alternate:
         events = json.loads(subprocess.check_output(['git', 'show', f'{snapshot}:data/events.json']))
         reports = inventory['reports']
