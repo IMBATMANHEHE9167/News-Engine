@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:23:09.479Z",
+ "updated": "2026-12-21T12:28:26.996Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1028,29 +1028,29 @@
   "split_cases": 15,
   "judged_same_kept_apart": 99,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 22895,
-  "pairs_judged_same": 16247,
-  "judge_checked_by_expert": 20194,
-  "judge_overturned_by_expert": 6339,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22913,
+  "pairs_judged_same": 16262,
+  "judge_checked_by_expert": 20244,
+  "judge_overturned_by_expert": 6349,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 403,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1516,
-  "named_place_not_spotted": 1311,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1518,
+  "named_place_not_spotted": 1312,
   "unverified": 0,
   "ruled_out_by_ai": 1350,
   "future_times": 0,
-  "reports": 6866,
-  "cases": 2489
+  "reports": 6869,
+  "cases": 2490
  },
  "examples": {
   "split_cases": [
    [
-    "Six detained after Rs 92 crore siphoned off from Bank of Maharashtra through over 10,000 accounts and 1,113 transactions across 57 banks",
+    "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँकांतील खात्यांत १,११३ व्यवहार",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1118,7 +1118,7 @@
   ],
   "date_spread": [
    {
-    "t": "Six detained after Rs 92 crore siphoned off from Bank of Maharashtra through over 10,000 accounts and 1,113 transactions across 57 banks",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँकांतील खात्यांत १,११३ व्यवहार",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1239,6 +1239,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1253,14 +1273,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1333,18 +1345,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1394,6 +1394,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shirur Criti Care Multispeciality Hospital, Shirur",
+    "area": "Shirur",
+    "t": "Three Doctors Booked in Pune for Allegedly Cheating Woman of ₹89.50 Lakh in Shirur Hospita",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
+    "area": "Lonavala / Maval",
+    "t": "पोलिस मागावर; चोरटे मात्र मोकाटच",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-21"
+   },
+   {
     "place": "Malegaon cooperative sugar factory",
     "area": "Baramati",
     "t": "बारामतीत राडा! सुनेत्रा पवार चेअरमन असलेल्या माळेगाव कारखान्याबाहेर ऊसतोड मजुरांचे आंदोलन;",
@@ -1403,12 +1421,6 @@
     "place": "a lodge in Koregaon Park and residential house",
     "area": "Loni Kalbhor",
     "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Kharadi data center",
-    "area": "Shivajinagar",
-    "t": "धक्कादायक! ग्राहकांना OTP गेलाच नाही, तरीही... खराडी डेटा सेंटरमधून सायबर चोरांनी केला मोठ",
     "d": "2026-12-21"
    },
    {
@@ -1442,12 +1454,6 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Shri Potoba Maharaj Temple, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "Potoba Maharaj Temple Theft: श्री पोटोबा महाराज मंदिर चोरीचा तपास अद्याप निष्फळ; ७.२७ लाखा",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Khed-Shivapur police outpost",
     "area": "Bhor",
     "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
@@ -1475,12 +1481,6 @@
     "place": "near Kedgaon station",
     "area": "Daund",
     "t": "दौंडमधून पुण्याच्या दिशेने जाणाऱ्या इंदोर-दौंड एक्सप्रेस रेल्वेच्या एसी बी-5 डब्याखालील चा",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Nande",
-    "area": "Bavdhan",
-    "t": "Pimpri-Chinchwad Police Foil ‘Special 26’-Inspired Kidnapping, Rescue Two Brothers; Four H",
     "d": "2026-12-19"
    }
   ],
