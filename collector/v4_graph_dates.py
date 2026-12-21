@@ -48,8 +48,12 @@ def single_evidence(case, event, rows, target, outcome, totals):
     if selected and abs((date.fromisoformat(selected)-date.fromisoformat(target)).days) == 1:
         count('one day error')
     proposals = defaultdict(set)
+    joint = set()
+    other_reports = set()
+    same_report = set()
     for report in case['reports']:
         row = rows[report['id']]
+        local = set()
         for field in ('L', 'L2', 'X'):
             reading = row.get(field) or {}
             value = reading.get('dt')
@@ -61,9 +65,25 @@ def single_evidence(case, event, rows, target, outcome, totals):
             except (ValueError, TypeError):
                 continue
             proposals['certain reader' if reading.get('dc') is True else 'uncertain reader'].add(value)
+            if reading.get('dc') is True:
+                local.add(value)
+                (same_report if report['id'] == dated['id'] else other_reports).add(value)
         rules = row.get('R0') or {}
         if rules.get('ip') and rules.get('i') and rules['i'] != selected:
             proposals['explicit rules'].add(rules['i'])
+            if rules['i'] in local:
+                joint.add(rules['i'])
+    if selected:
+        for label, values in [('same source',same_report), ('another source',other_reports),
+                              ('same source reader and rules agree',joint)]:
+            if len(values) == 1:
+                count(label + ' unique alternative')
+                if target in values:
+                    count(label + ' could repair')
+        if len(joint) == 1 and selected == dated['published']:
+            count('agreement against publication day')
+            if target in joint:
+                count('agreement against publication day could repair')
     for label, values in proposals.items():
         count(label + ' differs')
         if values == {target}:
