@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:25:56.659Z",
+ "updated": "2026-12-21T07:27:30.674Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1018,31 +1018,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 88,
+  "judged_same_kept_apart": 89,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 22642,
-  "pairs_judged_same": 16050,
+  "waiting_for_judge": 1,
+  "pairs_judged": 22696,
+  "pairs_judged_same": 16096,
   "judge_checked_by_expert": 20019,
   "judge_overturned_by_expert": 6287,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 402,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1515,
+  "placed_spot": 403,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1514,
   "named_place_not_spotted": 1308,
   "unverified": 1,
-  "ruled_out_by_ai": 1343,
+  "ruled_out_by_ai": 1345,
   "future_times": 0,
-  "reports": 6820,
+  "reports": 6831,
   "cases": 2484
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra Cyberattack: Pune Police Freeze ₹15 Crore, BCCI Gets ₹3.92 Crore Back",
+    "A team of 200 police personnel has begun investigating the alleged ₹92.54 crore fraudulent transfers involving the Bank of Maharashtra, with questions being raised over whether security alerts and cyber monitoring…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1100,8 +1100,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "17-Year-Old Jumps From Moving Autorickshaw In Swargate To Escape Alleged Abduction; Driver Arrested",
+    "Pune: 17-Year-Old Girl Jumps Out Of Moving Autorickshaw To Escape Alleged Kidnapping Bid"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra Cyberattack: Pune Police Freeze ₹15 Crore, BCCI Gets ₹3.92 Crore Back",
+    "t": "A team of 200 police personnel has begun investigating the alleged ₹92.54 crore fraudulent transfers involving the Bank of Maharashtra, with questions being raised over whether security alerts and cyber monitoring…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1231,18 +1231,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1255,6 +1243,38 @@
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1362,39 +1382,25 @@
      "2026-12-16",
      "2026-12-19"
     ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Nimone",
-    "area": "Shirur",
-    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
+    "place": "Shani Nagar area near Chikhali",
+    "area": "Chikhali / Moshi",
+    "t": "A 32-year-old man from Pune has been detained by Pimpri-Chinchwad Police for allegedly pos",
     "d": "2026-12-21"
    },
    {
     "place": "Kharadi data center",
     "area": "Kharadi",
     "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकर",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Nimone",
+    "area": "Shirur",
+    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
     "d": "2026-12-21"
    },
    {
@@ -1419,12 +1425,6 @@
     "place": "Khed-Shivapur police outpost",
     "area": "Bhor",
     "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "Savarkar Chowk",
-    "area": "Swargate",
-    "t": "Pune: 17-Year-Old Girl Jumps From Moving Auto-Rickshaw After Driver Takes Wrong Route And ",
     "d": "2026-12-20"
    },
    {
