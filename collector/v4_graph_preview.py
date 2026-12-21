@@ -141,6 +141,50 @@ def build(events, rows, meta, names):
     return cases
 
 
+def station_review_list(rows, catalog, out):
+    """Group undecided readings using known labels only, never arbitrary extracted strings."""
+    names, evidence, aliases, _, transfers = catalog
+    labels = {
+        'airport':'Airport', 'lonavala':'Lonavala', 'baramati':'Baramati', 'supa':'Supa',
+        'lohegaon':'Lohegaon', 'mahalunge':'Mahalunge', 'dattawadi':'Dattawadi',
+        'viman nagar':'Viman Nagar', 'mulshi':'Mulshi', 'baramati rural':'Baramati Rural',
+    }
+    counts = Counter()
+    total = 0
+    for row in rows:
+        reading = engine.verdict(row)
+        if not isinstance(reading,dict) or not reading.get('ok'):
+            continue
+        total += 1
+        key = station_key(reading.get('ps') or '')
+        canonical = aliases.get(key,key)
+        if (reading.get('facts') or {}).get('registering_force') or station_candidate(reading,evidence,aliases,transfers):
+            continue
+        if not key:
+            group = ('No station supplied','Check original article')
+        elif canonical in transfers:
+            group = (names[canonical],'Registration date needed after transfer')
+        elif canonical in evidence:
+            reason = ('District needed' if len({v['force_as_reported'] for v in evidence[canonical]}) > 1
+                      else 'Outside the three local forces')
+            group = (names[canonical],reason)
+        elif key in labels:
+            group = (labels[key],'Exact station or jurisdiction needed')
+        else:
+            group = ('Other unmatched labels','Review source wording')
+        counts[group] += 1
+    path = out / 'station-review.csv'
+    with path.open('w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['Station or label','Reason for hold','Reports'])
+        for (label,reason),count in counts.most_common():
+            writer.writerow([label,reason,count])
+    with path.open(encoding='utf-8', newline='') as f:
+        assert sum(int(r['Reports']) for r in csv.DictReader(f)) == sum(counts.values())
+    print('::notice title=Station review list::'+json.dumps(dict(settled=total,held=sum(counts.values()),
+          groups={label:n for (label,_),n in counts.items()})))
+
+
 def link_evidence(cases, rows, votes):
     """Expose saved pair decisions only. A shared case alone is not a direct vote."""
     from itertools import combinations
@@ -394,6 +438,7 @@ if __name__ == '__main__':
     print('::notice title=Graph preview::' + json.dumps(info))
     out = Path('graph-preview')
     out.mkdir(exist_ok=True)
+    station_review_list(rows, stations(), out)
     import io, os
     from contextlib import redirect_stdout
     from unittest.mock import patch

@@ -201,7 +201,9 @@ if __name__ == '__main__':
         assert candidate({'ok':True,'ps':label+' chowki'}) is None
         assert len({urlsplit(x['source']).hostname.removeprefix('www.') for x in evidence[station_key(label)]}) >= 2
     assert station_key('Ranjangaon MIDC') not in aliases
-    for label in ('Chatushrungi', 'Wanowrie', 'Deccan Gymkhana'):
+    assert candidate({'ok':True, 'ps':'Velha Police Station'}) == 'pune_rural'
+    assert candidate({'ok':True, 'ps':'Velha chowki'}) is None
+    for label in ('Chatushrungi', 'Wanowrie', 'Deccan Gymkhana', 'Sinhgad Road', 'Wanwadi'):
         assert candidate({'ok': True, 'ps': label + ' Police Station'}) == 'pune_city'
         assert candidate({'ok': True, 'ps': label + ' chowki'}) is None
     assert candidate({'ok': True, 'ps': 'Airport'}) is None
