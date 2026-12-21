@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T10:28:55.903Z",
+ "updated": "2026-12-21T11:23:09.479Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1026,31 +1026,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 97,
+  "judged_same_kept_apart": 99,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 22864,
-  "pairs_judged_same": 16213,
-  "judge_checked_by_expert": 20169,
-  "judge_overturned_by_expert": 6337,
+  "waiting_for_judge": 1,
+  "pairs_judged": 22895,
+  "pairs_judged_same": 16247,
+  "judge_checked_by_expert": 20194,
+  "judge_overturned_by_expert": 6339,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 403,
   "placed_neighbourhood": 430,
-  "placed_area_only": 1515,
-  "named_place_not_spotted": 1310,
+  "placed_area_only": 1516,
+  "named_place_not_spotted": 1311,
   "unverified": 0,
-  "ruled_out_by_ai": 1349,
+  "ruled_out_by_ai": 1350,
   "future_times": 0,
-  "reports": 6858,
+  "reports": 6866,
   "cases": 2489
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyberattack: Six in Custody, Rs 15 Crore Frozen, Says Pune Police Commissioner",
+    "Six detained after Rs 92 crore siphoned off from Bank of Maharashtra through over 10,000 accounts and 1,113 transactions across 57 banks",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1108,17 +1108,17 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "17-Year-Old Jumps From Moving Autorickshaw In Swargate To Escape Alleged Abduction; Driver Arrested",
-    "Pune: 17-Year-Old Girl Jumps Out Of Moving Autorickshaw To Escape Alleged Kidnapping Bid"
+    "पुण्यात पुन्हा शिवाजीनगर कोर्टाजवळच १७ वर्षीय तरुणावर भरदिवसा चाकू हल्ला; नागरिकांत भीतीचे वातावरण जुन्या वादातून हा हल्ला झाल्याची प्राथमिक माहिती Pune CrimeNews",
+    "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "17-Year-Old Jumps From Moving Autorickshaw In Swargate To Escape Alleged Abduction; Driver Arrested",
+    "Pune: 17-Year-Old Girl Jumps Out Of Moving Autorickshaw To Escape Alleged Kidnapping Bid"
    ]
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyberattack: Six in Custody, Rs 15 Crore Frozen, Says Pune Police Commissioner",
+    "t": "Six detained after Rs 92 crore siphoned off from Bank of Maharashtra through over 10,000 accounts and 1,113 transactions across 57 banks",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1239,33 +1239,12 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "xpkn",
+    "source": "xlkm",
     "days": 3,
     "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1274,26 +1253,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1317,12 +1276,53 @@
     ]
    },
    {
-    "source": "xlkm",
+    "source": "xpkn",
     "days": 3,
     "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1394,6 +1394,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Malegaon cooperative sugar factory",
+    "area": "Baramati",
+    "t": "बारामतीत राडा! सुनेत्रा पवार चेअरमन असलेल्या माळेगाव कारखान्याबाहेर ऊसतोड मजुरांचे आंदोलन;",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "a lodge in Koregaon Park and residential house",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
+    "d": "2026-12-21"
+   },
+   {
     "place": "Kharadi data center",
     "area": "Shivajinagar",
     "t": "धक्कादायक! ग्राहकांना OTP गेलाच नाही, तरीही... खराडी डेटा सेंटरमधून सायबर चोरांनी केला मोठ",
@@ -1402,7 +1414,7 @@
    {
     "place": "Wakdewadi Flyover",
     "area": "Shivajinagar",
-    "t": "Pune: Two-Wheeler Rider Injured By Banned Nylon Manja At Wakdewadi Flyover",
+    "t": "Banned Nylon Manja Injures Commuter At Wakdewadi Flyover In Pune; Eyewitnesses Demand Stri",
     "d": "2026-12-21"
    },
    {
@@ -1415,12 +1427,6 @@
     "place": "Askhed Budruk village in Khed taluka",
     "area": "Chakan",
     "t": "Pune: Mystery Deaths, Foul Smell From Sealed House Trigger Panic in Khed Village",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "a lodge in Koregaon Park and residential house",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
     "d": "2026-12-21"
    },
    {
@@ -1475,12 +1481,6 @@
     "place": "Nande",
     "area": "Bavdhan",
     "t": "Pimpri-Chinchwad Police Foil ‘Special 26’-Inspired Kidnapping, Rescue Two Brothers; Four H",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "Sonde Ali area, Shikrapur",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Shikrapur Sandalwood Seizure: शिक्रापुरात १६.८४ लाखांचे चंदन जप्त; विक्रीच्या तयारीत असलेल",
     "d": "2026-12-19"
    }
   ],

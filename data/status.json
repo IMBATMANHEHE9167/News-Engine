@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T10:23:42.744Z",
- "total": 6858,
- "added": 13,
+ "updated": "2026-12-21T11:20:17.417Z",
+ "total": 6866,
+ "added": 8,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -64,15 +64,15 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 3,
-   "added": 0,
+   "found": 4,
+   "added": 1,
    "note": ""
   },
   {
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -80,8 +80,8 @@
    "id": "pkn",
    "name": "Punekar News",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 5,
+   "added": 0,
    "note": ""
   },
   {
@@ -105,7 +105,7 @@
    "name": "Free Press Journal",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -153,15 +153,15 @@
    "name": "Lokmat",
    "ok": true,
    "found": 3,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 14,
-   "added": 0,
+   "found": 15,
+   "added": 1,
    "note": ""
   },
   {
@@ -169,7 +169,7 @@
    "name": "Pune Times Mirror on X",
    "ok": true,
    "found": 10,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -273,15 +273,15 @@
    "name": "Pune Municipal Corporation on X",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -297,7 +297,7 @@
    "name": "Loksatta on X",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -305,14 +305,14 @@
    "name": "ABP Majha on X",
    "ok": true,
    "found": 4,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 1,
    "note": ""
   }
