@@ -838,7 +838,7 @@ def availability_checkpoint(folder):
     return results, blocked, prior.get('revisions', {})
 
 
-def run(dry_run=False):
+def run(dry_run=False, *, restore_versions=False):
     if os.environ.get('GITHUB_REF') != 'refs/heads/engine-test' or os.environ.get('GITHUB_RUN_ATTEMPT') != '1':
         raise RuntimeError('Requires first attempt on engine-test')
     inventory = json.loads(Path('archive-inventory.json').read_text())
@@ -851,6 +851,22 @@ def run(dry_run=False):
             key not in results or not isinstance(value, str) or not re.fullmatch('[0-9a-f]{64}', value)
             for key, value in revisions.items()):
         raise ValueError('Invalid article revisions')
+    if restore_versions:
+        from v4_article_history import compare_checkpoint
+        if dry_run:
+            raise ValueError('Separate version recovery from dry runs')
+        additions = compare_checkpoint(inventory, rows, results, revisions, blocked)
+        assert not additions.keys() & revisions.keys()
+        assert all(results[k] == 'headline_and_body_match' and
+                   inventory['reports'][k]['article_revision'] == digest for k,digest in additions.items())
+        merged = revisions | additions
+        write_availability(inventory['reports'], results, merged, rows, blocked)
+        if additions:
+            save_checkpoint(Path('article-status.json'), snapshot, results, blocked, merged)
+        print('::notice title=Archive version recovery::' + json.dumps(dict(
+            restored=len(additions), saved_checks=len(results), held_publishers=len(blocked),
+            article_requests=0, provider_requests=0)))
+        return
     selected, candidates = {}, []
     alternate = os.environ.get('ALTERNATE_ARTICLES') == 'true'
     for row in sorted(rows, key=lambda r: (r['d'], r['id'])):
@@ -995,4 +1011,4 @@ def run(dry_run=False):
 
 
 if __name__ == '__main__':
-    run(dry_run='--dry-run' in sys.argv)
+    run(dry_run='--dry-run' in sys.argv, restore_versions='--restore-versions' in sys.argv)

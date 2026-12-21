@@ -3399,19 +3399,22 @@ jobs:
                                                              simulated=len(ids), batches=rounds)))
           print('Archive provenance totals', json.dumps(counts))
           PY
+      - name: Restore verified historical versions without fetching articles
+        if: contains(github.event.head_commit.message, '[article-resume]') && contains(github.event.head_commit.message, '[restore-versions]') && github.run_attempt == 1
+        run: python3 collector/v4_article_probe.py --restore-versions
       - name: Verify checkpoint selection without fetching articles
         env:
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
-        if: contains(github.event.head_commit.message, '[article-resume]') && github.run_attempt == 1
+        if: contains(github.event.head_commit.message, '[article-resume]') && !contains(github.event.head_commit.message, '[restore-versions]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py --dry-run
       - name: Check one older article per reviewed publisher
         env:
           ARTICLE_PAIRS: ${{ contains(github.event.head_commit.message, '[article-pairs]') }}
           ALTERNATE_ARTICLES: ${{ contains(github.event.head_commit.message, '[alternate-articles]') }}
           GH_TOKEN: ${{ github.token }}
-        if: contains(github.event.head_commit.message, '[article-probe]') && github.run_attempt == 1
+        if: contains(github.event.head_commit.message, '[article-probe]') && !contains(github.event.head_commit.message, '[restore-versions]') && github.run_attempt == 1
         run: python3 collector/v4_article_probe.py
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('article-status.json') != ''

@@ -337,6 +337,7 @@ def compare_checkpoint(inventory, rows, results, revisions, blocked):
         raise ValueError('Historical rehearsal changed source checkpoint')
     print('::notice title=Historical revision comparison::' + json.dumps(dict(
         current=len(current), additional=len(additions), possible=len(proposed))))
+    return additions
 
 
 if __name__ == '__main__':
