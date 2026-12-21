@@ -2449,6 +2449,10 @@ jobs:
           from v4_queue import article_revision
           from v4_article_probe import reading_candidates
           from v4_article_probe import review_holds
+          from v4_form_probe import blind_pool, REVIEW_HOLDS
+          held_events = [dict(reports=[dict(id='c8iwru'),dict(id='other')]), dict(reports=[dict(id='orucnx')])]
+          assert blind_pool(held_events, [dict(id='other'),dict(id='orucnx')], set(), holds=REVIEW_HOLDS) == {
+              'sensitive':['other'], 'text_unavailable':['orucnx']}
           example_rows = [dict(id=k, t='Reported theft') for k in ('a','b')]
           example_case = dict(reports=[dict(id=k) for k in ('a','b')])
           assert not review_holds(example_rows, [example_case])

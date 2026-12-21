@@ -326,8 +326,8 @@ def temple_score(form, model, body, *, scoped=False):
 
 
 REVIEW_HOLDS = {
-    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze'},
-    'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1'},
+    'text_unavailable': {'rd4tu5', 'f2mcpo', 'dcj0s0', '1bl6oi1', '3376nw', 'jnmhy8', 'phjaqg', 'syb6ze', 'orucnx'},
+    'sensitive': {'19jwre3', '1v5yk15', '54ytkq', 'uubvt1', 'c8iwru'},
 }
 
 
