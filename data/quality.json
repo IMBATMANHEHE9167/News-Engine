@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:31:14.356Z",
+ "updated": "2026-12-21T19:30:45.194Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -661,7 +661,9 @@
    "detail": "2 cases",
    "bad": [
     [
-     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+     "The Pune Police Crime Branch has arrested a 20-year-old man from Solapur for allegedly supplying the weapons used in the November 25 incident outside Shivajinagar Court involving Mandar Kiwale. The accused, identified…",
+     "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case",
+     "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case"
     ]
    ]
   },
@@ -833,7 +835,9 @@
    "detail": "2 cases",
    "bad": [
     [
-     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+     "The Pune Police Crime Branch has arrested a 20-year-old man from Solapur for allegedly supplying the weapons used in the November 25 incident outside Shivajinagar Court involving Mandar Kiwale. The accused, identified…",
+     "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case",
+     "Pune: One More Arrested For Supplying Koytas in Shivajinagar Court Attack Case"
     ]
    ]
   },
@@ -846,7 +850,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; same_accused attack on a man outside court premises",
+   "detail": "connected: feud murder of a young man due to land dispute conflict; feud violent attack inside the Pune court premises on an accused in a separate case; revenge murder of ",
    "bad": []
   },
   {
@@ -996,7 +1000,7 @@
   {
    "name": "Mandar Kiwale attack outside Shivajinagar court (25 Nov 2026) is drawn at the court",
    "ok": true,
-   "detail": "1 placed right",
+   "detail": "2 placed right",
    "bad": []
   },
   {
@@ -1026,31 +1030,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 103,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23002,
-  "pairs_judged_same": 16316,
-  "judge_checked_by_expert": 20344,
-  "judge_overturned_by_expert": 6388,
+  "pairs_judged": 23004,
+  "pairs_judged_same": 16319,
+  "judge_checked_by_expert": 20401,
+  "judge_overturned_by_expert": 6391,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 405,
-  "placed_neighbourhood": 429,
+  "placed_spot": 406,
+  "placed_neighbourhood": 430,
   "placed_area_only": 1522,
   "named_place_not_spotted": 1314,
   "unverified": 0,
   "ruled_out_by_ai": 1351,
   "future_times": 0,
-  "reports": 6896,
-  "cases": 2496
+  "reports": 6898,
+  "cases": 2498
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Ketan Agarwal Murder Case: Court Allows Accused Access to Electronic Evidence; Next Hearing on Jan 4",
+    "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
     "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
@@ -1084,10 +1088,6 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Pune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained",
-    "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
-   ],
-   [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
@@ -1112,8 +1112,12 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune: 2025 College Row Triggers Knife Attack Outside AISSMS College; 1 Minor Detained",
-    "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+   ],
+   [
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ]
   ],
   "date_spread": [
@@ -1394,9 +1398,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "SRA project, Pimpri Colony",
+    "place": "construction site, Pimpri",
     "area": "Pimpri",
-    "t": "Pimpri Crime News : पिंपरीत महिलेवर अत्याचार; अवघ्या तीन तासांत तीन आरोपी पोलिसांच्या ताब्",
+    "t": "पतीला शस्त्राचा धाक दाखवून महिलेवर सामूहिक अत्याचार; पिंपरीतील घटना; दोघांना अटक",
     "d": "2026-12-21"
    },
    {
