@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:29:32.079Z",
+ "updated": "2026-12-21T09:27:51.122Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,10 +1021,10 @@
   "judged_same_kept_apart": 89,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22739,
-  "pairs_judged_same": 16124,
-  "judge_checked_by_expert": 20069,
-  "judge_overturned_by_expert": 6303,
+  "pairs_judged": 22771,
+  "pairs_judged_same": 16140,
+  "judge_checked_by_expert": 20119,
+  "judge_overturned_by_expert": 6322,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1033,11 +1033,11 @@
   "placed_neighbourhood": 430,
   "placed_area_only": 1515,
   "named_place_not_spotted": 1309,
-  "unverified": 0,
-  "ruled_out_by_ai": 1346,
+  "unverified": 2,
+  "ruled_out_by_ai": 1347,
   "future_times": 0,
-  "reports": 6836,
-  "cases": 2486
+  "reports": 6845,
+  "cases": 2488
  },
  "examples": {
   "split_cases": [
@@ -1231,6 +1231,68 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1243,14 +1305,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1283,18 +1337,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1304,18 +1346,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
     ]
    },
    {
@@ -1331,27 +1361,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1360,15 +1369,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1385,6 +1385,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Khandale village in Shirur taluka",
+    "area": "Shikrapur / Ranjangaon",
+    "t": "Teen Among Three Killed in Head-On Truck Collision On Pune-Nagar Highway",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Askhed Budruk village in Khed taluka",
+    "area": "Chakan",
+    "t": "Pune: Mystery Deaths, Foul Smell From Sealed House Trigger Panic in Khed Village",
+    "d": "2026-12-21"
+   },
    {
     "place": "a lodge in Koregaon Park and residential house",
     "area": "Loni Kalbhor",
@@ -1410,21 +1422,9 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Aaskhed Budruk, Khed taluka",
-    "area": "Chakan",
-    "t": "Pune News: पुण्यातील आसखेड बुद्रुकमध्ये विषबाधेचा संशय; एकाच कुटुंबातील 7 जणांना उलट्यांचा",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Shri Potoba Maharaj Temple, Vadgaon Maval",
     "area": "Lonavala / Maval",
     "t": "Potoba Maharaj Temple Theft: श्री पोटोबा महाराज मंदिर चोरीचा तपास अद्याप निष्फळ; ७.२७ लाखा",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Khandale Matha, Pune-Ahilyanagar highway",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "पुणे अहिल्यानगर महामार्गावर दोन ट्रकचा भीषण अपघात, तीन जणांचा मृत्यू",
     "d": "2026-12-21"
    },
    {
