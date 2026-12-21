@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:28:26.996Z",
+ "updated": "2026-12-21T13:29:21.521Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1026,31 +1026,31 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 99,
+  "judged_same_kept_apart": 100,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22913,
-  "pairs_judged_same": 16262,
-  "judge_checked_by_expert": 20244,
-  "judge_overturned_by_expert": 6349,
+  "pairs_judged": 22963,
+  "pairs_judged_same": 16290,
+  "judge_checked_by_expert": 20294,
+  "judge_overturned_by_expert": 6366,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 403,
+  "placed_spot": 404,
   "placed_neighbourhood": 429,
-  "placed_area_only": 1518,
-  "named_place_not_spotted": 1312,
+  "placed_area_only": 1519,
+  "named_place_not_spotted": 1313,
   "unverified": 0,
   "ruled_out_by_ai": 1350,
   "future_times": 0,
-  "reports": 6869,
-  "cases": 2490
+  "reports": 6880,
+  "cases": 2491
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँकांतील खात्यांत १,११३ व्यवहार",
+    "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1108,7 +1108,7 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "पुण्यात पुन्हा शिवाजीनगर कोर्टाजवळच १७ वर्षीय तरुणावर भरदिवसा चाकू हल्ला; नागरिकांत भीतीचे वातावरण जुन्या वादातून हा हल्ला झाल्याची प्राथमिक माहिती Pune CrimeNews",
+    "Pune Police have detained a 17-year-old minor accused in the knife attack on another 17-year-old near Pune Court. He was apprehended at the Uruli Kanchan bus stop. Police are searching for the second accused, who was…",
     "Pune: Another knife attack near Pune court premises... Within a month of the brutal Nov 25 assault on Mandar Kiwale. This time, a 17-year-old was stabbed in broad daylight over an old dispute. Police said the victim is…"
    ],
    [
@@ -1118,7 +1118,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँकांतील खात्यांत १,११३ व्यवहार",
+    "t": "Pune: ₹4.5 Lakh Complaint Uncovers ₹92.54 Crore Bank Of Maharashtra Fraud; 1,113 Transactions Under Probe",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1239,6 +1239,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1248,6 +1268,14 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1265,14 +1293,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1315,26 +1335,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1394,9 +1394,33 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-21"
+   },
+   {
     "place": "Shirur Criti Care Multispeciality Hospital, Shirur",
     "area": "Shirur",
-    "t": "Three Doctors Booked in Pune for Allegedly Cheating Woman of ₹89.50 Lakh in Shirur Hospita",
+    "t": "Three directors of Shirur Criti Care Multispeciality Hospital, Dr Shubham Ashok Bhutkar, D",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "outside a school in Chimbali village",
+    "area": "Rajgurunagar / Khed",
+    "t": "A dispute over a truck parked outside a school in Chimbali village, Khed taluka, turned vi",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Soratwadi",
+    "area": "Loni Kalbhor",
+    "t": "A 17-year-old girl from Soratwadi died by suicide amid alleged blackmail threats. Watch th",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Nimone",
+    "area": "Shirur",
+    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
     "d": "2026-12-21"
    },
    {
@@ -1406,21 +1430,9 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Malegaon cooperative sugar factory",
     "area": "Baramati",
     "t": "बारामतीत राडा! सुनेत्रा पवार चेअरमन असलेल्या माळेगाव कारखान्याबाहेर ऊसतोड मजुरांचे आंदोलन;",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "a lodge in Koregaon Park and residential house",
-    "area": "Loni Kalbhor",
-    "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
     "d": "2026-12-21"
    },
    {
@@ -1448,12 +1460,6 @@
     "d": "2026-12-21"
    },
    {
-    "place": "Nimone",
-    "area": "Shirur",
-    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Khed-Shivapur police outpost",
     "area": "Bhor",
     "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
@@ -1475,12 +1481,6 @@
     "place": "HP petrol pump on Chakan-Shikrapur Highway",
     "area": "Chakan",
     "t": "An unidentified person allegedly filled the tank of a black Swift car at an HP petrol pump",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "near Kedgaon station",
-    "area": "Daund",
-    "t": "दौंडमधून पुण्याच्या दिशेने जाणाऱ्या इंदोर-दौंड एक्सप्रेस रेल्वेच्या एसी बी-5 डब्याखालील चा",
     "d": "2026-12-19"
    }
   ],
