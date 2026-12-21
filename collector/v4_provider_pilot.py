@@ -261,7 +261,14 @@ def valid_pilot_day(value):
         return False
 
 
+FREE_STAGE_MODELS = ('nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free')
+
+
 def request_test(provider, model, url, key, *, followup_only=False, batch=None):
+    pinned = provider == 'OpenRouter' and model != 'openrouter/free'
+    if pinned and (model not in FREE_STAGE_MODELS or not followup_only
+                   or url != 'https://openrouter.ai/api/v1/chat/completions'):
+        return 'unapproved route, no request sent'
     if not key:
         return 'credential missing'
     headers = {'Accept': 'application/json', 'Content-Type': 'application/json',
@@ -324,6 +331,8 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
     if not isinstance(result, dict) or result.get('error'):
         return 'endpoint returned an API error'
     reported = result.get('modelVersion' if provider == 'Gemini' else 'model')
+    if pinned and reported != model:
+        return 'unverified free model response'
     if isinstance(reported, str) and re.fullmatch(r'[a-zA-Z0-9._:/@-]{1,120}', reported):
         model = reported
     usage = result.get('usageMetadata' if provider == 'Gemini' else 'usage')
@@ -356,6 +365,8 @@ def request_test(provider, model, url, key, *, followup_only=False, batch=None):
             answer = result['choices'][0]
             reason = answer.get('finish_reason')
             outputs = answer['message']['content']
+        if pinned and reason != 'stop':
+            raise ValueError('Incomplete free model response')
         reading = json.loads(outputs)
         labels = [] if followup_only else reading['categories']
         stages = reading['stages']

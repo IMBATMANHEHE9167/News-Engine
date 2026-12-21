@@ -1309,6 +1309,31 @@ jobs:
                                   'x-ratelimit-reset-tokens': 'private'}
               content = json.dumps({'stages': [row[2] for row in pilot.FOLLOWUPS],
                                     'incident_dates': [row[3] for row in pilot.FOLLOWUPS]})
+              endpoint = 'https://openrouter.ai/api/v1/chat/completions'
+              def pinned(model, url=endpoint, followup=True):
+                  return pilot.request_test('OpenRouter', model, url, 'fixture', followup_only=followup)
+              before = send.call_count
+              for name in pilot.FREE_STAGE_MODELS:
+                  for bad in (name[:-5], name+' ', 'other/model:free', None):
+                      assert 'no request sent' in pinned(bad)
+                  assert 'no request sent' in pinned(name, 'https://example.invalid')
+                  assert 'no request sent' in pinned(name, followup=False)
+              assert send.call_count == before
+              for name in pilot.FREE_STAGE_MODELS:
+                  for reported, finish, valid in [(name,'stop',True),(name,'length',False),
+                                                   (name,None,False),(None,'stop',False),
+                                                   (name[:-5],'stop',False),('other/model:free','stop',False)]:
+                      response.read.return_value = json.dumps(dict(model=reported, choices=[
+                          dict(finish_reason=finish, message=dict(content=content))])).encode()
+                      before = send.call_count
+                      result = pinned(name)
+                      assert send.call_count == before + 1
+                      assert ('6/6 stages' in result) == valid
+                      payload = json.loads(send.call_args.args[0].data)
+                      assert payload['model'] == name and 'models' not in payload
+                      assert payload['provider'] == {'max_price':{'prompt':0,'completion':0},'require_parameters':True}
+                      assert payload['max_completion_tokens'] == 3072
+              print('::notice title=Free model checks::12 blocked inputs, 12 simulated replies, no external requests')
               response.read.return_value = json.dumps({'choices': [{'message': {'content': content}}]}).encode()
               stats = pilot.request_test('Groq', 'fixture', 'https://example.invalid', 'fixture', followup_only=True)
               assert 'reset-requests=14m24.5s' in stats and 'limit-requests=100' in stats
