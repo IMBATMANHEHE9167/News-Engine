@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T22:21:06.022Z",
- "total": 6901,
- "added": 2,
+ "updated": "2026-12-21T23:21:32.030Z",
+ "total": 6902,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -47,10 +47,10 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": true,
-   "found": 28,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 403"
   },
   {
    "id": "ht",
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 0,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -135,17 +135,17 @@
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": true,
-   "found": 4,
-   "added": 2,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 403"
   },
   {
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 7,
-   "added": 0,
+   "found": 8,
+   "added": 1,
    "note": ""
   },
   {
@@ -263,18 +263,18 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": true,
-   "found": 1,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xlkm",
@@ -287,18 +287,18 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xabp",
@@ -311,10 +311,10 @@
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": true,
-   "found": 3,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:28:51.122Z",
+ "updated": "2026-12-21T23:28:06.813Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,10 +1033,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23018,
-  "pairs_judged_same": 16332,
-  "judge_checked_by_expert": 20526,
-  "judge_overturned_by_expert": 6404,
+  "pairs_judged": 23032,
+  "pairs_judged_same": 16346,
+  "judge_checked_by_expert": 20601,
+  "judge_overturned_by_expert": 6420,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
@@ -1048,18 +1048,18 @@
   "unverified": 0,
   "ruled_out_by_ai": 1351,
   "future_times": 0,
-  "reports": 6901,
+  "reports": 6902,
   "cases": 2498
  },
  "examples": {
   "split_cases": [
    [
-    "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
-    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
+    "Bank of Maharashtra Cyber ​​Attack | १५ कोटी गोठवले; सहा ताब्यात",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
-    "सहा संशयितांच्या खात्यात १५ कोटी; बँक ऑफ महाराष्ट्र सायबर हल्ल्याप्रकरणी पोलिसांचा शोध",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
+    "Lonavala: Young Man Dies After 450-Foot Fall While Posing for Photo at Lohagad Fort"
    ],
    [
     "Crime News : नेत्यांशी जवळीक असल्याचे भासवून ७९ किलो चांदी, ३०० ग्रॅम सोन्याची फसवणूक",
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "सहा संशयितांच्या खात्यात १५ कोटी; बँक ऑफ महाराष्ट्र सायबर हल्ल्याप्रकरणी पोलिसांचा शोध",
+    "t": "Bank of Maharashtra Cyber ​​Attack | १५ कोटी गोठवले; सहा ताब्यात",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1242,6 +1242,13 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
    {
     "source": "lkm",
     "days": 2,
@@ -1377,13 +1384,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1398,15 +1398,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "a construction site in Pimpri",
-    "area": "Pimpri",
-    "t": "पिंपरीत हत्याराचा धाक दाखवून बलात्कार; दोघांना अटक, अल्पवयीन आरोपीचाही सहभाग",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "a construction site in Pimpri",
+    "area": "Pimpri",
+    "t": "पिंपरीत हत्याराचा धाक दाखवून बलात्कार; दोघांना अटक, अल्पवयीन आरोपीचाही सहभाग",
     "d": "2026-12-21"
    },
    {
