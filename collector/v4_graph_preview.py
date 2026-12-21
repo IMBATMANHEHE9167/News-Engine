@@ -166,8 +166,10 @@ def link_evidence(cases, rows, votes):
                 else:
                     continue
                 links.append(dict(left=a,right=b,review=label,same=same))
-            if any(not edge['same'] for edge in links):
-                status = 'conflicting decision'
+            if any(not edge['same'] and edge['review']=='expert review' for edge in links):
+                status = 'expert disagreement'
+            elif any(not edge['same'] for edge in links):
+                status = 'first review disagreement'
             elif not links:
                 status = 'no saved decision'
             else:
@@ -282,8 +284,9 @@ def case_reach(cases, entries, out):
 def checks():
     sample = dict(status='counted',category='theft',reports=[dict(id=k) for k in 'cba'])
     votes = {'a|b':False,'a|c':'same','a|z':True}
-    assert link_evidence([sample], [], votes) == {'conflicting decision':1}
+    assert link_evidence([sample], [], votes) == {'first review disagreement':1}
     assert len(sample['links']) == 2 and sample['links'][0]['same'] is False
+    assert link_evidence([sample], [], dict(votes, **{'b|c':'diff'})) == {'expert disagreement':1}
     assert link_evidence([sample], [dict(id='a',uv=True)], votes) == {'withheld':1}
     assert sample['links'] == []
     a = dict(reported='2026-01-01',date_accepted=True)
@@ -347,6 +350,9 @@ if __name__ == '__main__':
     meta = load('meta')
     cases = build(load('events'), rows, meta, stations())
     evidence = link_evidence(cases, rows, load('pairs4'))
+    conflicts = Counter((c['link_status'], c['status'], c['date_dispute'] or 'no date conflict')
+                        for c in cases if c['link_status'].endswith('disagreement'))
+    print('::notice title=Disagreements by evidence::'+json.dumps({' / '.join(k):n for k,n in conflicts.items()}))
     print('::notice title=Case pair decisions::'+json.dumps(dict(
         groups=evidence, decisions=sum(len(c['links']) for c in cases))))
     quality = load('quality')

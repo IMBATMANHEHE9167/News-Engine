@@ -16,6 +16,8 @@ article{padding:8px 14px;overflow-wrap:anywhere}article+article{border-top:1px s
 small{color:#456263}footer{align-items:center;margin:18px 0}
 table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:6px;border-bottom:1px solid #e5ebe9}td:first-child,th:first-child{text-align:left}
 #coverage{padding:0 14px 12px}
+section details{padding:0 12px 10px;max-height:24rem;overflow:auto;overflow-wrap:anywhere}
+section details summary{padding:10px 0}
 </style>
 <main>
 <header>VIDRAKSH &nbsp; / &nbsp; TEST PREVIEW</header>
@@ -88,8 +90,13 @@ function render(){
   if(c.reports.length>1){
    const links=add(branch,'details','');
    add(links,'summary','Report links · '+c.link_status+' · '+c.links.length+' shown');
-   add(links,'small','Only saved decisions between reports in this group are shown. Other reports may be linked by rules or through another report.');
-   for(const edge of c.links)add(links,'div','#'+edge.left+' and #'+edge.right+' · '+edge.review+' · '+(edge.same?'same incident':'different incidents'));
+   add(links,'small','These decisions compare pairs of reports. The engine can keep a group together when other evidence outweighs a disagreement.');
+   links.addEventListener('toggle',()=>{
+    if(!links.open||links.dataset.loaded)return;
+    links.dataset.loaded='yes';
+    for(const edge of [...c.links].sort((a,b)=>Number(a.same)-Number(b.same)))
+     add(links,'div','#'+edge.left+' and #'+edge.right+' · '+edge.review+' · '+(edge.same?'same incident':'different incidents'));
+   });
   }
   if(c.differences.length)add(branch,'p','Reports differ on '+c.differences.map(k=>k==='reported'?'incident day':k).join(', ')+'. They may describe different stages.');
   for(const r of c.reports){
