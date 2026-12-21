@@ -32,7 +32,10 @@ def compare(candidate):
             engine.apply_llm(report)
             failures['footage'] += bool(report.get('ip'))
             failures['judge'] += ' about ' in llm._side(report)
-    assert set(failures.values()) == {0 if candidate else 5}
+    # Live compaction already strips the literal 'unknown'. The legacy replay
+    # deliberately supplies that value directly to the engine as well.
+    expected = dict(clock=4, period=5, count=5, footage=5, judge=5)
+    assert failures == (dict.fromkeys(expected, 0) if candidate else expected), failures
     for time in ('00:00', '10:30', '23:59'):
         for count in (0, 2):
             saved = llm.compact(dict(kind='new_incident', type='theft', time=time,
