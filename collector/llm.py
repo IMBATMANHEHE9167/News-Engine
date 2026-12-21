@@ -274,6 +274,13 @@ def compact(f, model):
                rel=[{k: v for k, v in dict(r=c.get('relation'), cl=(c.get('description') or '')[:120], dt=E.valid_day(c.get('date', '')),
                                           vn=E.name_keys(c.get('victims') or []), an=E.name_keys(c.get('accused') or [])).items() if v}
                     for c in (f.get('connected') or [])[:2] if ok and c.get('relation')])
+    # Retain unrelated answers when an individual optional field is malformed.
+    if not E.valid_clock(out['tm']):
+        out.pop('tm')
+    if out['pd'] not in PARTS:
+        out.pop('pd')
+    if type(out['n']) is not int or out['n'] < 0:
+        out.pop('n')
     if ok and f.get('story_stage') in E.STORY_STAGES:
         out['stage'] = f['story_stage']
     if out['c'] not in TYPES:
@@ -286,7 +293,7 @@ def _side(r):
     L = E.best_reading(r) or {}
     return 'published %s | headline: %s | summary: %s | case: %s | happened: %s%s | where: %s | outcome: %s' % (
         E.day_str(E.day_of(r['d'])), r['t'], L.get('s', ''), L.get('cl', ''), r.get('i', ''),
-        ' about %s' % L['tm'] if L.get('tm') else '',
+        ' about %s' % L['tm'] if E.reading_clock(L) else '',
         ', '.join(x for x in (L.get('pl', ''), L.get('lo', ''), E.AREA[r['a']]['name'] if r.get('a') in E.AREA else '') if x),
         r.get('o') or L.get('o') or 'not stated')
 

@@ -1271,6 +1271,17 @@ def parse_gnews(xml):
 _HONORIFIC = set('mr mrs ms shri smt sri dr adv advocate alias urf alias kumar bhau dada anna tai bai rao'.split())
 
 
+def valid_clock(value):
+    """Allow an omitted clock or a stated time in 24-hour HH:MM format."""
+    return isinstance(value, str) and (value == '' or bool(re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]', value)))
+
+
+def reading_clock(reading):
+    """Ignore malformed saved time clues without rewriting archived answers."""
+    value = reading.get('tm')
+    return value if valid_clock(value) else ''
+
+
 def valid_day(s):
     s = str(s or '').strip()
     if not re.match(r'^20\d\d-\d\d-\d\d$', s):
@@ -1492,7 +1503,7 @@ def apply_llm(rec):
         followup_date = rec.get('k') == 'f' and v.get('dc') is True
         # The day footage goes viral is often the publication day. Without a separate time clue, do not use
         # that day as firm evidence to split this report away from other coverage of the same incident.
-        footage_day = n == pub and not v.get('tm') and FOOTAGE_UPDATE.search(rec['t'])
+        footage_day = n == pub and not reading_clock(v) and FOOTAGE_UPDATE.search(rec['t'])
         if n is not None and n <= pub and not footage_day and v.get('dc') is not False and (followup_date or pub - n <= nearby):
             rec['i'], rec['ip'] = dt, 1
         else:
@@ -1551,10 +1562,9 @@ def apply_llm(rec):
         rec['p'] = p
     else:
         rec.pop('p', None)
-    tm = v.get('tm', '')
-    m = re.match(r'^(\d{1,2}):(\d{2})$', tm)
-    if m and int(m.group(1)) < 24:
-        rec['h'] = int(m.group(1))
+    tm = reading_clock(v)
+    if tm:
+        rec['h'] = int(tm[:2])
         rec['b'] = band(rec['h'])
     elif not rec.get('b') and v.get('pd') in ('morning', 'afternoon', 'evening', 'night'):
         rec['b'] = v['pd']
