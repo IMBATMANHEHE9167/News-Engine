@@ -269,13 +269,13 @@ def replay(*, combined=False, restrictions=()):
     return {row['id']: revisions[row['id']] for row in candidates}
 
 
-def review_reach(events, rows, candidates, current):
+def review_reach(events, rows, candidates, current, results=None):
     """Measure added case coverage, excluding exposed cases from blind review."""
     from v4_article_probe import review_exclusions, review_holds
     from v4_form_probe import REVIEW_HOLDS, blind_pool
     excluded = review_exclusions()
     holds = dict(REVIEW_HOLDS)
-    holds['sensitive'] = set(holds.get('sensitive', ())) | review_holds(rows, events)
+    holds['sensitive'] = set(holds.get('sensitive', ())) | review_holds(rows, events, results)
     def scope(sample):
         keys = {r['id'] for r in sample}
         pool = blind_pool(events, sample, excluded, holds=holds)
@@ -327,7 +327,7 @@ def compare_checkpoint(inventory, rows, results, revisions, blocked):
         if {row['id'] for row in candidates} != proposed or len(candidates) != len(proposed):
             raise ValueError('Restart changed the candidate list')
         events = json.loads(subprocess.check_output(['git','show',inventory['snapshot']+':data/events.json']))
-        reach = review_reach(events, rows, candidates, current)
+        reach = review_reach(events, rows, candidates, current, saved)
         print('::notice title=Recovered case coverage::' + json.dumps(reach))
         if candidates:
             host = reviewed_host(candidates[0]['u'])

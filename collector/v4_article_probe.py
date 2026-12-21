@@ -740,15 +740,15 @@ def all_two_report_cases(events, rows, verdicts):
     return counts
 
 
-def review_holds(rows, events):
+def review_holds(rows, events, results=None):
     """Hold an entire case when any headline is unavailable or potentially sensitive."""
     index = {row['id']: row for row in rows}
     sensitive = re.compile(r'minor|child|juvenile|student|school|girl|boy|teen|rape|sexual|molest|'
                            r'अल्पवयीन|मुलग|मुली|विद्यार्थ|बलात्कार|विनयभंग|लैंगिक', re.I)
-    held = set()
+    held = {k for k,status in (results or {}).items() if status == 'review_hold'}
     for event in events:
         ids = {r['id'] for r in event['reports']}
-        if (event.get('c') == 'missing_person' or any(
+        if (held.intersection(ids) or event.get('c') == 'missing_person' or any(
                 not index.get(k, {}).get('t') or index[k].get('uv') or index[k].get('nx')
                 or index[k].get('c') == 'missing_person' or sensitive.search(index[k]['t']) for k in ids)):
             held.update(ids)
@@ -967,7 +967,7 @@ def run(dry_run=False, *, restore_versions=False):
             from v4_form_probe import blind_eligible, blind_pool, BLIND_ID, BLIND_URL, ROLE_ID
             from v4_form_probe import REVIEW_HOLDS, PROPERTY_ID
             excluded = review_exclusions()
-            holds = dict(REVIEW_HOLDS, sensitive=review_holds(rows, events) | REVIEW_HOLDS['sensitive'])
+            holds = dict(REVIEW_HOLDS, sensitive=review_holds(rows, events, results) | REVIEW_HOLDS['sensitive'])
             pool = blind_pool(events, shortlist, excluded, holds=holds)
             # Review-only inventory. Never dispatch unchecked articles.
             pending = [r for r in rows if r['id'] not in results

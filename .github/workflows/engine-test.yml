@@ -2462,6 +2462,8 @@ jobs:
           example_rows = [dict(id=k, t='Reported theft') for k in ('a','b')]
           example_case = dict(reports=[dict(id=k) for k in ('a','b')])
           assert not review_holds(example_rows, [example_case])
+          assert review_holds(example_rows, [example_case], {'b':'review_hold'}) == {'a','b'}
+          assert not review_holds(example_rows, [example_case], {'b':'redirect'})
           for changed in (dict(c='missing_person'), dict(uv=True), dict(nx=True), dict(t=''), dict(t='minor')):
               assert review_holds([example_rows[0], dict(example_rows[1], **changed)], [example_case]) == {'a','b'}
           assert review_holds(example_rows, [dict(example_case, c='missing_person')]) == {'a','b'}
