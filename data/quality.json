@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:27:30.674Z",
+ "updated": "2026-12-21T08:29:32.079Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1020,29 +1020,29 @@
   "split_cases": 15,
   "judged_same_kept_apart": 89,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 22696,
-  "pairs_judged_same": 16096,
-  "judge_checked_by_expert": 20019,
-  "judge_overturned_by_expert": 6287,
+  "waiting_for_judge": 0,
+  "pairs_judged": 22739,
+  "pairs_judged_same": 16124,
+  "judge_checked_by_expert": 20069,
+  "judge_overturned_by_expert": 6303,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 403,
   "placed_neighbourhood": 430,
-  "placed_area_only": 1514,
-  "named_place_not_spotted": 1308,
-  "unverified": 1,
-  "ruled_out_by_ai": 1345,
+  "placed_area_only": 1515,
+  "named_place_not_spotted": 1309,
+  "unverified": 0,
+  "ruled_out_by_ai": 1346,
   "future_times": 0,
-  "reports": 6831,
-  "cases": 2484
+  "reports": 6836,
+  "cases": 2486
  },
  "examples": {
   "split_cases": [
    [
-    "A team of 200 police personnel has begun investigating the alleged ₹92.54 crore fraudulent transfers involving the Bank of Maharashtra, with questions being raised over whether security alerts and cyber monitoring…",
+    "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore into multiple accounts between December 14 and 17. The funds reportedly included ₹88 crore from the Chief Minister Gram Sadak…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "A team of 200 police personnel has begun investigating the alleged ₹92.54 crore fraudulent transfers involving the Bank of Maharashtra, with questions being raised over whether security alerts and cyber monitoring…",
+    "t": "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore into multiple accounts between December 14 and 17. The funds reportedly included ₹88 crore from the Chief Minister Gram Sadak…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1231,6 +1231,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1239,10 +1246,20 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
+    "source": "skl",
+    "days": 2,
     "examples": [
-     "2026-11-22"
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1299,14 +1316,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1373,28 +1382,25 @@
      "2026-12-13",
      "2026-12-15"
     ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Shani Nagar area near Chikhali",
-    "area": "Chikhali / Moshi",
-    "t": "A 32-year-old man from Pune has been detained by Pimpri-Chinchwad Police for allegedly pos",
+    "place": "a lodge in Koregaon Park and residential house",
+    "area": "Loni Kalbhor",
+    "t": "Uruli Kanchan POCSO Case: लग्नाचे आमिष दाखवून अल्पवयीन मुलीवर अत्याचाराचा आरोप; आत्महत्येन",
     "d": "2026-12-21"
    },
    {
-    "place": "Kharadi data center",
-    "area": "Kharadi",
-    "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकर",
+    "place": "Bank of Maharashtra",
+    "area": "Shivajinagar",
+    "t": "A cyberattack on Bank of Maharashtra allegedly led to the diversion of around ₹92 crore in",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Shani Nagar area near Chikhali",
+    "area": "Chikhali / Moshi",
+    "t": "A 32-year-old man from Pune has been detained by Pimpri-Chinchwad Police for allegedly pos",
     "d": "2026-12-21"
    },
    {
@@ -1467,12 +1473,6 @@
     "place": "Salisbury Park",
     "area": "Market Yard",
     "t": "Pune: Worker Falls to Death From 11th Floor At Salisbury Park Construction Site, Builder a",
-    "d": "2026-12-19"
-   },
-   {
-    "place": "near Dhobi Talim, Rasta Peth",
-    "area": "Old city peths",
-    "t": "Crime News : पतंग उडवण्याच्या वादातून रविवार पेठेत कुटुंबाला मारहाण",
     "d": "2026-12-19"
    }
   ],
