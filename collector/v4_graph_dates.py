@@ -8,6 +8,16 @@ from v4_date_check import FIXTURE, by_report, distinct_dates, distinct_score
 from v4_graph_preview import build, day, stations
 
 
+def comparison_value(data, field):
+    import engine
+    value = data.get(field)
+    if field == 'tm':
+        return engine.reading_clock(data) or None
+    if field == 'n':
+        return value if type(value) is int and value >= 0 else None
+    return value if value and value not in ('none_or_unknown', 'unknown') else None
+
+
 def stage_group(reports):
     dated = [r for r in reports if r.get('reported')]
     if len({r['reported'] for r in dated}) < 2:
@@ -128,8 +138,8 @@ def shared_profiles(expected, original, cases, verdicts, previous, rows):
                 found = set()
                 for k in keys:
                     data = rows[k] if raw else engine.best_reading(rows[k]) or {}
-                    value = data.get(field)
-                    if value and value not in ('none_or_unknown','unknown'):
+                    value = comparison_value(data, field)
+                    if value is not None:
                         found.add(value)
                 return found
             for field in ('c','s','a','w','tm','va','n','o'):
@@ -147,6 +157,11 @@ def shared_profiles(expected, original, cases, verdicts, previous, rows):
 
 
 def main():
+    assert comparison_value({'n':0}, 'n') == 0
+    assert comparison_value({'tm':'00:00'}, 'tm') == '00:00'
+    for bad in (-1, True, '2', [], 1.5, None):
+        assert comparison_value({'n':bad}, 'n') is None
+    assert comparison_value({'tm':'10:75'}, 'tm') is None
     a = dict(reported='2026-12-01',stage='new_incident')
     b = dict(reported='2026-12-02',stage='arrest')
     assert stage_group([a,{}]) == 'single report'
