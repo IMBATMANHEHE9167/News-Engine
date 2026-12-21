@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T04:21:02.130Z",
+ "updated": "2026-12-21T05:21:13.490Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1021,8 +1021,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 22618,
-  "pairs_judged_same": 16027,
+  "pairs_judged": 22627,
+  "pairs_judged_same": 16036,
   "judge_checked_by_expert": 20019,
   "judge_overturned_by_expert": 6287,
   "non_incident_wording": 10,
@@ -1030,19 +1030,19 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 401,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1514,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1515,
   "named_place_not_spotted": 1308,
   "unverified": 1,
   "ruled_out_by_ai": 1342,
   "future_times": 0,
-  "reports": 6814,
+  "reports": 6815,
   "cases": 2482
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण",
+    "Bank Of Maharashtra Cyberattack: Pune Police Freeze ₹15 Crore, BCCI Gets ₹3.92 Crore Back",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1110,7 +1110,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण",
+    "t": "Bank Of Maharashtra Cyberattack: Pune Police Freeze ₹15 Crore, BCCI Gets ₹3.92 Crore Back",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1230,6 +1230,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
    {
     "source": "abp",
     "days": 8,
@@ -1360,18 +1372,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1386,15 +1386,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Aaskhed Budruk, Khed taluka",
-    "area": "Chakan",
-    "t": "Pune News: पुण्यातील आसखेड बुद्रुकमध्ये विषबाधेचा संशय; एकाच कुटुंबातील 7 जणांना उलट्यांचा",
-    "d": "2026-12-21"
-   },
-   {
     "place": "Kharadi data center",
     "area": "Kharadi",
     "t": "Bank of Maharashtra : ‘ओटीपी’शिवाय झाले १,११३ व्यवहार ,बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकर",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Aaskhed Budruk, Khed taluka",
+    "area": "Chakan",
+    "t": "Pune News: पुण्यातील आसखेड बुद्रुकमध्ये विषबाधेचा संशय; एकाच कुटुंबातील 7 जणांना उलट्यांचा",
     "d": "2026-12-21"
    },
    {
