@@ -141,6 +141,43 @@ def build(events, rows, meta, names):
     return cases
 
 
+def link_evidence(cases, rows, votes):
+    """Expose saved pair decisions only. A shared case alone is not a direct vote."""
+    from itertools import combinations
+    withheld = {r['id'] for r in rows if r.get('uv') or r.get('nx') or r.get('c') == 'missing_person'}
+    totals = Counter()
+    for case in cases:
+        ids = [r['id'] for r in case['reports']]
+        links = []
+        case['links'] = links
+        if case['status'] == 'pending' or case['category'] == 'missing_person' or withheld.intersection(ids):
+            status = 'withheld'
+        elif len(ids) == 1:
+            status = 'one report'
+        else:
+            for a,b in combinations(sorted(ids), 2):
+                vote = votes.get(a+'|'+b)
+                if vote is True or vote is False:
+                    label = 'first review'
+                    same = vote
+                elif vote in ('same','diff'):
+                    label = 'expert review'
+                    same = vote == 'same'
+                else:
+                    continue
+                links.append(dict(left=a,right=b,review=label,same=same))
+            if any(not edge['same'] for edge in links):
+                status = 'conflicting decision'
+            elif not links:
+                status = 'no saved decision'
+            else:
+                status = 'matching decisions only'
+        case['link_status'] = status
+        totals[status] += 1
+    assert sum(totals.values()) == len(cases)
+    return totals
+
+
 def source_summary(reports, entries, categories, out):
     """Join by report ID only. Do not equate shared source membership with a second incident."""
     labels = {'incidents':'Incident feed', 'organised':'Organised crime',
@@ -243,6 +280,12 @@ def case_reach(cases, entries, out):
 
 
 def checks():
+    sample = dict(status='counted',category='theft',reports=[dict(id=k) for k in 'cba'])
+    votes = {'a|b':False,'a|c':'same','a|z':True}
+    assert link_evidence([sample], [], votes) == {'conflicting decision':1}
+    assert len(sample['links']) == 2 and sample['links'][0]['same'] is False
+    assert link_evidence([sample], [dict(id='a',uv=True)], votes) == {'withheld':1}
+    assert sample['links'] == []
     a = dict(reported='2026-01-01',date_accepted=True)
     b = dict(reported='2026-01-02',date_accepted=False)
     assert date_dispute([a,{},a]) is None
@@ -303,6 +346,9 @@ if __name__ == '__main__':
     rows = load('incidents')
     meta = load('meta')
     cases = build(load('events'), rows, meta, stations())
+    evidence = link_evidence(cases, rows, load('pairs4'))
+    print('::notice title=Case pair decisions::'+json.dumps(dict(
+        groups=evidence, decisions=sum(len(c['links']) for c in cases))))
     quality = load('quality')
     counts = Counter(c['status'] for c in cases)
     assert counts['counted'] + counts['follow-up'] == quality['detectors']['cases']

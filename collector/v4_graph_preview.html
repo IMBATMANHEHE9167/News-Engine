@@ -36,6 +36,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:6px;bor
 <label>Reported period<select id="period"></select></label>
 <label>Reports differ on<select id="difference"><option value="">Any or none</option><option value="any">Any difference</option><option value="reported">Incident day</option><option value="accepted_dates">Accepted days differ</option><option value="unconfirmed_dates">Difference depends on an unconfirmed day</option><option value="period">Period</option><option value="station">Station</option><option value="force">Recorded force</option></select></label>
 <label>Station review<select id="candidate"></select></label>
+<label>Report links<select id="links"></select></label>
 <label>Case ID, report ID, area or station<input id="query" type="search"></label>
 <button id="reset">Reset</button>
 </nav>
@@ -61,6 +62,7 @@ for(const [name,n] of Object.entries(info.sources.older)){
  const row=add(el('older'),'tr','');add(row,'td',label(name));add(row,'td',n);
 }
 menu('origin',Object.keys(info.sources.linked));
+menu('links',cases.map(c=>c.link_status));
 menu('status',cases.map(c=>c.status));menu('category',cases.map(c=>c.category));menu('year',cases.map(year));
 menu('stage',cases.flatMap(c=>c.reports.map(r=>r.stage||'unknown')));
 menu('period',cases.flatMap(c=>c.reports.map(r=>r.period||'unknown')));
@@ -70,6 +72,7 @@ let offset=0;
 function render(){
  const value=id=>el(id).value, q=value('query').trim().toLowerCase();
  const matches=cases.filter(c=>(!value('status')||c.status===value('status'))&&(!value('category')||c.category===value('category'))&&(!value('year')||year(c)===value('year'))&&
+ (!value('links')||value('links')===c.link_status)&&
  (!value('difference')||c.date_dispute===value('difference')||(value('difference')==='any'?c.differences.length:c.differences.includes(value('difference'))))&&
  c.reports.some(r=>(!value('stage')||(r.stage||'unknown')===value('stage'))&&
  (!value('origin')||r.sources.includes(value('origin')))&&
@@ -82,6 +85,12 @@ function render(){
   const card=add(el('list'),'details','');
   add(card,'summary',[c.day||'Date unknown',label(c.category),c.area||'Area unknown',c.status,'#'+c.id,c.reports.length+' report(s)'].join('  ·  '));
   const branch=add(card,'section','');
+  if(c.reports.length>1){
+   const links=add(branch,'details','');
+   add(links,'summary','Report links · '+c.link_status+' · '+c.links.length+' shown');
+   add(links,'small','Only saved decisions between reports in this group are shown. Other reports may be linked by rules or through another report.');
+   for(const edge of c.links)add(links,'div','#'+edge.left+' and #'+edge.right+' · '+edge.review+' · '+(edge.same?'same incident':'different incidents'));
+  }
   if(c.differences.length)add(branch,'p','Reports differ on '+c.differences.map(k=>k==='reported'?'incident day':k).join(', ')+'. They may describe different stages.');
   for(const r of c.reports){
    const row=add(branch,'article','');
@@ -95,7 +104,7 @@ function render(){
  el('prev').disabled=offset===0;el('next').disabled=offset+25>=matches.length;
  el('page').textContent=matches.length?(offset+1)+'–'+Math.min(matches.length,offset+25):'No matches';
 }
-function reset(){for(const id of ['origin','status','category','year','stage','period','difference','candidate','query'])el(id).value='';el('status').value='counted';offset=0;render()}
+function reset(){for(const id of ['origin','status','category','year','stage','period','difference','candidate','links','query'])el(id).value='';el('status').value='counted';offset=0;render()}
 el('filters').oninput=()=>{offset=0;render()};el('reset').onclick=reset;
 for(const [id,n] of [['prev',-25],['next',25]])el(id).onclick=()=>{offset+=n;render();el('filters').scrollIntoView()};
 reset();
