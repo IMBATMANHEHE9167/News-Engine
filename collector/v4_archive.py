@@ -54,6 +54,22 @@ class GeminiBudget:
                                       (day, GEMINI_MODEL)).fetchone()
                 if previous:
                     state = dict(state, used={GEMINI_MODEL: max(used, previous[0])})
+                # Off-ledger usage can fall independently of live usage when a
+                # stale snapshot is restored. Preserve both daily peaks.
+                if type(extra) is not int or extra < 0:
+                    return None
+                if not read_only:
+                    db.execute('CREATE TABLE IF NOT EXISTS archive_extra_peak (day TEXT, model TEXT, '
+                               'used INTEGER NOT NULL CHECK(used >= 0), PRIMARY KEY(day, model))')
+                    db.execute('INSERT INTO archive_extra_peak VALUES (?, ?, ?) '
+                               'ON CONFLICT(day, model) DO UPDATE SET used=excluded.used '
+                               'WHERE excluded.used > archive_extra_peak.used', (day, GEMINI_MODEL, extra))
+                elif not db.execute("SELECT 1 FROM sqlite_master WHERE name='archive_extra_peak'").fetchone():
+                    return None
+                prior_extra = db.execute('SELECT used FROM archive_extra_peak WHERE day=? AND model=?',
+                                         (day, GEMINI_MODEL)).fetchone()
+                if prior_extra:
+                    extra = max(extra, prior_extra[0])
             if isinstance(waiting, list):
                 # Keep room for six separate scheduled observations each day.
                 if type(extra) is int and extra >= 0:

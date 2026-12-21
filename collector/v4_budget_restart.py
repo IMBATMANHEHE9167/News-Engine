@@ -17,16 +17,20 @@ def complete_fixture(key, **changes):
     return form | changes
 
 
-def replay_falling_counter(folder, state, now, restoring):
+def replay_falling_counter(folder, state, now, restoring, *, external=False):
     from datetime import timedelta
-    path = folder / 'falling.sqlite'
+    path = folder / ('falling-extra.sqlite' if external else 'falling.sqlite')
     calls = []
     def attempt(key, used, when=now, change=None):
-        snapshot = dict(state, used={GEMINI_MODEL: used}, updated=when.isoformat(),
+        snapshot = dict(state, used={GEMINI_MODEL: 70 if external else used}, updated=when.isoformat(),
                         day=when.date().isoformat())
-        budget = GeminiBudget(lambda: (snapshot, [], 0), lambda: when)
+        extra = max(0, used - 70) if external else 0
+        budget = GeminiBudget(lambda: (snapshot, [], extra), lambda: when)
         def checkpoint(_):
-            if change is not None:
+            nonlocal extra
+            if external and change is not None:
+                extra = change - 70
+            elif change is not None:
                 snapshot['used'] = {GEMINI_MODEL: change}
         def read(row):
             calls.append(row['id'])
@@ -45,7 +49,7 @@ def replay_falling_counter(folder, state, now, restoring):
         assert attempt('next', 73, tomorrow) == 'saved'
         assert attempt('third', 0, tomorrow) == 'deferred'
         assert calls == ['next']
-    print(f'::notice title=Daily peak::Restoring={restoring}, simulated calls={calls}')
+    print(f'::notice title=Daily peak::External={external}, restoring={restoring}, simulated calls={calls}')
 
 
 def replay_reduced_allowance(folder, state, now, restoring):
@@ -759,6 +763,7 @@ def run():
     if mode:
         replay_rejections(folder, budget, mode == 'recover', through_reader=True, invalid_values=True)
         replay_falling_counter(folder, state, now, mode == 'recover')
+        replay_falling_counter(folder, state, now, mode == 'recover', external=True)
         replay_reduced_allowance(folder, state, now, mode == 'recover')
         replay_lost_release(folder, state, now, mode == 'recover')
         replay_rejections(folder, budget, mode == 'recover')
