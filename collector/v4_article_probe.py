@@ -931,6 +931,8 @@ def run(dry_run=False):
               f'{len(selected)} new selections, zero requests')
         return
     opener = build_opener(StopRedirect())
+    original = dict(results)
+    held = set(blocked)
     def save():
         save_checkpoint(Path('article-status.json'), snapshot, results, blocked, revisions)
     latest = {}
@@ -952,6 +954,14 @@ def run(dry_run=False):
             blocked.remove(host)
         save()
     print('::notice title=Article availability::' + json.dumps(latest))
+    if not held.issubset(blocked) or any(results.get(k) != v for k,v in original.items()):
+        raise RuntimeError('Existing publisher holds or saved article checks changed')
+    fresh = set(results) - original.keys()
+    assert fresh <= {row['id'] for row in selected.values()} and len(fresh) <= len(selected)
+    assert matched <= fresh and all(k in revisions for k in fresh)
+    print('::notice title=Archive batch progress::' + json.dumps(dict(
+        snapshot=snapshot, previous=len(original), checked=len(fresh), matched=len(matched),
+        deferred=len(selected)-len(fresh), held_publishers=len(blocked), total=len(results))))
     write_availability(inventory['reports'], results, revisions, rows, blocked)
     if alternate:
         coverage()
