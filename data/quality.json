@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:33:24.135Z",
+ "updated": "2026-12-22T14:30:54.679Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1031,25 +1031,25 @@
  "detectors": {
   "split_cases": 16,
   "judged_same_kept_apart": 78,
-  "date_spread": 22,
+  "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 23296,
-  "pairs_judged_same": 16557,
-  "judge_checked_by_expert": 20831,
-  "judge_overturned_by_expert": 6458,
+  "pairs_judged": 23300,
+  "pairs_judged_same": 16556,
+  "judge_checked_by_expert": 20906,
+  "judge_overturned_by_expert": 6481,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
   "placed_neighbourhood": 431,
-  "placed_area_only": 1531,
-  "named_place_not_spotted": 1323,
+  "placed_area_only": 1533,
+  "named_place_not_spotted": 1326,
   "unverified": 1,
-  "ruled_out_by_ai": 1368,
+  "ruled_out_by_ai": 1369,
   "future_times": 0,
-  "reports": 6962,
-  "cases": 2510
+  "reports": 6968,
+  "cases": 2513
  },
  "examples": {
   "split_cases": [
@@ -1122,6 +1122,13 @@
   ],
   "date_spread": [
    {
+    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, तलवारींचा वापर; ११ जणांविरुद्ध गुन्हा दाखल",
+    "days": [
+     "2026-11-20",
+     "2026-12-20"
+    ]
+   },
+   {
     "t": "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
     "days": [
      "2026-12-14",
@@ -1176,13 +1183,6 @@
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
-    ]
-   },
-   {
-    "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
-    "days": [
-     "2026-11-21",
-     "2026-11-25"
     ]
    }
   ],
@@ -1243,26 +1243,19 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1272,6 +1265,13 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1398,21 +1398,39 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kawadipath Toll Plaza, Kadamwakvasti",
+    "area": "Loni Kalbhor",
+    "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Shivshakti Marble, Pune-Solapur Highway, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Animal Transport : लोणी काळभोरमध्ये म्हशींच्या वाहतुकीवरून खळबळ! टेम्पोत वैद्यकीय सुविधांच",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "near London Bridge, Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Forty-five-year-old Wadgir Malappa Muttappa lost his life after a Hyva truck struck him ne",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
+    "area": "Lohegaon",
+    "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Turukwadi, Khed",
     "area": "Rajgurunagar / Khed",
     "t": "Pune Food Poisoning : कडूसमध्ये विषबाधेने चार वर्षांच्या मुलीचा मृत्यू, एकाच कुटुंबातील पा",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Keskar Vasti, Ramdara Road",
-    "area": "Loni Kalbhor",
-    "t": "शेतात ट्रॅक्टर चालविल्याच्या वादातून तिघांना मारहाण",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Kavadipat toll plaza area, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "सात लाखांची रोकड लुटण्याचा प्रयत्न फसला",
     "d": "2026-12-22"
    },
    {
@@ -1467,24 +1485,6 @@
     "place": "a hotel in Sus area",
     "area": "Chinchwad",
     "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Wakdewadi Flyover, Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "A commuter, Mandar Waste, sustained a minor neck injury after allegedly coming into contac",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "outside a school in Chimbali village",
-    "area": "Rajgurunagar / Khed",
-    "t": "A dispute over a truck parked outside a school in Chimbali village, Khed taluka, turned vi",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Soratwadi",
-    "area": "Loni Kalbhor",
-    "t": "A 17-year-old girl from Soratwadi died by suicide amid alleged blackmail threats. Watch th",
     "d": "2026-12-21"
    }
   ],
