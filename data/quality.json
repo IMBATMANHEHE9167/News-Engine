@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:26:14.967Z",
+ "updated": "2026-12-22T02:27:22.222Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23065,
-  "pairs_judged_same": 16372,
+  "waiting_for_judge": 2,
+  "pairs_judged": 23121,
+  "pairs_judged_same": 16419,
   "judge_checked_by_expert": 20651,
   "judge_overturned_by_expert": 6425,
   "non_incident_wording": 10,
@@ -1046,15 +1046,15 @@
   "placed_area_only": 1523,
   "named_place_not_spotted": 1314,
   "unverified": 0,
-  "ruled_out_by_ai": 1354,
+  "ruled_out_by_ai": 1355,
   "future_times": 0,
-  "reports": 6911,
+  "reports": 6915,
   "cases": 2500
  },
  "examples": {
   "split_cases": [
    [
-    "BoM cyber heist: Police detain 6, flag more than 60,000 mule accounts",
+    "Bank of Maharashtra cyber fraud: Six detained, over ₹10 crore traced to their accounts",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "BoM cyber heist: Police detain 6, flag more than 60,000 mule accounts",
+    "t": "Bank of Maharashtra cyber fraud: Six detained, over ₹10 crore traced to their accounts",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1242,6 +1242,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "toi",
     "days": 7,
@@ -1381,18 +1393,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    }
   ],
