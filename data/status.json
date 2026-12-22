@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T05:24:29.643Z",
- "total": 6926,
- "added": 6,
+ "updated": "2026-12-22T06:21:32.578Z",
+ "total": 6929,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -72,24 +72,24 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 7,
+   "found": 6,
    "added": 0,
    "note": ""
   },
   {
    "id": "pkn",
    "name": "Punekar News",
-   "ok": true,
-   "found": 4,
-   "added": 1,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 403"
   },
   {
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
    "found": 8,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -145,15 +145,15 @@
    "name": "Pudhari",
    "ok": true,
    "found": 9,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 4,
-   "added": 0,
+   "found": 6,
+   "added": 1,
    "note": ""
   },
   {
@@ -168,8 +168,8 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 17,
-   "added": 0,
+   "found": 15,
+   "added": 1,
    "note": ""
   },
   {
@@ -183,98 +183,98 @@
   {
    "id": "xpkn",
    "name": "Punekar News on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
+   "ok": true,
+   "found": 11,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 13,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 16,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 34,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 8,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 8,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 3,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
@@ -290,23 +290,23 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtv9",

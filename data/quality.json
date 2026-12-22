@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:27:01.913Z",
+ "updated": "2026-12-22T06:24:05.522Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,26 +1030,26 @@
  ],
  "detectors": {
   "split_cases": 15,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23187,
-  "pairs_judged_same": 16471,
-  "judge_checked_by_expert": 20653,
-  "judge_overturned_by_expert": 6427,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23194,
+  "pairs_judged_same": 16475,
+  "judge_checked_by_expert": 20656,
+  "judge_overturned_by_expert": 6429,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 406,
   "placed_neighbourhood": 429,
-  "placed_area_only": 1524,
-  "named_place_not_spotted": 1315,
+  "placed_area_only": 1526,
+  "named_place_not_spotted": 1317,
   "unverified": 0,
   "ruled_out_by_ai": 1359,
   "future_times": 0,
-  "reports": 6926,
-  "cases": 2501
+  "reports": 6929,
+  "cases": 2502
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,31 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1252,14 +1277,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1349,29 +1366,12 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1397,6 +1397,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Sai Golden Events, Indapur",
+    "area": "Indapur",
+    "t": "इंदापुरात ५० लाखांच्या वादातून व्यावसायिकावर धारदार शस्त्राने जीवघेणा हल्ला; दोघे ताब्यात,",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "near the Missing Link, Mumbai-Pune Expressway",
+    "area": "Kondhwa",
+    "t": "Two cargo vehicles collided near the Missing Link on the Mumbai-Pune Expressway, causing a",
+    "d": "2026-12-22"
+   },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
@@ -1474,18 +1486,6 @@
     "area": "Chikhali / Moshi",
     "t": "A 32-year-old man from Pune has been detained by Pimpri-Chinchwad Police for allegedly pos",
     "d": "2026-12-21"
-   },
-   {
-    "place": "Khed-Shivapur police outpost",
-    "area": "Bhor",
-    "t": "Pune News : खेड-शिवापूर, राजगड पोलिस ठाण्यातील सीसीटीव्ही जतन करा",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "near stream, Rui village limits, Bhigwan Road",
-    "area": "Baramati",
-    "t": "Baramati Crime News | दुचाकीवरून तलवार घेऊन फिरणाऱ्या तरुणाचा थरार; भिगवण रोडवर पोलिसांचा ",
-    "d": "2026-12-20"
    }
   ],
   "future_times": []
