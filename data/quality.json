@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:24:09.406Z",
+ "updated": "2026-12-22T12:32:06.085Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,8 +1033,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23267,
-  "pairs_judged_same": 16537,
+  "pairs_judged": 23282,
+  "pairs_judged_same": 16548,
   "judge_checked_by_expert": 20806,
   "judge_overturned_by_expert": 6458,
   "non_incident_wording": 10,
@@ -1042,14 +1042,14 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1527,
-  "named_place_not_spotted": 1318,
-  "unverified": 1,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1530,
+  "named_place_not_spotted": 1321,
+  "unverified": 2,
   "ruled_out_by_ai": 1368,
   "future_times": 0,
-  "reports": 6952,
-  "cases": 2505
+  "reports": 6957,
+  "cases": 2507
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1252,20 +1260,20 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1341,14 +1349,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1397,6 +1397,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Sanskriti Lodge, Kadamwakwasti",
+    "area": "Loni Kalbhor",
+    "t": "2500 US Dollars Theft : लॉजमधील चोरीचा पोलिसांनी लावला छडा! दोन लाखांहून अधिक किमतीचे अमेर",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Inamdar Vasti, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, ",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Inamdar Vasti, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Elderly Couple Assault : मदतीला धावले अन् स्वतःच झाले हल्ल्याचे बळी! वृद्ध दाम्पत्याला मार",
+    "d": "2026-12-22"
+   },
    {
     "place": "Shivanya Lodging, Balgudevasti, Saval, Baramati",
     "area": "Baramati",
@@ -1467,24 +1485,6 @@
     "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
     "area": "Lonavala / Maval",
     "t": "पोलिस मागावर; चोरटे मात्र मोकाटच",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Malegaon cooperative sugar factory",
-    "area": "Baramati",
-    "t": "बारामतीत राडा! सुनेत्रा पवार चेअरमन असलेल्या माळेगाव कारखान्याबाहेर ऊसतोड मजुरांचे आंदोलन;",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "near Khandale village in Shirur taluka",
-    "area": "Shikrapur / Ranjangaon",
-    "t": "Teen Among Three Killed in Head-On Truck Collision On Pune-Nagar Highway",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Askhed Budruk village in Khed taluka",
-    "area": "Chakan",
-    "t": "Pune: Mystery Deaths, Foul Smell From Sealed House Trigger Panic in Khed Village",
     "d": "2026-12-21"
    }
   ],
