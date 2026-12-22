@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:33:23.343Z",
+ "updated": "2026-12-22T16:26:28.391Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -850,7 +850,7 @@
   {
    "name": "Court attack on Mandar Kivale (25 Nov 2026) is recorded as connected to the earlier murder it avenged (founder)",
    "ok": true,
-   "detail": "connected: feud murder of a young man due to land dispute conflict; feud violent attack inside the Pune court premises on an accused in a separate case; revenge murder of ",
+   "detail": "connected: feud murder of a young man due to land dispute conflict; revenge murder of a young man a year earlier; same_accused attack on a man outside court premises; same",
    "bad": []
   },
   {
@@ -1030,31 +1030,31 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 23301,
-  "pairs_judged_same": 16556,
-  "judge_checked_by_expert": 20931,
-  "judge_overturned_by_expert": 6484,
+  "pairs_judged": 23320,
+  "pairs_judged_same": 16573,
+  "judge_checked_by_expert": 20981,
+  "judge_overturned_by_expert": 6508,
   "non_incident_wording": 10,
-  "area_disagreement": 47,
+  "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1534,
+  "placed_neighbourhood": 431,
+  "placed_area_only": 1533,
   "named_place_not_spotted": 1326,
   "unverified": 1,
   "ruled_out_by_ai": 1369,
   "future_times": 0,
-  "reports": 6969,
+  "reports": 6972,
   "cases": 2513
  },
  "examples": {
   "split_cases": [
    [
-    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर",
+    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर pune chicken PoliticalNews",
     "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
@@ -1422,12 +1422,6 @@
     "d": "2026-12-22"
    },
    {
-    "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
-    "d": "2026-12-22"
-   },
-   {
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
@@ -1485,6 +1479,12 @@
     "place": "a hotel in Sus area",
     "area": "Chinchwad",
     "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
+    "d": "2026-12-21"
+   },
+   {
+    "place": "Wakdewadi Flyover, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "A commuter, Mandar Waste, sustained a minor neck injury after allegedly coming into contac",
     "d": "2026-12-21"
    }
   ],
