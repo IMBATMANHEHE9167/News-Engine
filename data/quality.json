@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T08:29:16.747Z",
+ "updated": "2026-12-22T09:24:22.853Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 23224,
-  "pairs_judged_same": 16499,
-  "judge_checked_by_expert": 20681,
-  "judge_overturned_by_expert": 6440,
+  "pairs_judged": 23244,
+  "pairs_judged_same": 16516,
+  "judge_checked_by_expert": 20731,
+  "judge_overturned_by_expert": 6453,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 406,
+  "placed_spot": 407,
   "placed_neighbourhood": 430,
   "placed_area_only": 1525,
   "named_place_not_spotted": 1317,
   "unverified": 0,
-  "ruled_out_by_ai": 1364,
+  "ruled_out_by_ai": 1365,
   "future_times": 0,
-  "reports": 6937,
-  "cases": 2502
+  "reports": 6943,
+  "cases": 2503
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात ९२.५४ कोटींचा घोटाळा; १५ कोटी गोठवले, सहा संशयित ताब्यात",
+    "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात ९२.५४ कोटींचा घोटाळा; १५ कोटी गोठवले, सहा संशयित ताब्यात",
+    "t": "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,18 +1243,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "ptm",
+    "days": 15,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
      "2026-12-11",
-     "2026-12-15"
+     "2026-12-16"
     ]
    },
    {
@@ -1267,10 +1264,49 @@
     ]
    },
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
      "2026-11-22"
     ]
    },
@@ -1293,18 +1329,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1370,33 +1394,15 @@
      "2026-12-13",
      "2026-12-15"
     ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "inside his office in an upscale locality of Indapur",
+    "area": "Indapur",
+    "t": "Pune Crime: Businessman Attacked Over ₹50 lakh Financial Dispute In Indapur",
+    "d": "2026-12-22"
+   },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
@@ -1404,15 +1410,9 @@
     "d": "2026-12-22"
    },
    {
-    "place": "construction site, Pimpri",
-    "area": "Pimpri",
-    "t": "Pimpri Crime: पिंपरीत पतीला शस्त्राचा धाक दाखवून पत्नीवर सामूहिक अत्याचार; तीन तासांत आरोप",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Sai Golden Events, Indapur",
-    "area": "Indapur",
-    "t": "इंदापुरात ५० लाखांच्या वादातून व्यावसायिकावर धारदार शस्त्राने जीवघेणा हल्ला; दोघे ताब्यात,",
+    "place": "near Indian Oil petrol pump, Avalwadi-Manjari road, Manjari",
+    "area": "Wagholi",
+    "t": "Crime News : तरुणाला अडवून चौघांनी मारहाण करीत दुचाकी, मोबाइल केला लांपास; गुन्हा दाखल",
     "d": "2026-12-22"
    },
    {

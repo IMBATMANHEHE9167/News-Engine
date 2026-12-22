@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T08:21:37.388Z",
- "total": 6937,
- "added": 7,
+ "updated": "2026-12-22T09:20:16.601Z",
+ "total": 6943,
+ "added": 6,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -89,7 +89,7 @@
    "name": "Pune Pulse",
    "ok": true,
    "found": 5,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 3,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -145,15 +145,15 @@
    "name": "Pudhari",
    "ok": true,
    "found": 11,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 3,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 15,
+   "found": 16,
    "added": 1,
    "note": ""
   },
@@ -303,17 +303,17 @@
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   }
  ]
