@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:26:28.391Z",
+ "updated": "2026-12-22T17:28:46.183Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,34 +1032,34 @@
   "split_cases": 16,
   "judged_same_kept_apart": 79,
   "date_spread": 23,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23320,
-  "pairs_judged_same": 16573,
-  "judge_checked_by_expert": 20981,
-  "judge_overturned_by_expert": 6508,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23342,
+  "pairs_judged_same": 16591,
+  "judge_checked_by_expert": 21006,
+  "judge_overturned_by_expert": 6509,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 431,
-  "placed_area_only": 1533,
-  "named_place_not_spotted": 1326,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1535,
+  "named_place_not_spotted": 1327,
   "unverified": 1,
-  "ruled_out_by_ai": 1369,
+  "ruled_out_by_ai": 1372,
   "future_times": 0,
-  "reports": 6972,
-  "cases": 2513
+  "reports": 6979,
+  "cases": 2515
  },
  "examples": {
   "split_cases": [
    [
-    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर pune chicken PoliticalNews",
-    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
+    "साठ हजारांहून जास्त ‘म्यूल’ खात्यांचा वापर; तपासासाठी केंद्रीय यंत्रणांशी समन्वय; ‘आय ४ सी’ आणि ‘महासायबर’ची मदत",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
-    "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर pune chicken PoliticalNews",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1122,20 +1122,20 @@
   ],
   "date_spread": [
    {
-    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, तलवारींचा वापर; ११ जणांविरुद्ध गुन्हा दाखल",
-    "days": [
-     "2026-11-20",
-     "2026-12-20"
-    ]
-   },
-   {
-    "t": "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
+    "t": "साठ हजारांहून जास्त ‘म्यूल’ खात्यांचा वापर; तपासासाठी केंद्रीय यंत्रणांशी समन्वय; ‘आय ४ सी’ आणि ‘महासायबर’ची मदत",
     "days": [
      "2026-12-14",
      "2026-12-16",
      "2026-12-17",
      "2026-12-18",
      "2026-12-19"
+    ]
+   },
+   {
+    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, तलवारींचा वापर; ११ जणांविरुद्ध गुन्हा दाखल",
+    "days": [
+     "2026-11-20",
+     "2026-12-20"
     ]
    },
    {
@@ -1251,6 +1251,50 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1292,15 +1336,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1310,18 +1345,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1349,17 +1372,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1382,21 +1394,21 @@
      "2026-11-11",
      "2026-11-12"
     ]
-   },
-   {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
+    "area": "Shirur",
+    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-22"
+   },
    {
     "place": "Turukwadi, Kadus",
     "area": "Rajgurunagar / Khed",
@@ -1452,12 +1464,6 @@
     "d": "2026-12-22"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-22"
-   },
-   {
     "place": "near Indian Oil petrol pump, Avalwadi-Manjari road, Manjari",
     "area": "Wagholi",
     "t": "Crime News : तरुणाला अडवून चौघांनी मारहाण करीत दुचाकी, मोबाइल केला लांपास; गुन्हा दाखल",
@@ -1479,12 +1485,6 @@
     "place": "a hotel in Sus area",
     "area": "Chinchwad",
     "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Wakdewadi Flyover, Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "A commuter, Mandar Waste, sustained a minor neck injury after allegedly coming into contac",
     "d": "2026-12-21"
    }
   ],

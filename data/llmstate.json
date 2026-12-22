@@ -1,14 +1,16 @@
 {
  "day": "2026-12-22",
  "used": {
-  "gemini-3.1-flash-lite": 19,
-  "gemini-flash-lite-latest": 5,
-  "gemini-3.5-flash-lite": 22,
-  "gemini-3-flash-preview": 11,
+  "gemini-3.1-flash-lite": 22,
+  "gemini-flash-lite-latest": 6,
+  "gemini-3.5-flash-lite": 25,
+  "gemini-3-flash-preview": 14,
   "gemini-3.6-flash": 9,
   "gemini-3.1-flash-lite-preview": 3
  },
- "rested": {},
+ "rested": {
+  "gemini-3.6-flash": true
+ },
  "errors": [
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
@@ -16,7 +18,10 @@
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3-flash-preview: The read operation timed out",
   "gemini-3.6-flash: The read operation timed out",
-  "gemini-3.6-flash: The read operation timed out"
+  "gemini-3.6-flash: The read operation timed out",
+  "gemini-3.6-flash: daily limit after 9 requests",
+  "gemini-3-flash-preview: The read operation timed out",
+  "gemini-3-flash-preview: The read operation timed out"
  ],
  "models": {
   "readers": [
@@ -42,30 +47,30 @@
   "gemini-3.5-flash": 1,
   "gemini-3.7-flash": 0,
   "gemini-3.8-flash": 0,
-  "gemini-3.6-flash": 2,
+  "gemini-3.6-flash": 9,
   "gemini-3-flash-preview": 19,
   "gemini-flash-latest": 13
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 20195,
+ "triaged": 20217,
  "lx_reset": 1,
  "xx_day": "2026-12-22",
  "last_run": {
-  "busy": 0,
+  "busy": 1,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 6972,
+ "read": 6979,
  "older": 0,
  "unread": 0,
  "second": 0,
  "expert": 1,
- "not_incident": 1413,
- "updated": "2026-12-22T16:20:21.501Z",
- "judged": 777,
- "waiting": 0,
- "audited": 20981,
- "overturned": 6508,
+ "not_incident": 1416,
+ "updated": "2026-12-22T17:20:38.805Z",
+ "judged": 778,
+ "waiting": 1,
+ "audited": 21006,
+ "overturned": 6509,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -126,6 +131,6 @@
   "1bn8bjj,ap42y1,y4ycvz",
   "1bn8bjj,ap42y1,p79pbf,y4ycvz"
  ],
- "clustered": 86,
+ "clustered": 88,
  "second_retry_day": "2026-12-22"
 }
