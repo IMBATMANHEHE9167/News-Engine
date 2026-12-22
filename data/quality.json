@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T00:31:32.669Z",
+ "updated": "2026-12-22T01:26:14.967Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23033,
-  "pairs_judged_same": 16347,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23065,
+  "pairs_judged_same": 16372,
   "judge_checked_by_expert": 20651,
   "judge_overturned_by_expert": 6425,
   "non_incident_wording": 10,
@@ -1046,15 +1046,15 @@
   "placed_area_only": 1523,
   "named_place_not_spotted": 1314,
   "unverified": 0,
-  "ruled_out_by_ai": 1351,
+  "ruled_out_by_ai": 1354,
   "future_times": 0,
-  "reports": 6903,
-  "cases": 2498
+  "reports": 6911,
+  "cases": 2500
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber ​​Attack | १५ कोटी गोठवले; सहा ताब्यात",
+    "BoM cyber heist: Police detain 6, flag more than 60,000 mule accounts",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber ​​Attack | १५ कोटी गोठवले; सहा ताब्यात",
+    "t": "BoM cyber heist: Police detain 6, flag more than 60,000 mule accounts",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1242,6 +1242,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
    {
     "source": "lkm",
     "days": 2,
@@ -1372,18 +1384,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1401,7 +1401,7 @@
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-21"
+    "d": "2026-12-22"
    },
    {
     "place": "a construction site in Pimpri",
