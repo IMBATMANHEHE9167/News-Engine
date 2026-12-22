@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T06:24:05.522Z",
+ "updated": "2026-12-22T07:27:31.837Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23194,
-  "pairs_judged_same": 16475,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23199,
+  "pairs_judged_same": 16480,
   "judge_checked_by_expert": 20656,
   "judge_overturned_by_expert": 6429,
   "non_incident_wording": 10,
@@ -1048,7 +1048,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1359,
   "future_times": 0,
-  "reports": 6929,
+  "reports": 6930,
   "cases": 2502
  },
  "examples": {
@@ -1243,6 +1243,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1277,13 +1284,6 @@
      "2026-11-22",
      "2026-11-29",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "construction site, Pimpri",
+    "area": "Pimpri",
+    "t": "Pimpri Crime: पिंपरीत पतीला शस्त्राचा धाक दाखवून पत्नीवर सामूहिक अत्याचार; तीन तासांत आरोप",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Sai Golden Events, Indapur",
     "area": "Indapur",
     "t": "इंदापुरात ५० लाखांच्या वादातून व्यावसायिकावर धारदार शस्त्राने जीवघेणा हल्ला; दोघे ताब्यात,",
@@ -1420,12 +1426,6 @@
     "area": "Pimple Saudagar / Sangvi",
     "t": "Pimple Saudagar Military Ground Fire: पिंपळे सौदागरमधील मिलिटरी मैदानाला आगीचा विळखा; पक्ष",
     "d": "2026-12-22"
-   },
-   {
-    "place": "a construction site in Pimpri",
-    "area": "Pimpri",
-    "t": "पिंपरीत हत्याराचा धाक दाखवून बलात्कार; दोघांना अटक, अल्पवयीन आरोपीचाही सहभाग",
-    "d": "2026-12-21"
    },
    {
     "place": "a hotel in Sus area",
