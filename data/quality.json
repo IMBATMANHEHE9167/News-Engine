@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:32:06.085Z",
+ "updated": "2026-12-22T13:33:24.135Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1029,30 +1029,34 @@
   }
  ],
  "detectors": {
-  "split_cases": 15,
+  "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23282,
-  "pairs_judged_same": 16548,
-  "judge_checked_by_expert": 20806,
+  "pairs_judged": 23296,
+  "pairs_judged_same": 16557,
+  "judge_checked_by_expert": 20831,
   "judge_overturned_by_expert": 6458,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1530,
-  "named_place_not_spotted": 1321,
-  "unverified": 2,
+  "placed_neighbourhood": 431,
+  "placed_area_only": 1531,
+  "named_place_not_spotted": 1323,
+  "unverified": 1,
   "ruled_out_by_ai": 1368,
   "future_times": 0,
-  "reports": 6957,
-  "cases": 2507
+  "reports": 6962,
+  "cases": 2510
  },
  "examples": {
   "split_cases": [
+   [
+    "Pune Food Poisoning : कडूसमध्ये विषबाधेने चार वर्षांच्या मुलीचा मृत्यू, एकाच कुटुंबातील पाच जणांना विषबाधा",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
+   ],
    [
     "Pune Bank Cyber Attack: 200 बँक शाखा 62 हजार म्यूल अकाउंट्स अन्....; पुण्यातील बँक ऑफ महाराष्ट्रमधील 92 कोटींची लूट कशी झाली? जानेवारीपासूनच सायबर चोरट्यांचं प्लॅनिंग उघड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
@@ -1080,10 +1084,6 @@
    [
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "Five held after firing incident in Ambegaon"
-   ],
-   [
-    "Scooterist dies in hit-and-run",
-    "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1243,20 +1243,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1266,6 +1272,15 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1286,13 +1301,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1302,14 +1310,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1398,6 +1398,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Turukwadi, Khed",
+    "area": "Rajgurunagar / Khed",
+    "t": "Pune Food Poisoning : कडूसमध्ये विषबाधेने चार वर्षांच्या मुलीचा मृत्यू, एकाच कुटुंबातील पा",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Keskar Vasti, Ramdara Road",
+    "area": "Loni Kalbhor",
+    "t": "शेतात ट्रॅक्टर चालविल्याच्या वादातून तिघांना मारहाण",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Kavadipat toll plaza area, Kadamwakvasti",
+    "area": "Loni Kalbhor",
+    "t": "सात लाखांची रोकड लुटण्याचा प्रयत्न फसला",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Sanskriti Lodge, Kadamwakwasti",
     "area": "Loni Kalbhor",
     "t": "2500 US Dollars Theft : लॉजमधील चोरीचा पोलिसांनी लावला छडा! दोन लाखांहून अधिक किमतीचे अमेर",
@@ -1407,12 +1425,6 @@
     "place": "Inamdar Vasti, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, ",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Inamdar Vasti, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Elderly Couple Assault : मदतीला धावले अन् स्वतःच झाले हल्ल्याचे बळी! वृद्ध दाम्पत्याला मार",
     "d": "2026-12-22"
    },
    {
@@ -1473,18 +1485,6 @@
     "place": "Soratwadi",
     "area": "Loni Kalbhor",
     "t": "A 17-year-old girl from Soratwadi died by suicide amid alleged blackmail threats. Watch th",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Nimone",
-    "area": "Shirur",
-    "t": "Pune Accident : मोठी दुर्घटना..! पुण्यात उसतोड कामगारांचा टेम्पो पलटी, दोघांचा जागीच मृत्य",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Shri Potoba Maharaj Mandir, Vadgaon Maval",
-    "area": "Lonavala / Maval",
-    "t": "पोलिस मागावर; चोरटे मात्र मोकाटच",
     "d": "2026-12-21"
    }
   ],
