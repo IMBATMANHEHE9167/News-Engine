@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T07:27:31.837Z",
+ "updated": "2026-12-22T08:29:16.747Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,29 +1032,29 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23199,
-  "pairs_judged_same": 16480,
-  "judge_checked_by_expert": 20656,
-  "judge_overturned_by_expert": 6429,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23224,
+  "pairs_judged_same": 16499,
+  "judge_checked_by_expert": 20681,
+  "judge_overturned_by_expert": 6440,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 406,
-  "placed_neighbourhood": 429,
-  "placed_area_only": 1526,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1525,
   "named_place_not_spotted": 1317,
   "unverified": 0,
-  "ruled_out_by_ai": 1359,
+  "ruled_out_by_ai": 1364,
   "future_times": 0,
-  "reports": 6930,
+  "reports": 6937,
   "cases": 2502
  },
  "examples": {
   "split_cases": [
    [
-    "Inside the Rs 92.54 Crore Bank of Maharashtra Heist: How 60,000 Accounts Were Used to Move Money",
+    "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात ९२.५४ कोटींचा घोटाळा; १५ कोटी गोठवले, सहा संशयित ताब्यात",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Inside the Rs 92.54 Crore Bank of Maharashtra Heist: How 60,000 Accounts Were Used to Move Money",
+    "t": "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात ९२.५४ कोटींचा घोटाळा; १५ कोटी गोठवले, सहा संशयित ताब्यात",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1250,19 +1250,28 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1296,6 +1305,15 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1366,15 +1384,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1385,18 +1394,15 @@
      "2026-12-11",
      "2026-12-16"
     ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-22"
+   },
    {
     "place": "construction site, Pimpri",
     "area": "Pimpri",
@@ -1413,12 +1419,6 @@
     "place": "near the Missing Link, Mumbai-Pune Expressway",
     "area": "Kondhwa",
     "t": "Two cargo vehicles collided near the Missing Link on the Mumbai-Pune Expressway, causing a",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-22"
    },
    {
