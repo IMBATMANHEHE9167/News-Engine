@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:26:57.451Z",
+ "updated": "2026-12-22T05:27:01.913Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23154,
-  "pairs_judged_same": 16447,
-  "judge_checked_by_expert": 20651,
-  "judge_overturned_by_expert": 6425,
+  "pairs_judged": 23187,
+  "pairs_judged_same": 16471,
+  "judge_checked_by_expert": 20653,
+  "judge_overturned_by_expert": 6427,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 406,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1522,
-  "named_place_not_spotted": 1314,
+  "placed_neighbourhood": 429,
+  "placed_area_only": 1524,
+  "named_place_not_spotted": 1315,
   "unverified": 0,
-  "ruled_out_by_ai": 1357,
+  "ruled_out_by_ai": 1359,
   "future_times": 0,
-  "reports": 6920,
-  "cases": 2500
+  "reports": 6926,
+  "cases": 2501
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber ​​Heist: दहा हजारांहून अधिक म्यूल बँक खाती उघड",
+    "Inside the Rs 92.54 Crore Bank of Maharashtra Heist: How 60,000 Accounts Were Used to Move Money",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber ​​Heist: दहा हजारांहून अधिक म्यूल बँक खाती उघड",
+    "t": "Inside the Rs 92.54 Crore Bank of Maharashtra Heist: How 60,000 Accounts Were Used to Move Money",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,10 +1243,42 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pkn",
+    "days": 9,
+    "examples": [
+     "2026-08-15",
+     "2026-11-01",
+     "2026-11-20",
+     "2026-11-22",
+     "2026-11-29",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1293,14 +1325,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1334,18 +1358,6 @@
     ]
    },
    {
-    "source": "pkn",
-    "days": 9,
-    "examples": [
-     "2026-08-15",
-     "2026-11-01",
-     "2026-11-20",
-     "2026-11-22",
-     "2026-11-29",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1360,18 +1372,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Military ground near Pimple Saudagar and Pimple Gurav",
+    "area": "Pimple Saudagar / Sangvi",
+    "t": "Pimple Saudagar Military Ground Fire: पिंपळे सौदागरमधील मिलिटरी मैदानाला आगीचा विळखा; पक्ष",
     "d": "2026-12-22"
    },
    {
@@ -1479,12 +1485,6 @@
     "place": "near stream, Rui village limits, Bhigwan Road",
     "area": "Baramati",
     "t": "Baramati Crime News | दुचाकीवरून तलवार घेऊन फिरणाऱ्या तरुणाचा थरार; भिगवण रोडवर पोलिसांचा ",
-    "d": "2026-12-20"
-   },
-   {
-    "place": "Sarkar Complex Building, Daware Vasti, Ambethan, Khed",
-    "area": "Sus / Mahalunge",
-    "t": "Man booked for allegedly killing wife by hitting her on head with a gas cylinder in Mhalun",
     "d": "2026-12-20"
    }
   ],
