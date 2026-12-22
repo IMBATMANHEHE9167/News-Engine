@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:27:22.222Z",
+ "updated": "2026-12-22T03:28:03.699Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 23121,
-  "pairs_judged_same": 16419,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23140,
+  "pairs_judged_same": 16438,
   "judge_checked_by_expert": 20651,
   "judge_overturned_by_expert": 6425,
   "non_incident_wording": 10,
@@ -1046,15 +1046,15 @@
   "placed_area_only": 1523,
   "named_place_not_spotted": 1314,
   "unverified": 0,
-  "ruled_out_by_ai": 1355,
+  "ruled_out_by_ai": 1356,
   "future_times": 0,
-  "reports": 6915,
+  "reports": 6917,
   "cases": 2500
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra cyber fraud: Six detained, over ₹10 crore traced to their accounts",
+    "Cyber ​​Heist: दहा हजारांहून अधिक म्यूल बँक खाती उघड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra cyber fraud: Six detained, over ₹10 crore traced to their accounts",
+    "t": "Cyber ​​Heist: दहा हजारांहून अधिक म्यूल बँक खाती उघड",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,6 +1243,17 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1341,17 +1352,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
