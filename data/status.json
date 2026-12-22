@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T14:25:50.772Z",
- "total": 6968,
- "added": 6,
+ "updated": "2026-12-22T15:24:51.050Z",
+ "total": 6969,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -112,7 +112,7 @@
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 12,
+   "found": 11,
    "added": 0,
    "note": ""
   },
@@ -160,8 +160,8 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 27,
-   "added": 2,
+   "found": 30,
+   "added": 0,
    "note": ""
   },
   {
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpkn",
@@ -194,7 +194,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xvb",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xprp",
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtrf",
@@ -258,7 +258,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpmp",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",

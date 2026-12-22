@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:30:54.679Z",
+ "updated": "2026-12-22T15:33:23.343Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 23300,
+  "pairs_judged": 23301,
   "pairs_judged_same": 16556,
-  "judge_checked_by_expert": 20906,
-  "judge_overturned_by_expert": 6481,
+  "judge_checked_by_expert": 20931,
+  "judge_overturned_by_expert": 6484,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 431,
-  "placed_area_only": 1533,
+  "placed_neighbourhood": 430,
+  "placed_area_only": 1534,
   "named_place_not_spotted": 1326,
   "unverified": 1,
   "ruled_out_by_ai": 1369,
   "future_times": 0,
-  "reports": 6968,
+  "reports": 6969,
   "cases": 2513
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Food Poisoning : कडूसमध्ये विषबाधेने चार वर्षांच्या मुलीचा मृत्यू, एकाच कुटुंबातील पाच जणांना विषबाधा",
+    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर",
     "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Turukwadi, Kadus",
+    "area": "Rajgurunagar / Khed",
+    "t": "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभ",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Kawadipath Toll Plaza, Kadamwakvasti",
     "area": "Loni Kalbhor",
     "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
@@ -1425,12 +1431,6 @@
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Turukwadi, Khed",
-    "area": "Rajgurunagar / Khed",
-    "t": "Pune Food Poisoning : कडूसमध्ये विषबाधेने चार वर्षांच्या मुलीचा मृत्यू, एकाच कुटुंबातील पा",
     "d": "2026-12-22"
    },
    {
