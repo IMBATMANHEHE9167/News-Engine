@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:24:22.853Z",
+ "updated": "2026-12-22T10:29:31.595Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,24 +1032,24 @@
   "split_cases": 15,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23244,
-  "pairs_judged_same": 16516,
-  "judge_checked_by_expert": 20731,
-  "judge_overturned_by_expert": 6453,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23249,
+  "pairs_judged_same": 16520,
+  "judge_checked_by_expert": 20806,
+  "judge_overturned_by_expert": 6458,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
   "placed_neighbourhood": 430,
-  "placed_area_only": 1525,
-  "named_place_not_spotted": 1317,
+  "placed_area_only": 1526,
+  "named_place_not_spotted": 1318,
   "unverified": 0,
-  "ruled_out_by_ai": 1365,
+  "ruled_out_by_ai": 1366,
   "future_times": 0,
-  "reports": 6943,
-  "cases": 2503
+  "reports": 6946,
+  "cases": 2504
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1300,13 +1307,6 @@
     "days": 2,
     "examples": [
      "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
      "2026-11-22"
     ]
    },
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shivanya Lodging, Balgudevasti, Saval, Baramati",
+    "area": "Baramati",
+    "t": "Baramati Police Raid: बारामतीतील लॉजिंगवर पोलिसांचा छापा; चार महिलांची सुटका, २० वर्षीय तर",
+    "d": "2026-12-22"
+   },
+   {
     "place": "inside his office in an upscale locality of Indapur",
     "area": "Indapur",
     "t": "Pune Crime: Businessman Attacked Over ₹50 lakh Financial Dispute In Indapur",
@@ -1479,12 +1485,6 @@
     "place": "Askhed Budruk village in Khed taluka",
     "area": "Chakan",
     "t": "Pune: Mystery Deaths, Foul Smell From Sealed House Trigger Panic in Khed Village",
-    "d": "2026-12-21"
-   },
-   {
-    "place": "Shani Nagar area near Chikhali",
-    "area": "Chikhali / Moshi",
-    "t": "A 32-year-old man from Pune has been detained by Pimpri-Chinchwad Police for allegedly pos",
     "d": "2026-12-21"
    }
   ],
