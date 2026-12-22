@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:28:46.183Z",
+ "updated": "2026-12-22T18:26:33.577Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,26 +1030,26 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 79,
-  "date_spread": 23,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23342,
-  "pairs_judged_same": 16591,
-  "judge_checked_by_expert": 21006,
-  "judge_overturned_by_expert": 6509,
+  "judged_same_kept_apart": 78,
+  "date_spread": 22,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23354,
+  "pairs_judged_same": 16592,
+  "judge_checked_by_expert": 21061,
+  "judge_overturned_by_expert": 6530,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 430,
-  "placed_area_only": 1535,
-  "named_place_not_spotted": 1327,
+  "placed_neighbourhood": 431,
+  "placed_area_only": 1538,
+  "named_place_not_spotted": 1331,
   "unverified": 1,
-  "ruled_out_by_ai": 1372,
+  "ruled_out_by_ai": 1373,
   "future_times": 0,
-  "reports": 6979,
-  "cases": 2515
+  "reports": 6983,
+  "cases": 2520
  },
  "examples": {
   "split_cases": [
@@ -1132,13 +1132,6 @@
     ]
    },
    {
-    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, तलवारींचा वापर; ११ जणांविरुद्ध गुन्हा दाखल",
-    "days": [
-     "2026-11-20",
-     "2026-12-20"
-    ]
-   },
-   {
     "t": "SC grants interim arrest protection to sister-in-law in matrimonial death case",
     "days": [
      "2026-09-29",
@@ -1183,6 +1176,13 @@
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
+    ]
+   },
+   {
+    "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
+    "days": [
+     "2026-11-21",
+     "2026-11-25"
     ]
    }
   ],
@@ -1398,6 +1398,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Avsari Budruk, Ambegaon",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Ambegaon Accident : अवसरी बुद्रुक येथे कार ओढ्याच्या बंधाऱ्यात कोसळली; २२ वर्षीय तरुणाचा म",
+    "d": "2026-12-22"
+   },
+   {
+    "place": "Vighnaharta Lodge, Sardwadi, Shirur",
+    "area": "Shirur",
+    "t": "Shirur Extortion Case : खंडणी देण्यास नकार दिल्याने लॉज व्यवस्थापकाला मारहाण, शिरूर पोलिसा",
+    "d": "2026-12-22"
+   },
+   {
     "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
     "area": "Shirur",
     "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
@@ -1434,6 +1446,12 @@
     "d": "2026-12-22"
    },
    {
+    "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
@@ -1452,6 +1470,12 @@
     "d": "2026-12-22"
    },
    {
+    "place": "Inamdar Vasti, Loni Kalbhor",
+    "area": "Loni Kalbhor",
+    "t": "Elderly Couple Assault : मदतीला धावले अन् स्वतःच झाले हल्ल्याचे बळी! वृद्ध दाम्पत्याला मार",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Shivanya Lodging, Balgudevasti, Saval, Baramati",
     "area": "Baramati",
     "t": "Baramati Police Raid: बारामतीतील लॉजिंगवर पोलिसांचा छापा; चार महिलांची सुटका, २० वर्षीय तर",
@@ -1462,30 +1486,6 @@
     "area": "Indapur",
     "t": "Pune Crime: Businessman Attacked Over ₹50 lakh Financial Dispute In Indapur",
     "d": "2026-12-22"
-   },
-   {
-    "place": "near Indian Oil petrol pump, Avalwadi-Manjari road, Manjari",
-    "area": "Wagholi",
-    "t": "Crime News : तरुणाला अडवून चौघांनी मारहाण करीत दुचाकी, मोबाइल केला लांपास; गुन्हा दाखल",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "near the Missing Link, Mumbai-Pune Expressway",
-    "area": "Kondhwa",
-    "t": "Two cargo vehicles collided near the Missing Link on the Mumbai-Pune Expressway, causing a",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Military ground near Pimple Saudagar and Pimple Gurav",
-    "area": "Pimple Saudagar / Sangvi",
-    "t": "Pimple Saudagar Military Ground Fire: पिंपळे सौदागरमधील मिलिटरी मैदानाला आगीचा विळखा; पक्ष",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "a hotel in Sus area",
-    "area": "Chinchwad",
-    "t": "The gang of Akash alias Mamya Uttam Randive (26), a Chinchwad resident previously booked i",
-    "d": "2026-12-21"
    }
   ],
   "future_times": []
