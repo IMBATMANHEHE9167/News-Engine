@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:28:59.310Z",
+ "updated": "2026-12-23T10:29:37.736Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23653,
-  "pairs_judged_same": 16817,
-  "judge_checked_by_expert": 21435,
-  "judge_overturned_by_expert": 6662,
+  "pairs_judged": 23669,
+  "pairs_judged_same": 16827,
+  "judge_checked_by_expert": 21479,
+  "judge_overturned_by_expert": 6689,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 408,
   "placed_neighbourhood": 434,
-  "placed_area_only": 1541,
-  "named_place_not_spotted": 1335,
-  "unverified": 2,
-  "ruled_out_by_ai": 1385,
+  "placed_area_only": 1542,
+  "named_place_not_spotted": 1336,
+  "unverified": 0,
+  "ruled_out_by_ai": 1387,
   "future_times": 0,
-  "reports": 7031,
-  "cases": 2529
+  "reports": 7037,
+  "cases": 2530
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२ कोटींच्या सायबर दरोड्याचे देशभर जाळे; ६० हजारांहून अधिक म्यूल खात्यांचा वापर!",
+    "Investigators probing the ₹92 crore Bank of Maharashtra cyber fraud say stolen funds were routed in two phases: first into 1,103 accounts across 57 bank branches, then into over 60,000 mule accounts across 200+ branches…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२ कोटींच्या सायबर दरोड्याचे देशभर जाळे; ६० हजारांहून अधिक म्यूल खात्यांचा वापर!",
+    "t": "Investigators probing the ₹92 crore Bank of Maharashtra cyber fraud say stolen funds were routed in two phases: first into 1,103 accounts across 57 bank branches, then into over 60,000 mule accounts across 200+ branches…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,11 +1243,49 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1270,32 +1308,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1314,18 +1326,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shinde Vasti, Hadapsar",
+    "area": "Hadapsar",
+    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Naigaon",
     "area": "Loni Kalbhor",
     "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
@@ -1410,6 +1416,12 @@
     "d": "2026-12-23"
    },
    {
+    "place": "main road near Yerwada Jail",
+    "area": "Yerawada",
+    "t": "Pune: Swift Dzire Rams Two-Wheeler Near Yerwada Jail And Flees; Two Siblings Injured |WATC",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Kasarwadi Nashik Phata area",
     "area": "Pimpri",
     "t": "नाताळ व नववर्षाच्या पार्श्वभूमीवर अवैध मद्यविक्री वाहतुकीविरोधात राबविलेल्या विशेष मोहिमें",
@@ -1419,12 +1431,6 @@
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "near Yerawada Jail",
-    "area": "Yerawada",
-    "t": "A hit-and-run accident near the main road outside Yerawada Jail in Pune left a brother and",
     "d": "2026-12-23"
    },
    {
@@ -1479,12 +1485,6 @@
     "place": "Shivshakti Marble, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Animal Transport : लोणी काळभोरमध्ये म्हशींच्या वाहतुकीवरून खळबळ! टेम्पोत वैद्यकीय सुविधांच",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
     "d": "2026-12-22"
    }
   ],
