@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:26:28.680Z",
+ "updated": "2026-12-23T15:29:13.918Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,7 +1033,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23806,
+  "pairs_judged": 23809,
   "pairs_judged_same": 16945,
   "judge_checked_by_expert": 21624,
   "judge_overturned_by_expert": 6714,
@@ -1045,21 +1045,21 @@
   "placed_neighbourhood": 435,
   "placed_area_only": 1543,
   "named_place_not_spotted": 1338,
-  "unverified": 0,
-  "ruled_out_by_ai": 1393,
+  "unverified": 1,
+  "ruled_out_by_ai": 1394,
   "future_times": 0,
-  "reports": 7058,
+  "reports": 7060,
   "cases": 2532
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Tejaswi Satpute : सायबर चोरट्यांनी बँक ऑफ महाराष्ट्रला नेमका कसा गंडा घातला? मोडस ऑपरेंडी काय होती? 92 कोटींची रक्कम भारतातच? तेजस्वी सातपुतेंचा मोठा खुलासा BankofMaharashtra MarathiNews",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "आधी चिकन, नंतर कलिंगड... एकाच कुटुंबातील पाच जणांना विषबाधा; दोन चिमुकल्यांचा मृत्यू",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
-    "Pune Food Poisoning: Two Sisters, Aged 4 and 6, Die After Eating Homemade Chicken in Khed",
-    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
+    "Pune Tejaswi Satpute : सायबर चोरट्यांनी बँक ऑफ महाराष्ट्रला नेमका कसा गंडा घातला? मोडस ऑपरेंडी काय होती? 92 कोटींची रक्कम भारतातच? तेजस्वी सातपुतेंचा मोठा खुलासा BankofMaharashtra MarathiNews",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1243,6 +1243,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1257,23 +1274,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Turukwadi, Kadus",
+    "area": "Rajgurunagar / Khed",
+    "t": "आधी चिकन, नंतर कलिंगड... एकाच कुटुंबातील पाच जणांना विषबाधा; दोन चिमुकल्यांचा मृत्यू",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Naigaon",
     "area": "Loni Kalbhor",
     "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
@@ -1425,12 +1431,6 @@
     "place": "between Lalit Mahal Hotel Chowk and Thorat Chowk, Model Colony",
     "area": "Shivajinagar",
     "t": "पुण्यात ‘बीएसएनल’ची तांब्याची तार चोरी; ४०० दूरध्वनी बंद पडले, दहा जणांविरोधात गुन्हा",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Turukwadi, Kadus village",
-    "area": "Rajgurunagar / Khed",
-    "t": "Pune Food Poisoning: Two Sisters, Aged 4 and 6, Die After Eating Homemade Chicken in Khed",
     "d": "2026-12-23"
    },
    {
