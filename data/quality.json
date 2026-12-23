@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T07:22:28.913Z",
+ "updated": "2026-12-23T08:28:20.960Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,8 +1033,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 23509,
-  "pairs_judged_same": 16692,
+  "pairs_judged": 23637,
+  "pairs_judged_same": 16803,
   "judge_checked_by_expert": 21435,
   "judge_overturned_by_expert": 6662,
   "non_incident_wording": 10,
@@ -1042,19 +1042,19 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 409,
-  "placed_neighbourhood": 432,
+  "placed_neighbourhood": 433,
   "placed_area_only": 1541,
-  "named_place_not_spotted": 1333,
-  "unverified": 7,
-  "ruled_out_by_ai": 1383,
+  "named_place_not_spotted": 1334,
+  "unverified": 3,
+  "ruled_out_by_ai": 1384,
   "future_times": 0,
-  "reports": 7019,
-  "cases": 2528
+  "reports": 7028,
+  "cases": 2529
  },
  "examples": {
   "split_cases": [
    [
-    "Six more detained in Bank of Maharashtra cyber heist case; 71,390 bank accounts under scanner",
+    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२ कोटींच्या सायबर दरोड्याचे देशभर जाळे; ६० हजारांहून अधिक म्यूल खात्यांचा वापर!",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Six more detained in Bank of Maharashtra cyber heist case; 71,390 bank accounts under scanner",
+    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२ कोटींच्या सायबर दरोड्याचे देशभर जाळे; ६० हजारांहून अधिक म्यूल खात्यांचा वापर!",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,11 +1243,12 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xptm",
-    "days": 2,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-12-11",
-     "2026-12-15"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1260,40 +1261,17 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -1319,11 +1297,54 @@
     ]
    },
    {
-    "source": "lkm",
+    "source": "xptm",
     "days": 2,
     "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
      "2026-11-20",
-     "2026-11-22"
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1363,27 +1384,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1397,6 +1397,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "Kasarwadi Nashik Phata area",
+    "area": "Pimpri",
+    "t": "नाताळ व नववर्षाच्या पार्श्वभूमीवर अवैध मद्यविक्री वाहतुकीविरोधात राबविलेल्या विशेष मोहिमें",
+    "d": "2026-12-23"
+   },
    {
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
@@ -1413,12 +1425,6 @@
     "place": "near Kharadi Bypass Chowk",
     "area": "Viman Nagar",
     "t": "Pune Crime: Rapido Bike Taxi Rider Threatened, Forced To Withdraw ₹5,000 From ATM; Four Bo",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-23"
    },
    {
@@ -1479,12 +1485,6 @@
     "place": "Inamdar Vasti, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, ",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Inamdar Vasti, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Elderly Couple Assault : मदतीला धावले अन् स्वतःच झाले हल्ल्याचे बळी! वृद्ध दाम्पत्याला मार",
     "d": "2026-12-22"
    }
   ],
