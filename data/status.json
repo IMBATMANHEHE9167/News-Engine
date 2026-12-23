@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T18:24:39.883Z",
+ "updated": "2026-12-23T19:23:46.147Z",
  "total": 7064,
- "added": 1,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -160,17 +160,17 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 33,
+   "found": 14,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xppl",
@@ -186,7 +186,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xie",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcc",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xprp",
@@ -247,10 +247,10 @@
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xmt3",
@@ -263,10 +263,10 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xpmc",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
