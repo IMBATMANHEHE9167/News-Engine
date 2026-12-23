@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T00:27:45.881Z",
+ "updated": "2026-12-23T01:24:54.544Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23354,
-  "pairs_judged_same": 16592,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23365,
+  "pairs_judged_same": 16601,
   "judge_checked_by_expert": 21385,
   "judge_overturned_by_expert": 6634,
   "non_incident_wording": 10,
@@ -1043,18 +1043,18 @@
   "source_gap_days": 97,
   "placed_spot": 407,
   "placed_neighbourhood": 432,
-  "placed_area_only": 1537,
+  "placed_area_only": 1538,
   "named_place_not_spotted": 1331,
   "unverified": 1,
-  "ruled_out_by_ai": 1373,
+  "ruled_out_by_ai": 1374,
   "future_times": 0,
-  "reports": 6983,
-  "cases": 2520
+  "reports": 6989,
+  "cases": 2522
  },
  "examples": {
   "split_cases": [
    [
-    "साठ हजारांहून जास्त ‘म्यूल’ खात्यांचा वापर; तपासासाठी केंद्रीय यंत्रणांशी समन्वय; ‘आय ४ सी’ आणि ‘महासायबर’ची मदत",
+    "Bankers, Pune police to meet daily till funds siphoned off in BoM cyberattack are traced",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "साठ हजारांहून जास्त ‘म्यूल’ खात्यांचा वापर; तपासासाठी केंद्रीय यंत्रणांशी समन्वय; ‘आय ४ सी’ आणि ‘महासायबर’ची मदत",
+    "t": "Bankers, Pune police to meet daily till funds siphoned off in BoM cyberattack are traced",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1242,6 +1242,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
    {
     "source": "skl",
     "days": 2,
@@ -1382,21 +1394,27 @@
      "2026-11-08",
      "2026-11-11"
     ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "near Ravet bridge",
+    "area": "Ravet / Dehu Road",
+    "t": "Construction worker killed as dumper hits motorcycle near Ravet bridge",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "Kawadipath Toll Plaza, Kadamwakvasti",
+    "area": "Loni Kalbhor",
+    "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
+    "d": "2026-12-23"
+   },
    {
     "place": "Avsari Budruk, Ambegaon",
     "area": "Junnar / Ambegaon taluka",
@@ -1416,33 +1434,15 @@
     "d": "2026-12-22"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-22"
-   },
-   {
     "place": "Turukwadi, Kadus",
     "area": "Rajgurunagar / Khed",
     "t": "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभ",
     "d": "2026-12-22"
    },
    {
-    "place": "Kawadipath Toll Plaza, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
-    "d": "2026-12-22"
-   },
-   {
     "place": "Shivshakti Marble, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Animal Transport : लोणी काळभोरमध्ये म्हशींच्या वाहतुकीवरून खळबळ! टेम्पोत वैद्यकीय सुविधांच",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "near London Bridge, Ravet",
-    "area": "Ravet / Dehu Road",
-    "t": "Forty-five-year-old Wadgir Malappa Muttappa lost his life after a Hyva truck struck him ne",
     "d": "2026-12-22"
    },
    {
