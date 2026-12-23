@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:31:27.047Z",
+ "updated": "2026-12-23T13:28:52.951Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,22 +1033,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23760,
-  "pairs_judged_same": 16903,
-  "judge_checked_by_expert": 21524,
-  "judge_overturned_by_expert": 6700,
+  "pairs_judged": 23799,
+  "pairs_judged_same": 16939,
+  "judge_checked_by_expert": 21574,
+  "judge_overturned_by_expert": 6706,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 408,
-  "placed_neighbourhood": 434,
-  "placed_area_only": 1544,
+  "placed_neighbourhood": 435,
+  "placed_area_only": 1543,
   "named_place_not_spotted": 1338,
   "unverified": 0,
   "ruled_out_by_ai": 1392,
   "future_times": 0,
-  "reports": 7052,
+  "reports": 7056,
   "cases": 2532
  },
  "examples": {
@@ -1243,11 +1243,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
+    "source": "xptm",
     "days": 2,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1260,6 +1260,22 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1269,14 +1285,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1310,14 +1318,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1398,9 +1398,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "parking area near Mahalakshmi Lawns, Lohagaon",
-    "area": "Kharadi",
-    "t": "धक्कादायक! वर्तन व्यवस्थित नसल्यानं कामावरुन काढलं, रागाच्या भरात चालकानं थेट 11 बसेसची के",
+    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
+    "area": "Lohegaon",
+    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "Naigaon",
+    "area": "Loni Kalbhor",
+    "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
     "d": "2026-12-23"
    },
    {
@@ -1437,12 +1443,6 @@
     "place": "Shinde Vasti, Hadapsar",
     "area": "Hadapsar",
     "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Naigaon",
-    "area": "Loni Kalbhor",
-    "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
     "d": "2026-12-23"
    },
    {
