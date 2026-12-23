@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:26:03.125Z",
+ "updated": "2026-12-23T12:31:27.047Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1029,33 +1029,37 @@
   }
  ],
  "detectors": {
-  "split_cases": 15,
-  "judged_same_kept_apart": 79,
+  "split_cases": 16,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23748,
-  "pairs_judged_same": 16896,
-  "judge_checked_by_expert": 21479,
-  "judge_overturned_by_expert": 6689,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23760,
+  "pairs_judged_same": 16903,
+  "judge_checked_by_expert": 21524,
+  "judge_overturned_by_expert": 6700,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 408,
-  "placed_neighbourhood": 433,
-  "placed_area_only": 1543,
-  "named_place_not_spotted": 1336,
+  "placed_neighbourhood": 434,
+  "placed_area_only": 1544,
+  "named_place_not_spotted": 1338,
   "unverified": 0,
-  "ruled_out_by_ai": 1391,
+  "ruled_out_by_ai": 1392,
   "future_times": 0,
-  "reports": 7049,
-  "cases": 2530
+  "reports": 7052,
+  "cases": 2532
  },
  "examples": {
   "split_cases": [
    [
     "Pune Tejaswi Satpute : सायबर चोरट्यांनी बँक ऑफ महाराष्ट्रला नेमका कसा गंडा घातला? मोडस ऑपरेंडी काय होती? 92 कोटींची रक्कम भारतातच? तेजस्वी सातपुतेंचा मोठा खुलासा BankofMaharashtra MarathiNews",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+   ],
+   [
+    "Pune Food Poisoning: Two Sisters, Aged 4 and 6, Die After Eating Homemade Chicken in Khed",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1080,10 +1084,6 @@
    [
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "Five held after firing incident in Ambegaon"
-   ],
-   [
-    "Scooterist dies in hit-and-run",
-    "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1251,11 +1251,12 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1268,6 +1269,14 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1292,15 +1301,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "parking area near Mahalakshmi Lawns, Lohagaon",
+    "area": "Kharadi",
+    "t": "धक्कादायक! वर्तन व्यवस्थित नसल्यानं कामावरुन काढलं, रागाच्या भरात चालकानं थेट 11 बसेसची के",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1413,6 +1419,12 @@
     "place": "between Lalit Mahal Hotel Chowk and Thorat Chowk, Model Colony",
     "area": "Shivajinagar",
     "t": "पुण्यात ‘बीएसएनल’ची तांब्याची तार चोरी; ४०० दूरध्वनी बंद पडले, दहा जणांविरोधात गुन्हा",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "Turukwadi, Kadus village",
+    "area": "Rajgurunagar / Khed",
+    "t": "Pune Food Poisoning: Two Sisters, Aged 4 and 6, Die After Eating Homemade Chicken in Khed",
     "d": "2026-12-23"
    },
    {
@@ -1473,18 +1485,6 @@
     "place": "Vighnaharta Lodge, Sardwadi, Shirur",
     "area": "Shirur",
     "t": "Shirur Extortion Case : खंडणी देण्यास नकार दिल्याने लॉज व्यवस्थापकाला मारहाण, शिरूर पोलिसा",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
-    "area": "Shirur",
-    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Shivshakti Marble, Pune-Solapur Highway, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Animal Transport : लोणी काळभोरमध्ये म्हशींच्या वाहतुकीवरून खळबळ! टेम्पोत वैद्यकीय सुविधांच",
     "d": "2026-12-22"
    }
   ],
