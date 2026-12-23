@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:28:20.960Z",
+ "updated": "2026-12-23T09:28:59.310Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,23 +1032,23 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23637,
-  "pairs_judged_same": 16803,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23653,
+  "pairs_judged_same": 16817,
   "judge_checked_by_expert": 21435,
   "judge_overturned_by_expert": 6662,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 409,
-  "placed_neighbourhood": 433,
+  "placed_spot": 408,
+  "placed_neighbourhood": 434,
   "placed_area_only": 1541,
-  "named_place_not_spotted": 1334,
-  "unverified": 3,
-  "ruled_out_by_ai": 1384,
+  "named_place_not_spotted": 1335,
+  "unverified": 2,
+  "ruled_out_by_ai": 1385,
   "future_times": 0,
-  "reports": 7028,
+  "reports": 7031,
   "cases": 2529
  },
  "examples": {
@@ -1243,6 +1243,33 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1261,30 +1288,11 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1294,14 +1302,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Naigaon",
+    "area": "Loni Kalbhor",
+    "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1413,6 +1419,12 @@
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "near Yerawada Jail",
+    "area": "Yerawada",
+    "t": "A hit-and-run accident near the main road outside Yerawada Jail in Pune left a brother and",
     "d": "2026-12-23"
    },
    {
@@ -1473,18 +1485,6 @@
     "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Sanskriti Lodge, Kadamwakwasti",
-    "area": "Loni Kalbhor",
-    "t": "2500 US Dollars Theft : लॉजमधील चोरीचा पोलिसांनी लावला छडा! दोन लाखांहून अधिक किमतीचे अमेर",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Inamdar Vasti, Loni Kalbhor",
-    "area": "Loni Kalbhor",
-    "t": "Loni Kalbhor Crime : जुन्या जमिनीच्या वादातून इनामदार कुटुंबात रक्तरंजित हाणामारी; कोयता, ",
     "d": "2026-12-22"
    }
   ],
