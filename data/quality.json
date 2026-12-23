@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:29:13.918Z",
+ "updated": "2026-12-23T16:30:15.097Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23809,
-  "pairs_judged_same": 16945,
-  "judge_checked_by_expert": 21624,
-  "judge_overturned_by_expert": 6714,
+  "pairs_judged": 23812,
+  "pairs_judged_same": 16949,
+  "judge_checked_by_expert": 21699,
+  "judge_overturned_by_expert": 6731,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 408,
   "placed_neighbourhood": 435,
-  "placed_area_only": 1543,
-  "named_place_not_spotted": 1338,
-  "unverified": 1,
-  "ruled_out_by_ai": 1394,
+  "placed_area_only": 1544,
+  "named_place_not_spotted": 1339,
+  "unverified": 0,
+  "ruled_out_by_ai": 1395,
   "future_times": 0,
-  "reports": 7060,
-  "cases": 2532
+  "reports": 7062,
+  "cases": 2533
  },
  "examples": {
   "split_cases": [
    [
-    "आधी चिकन, नंतर कलिंगड... एकाच कुटुंबातील पाच जणांना विषबाधा; दोन चिमुकल्यांचा मृत्यू",
+    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed",
     "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
@@ -1243,6 +1243,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1337,18 +1349,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1398,9 +1398,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Turukwadi, Kadus",
+    "place": "Turukwadi village",
     "area": "Rajgurunagar / Khed",
-    "t": "आधी चिकन, नंतर कलिंगड... एकाच कुटुंबातील पाच जणांना विषबाधा; दोन चिमुकल्यांचा मृत्यू",
+    "t": "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In ",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "F Premium Aishwaryam residential project, Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Pune News: Missing Senior Project Engineer Found Dead Under Debris At Ravet Construction S",
     "d": "2026-12-23"
    },
    {
@@ -1480,12 +1486,6 @@
     "area": "Loni Kalbhor",
     "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
     "d": "2026-12-23"
-   },
-   {
-    "place": "Vighnaharta Lodge, Sardwadi, Shirur",
-    "area": "Shirur",
-    "t": "Shirur Extortion Case : खंडणी देण्यास नकार दिल्याने लॉज व्यवस्थापकाला मारहाण, शिरूर पोलिसा",
-    "d": "2026-12-22"
    }
   ],
   "future_times": []
