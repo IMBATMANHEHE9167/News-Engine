@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:28:52.951Z",
+ "updated": "2026-12-23T14:26:28.680Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,10 +1033,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23799,
-  "pairs_judged_same": 16939,
-  "judge_checked_by_expert": 21574,
-  "judge_overturned_by_expert": 6706,
+  "pairs_judged": 23806,
+  "pairs_judged_same": 16945,
+  "judge_checked_by_expert": 21624,
+  "judge_overturned_by_expert": 6714,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1046,9 +1046,9 @@
   "placed_area_only": 1543,
   "named_place_not_spotted": 1338,
   "unverified": 0,
-  "ruled_out_by_ai": 1392,
+  "ruled_out_by_ai": 1393,
   "future_times": 0,
-  "reports": 7056,
+  "reports": 7058,
   "cases": 2532
  },
  "examples": {
@@ -1243,6 +1243,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1309,15 +1318,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1398,15 +1398,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
-    "area": "Lohegaon",
-    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
-    "d": "2026-12-23"
-   },
-   {
     "place": "Naigaon",
     "area": "Loni Kalbhor",
     "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
+    "area": "Lohegaon",
+    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
     "d": "2026-12-23"
    },
    {
