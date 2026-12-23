@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T06:24:44.285Z",
- "total": 7007,
- "added": 5,
+ "updated": "2026-12-23T07:20:07.141Z",
+ "total": 7019,
+ "added": 12,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -71,10 +71,10 @@
   {
    "id": "ptm",
    "name": "Pune Times Mirror",
-   "ok": true,
-   "found": 3,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 403"
   },
   {
    "id": "pkn",
@@ -89,7 +89,7 @@
    "name": "Pune Pulse",
    "ok": true,
    "found": 3,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -112,7 +112,7 @@
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 10,
+   "found": 9,
    "added": 0,
    "note": ""
   },
@@ -121,15 +121,15 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 4,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -152,25 +152,25 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 4,
+   "added": 0,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 21,
-   "added": 0,
+   "found": 22,
+   "added": 1,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
+   "ok": true,
+   "found": 18,
+   "added": 2,
+   "note": ""
   },
   {
    "id": "xppl",
@@ -178,71 +178,71 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
+   "ok": true,
+   "found": 10,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 13,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 16,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 34,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 8,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 8,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 3,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xmet",
@@ -255,66 +255,66 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 2,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
+   "ok": true,
+   "found": 1,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
+   "ok": true,
+   "found": 1,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }

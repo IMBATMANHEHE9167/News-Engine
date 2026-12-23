@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:26:16.788Z",
+ "updated": "2026-12-23T07:22:28.913Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,24 +1032,24 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23471,
-  "pairs_judged_same": 16664,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23509,
+  "pairs_judged_same": 16692,
   "judge_checked_by_expert": 21435,
   "judge_overturned_by_expert": 6662,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 408,
-  "placed_neighbourhood": 431,
-  "placed_area_only": 1542,
+  "placed_spot": 409,
+  "placed_neighbourhood": 432,
+  "placed_area_only": 1541,
   "named_place_not_spotted": 1333,
-  "unverified": 3,
-  "ruled_out_by_ai": 1381,
+  "unverified": 7,
+  "ruled_out_by_ai": 1383,
   "future_times": 0,
-  "reports": 7007,
-  "cases": 2527
+  "reports": 7019,
+  "cases": 2528
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,54 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1262,43 +1310,20 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1326,14 +1351,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1346,29 +1363,12 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1397,6 +1397,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
+    "area": "Lohegaon",
+    "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
+    "d": "2026-12-23"
+   },
    {
     "place": "Chaufulla Ghat, Nhavare-Chaufulla Road",
     "area": "Shirur",
@@ -1461,12 +1467,6 @@
     "place": "Keskarvasti, Ramdara Road, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Family Assault : कांद्याचे पीक अन् पाइपलाइनच्या नुकसानीवरून वाद विकोपाला! लोणी काळभोरमध्ये",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
-    "area": "Lohegaon",
-    "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
     "d": "2026-12-22"
    },
    {
