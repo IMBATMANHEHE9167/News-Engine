@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T03:21:55.675Z",
+ "updated": "2026-12-23T04:25:30.289Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1029,33 +1029,37 @@
   }
  ],
  "detectors": {
-  "split_cases": 15,
-  "judged_same_kept_apart": 79,
+  "split_cases": 16,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 23397,
-  "pairs_judged_same": 16629,
-  "judge_checked_by_expert": 21385,
-  "judge_overturned_by_expert": 6634,
+  "waiting_for_judge": 0,
+  "pairs_judged": 23452,
+  "pairs_judged_same": 16656,
+  "judge_checked_by_expert": 21435,
+  "judge_overturned_by_expert": 6662,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
   "placed_neighbourhood": 431,
-  "placed_area_only": 1539,
-  "named_place_not_spotted": 1330,
-  "unverified": 1,
-  "ruled_out_by_ai": 1376,
+  "placed_area_only": 1540,
+  "named_place_not_spotted": 1331,
+  "unverified": 2,
+  "ruled_out_by_ai": 1377,
   "future_times": 0,
-  "reports": 6996,
-  "cases": 2522
+  "reports": 6998,
+  "cases": 2524
  },
  "examples": {
   "split_cases": [
    [
     "Six more detained in Bank of Maharashtra cyber heist case; 71,390 bank accounts under scanner",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+   ],
+   [
+    "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभीर pune chicken PoliticalNews",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1080,10 +1084,6 @@
    [
     "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
     "Five held after firing incident in Ambegaon"
-   ],
-   [
-    "Scooterist dies in hit-and-run",
-    "Pune Accident : येरवडा, लोणी काळभोरमधील अपघातांत दोन ज्येष्ठांचा मृत्यू"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1243,6 +1243,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1333,13 +1340,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1434,6 +1434,12 @@
     "d": "2026-12-22"
    },
    {
+    "place": "Turukwadi, Kadus",
+    "area": "Rajgurunagar / Khed",
+    "t": "पुण्यात खळबळ! कुटुंबीयांनी रात्री चिकन खाल्लं, सकाळी चिमुरडीचा मृत्यू; चौघांची प्रकृती गंभ",
+    "d": "2026-12-22"
+   },
+   {
     "place": "Shivshakti Marble, Pune-Solapur Highway, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Animal Transport : लोणी काळभोरमध्ये म्हशींच्या वाहतुकीवरून खळबळ! टेम्पोत वैद्यकीय सुविधांच",
@@ -1479,12 +1485,6 @@
     "place": "inside his office in an upscale locality of Indapur",
     "area": "Indapur",
     "t": "Pune Crime: Businessman Attacked Over ₹50 lakh Financial Dispute In Indapur",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "near Indian Oil petrol pump, Avalwadi-Manjari road, Manjari",
-    "area": "Wagholi",
-    "t": "Crime News : तरुणाला अडवून चौघांनी मारहाण करीत दुचाकी, मोबाइल केला लांपास; गुन्हा दाखल",
     "d": "2026-12-22"
    }
   ],
