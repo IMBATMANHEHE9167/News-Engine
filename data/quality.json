@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:22:02.088Z",
+ "updated": "2026-12-23T06:26:16.788Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,7 +1033,7 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23461,
+  "pairs_judged": 23471,
   "pairs_judged_same": 16664,
   "judge_checked_by_expert": 21435,
   "judge_overturned_by_expert": 6662,
@@ -1041,15 +1041,15 @@
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 407,
-  "placed_neighbourhood": 432,
-  "placed_area_only": 1539,
-  "named_place_not_spotted": 1331,
+  "placed_spot": 408,
+  "placed_neighbourhood": 431,
+  "placed_area_only": 1542,
+  "named_place_not_spotted": 1333,
   "unverified": 3,
-  "ruled_out_by_ai": 1380,
+  "ruled_out_by_ai": 1381,
   "future_times": 0,
-  "reports": 7002,
-  "cases": 2524
+  "reports": 7007,
+  "cases": 2527
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,45 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1260,25 +1299,6 @@
      "2026-11-21",
      "2026-12-03",
      "2026-12-06"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1352,14 +1372,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1369,18 +1381,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1397,6 +1397,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Chaufulla Ghat, Nhavare-Chaufulla Road",
+    "area": "Shirur",
+    "t": "Chaufulla Ghat Container Accident: वाहतूक कोंडी टाळण्यासाठी पर्यायी मार्ग धरला; चौफुला घाट",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "near Kharadi Bypass Chowk",
+    "area": "Viman Nagar",
+    "t": "Pune Crime: Rapido Bike Taxi Rider Threatened, Forced To Withdraw ₹5,000 From ATM; Four Bo",
+    "d": "2026-12-23"
+   },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
@@ -1473,18 +1485,6 @@
     "place": "Inamdar Vasti, Loni Kalbhor",
     "area": "Loni Kalbhor",
     "t": "Elderly Couple Assault : मदतीला धावले अन् स्वतःच झाले हल्ल्याचे बळी! वृद्ध दाम्पत्याला मार",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "Shivanya Lodging, Balgudevasti, Saval, Baramati",
-    "area": "Baramati",
-    "t": "Baramati Police Raid: बारामतीतील लॉजिंगवर पोलिसांचा छापा; चार महिलांची सुटका, २० वर्षीय तर",
-    "d": "2026-12-22"
-   },
-   {
-    "place": "inside his office in an upscale locality of Indapur",
-    "area": "Indapur",
-    "t": "Pune Crime: Businessman Attacked Over ₹50 lakh Financial Dispute In Indapur",
     "d": "2026-12-22"
    }
   ],
