@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T04:25:30.289Z",
+ "updated": "2026-12-23T05:22:02.088Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,8 +1033,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23452,
-  "pairs_judged_same": 16656,
+  "pairs_judged": 23461,
+  "pairs_judged_same": 16664,
   "judge_checked_by_expert": 21435,
   "judge_overturned_by_expert": 6662,
   "non_incident_wording": 10,
@@ -1042,13 +1042,13 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 407,
-  "placed_neighbourhood": 431,
-  "placed_area_only": 1540,
+  "placed_neighbourhood": 432,
+  "placed_area_only": 1539,
   "named_place_not_spotted": 1331,
-  "unverified": 2,
-  "ruled_out_by_ai": 1377,
+  "unverified": 3,
+  "ruled_out_by_ai": 1380,
   "future_times": 0,
-  "reports": 6998,
+  "reports": 7002,
   "cases": 2524
  },
  "examples": {
@@ -1243,6 +1243,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1282,15 +1314,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1300,29 +1323,6 @@
      "2026-12-10",
      "2026-12-13",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
