@@ -1,5 +1,5 @@
 {
- "scanned": "2026-12-23T00:30:26.013Z",
+ "scanned": "2026-12-23T00:45:27.483Z",
  "every": 15,
  "sources_ok": 32,
  "sources_failed": [
@@ -10,5 +10,5 @@
  ],
  "reports": 1003,
  "situations": 477,
- "new": 6
+ "new": 5
 }
