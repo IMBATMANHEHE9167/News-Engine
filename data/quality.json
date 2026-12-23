@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:27:26.739Z",
+ "updated": "2026-12-23T22:32:45.094Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,8 +1033,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23812,
-  "pairs_judged_same": 16947,
+  "pairs_judged": 23842,
+  "pairs_judged_same": 16972,
   "judge_checked_by_expert": 21949,
   "judge_overturned_by_expert": 6765,
   "non_incident_wording": 10,
@@ -1042,24 +1042,24 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 409,
-  "placed_neighbourhood": 434,
-  "placed_area_only": 1546,
+  "placed_neighbourhood": 435,
+  "placed_area_only": 1545,
   "named_place_not_spotted": 1340,
   "unverified": 0,
   "ruled_out_by_ai": 1396,
   "future_times": 0,
-  "reports": 7064,
+  "reports": 7066,
   "cases": 2535
  },
  "examples": {
   "split_cases": [
    [
-    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed",
-    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
+    "सायबर चोरांचे बारा राज्यांत जाळे; आतापर्यंत १८ कोटींची रक्कम गोठविली; १६ जण ताब्यात",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
-    "Pune Tejaswi Satpute : सायबर चोरट्यांनी बँक ऑफ महाराष्ट्रला नेमका कसा गंडा घातला? मोडस ऑपरेंडी काय होती? 92 कोटींची रक्कम भारतातच? तेजस्वी सातपुतेंचा मोठा खुलासा BankofMaharashtra MarathiNews",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Tejaswi Satpute : सायबर चोरट्यांनी बँक ऑफ महाराष्ट्रला नेमका कसा गंडा घातला? मोडस ऑपरेंडी काय होती? 92 कोटींची रक्कम भारतातच? तेजस्वी सातपुतेंचा मोठा खुलासा BankofMaharashtra MarathiNews",
+    "t": "सायबर चोरांचे बारा राज्यांत जाळे; आतापर्यंत १८ कोटींची रक्कम गोठविली; १६ जण ताब्यात",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1242,6 +1242,18 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "lks",
+    "days": 8,
+    "examples": [
+     "2026-11-22",
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15"
+    ]
+   },
    {
     "source": "skl",
     "days": 2,
@@ -1372,18 +1384,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 8,
-    "examples": [
-     "2026-11-22",
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 9,
     "examples": [
@@ -1397,6 +1397,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-23"
+   },
    {
     "place": "Turukwadi village",
     "area": "Rajgurunagar / Khed",
@@ -1419,12 +1425,6 @@
     "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
     "area": "Lohegaon",
     "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-23"
    },
    {
