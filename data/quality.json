@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T10:27:52.312Z",
+ "updated": "2026-12-24T11:24:07.760Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,10 +1033,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24044,
-  "pairs_judged_same": 17144,
-  "judge_checked_by_expert": 22326,
-  "judge_overturned_by_expert": 6824,
+  "pairs_judged": 24060,
+  "pairs_judged_same": 17147,
+  "judge_checked_by_expert": 22401,
+  "judge_overturned_by_expert": 6843,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1048,7 +1048,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1409,
   "future_times": 0,
-  "reports": 7110,
+  "reports": 7113,
   "cases": 2544
  },
  "examples": {
@@ -1243,6 +1243,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1257,18 +1277,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1318,14 +1326,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1398,15 +1398,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Shinde Vasti, Hadapsar",
-    "area": "Wanowrie",
-    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
+    "place": "Krishnaganga Apartments, T C College Road",
+    "area": "Baramati",
+    "t": "Son Puts ₹20-Lakh Supari On Father; Three Held After Sickle Attack In Baramati",
     "d": "2026-12-24"
    },
    {
-    "place": "Krishnaganga Apartment, T.C. College Road",
-    "area": "Baramati",
-    "t": "Pune Crime: बारामतीत बापाच्या हत्येचा कट? मुलानेच २० लाखांची सुपारी दिल्याचा संशय; हल्ला क",
+    "place": "Shinde Vasti, Hadapsar",
+    "area": "Wanowrie",
+    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
     "d": "2026-12-24"
    },
    {
