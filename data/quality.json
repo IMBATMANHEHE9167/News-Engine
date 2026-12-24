@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:31:27.124Z",
+ "updated": "2026-12-24T13:29:01.480Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,23 +1033,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24068,
+  "pairs_judged": 24071,
   "pairs_judged_same": 17154,
-  "judge_checked_by_expert": 22476,
-  "judge_overturned_by_expert": 6845,
+  "judge_checked_by_expert": 22551,
+  "judge_overturned_by_expert": 6848,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 412,
-  "placed_neighbourhood": 439,
-  "placed_area_only": 1545,
-  "named_place_not_spotted": 1342,
+  "placed_neighbourhood": 438,
+  "placed_area_only": 1549,
+  "named_place_not_spotted": 1345,
   "unverified": 0,
-  "ruled_out_by_ai": 1409,
+  "ruled_out_by_ai": 1410,
   "future_times": 0,
-  "reports": 7115,
-  "cases": 2544
+  "reports": 7119,
+  "cases": 2547
  },
  "examples": {
   "split_cases": [
@@ -1243,23 +1243,20 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ppl",
-    "days": 7,
+    "source": "skl",
+    "days": 2,
     "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1275,28 +1272,31 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1398,6 +1398,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pahunewadi limits, Baramati-Phaltan Highway",
+    "area": "Baramati",
+    "t": "Bike Tractor Accident : रिफ्लेक्टरविना ऊस ट्रॅक्टर ठरला काळ; बारामती खांडजच्या २८ वर्षीय य",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Plot No. 82, Badri Vishal Society, Tungarli, Lonavala",
+    "area": "Parvati / Sahakarnagar",
+    "t": "Pune Woman Alleges Dowry Harassment, Black Magic and Financial Fraud; Three Booked",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Dhagemala area, Belhe",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Crime News: पत्नीशी बोलताना शेजाऱ्याचा गैरसमज; शेतकरी दाम्पत्याला बेदम मारहाण",
+    "d": "2026-12-24"
+   },
+   {
     "place": "near Yerwada Jail",
     "area": "Yerawada",
     "t": "Pune Hit-and-Run: Speeding Car Rams Two-Wheeler Near Yerwada Jail, Siblings Injured",
@@ -1467,24 +1485,6 @@
     "place": "near Rokdevasti, Avsari Budruk",
     "area": "Junnar / Ambegaon taluka",
     "t": "Car Accident : कार ओढ्याच्या बंधाऱ्यात कोसळली २२ वर्षीय रोहित दातखिळेचा मृत्यू; मध्यरात्री",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "near Tulsi Hotel, Chandan Nagar",
-    "area": "Chandan Nagar",
-    "t": "Rapido Rider Robbed Of ₹5,000 After Being Taken To ATM In Pune's Chandan Nagar",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Kasarwadi Nashik Phata area",
-    "area": "Pimpri",
-    "t": "नाताळ व नववर्षाच्या पार्श्वभूमीवर अवैध मद्यविक्री वाहतुकीविरोधात राबविलेल्या विशेष मोहिमें",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
-    "area": "Lohegaon",
-    "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
     "d": "2026-12-23"
    }
   ],
