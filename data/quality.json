@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T02:28:48.517Z",
+ "updated": "2026-12-24T03:22:11.533Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,28 +1033,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 23857,
-  "pairs_judged_same": 16984,
+  "pairs_judged": 23913,
+  "pairs_judged_same": 17039,
   "judge_checked_by_expert": 22101,
   "judge_overturned_by_expert": 6789,
   "non_incident_wording": 10,
-  "area_disagreement": 46,
+  "area_disagreement": 96,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 409,
+  "placed_spot": 408,
   "placed_neighbourhood": 435,
-  "placed_area_only": 1545,
-  "named_place_not_spotted": 1340,
+  "placed_area_only": 1546,
+  "named_place_not_spotted": 1341,
   "unverified": 0,
-  "ruled_out_by_ai": 1397,
+  "ruled_out_by_ai": 1400,
   "future_times": 0,
-  "reports": 7070,
+  "reports": 7079,
   "cases": 2535
  },
  "examples": {
   "split_cases": [
    [
-    "BoM cyber heist: Police say Rs 51 cr withdrawn across 13 states",
+    "Bank Of Maharashtra: रिक्षाचालक ते किराणा मालक, सायबर चोरट्यांची भयानक शक्कल; बँक ऑफ महाराष्ट्रमध्ये काय घडलं?, VIDEO",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "BoM cyber heist: Police say Rs 51 cr withdrawn across 13 states",
+    "t": "Bank Of Maharashtra: रिक्षाचालक ते किराणा मालक, सायबर चोरट्यांची भयानक शक्कल; बँक ऑफ महाराष्ट्रमध्ये काय घडलं?, VIDEO",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1200,48 +1200,81 @@
   ],
   "area_disagreement": [
    {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Nasrapur Crime Case : अवघ्या दोन महिन्यांत निकाल; आरोपीला फाशीची शिक्षा",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "Nasrapur rape-murder convict gets death penalty; victim's family says justice served",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
-    "case_area": "Lonavala / Maval",
-    "reading": "Market Yard"
+    "t": "Court pronounces death sentence to Narsapur rape and murder convict",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
+    "t": "The Anatomy of a Death Sentence: Inside the Evidence and Judicial Reasoning that Sent Bhimrao Kamble to the Gallows",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
+    "t": "Pune Nasrapur Crime: नसरापूर प्रकरणाचा ऐतिहासिक निकाल! उन्हाळी सुटी रद्द करून झाली सुनावणी, १६ दिवसांत ५५ साक्षींची नोंद",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
+    "t": "Pune Court Sentences Nasrapur Rape-Murder Accused Bhimrao Kamble to Death by Hanging",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
+    "t": "Nasrapur Case Verdict Pune: ''आता फासावर चढा.. वय नव्हे, क्रूरता महत्त्वाची'' निकालपत्र वाचून दाखवताना कोर्टाने नेमकं काय म्हटलं?",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    },
    {
-    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
-    "case_area": "Sus / Mahalunge",
-    "reading": "Chakan"
+    "t": "Pune court pronounces death sentence for 65-year-old convict in minor girl’s rape and murder at Nasrapur",
+    "case_area": "Viman Nagar",
+    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "toi",
     "days": 7,
@@ -1321,18 +1354,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1342,27 +1363,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1398,15 +1398,33 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
-    "area": "Shirur",
-    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
-    "d": "2026-12-23"
-   },
-   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "main road near Yerwada Jail",
+    "area": "Yerawada",
+    "t": "Pune: Swift Dzire Rams Two-Wheeler Near Yerwada Jail And Flees; Two Siblings Injured |WATC",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Pune Airport",
+    "area": "Viman Nagar",
+    "t": "Pune: Vimantal Police Rescue 19-Year-Old Woman at Airport Before She Is Taken to Delhi",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
+    "area": "Lohegaon",
+    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
+    "area": "Shirur",
+    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
     "d": "2026-12-23"
    },
    {
@@ -1425,12 +1443,6 @@
     "place": "Naigaon",
     "area": "Loni Kalbhor",
     "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
-    "area": "Lohegaon",
-    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
     "d": "2026-12-23"
    },
    {
@@ -1458,12 +1470,6 @@
     "d": "2026-12-23"
    },
    {
-    "place": "main road near Yerwada Jail",
-    "area": "Yerawada",
-    "t": "Pune: Swift Dzire Rams Two-Wheeler Near Yerwada Jail And Flees; Two Siblings Injured |WATC",
-    "d": "2026-12-23"
-   },
-   {
     "place": "Kasarwadi Nashik Phata area",
     "area": "Pimpri",
     "t": "नाताळ व नववर्षाच्या पार्श्वभूमीवर अवैध मद्यविक्री वाहतुकीविरोधात राबविलेल्या विशेष मोहिमें",
@@ -1479,12 +1485,6 @@
     "place": "Chaufulla Ghat, Nhavare-Chaufulla Road",
     "area": "Shirur",
     "t": "Chaufulla Ghat Container Accident: वाहतूक कोंडी टाळण्यासाठी पर्यायी मार्ग धरला; चौफुला घाट",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "near Ravet bridge",
-    "area": "Ravet / Dehu Road",
-    "t": "Construction worker killed as dumper hits motorcycle near Ravet bridge",
     "d": "2026-12-23"
    }
   ],
