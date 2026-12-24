@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T05:21:44.756Z",
+ "updated": "2026-12-24T06:27:09.257Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,11 +1030,11 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 23978,
-  "pairs_judged_same": 17104,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23992,
+  "pairs_judged_same": 17116,
   "judge_checked_by_expert": 22101,
   "judge_overturned_by_expert": 6789,
   "non_incident_wording": 10,
@@ -1042,24 +1042,24 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 409,
-  "placed_neighbourhood": 436,
-  "placed_area_only": 1545,
+  "placed_neighbourhood": 437,
+  "placed_area_only": 1546,
   "named_place_not_spotted": 1341,
-  "unverified": 0,
+  "unverified": 2,
   "ruled_out_by_ai": 1400,
   "future_times": 0,
-  "reports": 7083,
-  "cases": 2536
+  "reports": 7088,
+  "cases": 2537
  },
  "examples": {
   "split_cases": [
    [
-    "२०० हून अधिक बँकांमधील ६० हजारांहून अधिक खात्यांमध्ये ९२ कोटी; देशभरात पोलिसांची शोधमोहीम pune bankofmaharashtra money police cybercrime",
-    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+    "Second girl dies of suspected food poisoning in Khed village",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
-    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed",
-    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
+    "२०० हून अधिक बँकांमधील ६० हजारांहून अधिक खात्यांमध्ये ९२ कोटी; देशभरात पोलिसांची शोधमोहीम pune bankofmaharashtra money police cybercrime",
+    "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1243,6 +1243,42 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1256,18 +1292,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1292,18 +1316,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "lks",
     "days": 8,
     "examples": [
@@ -1321,18 +1333,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1398,6 +1398,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pune airport",
+    "area": "Viman Nagar",
+    "t": "Pune: Instagram Friendship Leads To Alleged Kidnapping Plot, Police Rescue 19-Year-Old Bef",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "F Premium Aishwaryam housing project, Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Pimpri-Chinchwad Crime News: पुण्यातील बेपत्ता अभियंत्याचा मृतदेह मातीच्या ढिगाऱ्याखाली, क",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Khed village",
+    "area": "Rajgurunagar / Khed",
+    "t": "Second girl dies of suspected food poisoning in Khed village",
+    "d": "2026-12-24"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1410,12 +1428,6 @@
     "d": "2026-12-24"
    },
    {
-    "place": "Pune Airport",
-    "area": "Viman Nagar",
-    "t": "Pune: Vimantal Police Rescue 19-Year-Old Woman at Airport Before She Is Taken to Delhi",
-    "d": "2026-12-24"
-   },
-   {
     "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
     "area": "Lohegaon",
     "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
@@ -1425,18 +1437,6 @@
     "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
     "area": "Shirur",
     "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Turukwadi village",
-    "area": "Rajgurunagar / Khed",
-    "t": "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In ",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "F Premium Aishwaryam residential project, Ravet",
-    "area": "Ravet / Dehu Road",
-    "t": "Pune News: Missing Senior Project Engineer Found Dead Under Debris At Ravet Construction S",
     "d": "2026-12-23"
    },
    {
