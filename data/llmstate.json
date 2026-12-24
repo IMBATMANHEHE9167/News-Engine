@@ -6,7 +6,7 @@
   "gemini-3.6-flash": 17,
   "gemini-flash-lite-latest": 3,
   "gemini-3-flash-preview": 20,
-  "gemini-flash-latest": 10
+  "gemini-flash-latest": 11
  },
  "rested": {
   "gemini-3.6-flash": true
@@ -62,10 +62,10 @@
  "second": 0,
  "expert": 0,
  "not_incident": 1457,
- "updated": "2026-12-24T20:22:55.764Z",
+ "updated": "2026-12-24T21:23:47.303Z",
  "judged": 838,
  "waiting": 0,
- "audited": 23151,
+ "audited": 23176,
  "overturned": 6882,
  "caps_seed": 1,
  "clusters_done": [
