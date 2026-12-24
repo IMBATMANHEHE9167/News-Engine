@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:28:39.220Z",
+ "updated": "2026-12-24T20:29:52.723Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1037,7 +1037,7 @@
   "waiting_for_judge": 0,
   "pairs_judged": 24133,
   "pairs_judged_same": 17198,
-  "judge_checked_by_expert": 23051,
+  "judge_checked_by_expert": 23151,
   "judge_overturned_by_expert": 6882,
   "non_incident_wording": 10,
   "area_disagreement": 46,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 99,
   "placed_spot": 412,
   "placed_neighbourhood": 438,
-  "placed_area_only": 1549,
-  "named_place_not_spotted": 1345,
+  "placed_area_only": 1550,
+  "named_place_not_spotted": 1346,
   "unverified": 0,
-  "ruled_out_by_ai": 1412,
+  "ruled_out_by_ai": 1413,
   "future_times": 0,
-  "reports": 7130,
-  "cases": 2548
+  "reports": 7132,
+  "cases": 2549
  },
  "examples": {
   "split_cases": [
@@ -1412,6 +1412,12 @@
     "d": "2026-12-24"
    },
    {
+    "place": "construction site in Chimbli",
+    "area": "Dighi / Alandi",
+    "t": "2 dead, 5 injured after 12-ft wall collapse on workers in Pune’s Chimbli",
+    "d": "2026-12-24"
+   },
+   {
     "place": "Pahunewadi limits, Baramati-Phaltan Highway",
     "area": "Baramati",
     "t": "Bike Tractor Accident : रिफ्लेक्टरविना ऊस ट्रॅक्टर ठरला काळ; बारामती खांडजच्या २८ वर्षीय य",
@@ -1481,12 +1487,6 @@
     "place": "Naigaon",
     "area": "Loni Kalbhor",
     "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "near Rokdevasti, Avsari Budruk",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Car Accident : कार ओढ्याच्या बंधाऱ्यात कोसळली २२ वर्षीय रोहित दातखिळेचा मृत्यू; मध्यरात्री",
     "d": "2026-12-23"
    }
   ],
