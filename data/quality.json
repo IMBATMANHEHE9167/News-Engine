@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:28:59.769Z",
+ "updated": "2026-12-24T16:24:43.495Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -996,7 +996,7 @@
    "ok": false,
    "detail": "Lal Mahal (x), 2102 m off",
    "bad": [
-    "पुण्यात मराठा आरक्षणासाठी अनोखं ‘तिरडी आंदोलन’; लाल महाल ते वैकुंठ स्मशानभूमीपर्यंत मोर्चा! मराठा आरक्षणाच्या मागणीसाठी "
+    "पुण्यात मराठा आरक्षणासाठी लाल महाल ते वैकुंठ स्मशानभूमीपर्यंत ‘तिरडी आंदोलन’ मराठा आरक्षणाच्या मागणीसाठी पुण्यात अखंड मर"
    ]
   },
   {
@@ -1035,10 +1035,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24105,
-  "pairs_judged_same": 17174,
-  "judge_checked_by_expert": 22726,
-  "judge_overturned_by_expert": 6876,
+  "pairs_judged": 24118,
+  "pairs_judged_same": 17183,
+  "judge_checked_by_expert": 22801,
+  "judge_overturned_by_expert": 6880,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1048,9 +1048,9 @@
   "placed_area_only": 1548,
   "named_place_not_spotted": 1345,
   "unverified": 0,
-  "ruled_out_by_ai": 1411,
+  "ruled_out_by_ai": 1412,
   "future_times": 0,
-  "reports": 7125,
+  "reports": 7128,
   "cases": 2548
  },
  "examples": {
@@ -1253,6 +1253,15 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1275,6 +1284,15 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1318,24 +1336,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1400,15 +1400,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-24"
-   },
-   {
     "place": "Krishnaganga Apartment, T.C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येची मुलाने दिली २० लाख रुपयात सुपारी? दरवाजा उघडताच कोयत्याने",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-24"
    },
    {
