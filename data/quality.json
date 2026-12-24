@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:24:23.177Z",
+ "updated": "2026-12-24T10:27:52.312Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,10 +1033,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24039,
-  "pairs_judged_same": 17143,
-  "judge_checked_by_expert": 22251,
-  "judge_overturned_by_expert": 6811,
+  "pairs_judged": 24044,
+  "pairs_judged_same": 17144,
+  "judge_checked_by_expert": 22326,
+  "judge_overturned_by_expert": 6824,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1048,7 +1048,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1409,
   "future_times": 0,
-  "reports": 7109,
+  "reports": 7110,
   "cases": 2544
  },
  "examples": {
@@ -1243,6 +1243,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1279,15 +1288,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shinde Vasti, Hadapsar",
+    "area": "Wanowrie",
+    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
+    "d": "2026-12-24"
+   },
+   {
     "place": "Krishnaganga Apartment, T.C. College Road",
     "area": "Baramati",
     "t": "Pune Crime: बारामतीत बापाच्या हत्येचा कट? मुलानेच २० लाखांची सुपारी दिल्याचा संशय; हल्ला क",
@@ -1467,12 +1473,6 @@
     "place": "near Tulsi Hotel, Chandan Nagar",
     "area": "Chandan Nagar",
     "t": "Rapido Rider Robbed Of ₹5,000 After Being Taken To ATM In Pune's Chandan Nagar",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Shinde Vasti, Hadapsar",
-    "area": "Hadapsar",
-    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
     "d": "2026-12-23"
    },
    {
