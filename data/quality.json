@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:29:01.480Z",
+ "updated": "2026-12-24T14:28:46.073Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -993,9 +993,11 @@
   },
   {
    "name": "Vaikunth crematorium protest (30 Nov 2026) is drawn on the crematorium in Navi Peth, not the peths' centre near Shivaji Road",
-   "ok": true,
-   "detail": "1 placed right",
-   "bad": []
+   "ok": false,
+   "detail": "Lal Mahal (x), 2102 m off",
+   "bad": [
+    "पुण्यात मराठा आरक्षणासाठी अनोखं ‘तिरडी आंदोलन’; लाल महाल ते वैकुंठ स्मशानभूमीपर्यंत मोर्चा! मराठा आरक्षणाच्या मागणीसाठी "
+   ]
   },
   {
    "name": "Mandar Kiwale attack outside Shivajinagar court (25 Nov 2026) is drawn at the court",
@@ -1033,9 +1035,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24071,
+  "pairs_judged": 24075,
   "pairs_judged_same": 17154,
-  "judge_checked_by_expert": 22551,
+  "judge_checked_by_expert": 22626,
   "judge_overturned_by_expert": 6848,
   "non_incident_wording": 10,
   "area_disagreement": 46,
@@ -1045,10 +1047,10 @@
   "placed_neighbourhood": 438,
   "placed_area_only": 1549,
   "named_place_not_spotted": 1345,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1410,
   "future_times": 0,
-  "reports": 7119,
+  "reports": 7122,
   "cases": 2547
  },
  "examples": {
@@ -1243,6 +1245,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1272,14 +1290,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1289,14 +1299,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1398,6 +1400,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Krishnaganga Apartment, T.C. College Road",
+    "area": "Baramati",
+    "t": "Baramati Crime: बापाच्या हत्येची मुलाने दिली २० लाख रुपयात सुपारी? दरवाजा उघडताच कोयत्याने",
+    "d": "2026-12-24"
+   },
+   {
     "place": "Pahunewadi limits, Baramati-Phaltan Highway",
     "area": "Baramati",
     "t": "Bike Tractor Accident : रिफ्लेक्टरविना ऊस ट्रॅक्टर ठरला काळ; बारामती खांडजच्या २८ वर्षीय य",
@@ -1425,12 +1433,6 @@
     "place": "Forest Park Road, near Shri Mahalakshmi Lawns, Lohegaon",
     "area": "Lohegaon",
     "t": "नोकरीवरुन काढल्याने बसचालकाने ११ बसच्या फोडल्या काचा; पुण्यातील खळबळजनक घटना",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Krishnaganga Apartments, T C College Road",
-    "area": "Baramati",
-    "t": "Son Puts ₹20-Lakh Supari On Father; Three Held After Sickle Attack In Baramati",
     "d": "2026-12-24"
    },
    {
@@ -1490,5 +1492,5 @@
   ],
   "future_times": []
  },
- "passed": 167
+ "passed": 166
 }
