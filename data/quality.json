@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:25:09.922Z",
+ "updated": "2026-12-24T18:28:14.081Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24119,
-  "pairs_judged_same": 17184,
-  "judge_checked_by_expert": 22901,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24132,
+  "pairs_judged_same": 17197,
+  "judge_checked_by_expert": 23001,
   "judge_overturned_by_expert": 6880,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 412,
-  "placed_neighbourhood": 438,
-  "placed_area_only": 1549,
+  "placed_neighbourhood": 439,
+  "placed_area_only": 1548,
   "named_place_not_spotted": 1345,
   "unverified": 0,
   "ruled_out_by_ai": 1412,
   "future_times": 0,
-  "reports": 7129,
+  "reports": 7130,
   "cases": 2548
  },
  "examples": {
   "split_cases": [
    [
-    "₹92.54 Crore Bank Of Maharashtra Cyber Fraud: Pune Police Detain 16, Trace Cash Withdrawals Of Nearly ₹51 Crore Across 13 States And UTs",
+    "Cyber Thief : सायबर चोरट्यांचे १२ राज्यांत जाळे; आतापर्यंत १६ जण ताब्यात; १८ कोटी रुपये गोठविण्यात यश",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "₹92.54 Crore Bank Of Maharashtra Cyber Fraud: Pune Police Detain 16, Trace Cash Withdrawals Of Nearly ₹51 Crore Across 13 States And UTs",
+    "t": "Cyber Thief : सायबर चोरट्यांचे १२ राज्यांत जाळे; आतापर्यंत १६ जण ताब्यात; १८ कोटी रुपये गोठविण्यात यश",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1400,15 +1400,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Krishnaganga Apartment, T.C. College Road",
-    "area": "Baramati",
-    "t": "Baramati Crime : मुलानेच दिली वडिलांच्या हत्येची सुपारी! बारामतीत घरात घुसून कोयत्याने वार",
-    "d": "2026-12-24"
-   },
-   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Krishnaganga Apartment, T.C. College Road",
+    "area": "Baramati",
+    "t": "Baramati Crime : मुलानेच दिली वडिलांच्या हत्येची सुपारी! बारामतीत घरात घुसून कोयत्याने वार",
     "d": "2026-12-24"
    },
    {
