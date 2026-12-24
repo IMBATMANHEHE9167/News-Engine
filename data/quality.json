@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:27:09.257Z",
+ "updated": "2026-12-24T07:26:10.046Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,11 +1030,11 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 81,
+  "judged_same_kept_apart": 82,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 23992,
-  "pairs_judged_same": 17116,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24006,
+  "pairs_judged_same": 17128,
   "judge_checked_by_expert": 22101,
   "judge_overturned_by_expert": 6789,
   "non_incident_wording": 10,
@@ -1046,9 +1046,9 @@
   "placed_area_only": 1546,
   "named_place_not_spotted": 1341,
   "unverified": 2,
-  "ruled_out_by_ai": 1400,
+  "ruled_out_by_ai": 1401,
   "future_times": 0,
-  "reports": 7088,
+  "reports": 7090,
   "cases": 2537
  },
  "examples": {
@@ -1255,6 +1255,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1336,14 +1344,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1398,12 +1398,6 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pune airport",
-    "area": "Viman Nagar",
-    "t": "Pune: Instagram Friendship Leads To Alleged Kidnapping Plot, Police Rescue 19-Year-Old Bef",
-    "d": "2026-12-24"
-   },
-   {
     "place": "F Premium Aishwaryam housing project, Ravet",
     "area": "Ravet / Dehu Road",
     "t": "Pimpri-Chinchwad Crime News: पुण्यातील बेपत्ता अभियंत्याचा मृतदेह मातीच्या ढिगाऱ्याखाली, क",
@@ -1425,6 +1419,12 @@
     "place": "main road near Yerwada Jail",
     "area": "Yerawada",
     "t": "Pune: Swift Dzire Rams Two-Wheeler Near Yerwada Jail And Flees; Two Siblings Injured |WATC",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Pune Airport",
+    "area": "Viman Nagar",
+    "t": "Pune: Vimantal Police Rescue 19-Year-Old Woman at Airport Before She Is Taken to Delhi",
     "d": "2026-12-24"
    },
    {
