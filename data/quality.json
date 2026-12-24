@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T04:25:27.695Z",
+ "updated": "2026-12-24T05:21:44.756Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,9 +1032,9 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23913,
-  "pairs_judged_same": 17039,
+  "waiting_for_judge": 3,
+  "pairs_judged": 23978,
+  "pairs_judged_same": 17104,
   "judge_checked_by_expert": 22101,
   "judge_overturned_by_expert": 6789,
   "non_incident_wording": 10,
@@ -1042,19 +1042,19 @@
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 409,
-  "placed_neighbourhood": 435,
-  "placed_area_only": 1546,
+  "placed_neighbourhood": 436,
+  "placed_area_only": 1545,
   "named_place_not_spotted": 1341,
   "unverified": 0,
   "ruled_out_by_ai": 1400,
   "future_times": 0,
-  "reports": 7080,
+  "reports": 7083,
   "cases": 2536
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra: रिक्षाचालक ते किराणा मालक, सायबर चोरट्यांची भयानक शक्कल; बँक ऑफ महाराष्ट्रमध्ये काय घडलं?, VIDEO",
+    "२०० हून अधिक बँकांमधील ६० हजारांहून अधिक खात्यांमध्ये ९२ कोटी; देशभरात पोलिसांची शोधमोहीम pune bankofmaharashtra money police cybercrime",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra: रिक्षाचालक ते किराणा मालक, सायबर चोरट्यांची भयानक शक्कल; बँक ऑफ महाराष्ट्रमध्ये काय घडलं?, VIDEO",
+    "t": "२०० हून अधिक बँकांमधील ६० हजारांहून अधिक खात्यांमध्ये ९२ कोटी; देशभरात पोलिसांची शोधमोहीम pune bankofmaharashtra money police cybercrime",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1243,6 +1243,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1341,15 +1350,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
