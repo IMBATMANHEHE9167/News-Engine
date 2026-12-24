@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:24:07.760Z",
+ "updated": "2026-12-24T12:31:27.124Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,22 +1033,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24060,
-  "pairs_judged_same": 17147,
-  "judge_checked_by_expert": 22401,
-  "judge_overturned_by_expert": 6843,
+  "pairs_judged": 24068,
+  "pairs_judged_same": 17154,
+  "judge_checked_by_expert": 22476,
+  "judge_overturned_by_expert": 6845,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 412,
-  "placed_neighbourhood": 438,
-  "placed_area_only": 1546,
+  "placed_neighbourhood": 439,
+  "placed_area_only": 1545,
   "named_place_not_spotted": 1342,
   "unverified": 0,
   "ruled_out_by_ai": 1409,
   "future_times": 0,
-  "reports": 7113,
+  "reports": 7115,
   "cases": 2544
  },
  "examples": {
@@ -1243,6 +1243,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1317,26 +1337,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1398,6 +1398,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Yerwada Jail",
+    "area": "Yerawada",
+    "t": "Pune Hit-and-Run: Speeding Car Rams Two-Wheeler Near Yerwada Jail, Siblings Injured",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Forest Park Road, near Shri Mahalakshmi Lawns, Lohegaon",
+    "area": "Lohegaon",
+    "t": "नोकरीवरुन काढल्याने बसचालकाने ११ बसच्या फोडल्या काचा; पुण्यातील खळबळजनक घटना",
+    "d": "2026-12-24"
+   },
+   {
     "place": "Krishnaganga Apartments, T C College Road",
     "area": "Baramati",
     "t": "Son Puts ₹20-Lakh Supari On Father; Three Held After Sickle Attack In Baramati",
@@ -1425,18 +1437,6 @@
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "main road near Yerwada Jail",
-    "area": "Yerawada",
-    "t": "Pune: Swift Dzire Rams Two-Wheeler Near Yerwada Jail And Flees; Two Siblings Injured |WATC",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
-    "area": "Lohegaon",
-    "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
     "d": "2026-12-24"
    },
    {
