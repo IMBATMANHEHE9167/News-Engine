@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:31:27.809Z",
+ "updated": "2026-12-24T09:24:23.177Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,24 +1032,24 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 24010,
-  "pairs_judged_same": 17125,
-  "judge_checked_by_expert": 22176,
-  "judge_overturned_by_expert": 6799,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24039,
+  "pairs_judged_same": 17143,
+  "judge_checked_by_expert": 22251,
+  "judge_overturned_by_expert": 6811,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 412,
-  "placed_neighbourhood": 437,
+  "placed_neighbourhood": 438,
   "placed_area_only": 1546,
-  "named_place_not_spotted": 1341,
+  "named_place_not_spotted": 1342,
   "unverified": 0,
-  "ruled_out_by_ai": 1404,
+  "ruled_out_by_ai": 1409,
   "future_times": 0,
-  "reports": 7097,
-  "cases": 2541
+  "reports": 7109,
+  "cases": 2544
  },
  "examples": {
   "split_cases": [
@@ -1243,6 +1243,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1283,6 +1291,24 @@
     ]
    },
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1292,6 +1318,14 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1315,24 +1349,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1353,22 +1369,6 @@
      "2026-11-29",
      "2026-12-10",
      "2026-12-13",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
      "2026-12-15"
     ]
    },
@@ -1398,9 +1398,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Krishnaganga Apartment, T.C. College Road, Baramati",
+    "place": "Krishnaganga Apartment, T.C. College Road",
     "area": "Baramati",
-    "t": "Baramati Crime News : मालमत्तेच्या वादातून रक्ताच्या नात्याला काळिमा! वडिलांना संपविण्यासा",
+    "t": "Pune Crime: बारामतीत बापाच्या हत्येचा कट? मुलानेच २० लाखांची सुपारी दिल्याचा संशय; हल्ला क",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "Pune airport",
+    "area": "Viman Nagar",
+    "t": "Pune: Instagram Friendship Leads To Alleged Kidnapping Plot, Police Rescue 19-Year-Old Bef",
+    "d": "2026-12-24"
+   },
+   {
+    "place": "between Lalit Mahal Hotel Chowk and Thorat Chowk, Model Colony",
+    "area": "Shivajinagar",
+    "t": "पुण्यात ‘बीएसएनल’ची तांब्याची तार चोरी; ४०० दूरध्वनी बंद पडले, दहा जणांविरोधात गुन्हा",
     "d": "2026-12-24"
    },
    {
@@ -1452,12 +1464,6 @@
     "d": "2026-12-23"
    },
    {
-    "place": "between Lalit Mahal Hotel Chowk and Thorat Chowk, Model Colony",
-    "area": "Shivajinagar",
-    "t": "पुण्यात ‘बीएसएनल’ची तांब्याची तार चोरी; ४०० दूरध्वनी बंद पडले, दहा जणांविरोधात गुन्हा",
-    "d": "2026-12-23"
-   },
-   {
     "place": "near Tulsi Hotel, Chandan Nagar",
     "area": "Chandan Nagar",
     "t": "Rapido Rider Robbed Of ₹5,000 After Being Taken To ATM In Pune's Chandan Nagar",
@@ -1479,12 +1485,6 @@
     "place": "Khandve Nagar Road, in front of Shrigurukrupa Furniture Store, Lohegaon",
     "area": "Lohegaon",
     "t": "Pune Excise Department Seizes Fake Liquor Worth ₹40 Lakh In Lohegaon, 7 Arrested",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Chaufulla Ghat, Nhavare-Chaufulla Road",
-    "area": "Shirur",
-    "t": "Chaufulla Ghat Container Accident: वाहतूक कोंडी टाळण्यासाठी पर्यायी मार्ग धरला; चौफुला घाट",
     "d": "2026-12-23"
    }
   ],
