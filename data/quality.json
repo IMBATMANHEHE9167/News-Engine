@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:25:19.065Z",
+ "updated": "2026-12-24T01:26:48.967Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,31 +1030,31 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 23847,
-  "pairs_judged_same": 16973,
-  "judge_checked_by_expert": 22024,
-  "judge_overturned_by_expert": 6777,
+  "waiting_for_judge": 1,
+  "pairs_judged": 23856,
+  "pairs_judged_same": 16983,
+  "judge_checked_by_expert": 22101,
+  "judge_overturned_by_expert": 6789,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 409,
   "placed_neighbourhood": 435,
-  "placed_area_only": 1546,
+  "placed_area_only": 1545,
   "named_place_not_spotted": 1340,
   "unverified": 0,
-  "ruled_out_by_ai": 1396,
+  "ruled_out_by_ai": 1397,
   "future_times": 0,
-  "reports": 7068,
-  "cases": 2536
+  "reports": 7070,
+  "cases": 2535
  },
  "examples": {
   "split_cases": [
    [
-    "सायबर चोरांचे बारा राज्यांत जाळे; आतापर्यंत १८ कोटींची रक्कम गोठविली; १६ जण ताब्यात",
+    "BoM cyber heist: Police say Rs 51 cr withdrawn across 13 states",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1122,7 +1122,7 @@
   ],
   "date_spread": [
    {
-    "t": "सायबर चोरांचे बारा राज्यांत जाळे; आतापर्यंत १८ कोटींची रक्कम गोठविली; १६ जण ताब्यात",
+    "t": "BoM cyber heist: Police say Rs 51 cr withdrawn across 13 states",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1398,6 +1398,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
+    "area": "Shirur",
+    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
+    "d": "2026-12-23"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1479,12 +1485,6 @@
     "place": "near Ravet bridge",
     "area": "Ravet / Dehu Road",
     "t": "Construction worker killed as dumper hits motorcycle near Ravet bridge",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Kawadipath Toll Plaza, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "Cash Robbery : सात लाखांची रोकड लुटण्याचा प्रयत्न फसला! कवडीपाट टोलनाक्याजवळ नागरिकांनी एक",
     "d": "2026-12-23"
    }
   ],
