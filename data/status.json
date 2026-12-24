@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T16:20:37.470Z",
- "total": 7128,
- "added": 3,
+ "updated": "2026-12-24T17:19:28.885Z",
+ "total": 7129,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -160,8 +160,8 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 20,
-   "added": 0,
+   "found": 21,
+   "added": 1,
    "note": ""
   },
   {
@@ -185,7 +185,7 @@
    "name": "Punekar News on X",
    "ok": true,
    "found": 13,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {

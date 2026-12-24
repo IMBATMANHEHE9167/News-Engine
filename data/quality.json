@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:24:43.495Z",
+ "updated": "2026-12-24T17:25:09.922Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,22 +1035,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24118,
-  "pairs_judged_same": 17183,
-  "judge_checked_by_expert": 22801,
+  "pairs_judged": 24119,
+  "pairs_judged_same": 17184,
+  "judge_checked_by_expert": 22901,
   "judge_overturned_by_expert": 6880,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
   "placed_spot": 412,
-  "placed_neighbourhood": 439,
-  "placed_area_only": 1548,
+  "placed_neighbourhood": 438,
+  "placed_area_only": 1549,
   "named_place_not_spotted": 1345,
   "unverified": 0,
   "ruled_out_by_ai": 1412,
   "future_times": 0,
-  "reports": 7128,
+  "reports": 7129,
   "cases": 2548
  },
  "examples": {
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1276,14 +1284,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1402,7 +1402,7 @@
    {
     "place": "Krishnaganga Apartment, T.C. College Road",
     "area": "Baramati",
-    "t": "Baramati Crime: बापाच्या हत्येची मुलाने दिली २० लाख रुपयात सुपारी? दरवाजा उघडताच कोयत्याने",
+    "t": "Baramati Crime : मुलानेच दिली वडिलांच्या हत्येची सुपारी! बारामतीत घरात घुसून कोयत्याने वार",
     "d": "2026-12-24"
    },
    {
