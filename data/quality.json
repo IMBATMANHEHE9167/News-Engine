@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:26:10.046Z",
+ "updated": "2026-12-24T08:31:27.809Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1030,36 +1030,36 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 82,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24006,
-  "pairs_judged_same": 17128,
-  "judge_checked_by_expert": 22101,
-  "judge_overturned_by_expert": 6789,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24010,
+  "pairs_judged_same": 17125,
+  "judge_checked_by_expert": 22176,
+  "judge_overturned_by_expert": 6799,
   "non_incident_wording": 10,
-  "area_disagreement": 96,
+  "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 97,
-  "placed_spot": 409,
+  "placed_spot": 412,
   "placed_neighbourhood": 437,
   "placed_area_only": 1546,
   "named_place_not_spotted": 1341,
-  "unverified": 2,
-  "ruled_out_by_ai": 1401,
+  "unverified": 0,
+  "ruled_out_by_ai": 1404,
   "future_times": 0,
-  "reports": 7090,
-  "cases": 2537
+  "reports": 7097,
+  "cases": 2541
  },
  "examples": {
   "split_cases": [
    [
-    "Second girl dies of suspected food poisoning in Khed village",
-    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
-   ],
-   [
     "२०० हून अधिक बँकांमधील ६० हजारांहून अधिक खात्यांमध्ये ९२ कोटी; देशभरात पोलिसांची शोधमोहीम pune bankofmaharashtra money police cybercrime",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
+   ],
+   [
+    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed",
+    "Eight Booked For Attempted Murder of Indapur Opposition Leader; Bandh Called On July 4"
    ],
    [
     "केतन अग्रवाल खूनप्रकरणी डिजिटल पुराव्यांचे होणार क्लोनिंग; पुढील सुनावणी ४ जानेवारीला",
@@ -1200,48 +1200,88 @@
   ],
   "area_disagreement": [
    {
-    "t": "Nasrapur Crime Case : अवघ्या दोन महिन्यांत निकाल; आरोपीला फाशीची शिक्षा",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
    },
    {
-    "t": "Nasrapur rape-murder convict gets death penalty; victim's family says justice served",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
    },
    {
-    "t": "Court pronounces death sentence to Narsapur rape and murder convict",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
+    "case_area": "Lonavala / Maval",
+    "reading": "Market Yard"
    },
    {
-    "t": "The Anatomy of a Death Sentence: Inside the Evidence and Judicial Reasoning that Sent Bhimrao Kamble to the Gallows",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
+    "case_area": "Lonavala / Maval",
+    "reading": "Wanowrie"
    },
    {
-    "t": "Pune Nasrapur Crime: नसरापूर प्रकरणाचा ऐतिहासिक निकाल! उन्हाळी सुटी रद्द करून झाली सुनावणी, १६ दिवसांत ५५ साक्षींची नोंद",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
    },
    {
-    "t": "Pune Court Sentences Nasrapur Rape-Murder Accused Bhimrao Kamble to Death by Hanging",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
    },
    {
-    "t": "Nasrapur Case Verdict Pune: ''आता फासावर चढा.. वय नव्हे, क्रूरता महत्त्वाची'' निकालपत्र वाचून दाखवताना कोर्टाने नेमकं काय म्हटलं?",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
+    "case_area": "Bavdhan",
+    "reading": "Mulshi / Pirangut"
    },
    {
-    "t": "Pune court pronounces death sentence for 65-year-old convict in minor girl’s rape and murder at Nasrapur",
-    "case_area": "Viman Nagar",
-    "reading": "Bhor"
+    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
+    "case_area": "Sus / Mahalunge",
+    "reading": "Chakan"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
    {
     "source": "ppl",
     "days": 7,
@@ -1263,18 +1303,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1293,13 +1321,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1344,32 +1365,11 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1398,15 +1398,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "F Premium Aishwaryam housing project, Ravet",
-    "area": "Ravet / Dehu Road",
-    "t": "Pimpri-Chinchwad Crime News: पुण्यातील बेपत्ता अभियंत्याचा मृतदेह मातीच्या ढिगाऱ्याखाली, क",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Khed village",
-    "area": "Rajgurunagar / Khed",
-    "t": "Second girl dies of suspected food poisoning in Khed village",
+    "place": "Krishnaganga Apartment, T.C. College Road, Baramati",
+    "area": "Baramati",
+    "t": "Baramati Crime News : मालमत्तेच्या वादातून रक्ताच्या नात्याला काळिमा! वडिलांना संपविण्यासा",
     "d": "2026-12-24"
    },
    {
@@ -1422,12 +1416,6 @@
     "d": "2026-12-24"
    },
    {
-    "place": "Pune Airport",
-    "area": "Viman Nagar",
-    "t": "Pune: Vimantal Police Rescue 19-Year-Old Woman at Airport Before She Is Taken to Delhi",
-    "d": "2026-12-24"
-   },
-   {
     "place": "near Mahalaxmi Lawns, Lohegaon, along Pune-Ahilyanagar Highway",
     "area": "Lohegaon",
     "t": "A former driver, Suresh Mahadu Banjara (40), allegedly smashed the front windscreens of ni",
@@ -1437,6 +1425,18 @@
     "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
     "area": "Shirur",
     "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "Turukwadi village",
+    "area": "Rajgurunagar / Khed",
+    "t": "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In ",
+    "d": "2026-12-23"
+   },
+   {
+    "place": "F Premium Aishwaryam residential project, Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Pune News: Missing Senior Project Engineer Found Dead Under Debris At Ravet Construction S",
     "d": "2026-12-23"
    },
    {

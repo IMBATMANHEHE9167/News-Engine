@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T07:24:06.306Z",
- "total": 7090,
- "added": 2,
+ "updated": "2026-12-24T08:25:40.672Z",
+ "total": 7097,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 5,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -95,17 +95,17 @@
   {
    "id": "pcl",
    "name": "Pune City Live",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 520"
+   "note": ""
   },
   {
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 2,
+   "added": 2,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 7,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -144,16 +144,16 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 6,
-   "added": 0,
+   "found": 7,
+   "added": 2,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
-   "added": 1,
+   "found": 6,
+   "added": 0,
    "note": ""
   },
   {
@@ -170,7 +170,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xppl",
@@ -194,7 +194,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xvb",
@@ -239,10 +239,10 @@
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xmet",
@@ -255,10 +255,10 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xpmp",
