@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T16:24:26.751Z",
+ "updated": "2026-12-25T17:29:50.887Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
   "pairs_judged": 24424,
-  "pairs_judged_same": 17415,
-  "judge_checked_by_expert": 24032,
-  "judge_overturned_by_expert": 6967,
+  "pairs_judged_same": 17414,
+  "judge_checked_by_expert": 24132,
+  "judge_overturned_by_expert": 6968,
   "non_incident_wording": 10,
-  "area_disagreement": 46,
+  "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 99,
   "placed_spot": 417,
-  "placed_neighbourhood": 440,
-  "placed_area_only": 1555,
+  "placed_neighbourhood": 441,
+  "placed_area_only": 1556,
   "named_place_not_spotted": 1353,
   "unverified": 0,
   "ruled_out_by_ai": 1426,
   "future_times": 0,
-  "reports": 7205,
-  "cases": 2567
+  "reports": 7206,
+  "cases": 2569
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
+    "case_area": "Baramati",
+    "reading": "Old city peths"
+   },
+   {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
@@ -1235,15 +1240,18 @@
     "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
     "case_area": "Bavdhan",
     "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "म्हाळुंगे एमआयडीसीत प्रियकराच्या घरात प्रेयसीचा कुजलेल्या अवस्थेत आढळला मृतदेह",
-    "case_area": "Sus / Mahalunge",
-    "reading": "Chakan"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1279,14 +1287,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
