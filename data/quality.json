@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:25:38.093Z",
+ "updated": "2026-12-25T13:29:48.353Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24370,
-  "pairs_judged_same": 17396,
-  "judge_checked_by_expert": 23682,
+  "pairs_judged": 24371,
+  "pairs_judged_same": 17397,
+  "judge_checked_by_expert": 23757,
   "judge_overturned_by_expert": 6931,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
   "placed_spot": 416,
-  "placed_neighbourhood": 439,
-  "placed_area_only": 1550,
-  "named_place_not_spotted": 1347,
+  "placed_neighbourhood": 440,
+  "placed_area_only": 1551,
+  "named_place_not_spotted": 1349,
   "unverified": 0,
   "ruled_out_by_ai": 1424,
   "future_times": 0,
-  "reports": 7189,
-  "cases": 2560
+  "reports": 7192,
+  "cases": 2562
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1354,14 +1374,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1371,18 +1383,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1399,6 +1399,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Theur Phata, Kunjirwadi",
+    "area": "Loni Kalbhor",
+    "t": "Pune Solapur Highway Accident: पुणे-सोलापूर महामार्गावर भीषण अपघात; थेऊर फाट्यावर आयशरची ट",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "near Harishchandragad Hostel, Dominoz area, Kadamwakvasti",
+    "area": "Loni Kalbhor",
+    "t": "Pune Crime: लोणी काळभोरमध्ये एमडी ड्रग्स तस्करीचा पर्दाफाश; विक्रीच्या तयारीत असलेले दोघे ",
+    "d": "2026-12-25"
+   },
    {
     "place": "near Nikhil Enterprises, Bijlinagar",
     "area": "Chinchwad",
@@ -1476,18 +1488,6 @@
     "area": "Viman Nagar",
     "t": "Pune: Instagram Friendship Leads To Alleged Kidnapping Plot, Police Rescue 19-Year-Old Bef",
     "d": "2026-12-24"
-   },
-   {
-    "place": "between Lalit Mahal Hotel Chowk and Thorat Chowk, Model Colony",
-    "area": "Shivajinagar",
-    "t": "पुण्यात ‘बीएसएनल’ची तांब्याची तार चोरी; ४०० दूरध्वनी बंद पडले, दहा जणांविरोधात गुन्हा",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
-    "area": "Shirur",
-    "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
-    "d": "2026-12-23"
    }
   ],
   "future_times": []
