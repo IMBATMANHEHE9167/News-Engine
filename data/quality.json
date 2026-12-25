@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:27:42.073Z",
+ "updated": "2026-12-25T10:31:22.812Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,10 +1035,10 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24281,
-  "pairs_judged_same": 17329,
-  "judge_checked_by_expert": 23407,
-  "judge_overturned_by_expert": 6895,
+  "pairs_judged": 24317,
+  "pairs_judged_same": 17354,
+  "judge_checked_by_expert": 23482,
+  "judge_overturned_by_expert": 6910,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1047,16 +1047,16 @@
   "placed_neighbourhood": 439,
   "placed_area_only": 1550,
   "named_place_not_spotted": 1346,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1423,
   "future_times": 0,
-  "reports": 7175,
+  "reports": 7178,
   "cases": 2557
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud : ‘त्या’ आमिषाला पुण्याचा रिक्षाचालक बळी पडला; बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात धक्कादायक खुलासा",
+    "Bank Of Maharashtra ₹92 Crore Cyber Fraud: Pune Police Question 30 People",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud : ‘त्या’ आमिषाला पुण्याचा रिक्षाचालक बळी पडला; बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात धक्कादायक खुलासा",
+    "t": "Bank Of Maharashtra ₹92 Crore Cyber Fraud: Pune Police Question 30 People",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,19 +1245,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "lkm",
+    "days": 2,
     "examples": [
+     "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1267,6 +1259,34 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1342,18 +1362,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1363,14 +1371,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1400,6 +1400,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-25"
+   },
+   {
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
@@ -1415,12 +1421,6 @@
     "place": "F Premium by Aishwaryam construction site, Punawale",
     "area": "Wakad",
     "t": "Pune Engineer Found Dead Under Construction Debris After 3-Day Search In Punawale",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-25"
    },
    {
