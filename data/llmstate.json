@@ -1,13 +1,13 @@
 {
  "day": "2026-12-25",
  "used": {
-  "gemini-3.5-flash-lite": 46,
+  "gemini-3.5-flash-lite": 48,
   "gemini-3.1-flash-lite": 15,
   "gemini-3.6-flash": 17,
   "gemini-3-flash-preview": 20,
   "gemini-3.1-flash-lite-preview": 1,
   "gemini-flash-lite-latest": 1,
-  "gemini-flash-latest": 4
+  "gemini-flash-latest": 6
  },
  "rested": {
   "gemini-3.6-flash": true
@@ -47,7 +47,7 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 21174,
+ "triaged": 21176,
  "lx_reset": 1,
  "xx_day": "2026-12-25",
  "last_run": {
@@ -60,11 +60,11 @@
  "second": 0,
  "expert": 0,
  "not_incident": 1472,
- "updated": "2026-12-25T19:19:26.542Z",
- "judged": 863,
- "waiting": 1,
- "audited": 24208,
- "overturned": 6981,
+ "updated": "2026-12-25T20:19:18.815Z",
+ "judged": 864,
+ "waiting": 0,
+ "audited": 24242,
+ "overturned": 6988,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -129,8 +129,9 @@
   "1fgvc19,1ln1ol5,1n82osx",
   "l69vpa,mso2oc,ptsjcb",
   "1un9ocl,l69vpa,mso2oc,ptsjcb",
-  "1u1pt29,4znapc,bj2bxq,ubcsfj"
+  "1u1pt29,4znapc,bj2bxq,ubcsfj",
+  "1j20ye2,4urrqv,52xfy4,io6pmu,jaovfn,muscub"
  ],
- "clustered": 97,
+ "clustered": 99,
  "second_retry_day": "2026-12-25"
 }
