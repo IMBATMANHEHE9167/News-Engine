@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:26:12.468Z",
+ "updated": "2026-12-25T03:29:21.567Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24155,
-  "pairs_judged_same": 17217,
-  "judge_checked_by_expert": 23276,
-  "judge_overturned_by_expert": 6882,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24168,
+  "pairs_judged_same": 17229,
+  "judge_checked_by_expert": 23279,
+  "judge_overturned_by_expert": 6884,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
   "placed_spot": 412,
   "placed_neighbourhood": 439,
-  "placed_area_only": 1550,
-  "named_place_not_spotted": 1346,
-  "unverified": 0,
+  "placed_area_only": 1551,
+  "named_place_not_spotted": 1347,
+  "unverified": 1,
   "ruled_out_by_ai": 1416,
   "future_times": 0,
-  "reports": 7144,
-  "cases": 2551
+  "reports": 7145,
+  "cases": 2552
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber Thief : सायबर चोरट्यांचे १२ राज्यांत जाळे; आतापर्यंत १६ जण ताब्यात; १८ कोटी रुपये गोठविण्यात यश",
+    "Cyber Attack : महाराष्ट्र बँक सायबर हल्ला! एटीएम, धनादेशाद्वारे ५१ कोटी रुपये काढले",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber Thief : सायबर चोरट्यांचे १२ राज्यांत जाळे; आतापर्यंत १६ जण ताब्यात; १८ कोटी रुपये गोठविण्यात यश",
+    "t": "Cyber Attack : महाराष्ट्र बँक सायबर हल्ला! एटीएम, धनादेशाद्वारे ५१ कोटी रुपये काढले",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1278,14 +1286,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1400,9 +1400,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-25"
+   },
+   {
     "place": "residential construction site in Ravet",
     "area": "Ravet / Dehu Road",
     "t": "Missing for 3 days, engineer found dead under debris at construction site",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Punawale construction site",
+    "area": "Wakad",
+    "t": "Missing Pune civil engineer found dead under debris at Punawale construction site",
     "d": "2026-12-25"
    },
    {
@@ -1422,12 +1434,6 @@
     "area": "Baramati",
     "t": "Baramati Crime : मुलानेच दिली वडिलांच्या हत्येची सुपारी! बारामतीत घरात घुसून कोयत्याने वार",
     "d": "2026-12-25"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-24"
    },
    {
     "place": "Pahunewadi limits, Baramati-Phaltan Highway",
@@ -1481,12 +1487,6 @@
     "place": "Turukwadi village",
     "area": "Rajgurunagar / Khed",
     "t": "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In ",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Naigaon",
-    "area": "Loni Kalbhor",
-    "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
     "d": "2026-12-23"
    }
   ],

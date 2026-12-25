@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T02:24:06.331Z",
- "total": 7144,
- "added": 4,
+ "updated": "2026-12-25T03:26:53.999Z",
+ "total": 7145,
+ "added": 1,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -56,8 +56,8 @@
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 5,
-   "added": 1,
+   "found": 4,
+   "added": 0,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 7,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -160,17 +160,17 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 9,
-   "added": 0,
-   "note": "HTTP 404"
+   "found": 10,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": true,
-   "found": 2,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xppl",
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }
