@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:28:09.797Z",
+ "updated": "2026-12-25T09:27:42.073Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 16,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 24262,
-  "pairs_judged_same": 17313,
-  "judge_checked_by_expert": 23332,
-  "judge_overturned_by_expert": 6887,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24281,
+  "pairs_judged_same": 17329,
+  "judge_checked_by_expert": 23407,
+  "judge_overturned_by_expert": 6895,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
-  "placed_spot": 414,
-  "placed_neighbourhood": 440,
-  "placed_area_only": 1549,
+  "placed_spot": 415,
+  "placed_neighbourhood": 439,
+  "placed_area_only": 1550,
   "named_place_not_spotted": 1346,
   "unverified": 0,
-  "ruled_out_by_ai": 1420,
+  "ruled_out_by_ai": 1423,
   "future_times": 0,
-  "reports": 7166,
-  "cases": 2556
+  "reports": 7175,
+  "cases": 2557
  },
  "examples": {
   "split_cases": [
@@ -1252,6 +1252,24 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1289,15 +1307,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1365,15 +1374,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1400,27 +1400,33 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Krishnaganga Apartment, T. C. College Road",
+    "area": "Baramati",
+    "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "near Goodluck Chowk, FC Road",
+    "area": "Deccan / FC Road",
+    "t": "A fire broke out at a clothing shop near Goodluck Chowk on FC Road in Pune. A fire tender ",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "F Premium by Aishwaryam construction site, Punawale",
+    "area": "Wakad",
+    "t": "Pune Engineer Found Dead Under Construction Debris After 3-Day Search In Punawale",
+    "d": "2026-12-25"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-25"
    },
    {
-    "place": "Krishnaganga Apartment, T.C. College Road",
-    "area": "Baramati",
-    "t": "Baramati Crime : मुलानेच दिली वडिलांच्या हत्येची सुपारी! बारामतीत घरात घुसून कोयत्याने वार",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Survey No 10, Aishwaryam Group M Premium housing project, Punawale",
-    "area": "Wakad",
-    "t": "Punawale Engineer Death: पुनावळेत बेपत्ता अभियंत्याचा मृतदेह मातीच्या ढिगाऱ्याखाली; नातेवा",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "construction site in Chimbli",
+    "place": "construction site, Chimbali",
     "area": "Dighi / Alandi",
-    "t": "2 dead, 5 injured after 12-ft wall collapse on workers in Pune’s Chimbli",
+    "t": "Pune: Two Women Killed As 12ft Wall Collapses at Chimbali Construction Site; Two Booked",
     "d": "2026-12-25"
    },
    {
@@ -1445,12 +1451,6 @@
     "place": "Dhagemala area, Belhe",
     "area": "Junnar / Ambegaon taluka",
     "t": "Crime News: पत्नीशी बोलताना शेजाऱ्याचा गैरसमज; शेतकरी दाम्पत्याला बेदम मारहाण",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "near Yerwada Jail",
-    "area": "Yerawada",
-    "t": "Pune Hit-and-Run: Speeding Car Rams Two-Wheeler Near Yerwada Jail, Siblings Injured",
     "d": "2026-12-24"
    },
    {

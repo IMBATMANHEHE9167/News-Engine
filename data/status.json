@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T08:24:30.370Z",
- "total": 7166,
- "added": 5,
+ "updated": "2026-12-25T09:23:24.887Z",
+ "total": 7175,
+ "added": 9,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 6,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -129,7 +129,7 @@
    "name": "Dainik Prabhat",
    "ok": true,
    "found": 1,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -145,7 +145,7 @@
    "name": "Pudhari",
    "ok": true,
    "found": 7,
-   "added": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -168,8 +168,8 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 2,
-   "added": 1,
+   "found": 10,
+   "added": 0,
    "note": ""
   },
   {
@@ -178,39 +178,39 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpkn",
    "name": "Punekar News on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
+   "ok": true,
+   "found": 16,
+   "added": 3,
+   "note": ""
   },
   {
    "id": "xie",
    "name": "Express Pune on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 13,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 16,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 6,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -231,10 +231,10 @@
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": true,
-   "found": 1,
+   "ok": false,
+   "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xtrf",
@@ -242,7 +242,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xmet",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }
