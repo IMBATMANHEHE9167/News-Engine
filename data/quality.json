@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:29:53.351Z",
+ "updated": "2026-12-25T12:25:38.093Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,11 +1034,11 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 24354,
-  "pairs_judged_same": 17385,
-  "judge_checked_by_expert": 23582,
-  "judge_overturned_by_expert": 6922,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24370,
+  "pairs_judged_same": 17396,
+  "judge_checked_by_expert": 23682,
+  "judge_overturned_by_expert": 6931,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
@@ -1048,10 +1048,10 @@
   "placed_area_only": 1550,
   "named_place_not_spotted": 1347,
   "unverified": 0,
-  "ruled_out_by_ai": 1423,
+  "ruled_out_by_ai": 1424,
   "future_times": 0,
-  "reports": 7182,
-  "cases": 2558
+  "reports": 7189,
+  "cases": 2560
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "prb",
     "days": 5,
     "examples": [
@@ -1310,23 +1327,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1408,13 +1408,19 @@
    {
     "place": "Goodluck Chowk",
     "area": "Deccan / FC Road",
-    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली",
+    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली PuneFire G",
     "d": "2026-12-25"
    },
    {
     "place": "Asakhed Budruk and Turukwadi, Kadus",
     "area": "Chakan",
     "t": "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "F Premium by Aishwaryam construction site, Punawale",
+    "area": "Wakad",
+    "t": "Pune Engineer Found Dead Under Construction Debris After 3-Day Search In Punawale",
     "d": "2026-12-25"
    },
    {
@@ -1427,12 +1433,6 @@
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "F Premium by Aishwaryam construction site, Punawale",
-    "area": "Wakad",
-    "t": "Pune Engineer Found Dead Under Construction Debris After 3-Day Search In Punawale",
     "d": "2026-12-25"
    },
    {
