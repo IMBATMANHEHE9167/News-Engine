@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-25T06:23:03.200Z",
- "total": 7151,
- "added": 4,
- "removed": 0,
+ "updated": "2026-12-25T07:19:59.166Z",
+ "total": 7161,
+ "added": 11,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -47,10 +47,10 @@
   {
    "id": "ie",
    "name": "Indian Express",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 28,
    "added": 0,
-   "note": "HTTP 403"
+   "note": ""
   },
   {
    "id": "ht",
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 4,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -88,8 +88,8 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 0,
+   "added": 0,
    "note": ""
   },
   {
@@ -112,8 +112,8 @@
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 9,
-   "added": 0,
+   "found": 10,
+   "added": 1,
    "note": ""
   },
   {
@@ -121,7 +121,7 @@
    "name": "ABP Majha",
    "ok": true,
    "found": 7,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -135,24 +135,24 @@
   {
    "id": "lks",
    "name": "Loksatta",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 403"
+   "note": ""
   },
   {
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
    "found": 6,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -184,7 +184,7 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 14,
+   "found": 15,
    "added": 1,
    "note": ""
   },
@@ -280,8 +280,8 @@
    "id": "xlkm",
    "name": "Lokmat on X",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -304,17 +304,17 @@
    "id": "xabp",
    "name": "ABP Majha on X",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 1,
    "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
+   "ok": true,
+   "found": 1,
+   "added": 1,
+   "note": ""
   }
  ]
 }
