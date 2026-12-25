@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:29:48.353Z",
+ "updated": "2026-12-25T14:23:37.366Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24371,
-  "pairs_judged_same": 17397,
-  "judge_checked_by_expert": 23757,
-  "judge_overturned_by_expert": 6931,
+  "pairs_judged": 24388,
+  "pairs_judged_same": 17398,
+  "judge_checked_by_expert": 23857,
+  "judge_overturned_by_expert": 6948,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
-  "placed_spot": 416,
+  "placed_spot": 418,
   "placed_neighbourhood": 440,
-  "placed_area_only": 1551,
-  "named_place_not_spotted": 1349,
-  "unverified": 0,
+  "placed_area_only": 1552,
+  "named_place_not_spotted": 1350,
+  "unverified": 1,
   "ruled_out_by_ai": 1424,
   "future_times": 0,
-  "reports": 7192,
-  "cases": 2562
+  "reports": 7196,
+  "cases": 2565
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1305,15 +1314,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1400,6 +1400,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "outside her workplace, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "Pune: 25-Year-Old Man Arrested Under Anti-Conversion Law for Allegedly Pressuring Karvenag",
+    "d": "2026-12-25"
+   },
+   {
     "place": "Theur Phata, Kunjirwadi",
     "area": "Loni Kalbhor",
     "t": "Pune Solapur Highway Accident: पुणे-सोलापूर महामार्गावर भीषण अपघात; थेऊर फाट्यावर आयशरची ट",
@@ -1481,12 +1487,6 @@
     "place": "Shinde Vasti, Hadapsar",
     "area": "Wanowrie",
     "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Pune airport",
-    "area": "Viman Nagar",
-    "t": "Pune: Instagram Friendship Leads To Alleged Kidnapping Plot, Police Rescue 19-Year-Old Bef",
     "d": "2026-12-24"
    }
   ],
