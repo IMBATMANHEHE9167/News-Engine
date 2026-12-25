@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:26:17.089Z",
+ "updated": "2026-12-25T02:26:12.468Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24151,
-  "pairs_judged_same": 17215,
+  "pairs_judged": 24155,
+  "pairs_judged_same": 17217,
   "judge_checked_by_expert": 23276,
   "judge_overturned_by_expert": 6882,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 99,
   "placed_spot": 412,
-  "placed_neighbourhood": 440,
-  "placed_area_only": 1549,
+  "placed_neighbourhood": 439,
+  "placed_area_only": 1550,
   "named_place_not_spotted": 1346,
   "unverified": 0,
-  "ruled_out_by_ai": 1414,
+  "ruled_out_by_ai": 1416,
   "future_times": 0,
-  "reports": 7140,
+  "reports": 7144,
   "cases": 2551
  },
  "examples": {
@@ -1245,6 +1245,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1332,34 +1356,10 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1400,9 +1400,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Punawale construction site",
-    "area": "Wakad",
-    "t": "Missing Pune civil engineer found dead under debris at Punawale construction site",
+    "place": "residential construction site in Ravet",
+    "area": "Ravet / Dehu Road",
+    "t": "Missing for 3 days, engineer found dead under debris at construction site",
     "d": "2026-12-25"
    },
    {
