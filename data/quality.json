@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:23:29.367Z",
+ "updated": "2026-12-25T16:24:26.751Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24402,
-  "pairs_judged_same": 17399,
-  "judge_checked_by_expert": 23957,
-  "judge_overturned_by_expert": 6961,
+  "pairs_judged": 24424,
+  "pairs_judged_same": 17415,
+  "judge_checked_by_expert": 24032,
+  "judge_overturned_by_expert": 6967,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
-  "placed_spot": 418,
-  "placed_neighbourhood": 441,
-  "placed_area_only": 1551,
-  "named_place_not_spotted": 1350,
+  "placed_spot": 417,
+  "placed_neighbourhood": 440,
+  "placed_area_only": 1555,
+  "named_place_not_spotted": 1353,
   "unverified": 0,
-  "ruled_out_by_ai": 1424,
+  "ruled_out_by_ai": 1426,
   "future_times": 0,
-  "reports": 7197,
-  "cases": 2565
+  "reports": 7205,
+  "cases": 2567
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1310,13 +1326,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1326,15 +1335,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1400,15 +1400,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "outside her workplace, Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "Pune: 25-Year-Old Man Arrested Under Anti-Conversion Law for Allegedly Pressuring Karvenag",
+    "place": "Theur Phata, Kunjirwadi",
+    "area": "Loni Kalbhor",
+    "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
     "d": "2026-12-25"
    },
    {
-    "place": "Theur Phata, Kunjirwadi",
-    "area": "Loni Kalbhor",
-    "t": "Pune Solapur Highway Accident: पुणे-सोलापूर महामार्गावर भीषण अपघात; थेऊर फाट्यावर आयशरची ट",
+    "place": "outside her workplace, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "Pune: 25-Year-Old Man Arrested Under Anti-Conversion Law for Allegedly Pressuring Karvenag",
     "d": "2026-12-25"
    },
    {
@@ -1460,6 +1460,24 @@
     "d": "2026-12-25"
    },
    {
+    "place": "Shindawane",
+    "area": "Loni Kalbhor",
+    "t": "व्याजासाठी तगादा लावणाऱ्या पाच सावकारांवर गुन्हा",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Wakibudruk, Khed",
+    "area": "Chakan",
+    "t": "वाकी बुद्रुकला विनापरवाना ब्लास्टिंग",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Neera market, Purandar",
+    "area": "Saswad / Jejuri",
+    "t": "नीरा दुकानफोडीचा छडा",
+    "d": "2026-12-25"
+   },
+   {
     "place": "Forest Park Road, near Shri Mahalakshmi Lawns, Lohegaon",
     "area": "Lohegaon",
     "t": "नोकरीवरुन काढल्याने बसचालकाने ११ बसच्या फोडल्या काचा; पुण्यातील खळबळजनक घटना",
@@ -1469,24 +1487,6 @@
     "place": "Pahunewadi limits, Baramati-Phaltan Highway",
     "area": "Baramati",
     "t": "Bike Tractor Accident : रिफ्लेक्टरविना ऊस ट्रॅक्टर ठरला काळ; बारामती खांडजच्या २८ वर्षीय य",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Plot No. 82, Badri Vishal Society, Tungarli, Lonavala",
-    "area": "Parvati / Sahakarnagar",
-    "t": "Pune Woman Alleges Dowry Harassment, Black Magic and Financial Fraud; Three Booked",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Dhagemala area, Belhe",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Crime News: पत्नीशी बोलताना शेजाऱ्याचा गैरसमज; शेतकरी दाम्पत्याला बेदम मारहाण",
-    "d": "2026-12-24"
-   },
-   {
-    "place": "Shinde Vasti, Hadapsar",
-    "area": "Wanowrie",
-    "t": "उसने दिलेले पैसे परत न मिळाल्याने विवाहितेची आत्महत्या; पतीच्या तक्रारीवरून दोघांविरोधात ग",
     "d": "2026-12-24"
    }
   ],
