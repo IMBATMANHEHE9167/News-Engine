@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:27:01.257Z",
+ "updated": "2026-12-25T06:25:31.468Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24170,
-  "pairs_judged_same": 17230,
+  "pairs_judged": 24191,
+  "pairs_judged_same": 17246,
   "judge_checked_by_expert": 23279,
   "judge_overturned_by_expert": 6884,
   "non_incident_wording": 10,
@@ -1050,13 +1050,13 @@
   "unverified": 0,
   "ruled_out_by_ai": 1417,
   "future_times": 0,
-  "reports": 7147,
-  "cases": 2552
+  "reports": 7151,
+  "cases": 2554
  },
  "examples": {
   "split_cases": [
    [
-    "Cyber Attack : महाराष्ट्र बँक सायबर हल्ला! एटीएम, धनादेशाद्वारे ५१ कोटी रुपये काढले",
+    "Bank of Maharashtra Cyber Fraud: Pune Police Trace ₹92.54 Crore Scam Across 13 States; Auto Driver’s Account Under Scanner",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cyber Attack : महाराष्ट्र बँक सायबर हल्ला! एटीएम, धनादेशाद्वारे ५१ कोटी रुपये काढले",
+    "t": "Bank of Maharashtra Cyber Fraud: Pune Police Trace ₹92.54 Crore Scam Across 13 States; Auto Driver’s Account Under Scanner",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1257,6 +1257,27 @@
     ]
    },
    {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1269,18 +1290,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1339,15 +1348,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
