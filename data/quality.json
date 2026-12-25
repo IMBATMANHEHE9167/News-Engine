@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T07:22:07.920Z",
+ "updated": "2026-12-25T08:28:09.797Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 16,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 16,
-  "pairs_judged": 24241,
-  "pairs_judged_same": 17291,
-  "judge_checked_by_expert": 23279,
-  "judge_overturned_by_expert": 6884,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24262,
+  "pairs_judged_same": 17313,
+  "judge_checked_by_expert": 23332,
+  "judge_overturned_by_expert": 6887,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
   "placed_spot": 414,
-  "placed_neighbourhood": 439,
-  "placed_area_only": 1550,
+  "placed_neighbourhood": 440,
+  "placed_area_only": 1549,
   "named_place_not_spotted": 1346,
   "unverified": 0,
-  "ruled_out_by_ai": 1418,
+  "ruled_out_by_ai": 1420,
   "future_times": 0,
-  "reports": 7161,
-  "cases": 2555
+  "reports": 7166,
+  "cases": 2556
  },
  "examples": {
   "split_cases": [
    [
-    "बँक ऑफ महाराष्ट्रमधील ९२.५४ कोटींच्या सायबर लूटीत मोठा खुलासा झाला आहे... पुण्यातून किती पैसे काढले... BankOfMaharashtra CyberFraud BCCI PunePolice CrimeNews MarathiNews",
+    "Bank of Maharashtra Cyber Fraud : ‘त्या’ आमिषाला पुण्याचा रिक्षाचालक बळी पडला; बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात धक्कादायक खुलासा",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "बँक ऑफ महाराष्ट्रमधील ९२.५४ कोटींच्या सायबर लूटीत मोठा खुलासा झाला आहे... पुण्यातून किती पैसे काढले... BankOfMaharashtra CyberFraud BCCI PunePolice CrimeNews MarathiNews",
+    "t": "Bank of Maharashtra Cyber Fraud : ‘त्या’ आमिषाला पुण्याचा रिक्षाचालक बळी पडला; बँक ऑफ महाराष्ट्रच्या सायबर हल्ल्यात धक्कादायक खुलासा",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,44 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1263,13 +1301,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1279,18 +1310,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1355,14 +1374,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1372,17 +1383,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1413,7 +1413,7 @@
    },
    {
     "place": "Survey No 10, Aishwaryam Group M Premium housing project, Punawale",
-    "area": "Ravet / Dehu Road",
+    "area": "Wakad",
     "t": "Punawale Engineer Death: पुनावळेत बेपत्ता अभियंत्याचा मृतदेह मातीच्या ढिगाऱ्याखाली; नातेवा",
     "d": "2026-12-25"
    },
