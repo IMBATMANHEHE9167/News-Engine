@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T04:24:01.131Z",
- "total": 7145,
- "added": 0,
+ "updated": "2026-12-25T05:24:20.684Z",
+ "total": 7147,
+ "added": 2,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 6,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -242,7 +242,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xmet",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtv9",
