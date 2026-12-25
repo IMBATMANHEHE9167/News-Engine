@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:31:22.812Z",
+ "updated": "2026-12-25T11:29:53.351Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1031,30 +1031,34 @@
   }
  ],
  "detectors": {
-  "split_cases": 16,
+  "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24317,
-  "pairs_judged_same": 17354,
-  "judge_checked_by_expert": 23482,
-  "judge_overturned_by_expert": 6910,
+  "waiting_for_judge": 2,
+  "pairs_judged": 24354,
+  "pairs_judged_same": 17385,
+  "judge_checked_by_expert": 23582,
+  "judge_overturned_by_expert": 6922,
   "non_incident_wording": 10,
   "area_disagreement": 46,
   "silent_days": 0,
   "source_gap_days": 99,
-  "placed_spot": 415,
+  "placed_spot": 416,
   "placed_neighbourhood": 439,
   "placed_area_only": 1550,
-  "named_place_not_spotted": 1346,
-  "unverified": 1,
+  "named_place_not_spotted": 1347,
+  "unverified": 0,
   "ruled_out_by_ai": 1423,
   "future_times": 0,
-  "reports": 7178,
-  "cases": 2557
+  "reports": 7182,
+  "cases": 2558
  },
  "examples": {
   "split_cases": [
+   [
+    "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत्यू",
+    "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In Khed"
+   ],
    [
     "Bank Of Maharashtra ₹92 Crore Cyber Fraud: Pune Police Question 30 People",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
@@ -1082,10 +1086,6 @@
    [
     "Pirangut Drunk Driving Accident: पिरंगुटमध्ये मद्यधुंद मिक्सर चालकाचा धुमाकूळ; टेम्पो व पादचाऱ्याला धडक, चौघे जखमी",
     "Lavale Phata Accident : पिरंगुटच्या लवळे फाट्यावर सिमेंटच्या बल्करचा अपघात; पीएमपीएमएल बससह तीन वाहनांचे नुकसान, पाच जण जखमी"
-   ],
-   [
-    "Pune: Teen booked after 19-year-old injured in Dhanori water dispute",
-    "Five held after firing incident in Ambegaon"
    ]
   ],
   "judged_same_kept_apart": [
@@ -1245,10 +1245,28 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 5,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
      "2026-11-22"
     ]
    },
@@ -1259,13 +1277,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1307,17 +1318,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 5,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06"
     ]
    },
    {
@@ -1400,6 +1400,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Nikhil Enterprises, Bijlinagar",
+    "area": "Chinchwad",
+    "t": "Gambling Raid : भाजप नगरसेविकेच्या पतीच्या जागेत जुगार अड्डा; १७ जण रंगेहाथ सापडले, पुण्या",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Goodluck Chowk",
+    "area": "Deccan / FC Road",
+    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Asakhed Budruk and Turukwadi, Kadus",
+    "area": "Chakan",
+    "t": "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत",
+    "d": "2026-12-25"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1409,12 +1427,6 @@
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "near Goodluck Chowk, FC Road",
-    "area": "Deccan / FC Road",
-    "t": "A fire broke out at a clothing shop near Goodluck Chowk on FC Road in Pune. A fire tender ",
     "d": "2026-12-25"
    },
    {
@@ -1475,18 +1487,6 @@
     "place": "near Bismillah Baba Dargah, road towards Kolhapur-pattern weir, Ghodnadi river bank",
     "area": "Shirur",
     "t": "Shirur Crime News : घोडनदी किनारी तरुणांकडे बेकायदा पिस्तुले; शिरूर पोलिसांची मोठी कारवाई,",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Turukwadi village",
-    "area": "Rajgurunagar / Khed",
-    "t": "Pune: Two Young Sisters Die After Consuming Chicken 65 Prepared With Unlabelled Masala In ",
-    "d": "2026-12-23"
-   },
-   {
-    "place": "Naigaon",
-    "area": "Loni Kalbhor",
-    "t": "Pune Crime News: कारमध्ये लैंगिक संबंध, अल्पवयीन मुलीने मुंग्या मारण्याचा खडू खाल्ला; गळ्य",
     "d": "2026-12-23"
    }
   ],
