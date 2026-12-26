@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:23:26.329Z",
+ "updated": "2026-12-26T14:25:21.230Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,9 +1035,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24677,
-  "pairs_judged_same": 17582,
-  "judge_checked_by_expert": 24652,
+  "pairs_judged": 24687,
+  "pairs_judged_same": 17587,
+  "judge_checked_by_expert": 24662,
   "judge_overturned_by_expert": 7089,
   "non_incident_wording": 10,
   "area_disagreement": 48,
@@ -1050,7 +1050,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1443,
   "future_times": 0,
-  "reports": 7291,
+  "reports": 7293,
   "cases": 2587
  },
  "examples": {
@@ -1245,6 +1245,27 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1287,15 +1308,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 11,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "office parking area, Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "21-Year-Old Pune Woman Allegedly Pressured to Convert to Islam for Marriage, Threatened Wi",
+    "place": "Morawadi grade separator",
+    "area": "Pimpri",
+    "t": "Arpita Dhaigude : पिंपरीत भरधाव ट्रकच्या धडकेत माजी नगरसेविकेच्या मुलीचा मृत्यू; २० वर्षीय",
     "d": "2026-12-26"
    },
    {
-    "place": "Morwadi grade separator, Pimpri",
-    "area": "Pimpri",
-    "t": "Pimpri: Pimpri Police Inspector Rajendra Bahirat shared details of Saturday morning’s (Dec",
+    "place": "office parking area, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "21-Year-Old Pune Woman Allegedly Pressured to Convert to Islam for Marriage, Threatened Wi",
     "d": "2026-12-26"
    },
    {
