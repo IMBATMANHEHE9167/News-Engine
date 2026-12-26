@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:26:08.196Z",
+ "updated": "2026-12-26T16:26:28.020Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1044,8 +1044,8 @@
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 446,
-  "placed_area_only": 1564,
+  "placed_neighbourhood": 445,
+  "placed_area_only": 1565,
   "named_place_not_spotted": 1361,
   "unverified": 0,
   "ruled_out_by_ai": 1443,
