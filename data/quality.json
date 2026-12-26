@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T08:27:06.416Z",
+ "updated": "2026-12-26T09:27:12.712Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24583,
-  "pairs_judged_same": 17516,
-  "judge_checked_by_expert": 24423,
-  "judge_overturned_by_expert": 7030,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24624,
+  "pairs_judged_same": 17549,
+  "judge_checked_by_expert": 24448,
+  "judge_overturned_by_expert": 7036,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 444,
-  "placed_area_only": 1565,
+  "placed_neighbourhood": 445,
+  "placed_area_only": 1564,
   "named_place_not_spotted": 1361,
   "unverified": 0,
-  "ruled_out_by_ai": 1437,
+  "ruled_out_by_ai": 1438,
   "future_times": 0,
-  "reports": 7265,
+  "reports": 7273,
   "cases": 2585
  },
  "examples": {
   "split_cases": [
    [
-    "Pune: NIA Cyber Team Assists Pune Police in Probe Into Rs 92.54cr Bank of Maharashtra Fraud",
+    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्राच्या ९२.५४ कोटींच्या सायबर दरोड्याचे टेलिग्राम कनेक्शन; ३५ जणांची चौकशी",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: NIA Cyber Team Assists Pune Police in Probe Into Rs 92.54cr Bank of Maharashtra Fraud",
+    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्राच्या ९२.५४ कोटींच्या सायबर दरोड्याचे टेलिग्राम कनेक्शन; ३५ जणांची चौकशी",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,41 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1266,18 +1301,15 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
+    "source": "lks",
+    "days": 9,
     "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
     ]
    },
    {
@@ -1290,14 +1322,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1339,18 +1363,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 11,
     "examples": [
@@ -1407,15 +1407,15 @@
     "d": "2026-12-26"
    },
    {
-    "place": "housing project in Punawale",
-    "area": "Wakad",
-    "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
+    "place": "Missing Link tunnel T-2, Mumbai-Pune Expressway",
+    "area": "Lonavala / Maval",
+    "t": "Missing Link Tunnel Accident : चालकाला डुलकी लागली, मिसिंग लिंक बोगद्यात ट्रॅव्हल्सचा भीषण",
     "d": "2026-12-26"
    },
    {
-    "place": "Missing Link Tunnel, Pune-Mumbai Expressway",
-    "area": "Lonavala / Maval",
-    "t": "Woman Killed, Driver Critically Injured in Accident Inside Missing Link Tunnel on Pune-Mum",
+    "place": "housing project in Punawale",
+    "area": "Wakad",
+    "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
     "d": "2026-12-26"
    },
    {
