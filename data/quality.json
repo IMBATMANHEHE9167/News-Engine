@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:20:28.633Z",
+ "updated": "2026-12-26T03:25:28.203Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24461,
-  "pairs_judged_same": 17439,
+  "pairs_judged": 24476,
+  "pairs_judged_same": 17449,
   "judge_checked_by_expert": 24367,
   "judge_overturned_by_expert": 7007,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 101,
   "placed_spot": 418,
   "placed_neighbourhood": 443,
-  "placed_area_only": 1558,
+  "placed_area_only": 1561,
   "named_place_not_spotted": 1356,
   "unverified": 0,
   "ruled_out_by_ai": 1429,
   "future_times": 0,
-  "reports": 7222,
-  "cases": 2577
+  "reports": 7226,
+  "cases": 2580
  },
  "examples": {
   "split_cases": [
