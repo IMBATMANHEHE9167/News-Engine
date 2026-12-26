@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T17:23:51.198Z",
- "total": 7295,
- "added": 2,
+ "updated": "2026-12-26T18:24:14.070Z",
+ "total": 7300,
+ "added": 5,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,7 +88,7 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 0,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 1,
-   "added": 0,
+   "found": 2,
+   "added": 1,
    "note": ""
   },
   {
@@ -129,7 +129,7 @@
    "name": "Dainik Prabhat",
    "ok": true,
    "found": 1,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -152,25 +152,25 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 4,
-   "added": 0,
+   "found": 5,
+   "added": 1,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 22,
-   "added": 1,
+   "found": 25,
+   "added": 2,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": true,
-   "found": 1,
-   "added": 1,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
   },
   {
    "id": "xppl",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xprp",
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtrf",
@@ -247,18 +247,18 @@
   {
    "id": "xmet",
    "name": "Pune Metro on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
-  },
-  {
-   "id": "xmt3",
-   "name": "Puneri Metro Line 3 on X",
    "ok": true,
    "found": 0,
    "added": 0,
    "note": ""
+  },
+  {
+   "id": "xmt3",
+   "name": "Puneri Metro Line 3 on X",
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 404"
   },
   {
    "id": "xpmp",
@@ -271,10 +271,10 @@
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlkm",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   }
  ]
 }
