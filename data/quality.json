@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:26:59.117Z",
+ "updated": "2026-12-26T20:26:12.176Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,9 +1035,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24735,
-  "pairs_judged_same": 17625,
-  "judge_checked_by_expert": 24735,
+  "pairs_judged": 24771,
+  "pairs_judged_same": 17661,
+  "judge_checked_by_expert": 24771,
   "judge_overturned_by_expert": 7110,
   "non_incident_wording": 10,
   "area_disagreement": 48,
@@ -1050,7 +1050,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1444,
   "future_times": 0,
-  "reports": 7306,
+  "reports": 7310,
   "cases": 2590
  },
  "examples": {
@@ -1253,6 +1253,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1286,14 +1294,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "gravel parking lot outside Ballr Pub, Kalyani Nagar",
+    "place": "outside Mercedes-Benz Silver Star showroom, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune: Forensic teams arrived at the gravel parking lot outside Ballr Pub in Kalyani Nagar ",
+    "t": "Speaking from Kalyani Nagar after Saturday night’s (Dec 26) firing incident, eyewitness Pr",
     "d": "2026-12-26"
    },
    {
