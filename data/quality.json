@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:26:12.176Z",
+ "updated": "2026-12-26T21:26:23.560Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24771,
-  "pairs_judged_same": 17661,
+  "pairs_judged": 24785,
+  "pairs_judged_same": 17675,
   "judge_checked_by_expert": 24771,
   "judge_overturned_by_expert": 7110,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 418,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1566,
+  "placed_neighbourhood": 446,
+  "placed_area_only": 1567,
   "named_place_not_spotted": 1363,
   "unverified": 0,
   "ruled_out_by_ai": 1444,
   "future_times": 0,
-  "reports": 7310,
+  "reports": 7311,
   "cases": 2590
  },
  "examples": {
@@ -1245,6 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1314,15 +1323,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "outside Mercedes-Benz Silver Star showroom, Kalyani Nagar",
+    "place": "outside Ballr pub, parking area, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Speaking from Kalyani Nagar after Saturday night’s (Dec 26) firing incident, eyewitness Pr",
+    "t": "Pune Firing Incident: One Injured After Unidentified Assailants Open Fire Outside Pub In K",
     "d": "2026-12-26"
    },
    {
