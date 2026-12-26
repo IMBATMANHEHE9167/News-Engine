@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T10:24:14.421Z",
- "total": 7278,
- "added": 5,
+ "updated": "2026-12-26T11:24:39.897Z",
+ "total": 7285,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 5,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -169,7 +169,7 @@
    "name": "Pune Times Mirror on X",
    "ok": true,
    "found": 10,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcc",
@@ -279,10 +279,10 @@
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
+   "ok": true,
+   "found": 1,
+   "added": 1,
+   "note": ""
   },
   {
    "id": "xskl",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:29:31.539Z",
+ "updated": "2026-12-26T11:28:33.025Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 24635,
-  "pairs_judged_same": 17558,
-  "judge_checked_by_expert": 24548,
-  "judge_overturned_by_expert": 7065,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24658,
+  "pairs_judged_same": 17569,
+  "judge_checked_by_expert": 24623,
+  "judge_overturned_by_expert": 7079,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 446,
-  "placed_area_only": 1563,
+  "placed_neighbourhood": 445,
+  "placed_area_only": 1565,
   "named_place_not_spotted": 1361,
   "unverified": 0,
-  "ruled_out_by_ai": 1440,
+  "ruled_out_by_ai": 1442,
   "future_times": 0,
-  "reports": 7278,
-  "cases": 2585
+  "reports": 7285,
+  "cases": 2586
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,40 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1257,26 +1291,10 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1337,29 +1355,11 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,15 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Morwadi Grade Separator",
-    "area": "Pimpri",
-    "t": "A 20-year-old woman, Arpita Dhaygude-Shendge, lost her life after a speeding truck collide",
+    "place": "Missing Link tunnel, Mumbai-Pune Expressway",
+    "area": "Lonavala / Maval",
+    "t": "मुंबई–पुणे द्रुतगती महामार्गावरील मिसिंग लिंक बोगद्यात डॉल्फिन ट्रॅव्हल्सचा भीषण अपघात झाल",
     "d": "2026-12-26"
    },
    {
-    "place": "T2 tunnel on Mumbai–Pune Expressway's Missing Link",
-    "area": "Lonavala / Maval",
-    "t": "A Dolphin Travels bus was involved in an accident inside the T2 tunnel on the Mumbai–Pune ",
+    "place": "Chimbli village, Khed taluka",
+    "area": "Dighi / Alandi",
+    "t": "पुण्यामध्ये भिंत कोसळून मोठी दुर्घटना, दोन महिलांचा जागीच मृत्यू, अनेकजण गंभीर जखमी",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Morwadi Grade Separator",
+    "area": "Pimpri",
+    "t": "A 20-year-old woman, Arpita Dhaygude-Shendge, lost her life after a speeding truck collide",
     "d": "2026-12-26"
    },
    {
@@ -1440,18 +1446,6 @@
     "place": "near Lakadi to Jalochi road",
     "area": "Baramati",
     "t": "Baramati Instagram Crime: इन्स्टाग्रामवरील ओळखीतून अल्पवयीन मुलीवर अत्याचार; बारामतीत आरोप",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Chimbli village",
-    "area": "Dighi / Alandi",
-    "t": "Wall collapse kills two women workers; landowner, contractor held",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Goodluck Chowk, Fergusson College Road, Deccan",
-    "area": "Deccan / FC Road",
-    "t": "Fire breaks out at Thakkar Book near Goodluck Chowk; over six students safely evacuated",
     "d": "2026-12-26"
    },
    {
@@ -1488,6 +1482,12 @@
     "place": "near Nikhil Enterprises, Bijlinagar",
     "area": "Chinchwad",
     "t": "Gambling Raid : भाजप नगरसेविकेच्या पतीच्या जागेत जुगार अड्डा; १७ जण रंगेहाथ सापडले, पुण्या",
+    "d": "2026-12-25"
+   },
+   {
+    "place": "Goodluck Chowk",
+    "area": "Deccan / FC Road",
+    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली PuneFire G",
     "d": "2026-12-25"
    }
   ],
