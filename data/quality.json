@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:27:12.712Z",
+ "updated": "2026-12-26T10:29:31.539Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 24624,
-  "pairs_judged_same": 17549,
-  "judge_checked_by_expert": 24448,
-  "judge_overturned_by_expert": 7036,
+  "pairs_judged": 24635,
+  "pairs_judged_same": 17558,
+  "judge_checked_by_expert": 24548,
+  "judge_overturned_by_expert": 7065,
   "non_incident_wording": 10,
-  "area_disagreement": 47,
+  "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 445,
-  "placed_area_only": 1564,
+  "placed_neighbourhood": 446,
+  "placed_area_only": 1563,
   "named_place_not_spotted": 1361,
   "unverified": 0,
-  "ruled_out_by_ai": 1438,
+  "ruled_out_by_ai": 1440,
   "future_times": 0,
-  "reports": 7273,
+  "reports": 7278,
   "cases": 2585
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्राच्या ९२.५४ कोटींच्या सायबर दरोड्याचे टेलिग्राम कनेक्शन; ३५ जणांची चौकशी",
+    "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्राच्या ९२.५४ कोटींच्या सायबर दरोड्याचे टेलिग्राम कनेक्शन; ३५ जणांची चौकशी",
+    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
+    "case_area": "Kharadi",
+    "reading": "Saswad / Jejuri"
+   },
+   {
     "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
     "case_area": "Baramati",
     "reading": "Old city peths"
@@ -1235,15 +1240,30 @@
     "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
     "case_area": "Bavdhan",
     "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "Pune Crime News: Gang Inspired By 'Special 26' Kidnaps Two Businessmen, Demands ₹2.5 Crore Ransom; 4 Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1269,26 +1289,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1401,27 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Morwadi Grade Separator",
+    "area": "Pimpri",
+    "t": "A 20-year-old woman, Arpita Dhaygude-Shendge, lost her life after a speeding truck collide",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "T2 tunnel on Mumbai–Pune Expressway's Missing Link",
+    "area": "Lonavala / Maval",
+    "t": "A Dolphin Travels bus was involved in an accident inside the T2 tunnel on the Mumbai–Pune ",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-26"
    },
    {
-    "place": "Missing Link tunnel T-2, Mumbai-Pune Expressway",
-    "area": "Lonavala / Maval",
-    "t": "Missing Link Tunnel Accident : चालकाला डुलकी लागली, मिसिंग लिंक बोगद्यात ट्रॅव्हल्सचा भीषण",
-    "d": "2026-12-26"
-   },
-   {
     "place": "housing project in Punawale",
     "area": "Wakad",
     "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Morewadi Chowk, old Pune-Mumbai highway",
-    "area": "Pimpri",
-    "t": "पिंपरी चिंचवडमध्ये टँकरची दुचाकीला धडक, माजी नगरसेविकेच्या २० वर्षीय मुलीचा मृत्यू",
     "d": "2026-12-26"
    },
    {
