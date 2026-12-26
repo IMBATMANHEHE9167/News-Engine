@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:25:28.203Z",
+ "updated": "2026-12-26T04:22:15.000Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24476,
-  "pairs_judged_same": 17449,
+  "pairs_judged": 24491,
+  "pairs_judged_same": 17456,
   "judge_checked_by_expert": 24367,
   "judge_overturned_by_expert": 7007,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 101,
   "placed_spot": 418,
   "placed_neighbourhood": 443,
-  "placed_area_only": 1561,
-  "named_place_not_spotted": 1356,
+  "placed_area_only": 1563,
+  "named_place_not_spotted": 1358,
   "unverified": 0,
   "ruled_out_by_ai": 1429,
   "future_times": 0,
-  "reports": 7226,
-  "cases": 2580
+  "reports": 7231,
+  "cases": 2583
  },
  "examples": {
   "split_cases": [
@@ -1245,15 +1245,10 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ht",
-    "days": 22,
+    "source": "pud",
+    "days": 1,
     "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
+     "2026-11-22"
     ]
    },
    {
@@ -1266,6 +1261,18 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
@@ -1295,13 +1302,6 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1401,6 +1401,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Punawale construction project",
+    "area": "Wakad",
+    "t": "Punawale Engineer Death Case: पुनावळेत सुरक्षा जाळीसह काँक्रीट कोसळून अभियंत्याचा मृत्यू; ",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Somatane Phata on old Pune-Mumbai highway",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Somatane Phata Triple Crash at 11 pm: Tempo Hits Alto, Then Innova on Old Pune-Mumbai High",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "near Lakadi to Jalochi road",
+    "area": "Baramati",
+    "t": "Baramati Instagram Crime: इन्स्टाग्रामवरील ओळखीतून अल्पवयीन मुलीवर अत्याचार; बारामतीत आरोप",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Chimbli village",
     "area": "Dighi / Alandi",
     "t": "Wall collapse kills two women workers; landowner, contractor held",
@@ -1461,12 +1479,6 @@
     "d": "2026-12-25"
    },
    {
-    "place": "F Premium by Aishwaryam construction site, Punawale",
-    "area": "Wakad",
-    "t": "Pune Engineer Found Dead Under Construction Debris After 3-Day Search In Punawale",
-    "d": "2026-12-25"
-   },
-   {
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
@@ -1476,18 +1488,6 @@
     "place": "Shindawane",
     "area": "Loni Kalbhor",
     "t": "व्याजासाठी तगादा लावणाऱ्या पाच सावकारांवर गुन्हा",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Wakibudruk, Khed",
-    "area": "Chakan",
-    "t": "वाकी बुद्रुकला विनापरवाना ब्लास्टिंग",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Neera market, Purandar",
-    "area": "Saswad / Jejuri",
-    "t": "नीरा दुकानफोडीचा छडा",
     "d": "2026-12-25"
    }
   ],
