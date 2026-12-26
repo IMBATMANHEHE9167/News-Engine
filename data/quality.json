@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T06:22:43.016Z",
+ "updated": "2026-12-26T07:22:41.439Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 24507,
-  "pairs_judged_same": 17461,
-  "judge_checked_by_expert": 24367,
+  "waiting_for_judge": 0,
+  "pairs_judged": 24539,
+  "pairs_judged_same": 17482,
+  "judge_checked_by_expert": 24373,
   "judge_overturned_by_expert": 7007,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 444,
-  "placed_area_only": 1563,
-  "named_place_not_spotted": 1359,
-  "unverified": 4,
-  "ruled_out_by_ai": 1432,
+  "placed_neighbourhood": 443,
+  "placed_area_only": 1564,
+  "named_place_not_spotted": 1360,
+  "unverified": 0,
+  "ruled_out_by_ai": 1435,
   "future_times": 0,
-  "reports": 7241,
-  "cases": 2584
+  "reports": 7251,
+  "cases": 2585
  },
  "examples": {
   "split_cases": [
@@ -1245,12 +1245,54 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xlkm",
-    "days": 3,
+    "source": "xptm",
+    "days": 2,
     "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1260,6 +1302,15 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1277,37 +1328,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1343,14 +1363,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1360,18 +1372,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1401,21 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Morwadi Chowk subway on old Pune-Mumbai highway",
+    "place": "Morwadi Grade Separator",
     "area": "Pimpri",
-    "t": "टँकरच्या धडकेत अभियांत्रिकीच्या विद्यार्थिनीचा मृत्यू; महाविद्यालयात जाताना काळाचा घाला, प",
+    "t": "Pimpri-Chinchwad News: इंजिनिअरिंगची स्वप्नं अर्ध्यावरच विरली; पिंपरी चिंचवडमध्ये माजी नगर",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "housing project in Punawale",
+    "area": "Wakad",
+    "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Bhagat Vasti, Medankarwadi, Chakan",
+    "area": "Chakan",
+    "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
     "d": "2026-12-26"
    },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Punawale construction project",
-    "area": "Wakad",
-    "t": "Punawale Engineer Death Case: पुनावळेत सुरक्षा जाळीसह काँक्रीट कोसळून अभियंत्याचा मृत्यू; ",
     "d": "2026-12-26"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Asakhed Budruk and Turukwadi, Kadus",
     "area": "Chakan",
     "t": "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Krishnaganga Apartment, T. C. College Road",
-    "area": "Baramati",
-    "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
     "d": "2026-12-25"
    }
   ],
