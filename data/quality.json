@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:23:03.203Z",
+ "updated": "2026-12-26T00:27:57.785Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1044,14 +1044,14 @@
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 442,
-  "placed_area_only": 1556,
+  "placed_neighbourhood": 441,
+  "placed_area_only": 1557,
   "named_place_not_spotted": 1354,
   "unverified": 0,
-  "ruled_out_by_ai": 1428,
+  "ruled_out_by_ai": 1429,
   "future_times": 0,
-  "reports": 7211,
-  "cases": 2571
+  "reports": 7214,
+  "cases": 2573
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1372,18 +1384,6 @@
      "2026-12-13",
      "2026-12-15",
      "2026-12-23"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
