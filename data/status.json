@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T00:24:08.114Z",
- "total": 7214,
+ "updated": "2026-12-26T01:23:43.780Z",
+ "total": 7217,
  "added": 3,
  "removed": 0,
  "rules": 11,
@@ -64,8 +64,8 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 1,
-   "added": 1,
+   "found": 3,
+   "added": 2,
    "note": ""
   },
   {
@@ -167,10 +167,10 @@
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 12,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xppl",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcc",
@@ -239,10 +239,10 @@
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xmet",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }
