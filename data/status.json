@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T07:20:11.567Z",
- "total": 7251,
- "added": 10,
+ "updated": "2026-12-26T08:23:13.515Z",
+ "total": 7265,
+ "added": 14,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -72,7 +72,7 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 4,
+   "found": 5,
    "added": 1,
    "note": ""
   },
@@ -88,16 +88,16 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 4,
+   "added": 2,
    "note": ""
   },
   {
    "id": "pcl",
    "name": "Pune City Live",
    "ok": true,
-   "found": 4,
-   "added": 0,
+   "found": 5,
+   "added": 1,
    "note": ""
   },
   {
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 5,
-   "added": 1,
+   "found": 4,
+   "added": 0,
    "note": ""
   },
   {
@@ -144,15 +144,15 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 10,
-   "added": 1,
+   "found": 8,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -160,8 +160,8 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 13,
-   "added": 0,
+   "found": 14,
+   "added": 1,
    "note": ""
   },
   {
@@ -184,8 +184,8 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 15,
-   "added": 0,
+   "found": 16,
+   "added": 3,
    "note": ""
   },
   {
@@ -280,7 +280,7 @@
    "id": "xlkm",
    "name": "Lokmat on X",
    "ok": true,
-   "found": 4,
+   "found": 2,
    "added": 0,
    "note": ""
   },

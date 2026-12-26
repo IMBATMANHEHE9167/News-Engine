@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:22:41.439Z",
+ "updated": "2026-12-26T08:27:06.416Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24539,
-  "pairs_judged_same": 17482,
-  "judge_checked_by_expert": 24373,
-  "judge_overturned_by_expert": 7007,
+  "pairs_judged": 24583,
+  "pairs_judged_same": 17516,
+  "judge_checked_by_expert": 24423,
+  "judge_overturned_by_expert": 7030,
   "non_incident_wording": 10,
   "area_disagreement": 47,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 443,
-  "placed_area_only": 1564,
-  "named_place_not_spotted": 1360,
+  "placed_neighbourhood": 444,
+  "placed_area_only": 1565,
+  "named_place_not_spotted": 1361,
   "unverified": 0,
-  "ruled_out_by_ai": 1435,
+  "ruled_out_by_ai": 1437,
   "future_times": 0,
-  "reports": 7251,
+  "reports": 7265,
   "cases": 2585
  },
  "examples": {
   "split_cases": [
    [
-    "९२ कोटींच्या सायबर घोटाळ्याचे जाळे १२ राज्यांत; २० कोटी रुपये केले फ्रीज, मुख्य सूत्रधारांचा शोध सुरू pune BankofMaharashtra cyberattack money",
+    "Pune: NIA Cyber Team Assists Pune Police in Probe Into Rs 92.54cr Bank of Maharashtra Fraud",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "९२ कोटींच्या सायबर घोटाळ्याचे जाळे १२ राज्यांत; २० कोटी रुपये केले फ्रीज, मुख्य सूत्रधारांचा शोध सुरू pune BankofMaharashtra cyberattack money",
+    "t": "Pune: NIA Cyber Team Assists Pune Police in Probe Into Rs 92.54cr Bank of Maharashtra Fraud",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,26 +1245,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1277,10 +1257,27 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1296,12 +1293,23 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
+    "source": "skl",
+    "days": 2,
     "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
      "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
     ]
    },
    {
@@ -1355,14 +1363,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Morwadi Grade Separator",
-    "area": "Pimpri",
-    "t": "Pimpri-Chinchwad News: इंजिनिअरिंगची स्वप्नं अर्ध्यावरच विरली; पिंपरी चिंचवडमध्ये माजी नगर",
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-26"
    },
    {
@@ -1413,15 +1413,21 @@
     "d": "2026-12-26"
    },
    {
-    "place": "Bhagat Vasti, Medankarwadi, Chakan",
-    "area": "Chakan",
-    "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
+    "place": "Missing Link Tunnel, Pune-Mumbai Expressway",
+    "area": "Lonavala / Maval",
+    "t": "Woman Killed, Driver Critically Injured in Accident Inside Missing Link Tunnel on Pune-Mum",
     "d": "2026-12-26"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "place": "Morewadi Chowk, old Pune-Mumbai highway",
+    "area": "Pimpri",
+    "t": "पिंपरी चिंचवडमध्ये टँकरची दुचाकीला धडक, माजी नगरसेविकेच्या २० वर्षीय मुलीचा मृत्यू",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Bhagat Vasti, Medankarwadi, Chakan",
+    "area": "Chakan",
+    "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
     "d": "2026-12-26"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "near Nikhil Enterprises, Bijlinagar",
     "area": "Chinchwad",
     "t": "Gambling Raid : भाजप नगरसेविकेच्या पतीच्या जागेत जुगार अड्डा; १७ जण रंगेहाथ सापडले, पुण्या",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Asakhed Budruk and Turukwadi, Kadus",
-    "area": "Chakan",
-    "t": "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत",
     "d": "2026-12-25"
    }
   ],
