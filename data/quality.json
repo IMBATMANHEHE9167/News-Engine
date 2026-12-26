@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:26:08.256Z",
+ "updated": "2026-12-26T02:20:28.633Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24453,
-  "pairs_judged_same": 17431,
+  "pairs_judged": 24461,
+  "pairs_judged_same": 17439,
   "judge_checked_by_expert": 24367,
   "judge_overturned_by_expert": 7007,
   "non_incident_wording": 10,
@@ -1044,14 +1044,14 @@
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 441,
+  "placed_neighbourhood": 443,
   "placed_area_only": 1558,
-  "named_place_not_spotted": 1354,
+  "named_place_not_spotted": 1356,
   "unverified": 0,
   "ruled_out_by_ai": 1429,
   "future_times": 0,
-  "reports": 7217,
-  "cases": 2576
+  "reports": 7222,
+  "cases": 2577
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1262,18 +1286,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1351,18 +1363,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1401,6 +1401,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Chimbli village",
+    "area": "Dighi / Alandi",
+    "t": "Wall collapse kills two women workers; landowner, contractor held",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Goodluck Chowk, Fergusson College Road, Deccan",
+    "area": "Deccan / FC Road",
+    "t": "Fire breaks out at Thakkar Book near Goodluck Chowk; over six students safely evacuated",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Market Yard",
+    "area": "Market Yard",
+    "t": "Mobile Thieves Caught in Pune’s Market Yard; 13 Stolen Phones Seized in Two Actions, Shopk",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Ahinawewadi-Muktainagar near Otur",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Girl Playing in Courtyard Killed in Leopard Attack Near Otur in Junnar; Third Serious Inci",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
@@ -1431,12 +1455,6 @@
     "d": "2026-12-25"
    },
    {
-    "place": "Goodluck Chowk",
-    "area": "Deccan / FC Road",
-    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली PuneFire G",
-    "d": "2026-12-25"
-   },
-   {
     "place": "Asakhed Budruk and Turukwadi, Kadus",
     "area": "Chakan",
     "t": "Khed Taluka Poisoning Cases: खेड तालुक्यात आठ दिवसांत विषबाधेच्या दोन घटना; पाच जणांचा मृत",
@@ -1452,12 +1470,6 @@
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "construction site, Chimbali",
-    "area": "Dighi / Alandi",
-    "t": "Pune: Two Women Killed As 12ft Wall Collapses at Chimbali Construction Site; Two Booked",
     "d": "2026-12-25"
    },
    {
@@ -1477,18 +1489,6 @@
     "area": "Saswad / Jejuri",
     "t": "नीरा दुकानफोडीचा छडा",
     "d": "2026-12-25"
-   },
-   {
-    "place": "Forest Park Road, near Shri Mahalakshmi Lawns, Lohegaon",
-    "area": "Lohegaon",
-    "t": "नोकरीवरुन काढल्याने बसचालकाने ११ बसच्या फोडल्या काचा; पुण्यातील खळबळजनक घटना",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Pahunewadi limits, Baramati-Phaltan Highway",
-    "area": "Baramati",
-    "t": "Bike Tractor Accident : रिफ्लेक्टरविना ऊस ट्रॅक्टर ठरला काळ; बारामती खांडजच्या २८ वर्षीय य",
-    "d": "2026-12-24"
    }
   ],
   "future_times": []
