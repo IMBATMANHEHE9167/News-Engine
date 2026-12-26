@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T12:33:32.288Z",
+ "updated": "2026-12-26T13:23:26.329Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,25 +1032,25 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24671,
-  "pairs_judged_same": 17577,
-  "judge_checked_by_expert": 24648,
-  "judge_overturned_by_expert": 7090,
+  "pairs_judged": 24677,
+  "pairs_judged_same": 17582,
+  "judge_checked_by_expert": 24652,
+  "judge_overturned_by_expert": 7089,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 444,
-  "placed_area_only": 1566,
+  "placed_neighbourhood": 445,
+  "placed_area_only": 1565,
   "named_place_not_spotted": 1361,
   "unverified": 0,
-  "ruled_out_by_ai": 1442,
+  "ruled_out_by_ai": 1443,
   "future_times": 0,
-  "reports": 7289,
+  "reports": 7291,
   "cases": 2587
  },
  "examples": {
@@ -1245,6 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1278,15 +1287,6 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1455,6 +1455,12 @@
     "d": "2026-12-26"
    },
    {
+    "place": "Goodluck Chowk, Fergusson College Road, Deccan",
+    "area": "Deccan / FC Road",
+    "t": "Fire breaks out at Thakkar Book near Goodluck Chowk; over six students safely evacuated",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Mobile Thieves Caught in Pune’s Market Yard; 13 Stolen Phones Seized in Two Actions, Shopk",
@@ -1482,12 +1488,6 @@
     "place": "near Nikhil Enterprises, Bijlinagar",
     "area": "Chinchwad",
     "t": "Gambling Raid : भाजप नगरसेविकेच्या पतीच्या जागेत जुगार अड्डा; १७ जण रंगेहाथ सापडले, पुण्या",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Goodluck Chowk",
-    "area": "Deccan / FC Road",
-    "t": "पुण्यात गुडलक चौकात झेरॉक्स दुकानाला आग; साहित्याचे मोठे नुकसान; जीवितहानी टळली PuneFire G",
     "d": "2026-12-25"
    }
   ],
