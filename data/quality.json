@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:26:28.020Z",
+ "updated": "2026-12-26T17:26:38.263Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24687,
+  "pairs_judged": 24690,
   "pairs_judged_same": 17587,
-  "judge_checked_by_expert": 24662,
-  "judge_overturned_by_expert": 7089,
+  "judge_checked_by_expert": 24690,
+  "judge_overturned_by_expert": 7103,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 445,
+  "placed_neighbourhood": 447,
   "placed_area_only": 1565,
-  "named_place_not_spotted": 1361,
+  "named_place_not_spotted": 1363,
   "unverified": 0,
   "ruled_out_by_ai": 1443,
   "future_times": 0,
-  "reports": 7293,
-  "cases": 2587
+  "reports": 7295,
+  "cases": 2589
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1284,14 +1292,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "parking area outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "A firing incident was reported in the parking area outside Ballr Pub in Pune’s Kalyani Nag",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Morawadi grade separator",
     "area": "Pimpri",
     "t": "Arpita Dhaigude : पिंपरीत भरधाव ट्रकच्या धडकेत माजी नगरसेविकेच्या मुलीचा मृत्यू; २० वर्षीय",
@@ -1443,6 +1449,12 @@
     "d": "2026-12-26"
    },
    {
+    "place": "Wagholi and Ashtapur farmhouse",
+    "area": "Wagholi",
+    "t": "व्यावसायिकाचे अपहरण करून उकळली ५० लाखांची खंडणी",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Somatane Phata on old Pune-Mumbai highway",
     "area": "Junnar / Ambegaon taluka",
     "t": "Somatane Phata Triple Crash at 11 pm: Tempo Hits Alto, Then Innova on Old Pune-Mumbai High",
@@ -1476,18 +1488,6 @@
     "place": "Theur Phata, Kunjirwadi",
     "area": "Loni Kalbhor",
     "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "near Harishchandragad Hostel, Dominoz area, Kadamwakvasti",
-    "area": "Loni Kalbhor",
-    "t": "Pune Crime: लोणी काळभोरमध्ये एमडी ड्रग्स तस्करीचा पर्दाफाश; विक्रीच्या तयारीत असलेले दोघे ",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "near Nikhil Enterprises, Bijlinagar",
-    "area": "Chinchwad",
-    "t": "Gambling Raid : भाजप नगरसेविकेच्या पतीच्या जागेत जुगार अड्डा; १७ जण रंगेहाथ सापडले, पुण्या",
     "d": "2026-12-25"
    }
   ],
