@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T05:26:40.014Z",
+ "updated": "2026-12-26T06:22:43.016Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 24491,
-  "pairs_judged_same": 17456,
+  "waiting_for_judge": 1,
+  "pairs_judged": 24507,
+  "pairs_judged_same": 17461,
   "judge_checked_by_expert": 24367,
   "judge_overturned_by_expert": 7007,
   "non_incident_wording": 10,
@@ -1044,19 +1044,19 @@
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 443,
+  "placed_neighbourhood": 444,
   "placed_area_only": 1563,
-  "named_place_not_spotted": 1358,
-  "unverified": 0,
-  "ruled_out_by_ai": 1431,
+  "named_place_not_spotted": 1359,
+  "unverified": 4,
+  "ruled_out_by_ai": 1432,
   "future_times": 0,
-  "reports": 7233,
-  "cases": 2583
+  "reports": 7241,
+  "cases": 2584
  },
  "examples": {
   "split_cases": [
    [
-    "Pune News: बँक ऑफ महाराष्ट्र सायबर हल्ल्यात ५१ कोटींची लूट; पुणे पोलिसांनी २० कोटी गोठवले, ११ राज्यांत तपास",
+    "९२ कोटींच्या सायबर घोटाळ्याचे जाळे १२ राज्यांत; २० कोटी रुपये केले फ्रीज, मुख्य सूत्रधारांचा शोध सुरू pune BankofMaharashtra cyberattack money",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune News: बँक ऑफ महाराष्ट्र सायबर हल्ल्यात ५१ कोटींची लूट; पुणे पोलिसांनी २० कोटी गोठवले, ११ राज्यांत तपास",
+    "t": "९२ कोटींच्या सायबर घोटाळ्याचे जाळे १२ राज्यांत; २० कोटी रुपये केले फ्रीज, मुख्य सूत्रधारांचा शोध सुरू pune BankofMaharashtra cyberattack money",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,15 +1245,21 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ptm",
-    "days": 15,
+    "source": "xlkm",
+    "days": 3,
     "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
      "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1265,10 +1271,31 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
@@ -1316,38 +1343,11 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Morwadi Chowk subway on old Pune-Mumbai highway",
+    "area": "Pimpri",
+    "t": "टँकरच्या धडकेत अभियांत्रिकीच्या विद्यार्थिनीचा मृत्यू; महाविद्यालयात जाताना काळाचा घाला, प",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Punawale construction project",
     "area": "Wakad",
     "t": "Punawale Engineer Death Case: पुनावळेत सुरक्षा जाळीसह काँक्रीट कोसळून अभियंत्याचा मृत्यू; ",
@@ -1443,12 +1455,6 @@
     "d": "2026-12-26"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-25"
-   },
-   {
     "place": "Theur Phata, Kunjirwadi",
     "area": "Loni Kalbhor",
     "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
@@ -1482,12 +1488,6 @@
     "place": "Krishnaganga Apartment, T. C. College Road",
     "area": "Baramati",
     "t": "Baramati Crime: बापाच्या हत्येसाठी २० लाखांची सुपारी; मुलासह दोन हल्लेखोरांना अटक",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "Shindawane",
-    "area": "Loni Kalbhor",
-    "t": "व्याजासाठी तगादा लावणाऱ्या पाच सावकारांवर गुन्हा",
     "d": "2026-12-25"
    }
   ],
