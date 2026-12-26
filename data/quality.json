@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:28:33.025Z",
+ "updated": "2026-12-26T12:33:32.288Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24658,
-  "pairs_judged_same": 17569,
-  "judge_checked_by_expert": 24623,
-  "judge_overturned_by_expert": 7079,
+  "pairs_judged": 24671,
+  "pairs_judged_same": 17577,
+  "judge_checked_by_expert": 24648,
+  "judge_overturned_by_expert": 7090,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 101,
   "placed_spot": 418,
-  "placed_neighbourhood": 445,
-  "placed_area_only": 1565,
+  "placed_neighbourhood": 444,
+  "placed_area_only": 1566,
   "named_place_not_spotted": 1361,
   "unverified": 0,
   "ruled_out_by_ai": 1442,
   "future_times": 0,
-  "reports": 7285,
-  "cases": 2586
+  "reports": 7289,
+  "cases": 2587
  },
  "examples": {
   "split_cases": [
@@ -1245,11 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
+    "source": "ptm",
+    "days": 15,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
@@ -1258,6 +1262,22 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1276,18 +1296,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1355,14 +1363,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "office parking area, Shivajinagar",
+    "area": "Shivajinagar",
+    "t": "21-Year-Old Pune Woman Allegedly Pressured to Convert to Islam for Marriage, Threatened Wi",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Morwadi grade separator, Pimpri",
+    "area": "Pimpri",
+    "t": "Pimpri: Pimpri Police Inspector Rajendra Bahirat shared details of Saturday morning’s (Dec",
+    "d": "2026-12-26"
+   },
+   {
     "place": "Missing Link tunnel, Mumbai-Pune Expressway",
     "area": "Lonavala / Maval",
     "t": "मुंबई–पुणे द्रुतगती महामार्गावरील मिसिंग लिंक बोगद्यात डॉल्फिन ट्रॅव्हल्सचा भीषण अपघात झाल",
@@ -1410,12 +1422,6 @@
     "place": "Chimbli village, Khed taluka",
     "area": "Dighi / Alandi",
     "t": "पुण्यामध्ये भिंत कोसळून मोठी दुर्घटना, दोन महिलांचा जागीच मृत्यू, अनेकजण गंभीर जखमी",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Morwadi Grade Separator",
-    "area": "Pimpri",
-    "t": "A 20-year-old woman, Arpita Dhaygude-Shendge, lost her life after a speeding truck collide",
     "d": "2026-12-26"
    },
    {
@@ -1464,12 +1470,6 @@
     "place": "Theur Phata, Kunjirwadi",
     "area": "Loni Kalbhor",
     "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
-    "d": "2026-12-25"
-   },
-   {
-    "place": "outside her workplace, Shivajinagar",
-    "area": "Shivajinagar",
-    "t": "Pune: 25-Year-Old Man Arrested Under Anti-Conversion Law for Allegedly Pressuring Karvenag",
     "d": "2026-12-25"
    },
    {
