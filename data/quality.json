@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:26:57.254Z",
+ "updated": "2026-12-26T19:26:59.117Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,22 +1035,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24699,
-  "pairs_judged_same": 17592,
-  "judge_checked_by_expert": 24699,
-  "judge_overturned_by_expert": 7107,
+  "pairs_judged": 24735,
+  "pairs_judged_same": 17625,
+  "judge_checked_by_expert": 24735,
+  "judge_overturned_by_expert": 7110,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
-  "source_gap_days": 101,
+  "source_gap_days": 102,
   "placed_spot": 418,
-  "placed_neighbourhood": 446,
-  "placed_area_only": 1567,
+  "placed_neighbourhood": 447,
+  "placed_area_only": 1566,
   "named_place_not_spotted": 1363,
   "unverified": 0,
-  "ruled_out_by_ai": 1443,
+  "ruled_out_by_ai": 1444,
   "future_times": 0,
-  "reports": 7300,
+  "reports": 7306,
   "cases": 2590
  },
  "examples": {
@@ -1245,6 +1245,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1285,14 +1317,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1308,18 +1332,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1375,35 +1387,23 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "pkn",
-    "days": 11,
+    "days": 12,
     "examples": [
-     "2026-11-20",
      "2026-11-22",
      "2026-11-29",
      "2026-12-09",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-25"
     ]
    }
   ],
   "named_place_not_spotted": [
    {
-    "place": "Ballr pub parking, Kalyaninagar",
+    "place": "gravel parking lot outside Ballr Pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune Firing : पुण्यातील कल्याणीनगरमध्ये गोळीबाराने खळबळ! बॉलर पबच्या पार्किंगमध्ये तरुण जख",
+    "t": "Pune: Forensic teams arrived at the gravel parking lot outside Ballr Pub in Kalyani Nagar ",
     "d": "2026-12-26"
    },
    {
