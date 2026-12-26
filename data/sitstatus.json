@@ -1,5 +1,5 @@
 {
- "scanned": "2026-12-26T12:15:22.972Z",
+ "scanned": "2026-12-26T12:30:29.870Z",
  "every": 15,
  "sources_ok": 32,
  "sources_failed": [
@@ -8,7 +8,7 @@
   "pkn",
   "xppl"
  ],
- "reports": 1094,
- "situations": 525,
- "new": 4
+ "reports": 1095,
+ "situations": 526,
+ "new": 5
 }
