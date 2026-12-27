@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:30:37.897Z",
+ "updated": "2026-12-27T08:29:11.978Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 86,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 19,
-  "pairs_judged": 25601,
-  "pairs_judged_same": 18442,
-  "judge_checked_by_expert": 24980,
-  "judge_overturned_by_expert": 7112,
+  "waiting_for_judge": 3,
+  "pairs_judged": 25712,
+  "pairs_judged_same": 18538,
+  "judge_checked_by_expert": 25055,
+  "judge_overturned_by_expert": 7118,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1563,
+  "placed_neighbourhood": 446,
+  "placed_area_only": 1566,
   "named_place_not_spotted": 1363,
   "unverified": 0,
-  "ruled_out_by_ai": 1450,
+  "ruled_out_by_ai": 1451,
   "future_times": 0,
-  "reports": 7367,
-  "cases": 2593
+  "reports": 7374,
+  "cases": 2595
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Police Arrest Couple in ₹92.54 Crore Bank of Maharashtra Cyber Fraud, Seize 9 Phones and Bank Cards",
+    "Bank of Maharashtra Cyber Fraud: Pune Police Arrest Shruti Bafna and Mayur Bafna in ₹92.54 Crore Case",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Police Arrest Couple in ₹92.54 Crore Bank of Maharashtra Cyber Fraud, Seize 9 Phones and Bank Cards",
+    "t": "Bank of Maharashtra Cyber Fraud: Pune Police Arrest Shruti Bafna and Mayur Bafna in ₹92.54 Crore Case",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,46 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1254,13 +1294,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1280,15 +1313,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1298,30 +1322,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Baller Pub parking, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Pub Firing Case : पुणे पब गोळीबार प्रकरण; गोदारा गँगचे बिश्नोई टोळीशी लागेबांधे, ४ रा",
-    "d": "2026-12-27"
-   },
-   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Ballr pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Crime Ballr pub: बॉलर पबबाहेर गोळीबार करण्यासाठी आंदेकर टोळीचा पॅटर्न वापरला, 'त्या' ",
     "d": "2026-12-27"
    },
    {

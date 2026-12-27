@@ -1,31 +1,12 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "used": {
-  "gemini-3.5-flash-lite": 123,
-  "gemini-3.1-flash-lite": 31,
-  "gemini-3-flash-preview": 20,
-  "gemini-3.6-flash": 14,
-  "gemini-flash-lite-latest": 1,
-  "gemini-flash-latest": 13
+  "gemini-3.5-flash-lite": 11,
+  "gemini-3.1-flash-lite": 1,
+  "gemini-3.6-flash": 3
  },
- "rested": {
-  "gemini-3.6-flash": true,
-  "gemini-flash-latest": true
- },
- "errors": [
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: The read operation timed out",
-  "gemini-flash-latest: daily limit after 13 requests"
- ],
+ "rested": {},
+ "errors": [],
  "models": {
   "readers": [
    "gemini-3.5-flash-lite",
@@ -56,24 +37,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 21551,
+ "triaged": 21563,
  "lx_reset": 1,
- "xx_day": "2026-12-26",
+ "xx_day": "2026-12-27",
  "last_run": {
   "busy": 0,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 7367,
+ "read": 7374,
  "older": 0,
  "unread": 0,
  "second": 0,
  "expert": 0,
- "not_incident": 1494,
- "updated": "2026-12-27T07:23:25.764Z",
- "judged": 929,
- "waiting": 19,
- "audited": 24980,
- "overturned": 7112,
+ "not_incident": 1495,
+ "updated": "2026-12-27T08:23:50.713Z",
+ "judged": 934,
+ "waiting": 3,
+ "audited": 25055,
+ "overturned": 7118,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",
@@ -145,5 +126,5 @@
   "19vdmr7,1kmo7y1,1n4ixny,1oce036,931y9p,jp33uo,sjcfxh"
  ],
  "clustered": 104,
- "second_retry_day": "2026-12-26"
+ "second_retry_day": "2026-12-27"
 }

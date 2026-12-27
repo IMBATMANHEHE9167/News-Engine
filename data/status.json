@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T07:23:30.332Z",
- "total": 7367,
- "added": 9,
+ "updated": "2026-12-27T08:23:56.478Z",
+ "total": 7374,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -88,8 +88,8 @@
    "id": "ppl",
    "name": "Pune Pulse",
    "ok": true,
-   "found": 4,
-   "added": 0,
+   "found": 5,
+   "added": 1,
    "note": ""
   },
   {
@@ -97,31 +97,31 @@
    "name": "Pune City Live",
    "ok": true,
    "found": 3,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 12,
-   "added": 0,
+   "found": 13,
+   "added": 1,
    "note": ""
   },
   {
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 6,
-   "added": 0,
+   "found": 7,
+   "added": 1,
    "note": ""
   },
   {
@@ -129,7 +129,7 @@
    "name": "Dainik Prabhat",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -144,8 +144,8 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 13,
-   "added": 1,
+   "found": 14,
+   "added": 3,
    "note": ""
   },
   {
@@ -153,24 +153,24 @@
    "name": "Lokmat",
    "ok": true,
    "found": 6,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 14,
+   "found": 15,
    "added": 0,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": true,
-   "found": 13,
-   "added": 4,
-   "note": ""
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 500"
   },
   {
    "id": "xppl",
@@ -186,7 +186,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xie",
@@ -194,7 +194,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xvb",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xprp",
@@ -239,18 +239,18 @@
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
-  },
-  {
-   "id": "xmet",
-   "name": "Pune Metro on X",
    "ok": true,
    "found": 0,
    "added": 0,
    "note": ""
+  },
+  {
+   "id": "xmet",
+   "name": "Pune Metro on X",
+   "ok": false,
+   "found": 0,
+   "added": 0,
+   "note": "HTTP 500"
   },
   {
    "id": "xmt3",
@@ -274,15 +274,15 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 404"
   },
   {
    "id": "xskl",
