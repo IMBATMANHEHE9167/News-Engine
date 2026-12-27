@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:27:30.529Z",
+ "updated": "2026-12-27T02:29:51.990Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,9 +1035,9 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 24945,
-  "pairs_judged_same": 17833,
-  "judge_checked_by_expert": 24945,
+  "pairs_judged": 25093,
+  "pairs_judged_same": 17966,
+  "judge_checked_by_expert": 24970,
   "judge_overturned_by_expert": 7112,
   "non_incident_wording": 10,
   "area_disagreement": 48,
@@ -1048,10 +1048,10 @@
   "placed_area_only": 1566,
   "named_place_not_spotted": 1363,
   "unverified": 0,
-  "ruled_out_by_ai": 1446,
+  "ruled_out_by_ai": 1447,
   "future_times": 0,
-  "reports": 7325,
-  "cases": 2591
+  "reports": 7336,
+  "cases": 2592
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1303,18 +1327,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1348,18 +1360,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1401,27 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Ballr pub parking, Kalyaninagar",
-    "area": "Yerawada",
-    "t": "Man suffers bullet injuries in firing at Kalyaninagar pub’s parking",
-    "d": "2026-12-26"
+    "place": "Tunnel T2, Missing Link section, Pune-Mumbai Expressway",
+    "area": "Lonavala / Maval",
+    "t": "Woman killed, bus driver injured in accident at Missing Link tunnel",
+    "d": "2026-12-27"
    },
    {
-    "place": "Morawadi grade separator",
+    "place": "Morwadi junction, Great Separator Road, Pimpri",
     "area": "Pimpri",
-    "t": "Arpita Dhaigude : पिंपरीत भरधाव ट्रकच्या धडकेत माजी नगरसेविकेच्या मुलीचा मृत्यू; २० वर्षीय",
-    "d": "2026-12-26"
+    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Ballr Pub, Kalyaninagar",
+    "area": "Yerawada",
+    "t": "Pune Firing: पुणे गोळाबार प्रकरणात हदरवणारी माहिती... पोलिसांच्या तपासात धक्कादायक बाब समो",
+    "d": "2026-12-27"
    },
    {
     "place": "office parking area, Shivajinagar",
     "area": "Shivajinagar",
     "t": "21-Year-Old Pune Woman Allegedly Pressured to Convert to Islam for Marriage, Threatened Wi",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Missing Link tunnel, Mumbai-Pune Expressway",
-    "area": "Lonavala / Maval",
-    "t": "मुंबई–पुणे द्रुतगती महामार्गावरील मिसिंग लिंक बोगद्यात डॉल्फिन ट्रॅव्हल्सचा भीषण अपघात झाल",
     "d": "2026-12-26"
    },
    {
