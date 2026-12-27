@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-27T10:24:13.915Z",
- "total": 7387,
- "added": 2,
- "removed": 0,
+ "updated": "2026-12-27T11:24:24.595Z",
+ "total": 7394,
+ "added": 8,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -65,14 +65,14 @@
    "name": "Times of India",
    "ok": true,
    "found": 5,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -105,7 +105,7 @@
    "name": "Free Press Journal",
    "ok": true,
    "found": 3,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -120,7 +120,7 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 8,
+   "found": 9,
    "added": 1,
    "note": ""
   },
@@ -129,7 +129,7 @@
    "name": "Dainik Prabhat",
    "ok": true,
    "found": 2,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -160,17 +160,17 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 18,
+   "found": 20,
    "added": 0,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 500"
+   "ok": true,
+   "found": 8,
+   "added": 4,
+   "note": ""
   },
   {
    "id": "xppl",
@@ -178,7 +178,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpkn",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xpcp",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
@@ -218,7 +218,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcc",
