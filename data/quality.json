@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:30:16.220Z",
+ "updated": "2026-12-27T19:26:35.221Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 26715,
-  "pairs_judged_same": 19510,
+  "waiting_for_judge": 1,
+  "pairs_judged": 26845,
+  "pairs_judged_same": 19640,
   "judge_checked_by_expert": 25830,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
@@ -1050,13 +1050,13 @@
   "unverified": 0,
   "ruled_out_by_ai": 1456,
   "future_times": 0,
-  "reports": 7421,
+  "reports": 7425,
   "cases": 2598
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra Cyber Fraud: Police Seek Seven-Day Custody Of Accused Shruti And Mayur Bafna In ₹92.54-Crore Scam",
+    "बँक ऑफ महाराष्ट्रवर झालेल्या ९२.५४ कोटी रुपयांच्या मोठ्या सायबर हल्ल्याच्या तपासाला आता वेग आला आहे. सरकारी आणि क्रिकेट बोर्डाच्या खात्यांमधून कोट्यवधी रुपये लुटण्याच्या या प्रकरणी पुणे पोलिसांनी अटक केलेल्या मयूर बाफना…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra Cyber Fraud: Police Seek Seven-Day Custody Of Accused Shruti And Mayur Bafna In ₹92.54-Crore Scam",
+    "t": "बँक ऑफ महाराष्ट्रवर झालेल्या ९२.५४ कोटी रुपयांच्या मोठ्या सायबर हल्ल्याच्या तपासाला आता वेग आला आहे. सरकारी आणि क्रिकेट बोर्डाच्या खात्यांमधून कोट्यवधी रुपये लुटण्याच्या या प्रकरणी पुणे पोलिसांनी अटक केलेल्या मयूर बाफना…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1272,21 +1281,21 @@
     ]
    },
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1342,15 +1351,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center, Pune",
+    "area": "Wagholi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
     "place": "Baller Pub",
     "area": "Yerawada",
     "t": "Pune News : बॉलर पब गोळीबार प्रकरणात अल्पवयीन आरोपीच्या मित्राला अटक; ३० डिसेंबरपर्यंत पोल",
@@ -1410,12 +1416,6 @@
     "place": "Baner branch of Chitale Bandhu Mithaiwale",
     "area": "Baner",
     "t": "Chitale Bandhu Theft Pune : चितळे बंधूंच्या बाणेर शाखेत चोरी; शटर तोडून रोकड आणि पेनड्राइव",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Wagholi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-27"
    },
    {
