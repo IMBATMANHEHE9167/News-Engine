@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T04:31:18.096Z",
+ "updated": "2026-12-27T05:34:48.646Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 25320,
-  "pairs_judged_same": 18189,
+  "pairs_judged": 25387,
+  "pairs_judged_same": 18252,
   "judge_checked_by_expert": 24970,
   "judge_overturned_by_expert": 7112,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
-  "placed_spot": 418,
+  "placed_spot": 420,
   "placed_neighbourhood": 446,
-  "placed_area_only": 1567,
+  "placed_area_only": 1566,
   "named_place_not_spotted": 1363,
   "unverified": 0,
   "ruled_out_by_ai": 1447,
   "future_times": 0,
-  "reports": 7347,
-  "cases": 2592
+  "reports": 7351,
+  "cases": 2593
  },
  "examples": {
   "split_cases": [
@@ -1245,10 +1245,31 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1305,15 +1326,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 12,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Morwadi junction, Great Separator Road, Pimpri",
-    "area": "Pimpri",
-    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
+    "place": "Ballr Pub parking area, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Kalyani Nagar Pub Firing: Accused Held After Exchange of Fire with Police; Gang Link ",
     "d": "2026-12-27"
    },
    {
-    "place": "Baller Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Baller Pub shooting incident : बॉलर पब गोळीबार प्रकरणात चार तासांत आरोपी जेरबंद; आयुक्त अम",
+    "place": "Morwadi junction, Great Separator Road, Pimpri",
+    "area": "Pimpri",
+    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
     "d": "2026-12-27"
    },
    {
