@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:30:19.350Z",
+ "updated": "2026-12-27T12:28:29.596Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,11 +1034,11 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 26342,
-  "pairs_judged_same": 19168,
-  "judge_checked_by_expert": 25255,
-  "judge_overturned_by_expert": 7170,
+  "waiting_for_judge": 3,
+  "pairs_judged": 26462,
+  "pairs_judged_same": 19283,
+  "judge_checked_by_expert": 25330,
+  "judge_overturned_by_expert": 7178,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
@@ -1048,15 +1048,15 @@
   "placed_area_only": 1565,
   "named_place_not_spotted": 1364,
   "unverified": 0,
-  "ruled_out_by_ai": 1452,
+  "ruled_out_by_ai": 1454,
   "future_times": 0,
-  "reports": 7394,
-  "cases": 2594
+  "reports": 7405,
+  "cases": 2593
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Police have arrested Mayur Bafna and Shruti Bafna in the ₹92-crore Bank of Maharashtra cyber fraud case for allegedly receiving ₹1.30 crore. Raids yielded seven phones, seven debit cards, five Aadhaar cards, two…",
+    "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणात वाघोलीतून दाम्पत्य अटकेत; २० कोटी रुपये गोठवण्यात यश",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Police have arrested Mayur Bafna and Shruti Bafna in the ₹92-crore Bank of Maharashtra cyber fraud case for allegedly receiving ₹1.30 crore. Raids yielded seven phones, seven debit cards, five Aadhaar cards, two…",
+    "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणात वाघोलीतून दाम्पत्य अटकेत; २० कोटी रुपये गोठवण्यात यश",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1203,7 +1203,7 @@
   "area_disagreement": [
    {
     "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
-    "case_area": "Kharadi",
+    "case_area": "Wagholi",
     "reading": "Saswad / Jejuri"
    },
    {
@@ -1244,6 +1244,14 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
    {
     "source": "prb",
     "days": 6,
@@ -1350,31 +1358,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1384,6 +1367,23 @@
      "2026-12-13",
      "2026-12-15",
      "2026-12-23"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kharadi data center, Pune",
+    "area": "Wagholi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
     "place": "Chitale Bandhu shop",
     "area": "Baner",
     "t": "Pune News : पुण्यात चितळे बंधूंच्या दुकानावर चोरट्यांचा डल्ला; शटर उचकटून मिठाई आणि रोकड ल",
@@ -1413,21 +1419,15 @@
     "d": "2026-12-27"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "place": "Morwadi, old Pune-Mumbai highway",
+    "area": "Pimpri",
+    "t": "Speeding tanker kills woman heading to college in Pune’s Pimpri-Chinchwad",
     "d": "2026-12-27"
    },
    {
     "place": "Kheshe Park in Lohegaon",
     "area": "Old city peths",
     "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Morwadi junction, Great Separator Road, Pimpri",
-    "area": "Pimpri",
-    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
     "d": "2026-12-27"
    },
    {
