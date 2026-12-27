@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:34:48.646Z",
+ "updated": "2026-12-27T06:33:48.408Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 25387,
-  "pairs_judged_same": 18252,
-  "judge_checked_by_expert": 24970,
+  "waiting_for_judge": 2,
+  "pairs_judged": 25476,
+  "pairs_judged_same": 18333,
+  "judge_checked_by_expert": 24980,
   "judge_overturned_by_expert": 7112,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
-  "placed_spot": 420,
-  "placed_neighbourhood": 446,
-  "placed_area_only": 1566,
+  "placed_spot": 421,
+  "placed_neighbourhood": 447,
+  "placed_area_only": 1564,
   "named_place_not_spotted": 1363,
   "unverified": 0,
-  "ruled_out_by_ai": 1447,
+  "ruled_out_by_ai": 1448,
   "future_times": 0,
-  "reports": 7351,
+  "reports": 7358,
   "cases": 2593
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra: बँक ऑफ महाराष्ट्र सायबर दरोडा ; तपासासाठी एनआयएच्या तज्ज्ञांची मदत",
+    "Pune Couple Arrested In ₹92.54-Crore Bank Of Maharashtra Cyber Fraud Case",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra: बँक ऑफ महाराष्ट्र सायबर दरोडा ; तपासासाठी एनआयएच्या तज्ज्ञांची मदत",
+    "t": "Pune Couple Arrested In ₹92.54-Crore Bank Of Maharashtra Cyber Fraud Case",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,15 +1245,24 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "ppl",
-    "days": 7,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
@@ -1264,12 +1273,27 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
+    "source": "abp",
+    "days": 8,
     "examples": [
+     "2026-11-18",
      "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1309,18 +1333,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1343,18 +1355,6 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1401,21 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Ballr Pub parking area, Kalyani Nagar",
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Ballr pub parking area, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune Kalyani Nagar Pub Firing: Accused Held After Exchange of Fire with Police; Gang Link ",
+    "t": "Pune Ballr Pub Firing: Accused Shoots At Police, Caught Within 4 Hours After Retaliation",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Kheshe Park in Lohegaon",
+    "area": "Old city peths",
+    "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
     "d": "2026-12-27"
    },
    {
     "place": "Morwadi junction, Great Separator Road, Pimpri",
     "area": "Pimpri",
     "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-27"
    },
    {
@@ -1458,12 +1464,6 @@
     "place": "Somatane Phata on old Pune-Mumbai highway",
     "area": "Junnar / Ambegaon taluka",
     "t": "Somatane Phata Triple Crash at 11 pm: Tempo Hits Alto, Then Innova on Old Pune-Mumbai High",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "near Lakadi to Jalochi road",
-    "area": "Baramati",
-    "t": "Baramati Instagram Crime: इन्स्टाग्रामवरील ओळखीतून अल्पवयीन मुलीवर अत्याचार; बारामतीत आरोप",
     "d": "2026-12-26"
    },
    {
