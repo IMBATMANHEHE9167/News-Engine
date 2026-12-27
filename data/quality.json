@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T08:29:11.978Z",
+ "updated": "2026-12-27T09:27:32.090Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 83,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 25712,
-  "pairs_judged_same": 18538,
-  "judge_checked_by_expert": 25055,
-  "judge_overturned_by_expert": 7118,
+  "waiting_for_judge": 1,
+  "pairs_judged": 26090,
+  "pairs_judged_same": 18913,
+  "judge_checked_by_expert": 25130,
+  "judge_overturned_by_expert": 7140,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
-  "placed_neighbourhood": 446,
-  "placed_area_only": 1566,
+  "placed_neighbourhood": 447,
+  "placed_area_only": 1564,
   "named_place_not_spotted": 1363,
   "unverified": 0,
   "ruled_out_by_ai": 1451,
   "future_times": 0,
-  "reports": 7374,
-  "cases": 2595
+  "reports": 7385,
+  "cases": 2593
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,47 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1297,31 +1338,11 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1334,27 +1355,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Kharadi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "place": "near Ballr pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "The latest clip captures movement along a fenced lane at around 9:48 pm on Sunday near Bal",
     "d": "2026-12-27"
    },
    {
-    "place": "Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Crime Ballr pub: बॉलर पबबाहेर गोळीबार करण्यासाठी आंदेकर टोळीचा पॅटर्न वापरला, 'त्या' ",
+    "place": "Kharadi data center, Pune",
+    "area": "Kharadi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-27"
    },
    {
