@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:28:29.596Z",
+ "updated": "2026-12-27T13:29:33.474Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 26462,
-  "pairs_judged_same": 19283,
-  "judge_checked_by_expert": 25330,
-  "judge_overturned_by_expert": 7178,
+  "waiting_for_judge": 0,
+  "pairs_judged": 26528,
+  "pairs_judged_same": 19343,
+  "judge_checked_by_expert": 25380,
+  "judge_overturned_by_expert": 7183,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
   "placed_neighbourhood": 447,
-  "placed_area_only": 1565,
-  "named_place_not_spotted": 1364,
+  "placed_area_only": 1566,
+  "named_place_not_spotted": 1365,
   "unverified": 0,
   "ruled_out_by_ai": 1454,
   "future_times": 0,
-  "reports": 7405,
-  "cases": 2593
+  "reports": 7408,
+  "cases": 2594
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1370,14 +1378,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1401,21 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Wagholi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-27"
-   },
-   {
     "place": "Chitale Bandhu shop",
     "area": "Baner",
     "t": "Pune News : पुण्यात चितळे बंधूंच्या दुकानावर चोरट्यांचा डल्ला; शटर उचकटून मिठाई आणि रोकड ल",
     "d": "2026-12-27"
    },
    {
-    "place": "Ballr Pub, Kalyani Nagar",
+    "place": "near Market Yard, Chakan",
+    "area": "Chakan",
+    "t": "चाकण-महाळुंगे परिसरात कोयता गँगची दहशत",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "outside Baller Pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Sources claim a suspect detained in the Kalyani Nagar Ballr Pub firing case, suspected to ",
+    "t": "‘पिक्चर अभी बाकी है...! बॉलर पब गोळीबारामागे रोहित गोदारा गँग? धमकीची पोस्ट व्हायरल",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Kharadi data center, Pune",
+    "area": "Wagholi",
+    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-27"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Market Yard",
     "area": "Market Yard",
     "t": "Mobile Thieves Caught in Pune’s Market Yard; 13 Stolen Phones Seized in Two Actions, Shopk",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Ahinawewadi-Muktainagar near Otur",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Girl Playing in Courtyard Killed in Leopard Attack Near Otur in Junnar; Third Serious Inci",
     "d": "2026-12-26"
    }
   ],
