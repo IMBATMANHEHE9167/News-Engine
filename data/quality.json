@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:34:01.044Z",
+ "updated": "2026-12-27T04:31:18.096Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 25144,
-  "pairs_judged_same": 18014,
+  "waiting_for_judge": 0,
+  "pairs_judged": 25320,
+  "pairs_judged_same": 18189,
   "judge_checked_by_expert": 24970,
   "judge_overturned_by_expert": 7112,
   "non_incident_wording": 10,
@@ -1046,11 +1046,11 @@
   "placed_spot": 418,
   "placed_neighbourhood": 446,
   "placed_area_only": 1567,
-  "named_place_not_spotted": 1364,
+  "named_place_not_spotted": 1363,
   "unverified": 0,
   "ruled_out_by_ai": 1447,
   "future_times": 0,
-  "reports": 7339,
+  "reports": 7347,
   "cases": 2592
  },
  "examples": {
@@ -1245,6 +1245,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1254,6 +1261,18 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
     ]
    },
    {
@@ -1278,18 +1297,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -1356,13 +1363,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1401,33 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Morwadi junction, Great Separator Road, Pimpri",
+    "area": "Pimpri",
+    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Baller Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Baller Pub shooting incident : बॉलर पब गोळीबार प्रकरणात चार तासांत आरोपी जेरबंद; आयुक्त अम",
+    "d": "2026-12-27"
+   },
+   {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
     "d": "2026-12-27"
    },
    {
-    "place": "Kheshe Park in Lohegaon",
-    "area": "Old city peths",
-    "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "parking area of Ballr pub in Kalyaninagar",
-    "area": "Yerawada",
-    "t": "Firing at Kalyaninagar pub, man injured; extortion angle probed",
-    "d": "2026-12-27"
-   },
-   {
     "place": "Tunnel T2, Missing Link section, Pune-Mumbai Expressway",
     "area": "Lonavala / Maval",
     "t": "Woman killed, bus driver injured in accident at Missing Link tunnel",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Morwadi junction, Great Separator Road, Pimpri",
-    "area": "Pimpri",
-    "t": "20-year-old engineering student killed as fuel tanker hits scooter in Pimpri",
     "d": "2026-12-27"
    },
    {
@@ -1489,6 +1483,12 @@
     "area": "Junnar / Ambegaon taluka",
     "t": "Girl Playing in Courtyard Killed in Leopard Attack Near Otur in Junnar; Third Serious Inci",
     "d": "2026-12-26"
+   },
+   {
+    "place": "Theur Phata, Kunjirwadi",
+    "area": "Loni Kalbhor",
+    "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
+    "d": "2026-12-25"
    }
   ],
   "future_times": []
