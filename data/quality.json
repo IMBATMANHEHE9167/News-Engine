@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:25:44.009Z",
+ "updated": "2026-12-27T15:28:15.748Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 26691,
-  "pairs_judged_same": 19496,
-  "judge_checked_by_expert": 25480,
-  "judge_overturned_by_expert": 7193,
+  "waiting_for_judge": 0,
+  "pairs_judged": 26692,
+  "pairs_judged_same": 19497,
+  "judge_checked_by_expert": 25580,
+  "judge_overturned_by_expert": 7194,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
-  "placed_neighbourhood": 446,
+  "placed_neighbourhood": 447,
   "placed_area_only": 1567,
-  "named_place_not_spotted": 1365,
+  "named_place_not_spotted": 1366,
   "unverified": 0,
   "ruled_out_by_ai": 1455,
   "future_times": 0,
-  "reports": 7414,
-  "cases": 2594
+  "reports": 7415,
+  "cases": 2595
  },
  "examples": {
   "split_cases": [
@@ -1437,6 +1437,12 @@
     "d": "2026-12-27"
    },
    {
+    "place": "Moraya Motors, Mandavgan Farata",
+    "area": "Shirur",
+    "t": "मांडवगण फराटा येथे गॅरेजला आग",
+    "d": "2026-12-27"
+   },
+   {
     "place": "Tunnel T2, Missing Link section, Pune-Mumbai Expressway",
     "area": "Lonavala / Maval",
     "t": "Woman killed, bus driver injured in accident at Missing Link tunnel",
@@ -1482,12 +1488,6 @@
     "place": "Goodluck Chowk, Fergusson College Road, Deccan",
     "area": "Deccan / FC Road",
     "t": "Fire breaks out at Thakkar Book near Goodluck Chowk; over six students safely evacuated",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Market Yard",
-    "area": "Market Yard",
-    "t": "Mobile Thieves Caught in Pune’s Market Yard; 13 Stolen Phones Seized in Two Actions, Shopk",
     "d": "2026-12-26"
    }
   ],
