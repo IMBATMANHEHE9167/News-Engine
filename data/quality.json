@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:29:33.474Z",
+ "updated": "2026-12-27T14:25:44.009Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 26528,
-  "pairs_judged_same": 19343,
-  "judge_checked_by_expert": 25380,
-  "judge_overturned_by_expert": 7183,
+  "waiting_for_judge": 1,
+  "pairs_judged": 26691,
+  "pairs_judged_same": 19496,
+  "judge_checked_by_expert": 25480,
+  "judge_overturned_by_expert": 7193,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1566,
+  "placed_neighbourhood": 446,
+  "placed_area_only": 1567,
   "named_place_not_spotted": 1365,
   "unverified": 0,
-  "ruled_out_by_ai": 1454,
+  "ruled_out_by_ai": 1455,
   "future_times": 0,
-  "reports": 7408,
+  "reports": 7414,
   "cases": 2594
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणात वाघोलीतून दाम्पत्य अटकेत; २० कोटी रुपये गोठवण्यात यश",
+    "Bank Of Maharashtra Cyber Fraud: Police Seek Seven-Day Custody Of Accused Shruti And Mayur Bafna In ₹92.54-Crore Scam",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणात वाघोलीतून दाम्पत्य अटकेत; २० कोटी रुपये गोठवण्यात यश",
+    "t": "Bank Of Maharashtra Cyber Fraud: Police Seek Seven-Day Custody Of Accused Shruti And Mayur Bafna In ₹92.54-Crore Scam",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,11 +1245,12 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1258,6 +1259,31 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1273,14 +1299,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1290,15 +1308,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1378,15 +1387,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 12,
     "examples": [
@@ -1401,27 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Chitale Bandhu shop",
-    "area": "Baner",
-    "t": "Pune News : पुण्यात चितळे बंधूंच्या दुकानावर चोरट्यांचा डल्ला; शटर उचकटून मिठाई आणि रोकड ल",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "near Market Yard, Chakan",
-    "area": "Chakan",
-    "t": "चाकण-महाळुंगे परिसरात कोयता गँगची दहशत",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "outside Baller Pub, Kalyani Nagar",
+    "place": "parking area outside Ballr pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "‘पिक्चर अभी बाकी है...! बॉलर पब गोळीबारामागे रोहित गोदारा गँग? धमकीची पोस्ट व्हायरल",
+    "t": "Pune Ballr Pub Firing Case: Accused Sumit Parkale Remanded In Police Custody Till December",
     "d": "2026-12-27"
    },
    {
     "place": "Kharadi data center, Pune",
     "area": "Wagholi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Chitale Bandhu shop",
+    "area": "Baner",
+    "t": "पुण्यात चितळे बंधूंच्या दुकानात चोरी; प्रसिद्ध मिठाईसह रोकड लंपास, CCTV फुटेज समोर .. Pune",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "near Market Yard, Chakan",
+    "area": "Chakan",
+    "t": "चाकण-महाळुंगे परिसरात कोयता गँगची दहशत",
     "d": "2026-12-27"
    },
    {
