@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:28:15.748Z",
+ "updated": "2026-12-27T16:30:40.439Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 26692,
-  "pairs_judged_same": 19497,
-  "judge_checked_by_expert": 25580,
-  "judge_overturned_by_expert": 7194,
+  "pairs_judged": 26705,
+  "pairs_judged_same": 19503,
+  "judge_checked_by_expert": 25655,
+  "judge_overturned_by_expert": 7201,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
   "placed_neighbourhood": 447,
-  "placed_area_only": 1567,
-  "named_place_not_spotted": 1366,
+  "placed_area_only": 1569,
+  "named_place_not_spotted": 1368,
   "unverified": 0,
   "ruled_out_by_ai": 1455,
   "future_times": 0,
-  "reports": 7415,
-  "cases": 2595
+  "reports": 7419,
+  "cases": 2598
  },
  "examples": {
   "split_cases": [
@@ -1245,20 +1245,32 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1284,18 +1296,6 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Baner branch of Chitale Bandhu Mithaiwale",
+    "area": "Baner",
+    "t": "Chitale Bandhu Theft Pune : चितळे बंधूंच्या बाणेर शाखेत चोरी; शटर तोडून रोकड आणि पेनड्राइव",
+    "d": "2026-12-27"
+   },
+   {
     "place": "parking area outside Ballr pub, Kalyani Nagar",
     "area": "Yerawada",
     "t": "Pune Ballr Pub Firing Case: Accused Sumit Parkale Remanded In Police Custody Till December",
@@ -1410,12 +1416,6 @@
     "place": "Kharadi data center, Pune",
     "area": "Wagholi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Chitale Bandhu shop",
-    "area": "Baner",
-    "t": "पुण्यात चितळे बंधूंच्या दुकानात चोरी; प्रसिद्ध मिठाईसह रोकड लंपास, CCTV फुटेज समोर .. Pune",
     "d": "2026-12-27"
    },
    {
@@ -1434,6 +1434,18 @@
     "place": "Kheshe Park in Lohegaon",
     "area": "Old city peths",
     "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Virwadi-2, Madanwadi",
+    "area": "Indapur",
+    "t": "मदनवाडीतील खुनाचा भिगवण पोलिसांकडून छडा",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Tupe Vasti, Sainagar, Uruli Kanchan",
+    "area": "Loni Kalbhor",
+    "t": "उरुळीत तीन तोळे सोन्यासाठी वडिलांना ठार मारण्याची धमकी",
     "d": "2026-12-27"
    },
    {
@@ -1476,18 +1488,6 @@
     "place": "Wagholi and Ashtapur farmhouse",
     "area": "Wagholi",
     "t": "व्यावसायिकाचे अपहरण करून उकळली ५० लाखांची खंडणी",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Somatane Phata on old Pune-Mumbai highway",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Somatane Phata Triple Crash at 11 pm: Tempo Hits Alto, Then Innova on Old Pune-Mumbai High",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Goodluck Chowk, Fergusson College Road, Deccan",
-    "area": "Deccan / FC Road",
-    "t": "Fire breaks out at Thakkar Book near Goodluck Chowk; over six students safely evacuated",
     "d": "2026-12-26"
    }
   ],
