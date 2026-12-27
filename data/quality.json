@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:27:32.090Z",
+ "updated": "2026-12-27T10:31:22.819Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 83,
+  "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 26090,
-  "pairs_judged_same": 18913,
-  "judge_checked_by_expert": 25130,
-  "judge_overturned_by_expert": 7140,
+  "waiting_for_judge": 0,
+  "pairs_judged": 26141,
+  "pairs_judged_same": 18962,
+  "judge_checked_by_expert": 25180,
+  "judge_overturned_by_expert": 7155,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
   "placed_neighbourhood": 447,
-  "placed_area_only": 1564,
-  "named_place_not_spotted": 1363,
+  "placed_area_only": 1565,
+  "named_place_not_spotted": 1364,
   "unverified": 0,
   "ruled_out_by_ai": 1451,
   "future_times": 0,
-  "reports": 7385,
-  "cases": 2593
+  "reports": 7387,
+  "cases": 2594
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud: Pune Police Arrest Shruti Bafna and Mayur Bafna in ₹92.54 Crore Case",
+    "Pune couple arrested in Bank of Maharashtra cyber fraud case, Rs 1.30 crore siphoned off",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud: Pune Police Arrest Shruti Bafna and Mayur Bafna in ₹92.54 Crore Case",
+    "t": "Pune couple arrested in Bank of Maharashtra cyber fraud case, Rs 1.30 crore siphoned off",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1298,18 +1322,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1343,18 +1355,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -1401,15 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Ballr pub, Kalyani Nagar",
+    "place": "Ballr club parking, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "The latest clip captures movement along a fenced lane at around 9:48 pm on Sunday near Bal",
+    "t": "Pune Crime Ballr pub: पुण्यातील बॉलर पबबाहेर गोळीबार, पोलीस आयुक्तांनी मुख्यमंत्र्यांना फो",
     "d": "2026-12-27"
    },
    {
     "place": "Kharadi data center, Pune",
     "area": "Kharadi",
     "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "d": "2026-12-27"
+   },
+   {
+    "place": "Chitale Bandhu shop",
+    "area": "Baner",
+    "t": "Pune: A theft was reported at the renowned Chitale Bandhu shop in Pune early Sunday mornin",
     "d": "2026-12-27"
    },
    {
@@ -1483,12 +1489,6 @@
     "area": "Junnar / Ambegaon taluka",
     "t": "Girl Playing in Courtyard Killed in Leopard Attack Near Otur in Junnar; Third Serious Inci",
     "d": "2026-12-26"
-   },
-   {
-    "place": "Theur Phata, Kunjirwadi",
-    "area": "Loni Kalbhor",
-    "t": "Pune Accident : भरधाव टेम्पोची उभ्या ट्रकला पाठीमागून जोरदार धडक; चालक ठार",
-    "d": "2026-12-25"
    }
   ],
   "future_times": []
