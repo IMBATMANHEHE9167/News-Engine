@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:30:40.439Z",
+ "updated": "2026-12-27T17:28:21.756Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,23 +1034,23 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 26705,
-  "pairs_judged_same": 19503,
-  "judge_checked_by_expert": 25655,
-  "judge_overturned_by_expert": 7201,
+  "waiting_for_judge": 1,
+  "pairs_judged": 26714,
+  "pairs_judged_same": 19509,
+  "judge_checked_by_expert": 25755,
+  "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 102,
   "placed_spot": 421,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1569,
+  "placed_neighbourhood": 446,
+  "placed_area_only": 1570,
   "named_place_not_spotted": 1368,
   "unverified": 0,
-  "ruled_out_by_ai": 1455,
+  "ruled_out_by_ai": 1456,
   "future_times": 0,
-  "reports": 7419,
+  "reports": 7421,
   "cases": 2598
  },
  "examples": {
@@ -1245,14 +1245,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1262,6 +1254,21 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1368,13 +1375,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Baner branch of Chitale Bandhu Mithaiwale",
-    "area": "Baner",
-    "t": "Chitale Bandhu Theft Pune : चितळे बंधूंच्या बाणेर शाखेत चोरी; शटर तोडून रोकड आणि पेनड्राइव",
+    "place": "Baller Pub",
+    "area": "Yerawada",
+    "t": "Pune News : बॉलर पब गोळीबार प्रकरणात अल्पवयीन आरोपीच्या मित्राला अटक; ३० डिसेंबरपर्यंत पोल",
     "d": "2026-12-27"
    },
    {
-    "place": "parking area outside Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing Case: Accused Sumit Parkale Remanded In Police Custody Till December",
+    "place": "Baner branch of Chitale Bandhu Mithaiwale",
+    "area": "Baner",
+    "t": "Chitale Bandhu Theft Pune : चितळे बंधूंच्या बाणेर शाखेत चोरी; शटर तोडून रोकड आणि पेनड्राइव",
     "d": "2026-12-27"
    },
    {
