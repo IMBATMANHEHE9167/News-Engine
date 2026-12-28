@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:25:50.070Z",
+ "updated": "2026-12-28T08:30:02.231Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,25 +1033,25 @@
  "detectors": {
   "split_cases": 17,
   "judged_same_kept_apart": 78,
-  "date_spread": 22,
+  "date_spread": 23,
   "waiting_for_judge": 0,
-  "pairs_judged": 27384,
-  "pairs_judged_same": 20154,
-  "judge_checked_by_expert": 25930,
+  "pairs_judged": 27395,
+  "pairs_judged_same": 20153,
+  "judge_checked_by_expert": 25955,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 422,
-  "placed_neighbourhood": 448,
-  "placed_area_only": 1571,
-  "named_place_not_spotted": 1369,
-  "unverified": 4,
-  "ruled_out_by_ai": 1462,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1569,
+  "named_place_not_spotted": 1368,
+  "unverified": 0,
+  "ruled_out_by_ai": 1466,
   "future_times": 0,
-  "reports": 7462,
-  "cases": 2602
+  "reports": 7464,
+  "cases": 2601
  },
  "examples": {
   "split_cases": [
@@ -1124,6 +1124,13 @@
   ],
   "date_spread": [
    {
+    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
+    "days": [
+     "2026-07-02",
+     "2026-12-22"
+    ]
+   },
+   {
     "t": "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
     "days": [
      "2026-12-14",
@@ -1178,13 +1185,6 @@
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
-    ]
-   },
-   {
-    "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
-    "days": [
-     "2026-11-21",
-     "2026-11-25"
     ]
    }
   ],
@@ -1245,6 +1245,21 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1278,26 +1293,11 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Madanwadi-Virwadi number two",
+    "area": "Bavdhan",
+    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
+    "d": "2026-12-28"
+   },
+   {
     "place": "Kolhewadi, Sinhagad Road",
     "area": "Sinhgad Road",
     "t": "Pune Crime News : पुण्यात गुरु-शिष्याच्या नात्याला काळिमा! एक्स्ट्रा क्लासच्या नावाखाली घर",
@@ -1440,12 +1446,6 @@
     "place": "Kheshe Park in Lohegaon",
     "area": "Old city peths",
     "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Virwadi-2, Madanwadi",
-    "area": "Indapur",
-    "t": "मदनवाडीतील खुनाचा भिगवण पोलिसांकडून छडा",
     "d": "2026-12-27"
    },
    {
