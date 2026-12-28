@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:23:24.105Z",
+ "updated": "2026-12-28T10:32:36.832Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 27401,
-  "pairs_judged_same": 20156,
-  "judge_checked_by_expert": 26005,
+  "waiting_for_judge": 0,
+  "pairs_judged": 27413,
+  "pairs_judged_same": 20165,
+  "judge_checked_by_expert": 26030,
   "judge_overturned_by_expert": 7219,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 422,
-  "placed_neighbourhood": 449,
-  "placed_area_only": 1569,
-  "named_place_not_spotted": 1368,
+  "placed_neighbourhood": 448,
+  "placed_area_only": 1572,
+  "named_place_not_spotted": 1370,
   "unverified": 0,
-  "ruled_out_by_ai": 1468,
+  "ruled_out_by_ai": 1470,
   "future_times": 0,
-  "reports": 7468,
-  "cases": 2602
+  "reports": 7473,
+  "cases": 2604
  },
  "examples": {
   "split_cases": [
@@ -1245,12 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xlkm",
-    "days": 3,
+    "source": "ptm",
+    "days": 15,
     "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
@@ -1260,6 +1263,35 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1287,18 +1319,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1308,14 +1328,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 13,
     "examples": [
@@ -1400,6 +1400,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Gujarwadi Phata, Katraj",
+    "area": "Katraj",
+    "t": "दाम्पत्याच्या दुचाकीला ट्रकची धडक; पत्नीचा मृत्यू, पती गंभीर जखमी, कात्रज चौकातील घटना",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "Madanwadi-Virwadi number two",
+    "area": "Indapur",
+    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
+    "d": "2026-12-28"
+   },
    {
     "place": "Kolhewadi, Sinhagad Road",
     "area": "Sinhgad Road",
@@ -1476,18 +1488,6 @@
     "place": "housing project in Punawale",
     "area": "Wakad",
     "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Bhagat Vasti, Medankarwadi, Chakan",
-    "area": "Chakan",
-    "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Wagholi and Ashtapur farmhouse",
-    "area": "Wagholi",
-    "t": "व्यावसायिकाचे अपहरण करून उकळली ५० लाखांची खंडणी",
     "d": "2026-12-26"
    }
   ],
