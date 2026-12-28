@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:32:36.832Z",
+ "updated": "2026-12-28T11:30:58.467Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27413,
-  "pairs_judged_same": 20165,
-  "judge_checked_by_expert": 26030,
-  "judge_overturned_by_expert": 7219,
+  "pairs_judged": 27508,
+  "pairs_judged_same": 20252,
+  "judge_checked_by_expert": 26080,
+  "judge_overturned_by_expert": 7224,
   "non_incident_wording": 10,
-  "area_disagreement": 48,
+  "area_disagreement": 49,
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 422,
-  "placed_neighbourhood": 448,
-  "placed_area_only": 1572,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1571,
   "named_place_not_spotted": 1370,
   "unverified": 0,
   "ruled_out_by_ai": 1470,
   "future_times": 0,
-  "reports": 7473,
-  "cases": 2604
+  "reports": 7476,
+  "cases": 2605
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
+    "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
+    "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
+    "case_area": "Wagholi",
+    "reading": "Bhor"
+   },
+   {
     "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "case_area": "Wagholi",
     "reading": "Saswad / Jejuri"
@@ -1235,15 +1240,19 @@
     "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
     "case_area": "Bavdhan",
     "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "Cops foil ‘Special 26’ operation, rescue 2 brothers kidnapped for Rs 2.5 crores ransom; 4 held",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
    {
     "source": "ptm",
     "days": 15,
@@ -1254,15 +1263,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Gangadham",
+    "area": "Wagholi",
+    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "car park outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Ballr Pub Firing Case: Two More Suspects Detained From Bhigwan; ₹1.5 Lakh Payment to ",
+    "d": "2026-12-28"
+   },
+   {
     "place": "Gujarwadi Phata, Katraj",
     "area": "Katraj",
     "t": "दाम्पत्याच्या दुचाकीला ट्रकची धडक; पत्नीचा मृत्यू, पती गंभीर जखमी, कात्रज चौकातील घटना",
@@ -1416,18 +1428,6 @@
     "place": "Kolhewadi, Sinhagad Road",
     "area": "Sinhgad Road",
     "t": "Pune Crime News : पुण्यात गुरु-शिष्याच्या नात्याला काळिमा! एक्स्ट्रा क्लासच्या नावाखाली घर",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Gangadham",
-    "area": "Wagholi",
-    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "outside Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "A Pune court has remanded 19-year-old Sumit Parkale to police custody till December 30 in ",
     "d": "2026-12-28"
    },
    {

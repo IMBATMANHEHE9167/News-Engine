@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28T10:24:33.744Z",
- "total": 7473,
- "added": 5,
+ "updated": "2026-12-28T11:24:28.664Z",
+ "total": 7476,
+ "added": 3,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -72,7 +72,7 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 4,
+   "found": 5,
    "added": 1,
    "note": ""
   },
@@ -89,7 +89,7 @@
    "name": "Pune Pulse",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 3,
-   "added": 1,
+   "found": 5,
+   "added": 2,
    "note": ""
   },
   {
@@ -153,7 +153,7 @@
    "name": "Lokmat",
    "ok": true,
    "found": 2,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -170,7 +170,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xppl",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xprp",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }
