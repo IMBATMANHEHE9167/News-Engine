@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:30:02.231Z",
+ "updated": "2026-12-28T09:23:24.105Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1033,12 +1033,12 @@
  "detectors": {
   "split_cases": 17,
   "judged_same_kept_apart": 78,
-  "date_spread": 23,
-  "waiting_for_judge": 0,
-  "pairs_judged": 27395,
-  "pairs_judged_same": 20153,
-  "judge_checked_by_expert": 25955,
-  "judge_overturned_by_expert": 7204,
+  "date_spread": 22,
+  "waiting_for_judge": 1,
+  "pairs_judged": 27401,
+  "pairs_judged_same": 20156,
+  "judge_checked_by_expert": 26005,
+  "judge_overturned_by_expert": 7219,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
@@ -1048,10 +1048,10 @@
   "placed_area_only": 1569,
   "named_place_not_spotted": 1368,
   "unverified": 0,
-  "ruled_out_by_ai": 1466,
+  "ruled_out_by_ai": 1468,
   "future_times": 0,
-  "reports": 7464,
-  "cases": 2601
+  "reports": 7468,
+  "cases": 2602
  },
  "examples": {
   "split_cases": [
@@ -1124,13 +1124,6 @@
   ],
   "date_spread": [
    {
-    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
-    "days": [
-     "2026-07-02",
-     "2026-12-22"
-    ]
-   },
-   {
     "t": "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
     "days": [
      "2026-12-14",
@@ -1185,6 +1178,13 @@
      "2026-11-13",
      "2026-12-04",
      "2026-12-07"
+    ]
+   },
+   {
+    "t": "“Why Were You Looking at Me?” Minor Argument Turns Violent in PCMC; Young Man Slashed with Cutter . . A minor argument over a seemingly simple question “Why were you looking at me?” reportedly turned violent in…",
+    "days": [
+     "2026-11-21",
+     "2026-11-25"
     ]
    }
   ],
@@ -1244,6 +1244,24 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1357,24 +1375,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1400,12 +1400,6 @@
    }
   ],
   "named_place_not_spotted": [
-   {
-    "place": "Madanwadi-Virwadi number two",
-    "area": "Bavdhan",
-    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
-    "d": "2026-12-28"
-   },
    {
     "place": "Kolhewadi, Sinhagad Road",
     "area": "Sinhgad Road",
@@ -1488,6 +1482,12 @@
     "place": "Bhagat Vasti, Medankarwadi, Chakan",
     "area": "Chakan",
     "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
+    "d": "2026-12-26"
+   },
+   {
+    "place": "Wagholi and Ashtapur farmhouse",
+    "area": "Wagholi",
+    "t": "व्यावसायिकाचे अपहरण करून उकळली ५० लाखांची खंडणी",
     "d": "2026-12-26"
    }
   ],
