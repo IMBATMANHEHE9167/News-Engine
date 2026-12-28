@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:24:03.542Z",
+ "updated": "2026-12-28T20:23:37.123Z",
  "total": 7498,
  "added": 0,
  "removed": 0,
@@ -167,10 +167,10 @@
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 23,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xppl",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xcp",
@@ -290,7 +290,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xlks",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtv9",
