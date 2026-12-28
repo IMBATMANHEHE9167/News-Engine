@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28T00:23:52.125Z",
- "total": 7426,
- "added": 0,
+ "updated": "2026-12-28T01:24:12.279Z",
+ "total": 7432,
+ "added": 6,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -65,7 +65,7 @@
    "name": "Times of India",
    "ok": true,
    "found": 5,
-   "added": 0,
+   "added": 3,
    "note": ""
   },
   {
@@ -162,7 +162,7 @@
    "ok": true,
    "found": 14,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xptm",
@@ -170,7 +170,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xppl",
