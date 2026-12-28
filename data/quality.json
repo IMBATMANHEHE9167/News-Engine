@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T04:20:49.207Z",
+ "updated": "2026-12-28T05:26:49.450Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27080,
-  "pairs_judged_same": 19865,
+  "pairs_judged": 27175,
+  "pairs_judged_same": 19959,
   "judge_checked_by_expert": 25930,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 421,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1571,
+  "placed_neighbourhood": 448,
+  "placed_area_only": 1570,
   "named_place_not_spotted": 1368,
   "unverified": 1,
-  "ruled_out_by_ai": 1460,
+  "ruled_out_by_ai": 1461,
   "future_times": 0,
-  "reports": 7444,
+  "reports": 7447,
   "cases": 2601
  },
  "examples": {
@@ -1245,6 +1245,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1307,13 +1314,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Ballr pub parking area, Kalyani Nagar",
+    "place": "Baller Pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing: Accused Sumit Parkale In Police Custody Till December 30",
+    "t": "Pune Pub Firing Case: गोदारा टोळीकडून २ लाखांची सुपारी; पुण्यातील पबवर गोळीबारासाठी अल्पवय",
     "d": "2026-12-28"
    },
    {
