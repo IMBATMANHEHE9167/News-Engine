@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:26:49.450Z",
+ "updated": "2026-12-28T06:26:40.619Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27175,
-  "pairs_judged_same": 19959,
+  "pairs_judged": 27294,
+  "pairs_judged_same": 20072,
   "judge_checked_by_expert": 25930,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
   "area_disagreement": 48,
   "silent_days": 0,
   "source_gap_days": 103,
-  "placed_spot": 421,
+  "placed_spot": 422,
   "placed_neighbourhood": 448,
-  "placed_area_only": 1570,
+  "placed_area_only": 1571,
   "named_place_not_spotted": 1368,
-  "unverified": 1,
+  "unverified": 2,
   "ruled_out_by_ai": 1461,
   "future_times": 0,
-  "reports": 7447,
-  "cases": 2601
+  "reports": 7454,
+  "cases": 2602
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra: सायबर फसवणूकप्रकरणी पती- पत्नीस अटक",
+    "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्र सायबर हल्ला; बाफना दाम्पत्याला अटक, १.३० कोटींचा व्यवहार उघड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra: सायबर फसवणूकप्रकरणी पती- पत्नीस अटक",
+    "t": "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्र सायबर हल्ला; बाफना दाम्पत्याला अटक, १.३० कोटींचा व्यवहार उघड",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,10 +1245,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1335,22 +1363,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1360,18 +1372,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Baller Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Pub Firing Case: गोदारा टोळीकडून २ लाखांची सुपारी; पुण्यातील पबवर गोळीबारासाठी अल्पवय",
-    "d": "2026-12-28"
-   },
-   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "outside Ballr pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "A Pune court has remanded 19-year-old Sumit Parkale to police custody till December 30 in ",
     "d": "2026-12-28"
    },
    {
