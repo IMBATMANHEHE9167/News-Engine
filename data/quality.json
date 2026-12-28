@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:31:09.775Z",
+ "updated": "2026-12-28T13:32:49.710Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,22 +1035,22 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27543,
-  "pairs_judged_same": 20262,
-  "judge_checked_by_expert": 26155,
-  "judge_overturned_by_expert": 7268,
+  "pairs_judged": 27622,
+  "pairs_judged_same": 20332,
+  "judge_checked_by_expert": 26254,
+  "judge_overturned_by_expert": 7280,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 424,
   "placed_neighbourhood": 448,
-  "placed_area_only": 1572,
+  "placed_area_only": 1573,
   "named_place_not_spotted": 1370,
   "unverified": 0,
   "ruled_out_by_ai": 1470,
   "future_times": 0,
-  "reports": 7481,
+  "reports": 7484,
   "cases": 2607
  },
  "examples": {
@@ -1245,6 +1245,27 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1271,27 +1292,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1401,21 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Gujarwadi Phata, Katraj",
+    "area": "Katraj",
+    "t": "46-Year-Old Pune Woman Killed, Husband Injured After Speeding Truck Hits Two-Wheeler Near ",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Ballr Pub Firing Case: Fourth Accused Arrested, Court Grants Four Days' Police Custod",
+    "d": "2026-12-28"
+   },
+   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "car park outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing Case: Two More Suspects Detained From Bhigwan; ₹1.5 Lakh Payment to ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Gujarwadi Phata, Katraj",
-    "area": "Katraj",
-    "t": "दाम्पत्याच्या दुचाकीला ट्रकची धडक; पत्नीचा मृत्यू, पती गंभीर जखमी, कात्रज चौकातील घटना",
     "d": "2026-12-28"
    },
    {
