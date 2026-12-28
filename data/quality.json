@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:30:58.467Z",
+ "updated": "2026-12-28T12:31:09.775Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27508,
-  "pairs_judged_same": 20252,
-  "judge_checked_by_expert": 26080,
-  "judge_overturned_by_expert": 7224,
+  "pairs_judged": 27543,
+  "pairs_judged_same": 20262,
+  "judge_checked_by_expert": 26155,
+  "judge_overturned_by_expert": 7268,
   "non_incident_wording": 10,
-  "area_disagreement": 49,
+  "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 103,
-  "placed_spot": 422,
-  "placed_neighbourhood": 449,
-  "placed_area_only": 1571,
+  "placed_spot": 424,
+  "placed_neighbourhood": 448,
+  "placed_area_only": 1572,
   "named_place_not_spotted": 1370,
   "unverified": 0,
   "ruled_out_by_ai": 1470,
   "future_times": 0,
-  "reports": 7476,
-  "cases": 2605
+  "reports": 7481,
+  "cases": 2607
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
+    "Two more arrested in Bank of Maharashtra cyber fraud case",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
+    "t": "Two more arrested in Bank of Maharashtra cyber fraud case",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Two more arrested in Bank of Maharashtra cyber fraud case",
+    "case_area": "Wagholi",
+    "reading": "Bhor"
+   },
+   {
     "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1235,15 +1240,39 @@
     "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
-   },
-   {
-    "t": "Special 26-Inspired Kidnapping in Pune: Brothers Abducted for ₹2.5 Crore Ransom, Four Arrested",
-    "case_area": "Bavdhan",
-    "reading": "Mulshi / Pirangut"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "fpj",
     "days": 3,
@@ -1286,27 +1315,10 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1352,18 +1364,6 @@
      "2026-12-13",
      "2026-12-15",
      "2026-12-23"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
