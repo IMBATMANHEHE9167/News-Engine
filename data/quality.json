@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T01:26:59.862Z",
+ "updated": "2026-12-28T02:26:36.011Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 26918,
-  "pairs_judged_same": 19707,
+  "pairs_judged": 26948,
+  "pairs_judged_same": 19735,
   "judge_checked_by_expert": 25930,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
@@ -1050,13 +1050,13 @@
   "unverified": 1,
   "ruled_out_by_ai": 1456,
   "future_times": 0,
-  "reports": 7432,
+  "reports": 7434,
   "cases": 2601
  },
  "examples": {
   "split_cases": [
    [
-    "Cops make first arrests in BoM cyber heist case; married couple held",
+    "Pune Cyber Crime : सायबर हल्ला प्रकरणात पोलिसांना मोठे यश ,पुण्यातून बाफना दांपत्याला अटक",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Cops make first arrests in BoM cyber heist case; married couple held",
+    "t": "Pune Cyber Crime : सायबर हल्ला प्रकरणात पोलिसांना मोठे यश ,पुण्यातून बाफना दांपत्याला अटक",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,14 +1202,14 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
-    "case_area": "Baramati",
-    "reading": "Old city peths"
-   },
-   {
     "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "case_area": "Wagholi",
     "reading": "Saswad / Jejuri"
+   },
+   {
+    "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
+    "case_area": "Baramati",
+    "reading": "Old city peths"
    },
    {
     "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1254,6 +1262,18 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
@@ -1282,14 +1302,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1351,18 +1363,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Baller Pub",
-    "area": "Yerawada",
-    "t": "Pune News : बॉलर पब गोळीबार प्रकरणात अल्पवयीन आरोपीच्या मित्राला अटक; ३० डिसेंबरपर्यंत पोल",
+    "place": "Gangadham",
+    "area": "Wagholi",
+    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
     "d": "2026-12-28"
    },
    {
-    "place": "Kharadi data center, Pune",
-    "area": "Wagholi",
-    "t": "Cyber Attack : साडेचार लाखांच्या तक्रारीतून ९२ कोटींचा सायबर हल्ला उघड; ‘ओटीपी’शिवाय ५७ बँ",
+    "place": "Baller Pub",
+    "area": "Yerawada",
+    "t": "Pune News : बॉलर पब गोळीबार प्रकरणात अल्पवयीन आरोपीच्या मित्राला अटक; ३० डिसेंबरपर्यंत पोल",
     "d": "2026-12-28"
    },
    {
