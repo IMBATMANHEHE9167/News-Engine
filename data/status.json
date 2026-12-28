@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-28T02:24:05.943Z",
- "total": 7434,
- "added": 2,
+ "updated": "2026-12-28T03:24:45.360Z",
+ "total": 7441,
+ "added": 7,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -56,8 +56,8 @@
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 11,
-   "added": 1,
+   "found": 10,
+   "added": 2,
    "note": ""
   },
   {
@@ -97,7 +97,7 @@
    "name": "Pune City Live",
    "ok": true,
    "found": 4,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -128,8 +128,8 @@
    "id": "prb",
    "name": "Dainik Prabhat",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 2,
    "note": ""
   },
   {
@@ -161,7 +161,7 @@
    "name": "Sakal",
    "ok": true,
    "found": 15,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xprp",
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xtrf",
@@ -306,7 +306,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtv9",
@@ -314,7 +314,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   }
  ]
 }
