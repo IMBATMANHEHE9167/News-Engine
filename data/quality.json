@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:32:49.710Z",
+ "updated": "2026-12-28T14:28:22.994Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 27622,
-  "pairs_judged_same": 20332,
-  "judge_checked_by_expert": 26254,
-  "judge_overturned_by_expert": 7280,
+  "waiting_for_judge": 1,
+  "pairs_judged": 27691,
+  "pairs_judged_same": 20388,
+  "judge_checked_by_expert": 26279,
+  "judge_overturned_by_expert": 7287,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
   "source_gap_days": 103,
   "placed_spot": 424,
-  "placed_neighbourhood": 448,
-  "placed_area_only": 1573,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1572,
   "named_place_not_spotted": 1370,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1470,
   "future_times": 0,
-  "reports": 7484,
+  "reports": 7488,
   "cases": 2607
  },
  "examples": {
   "split_cases": [
    [
-    "Two more arrested in Bank of Maharashtra cyber fraud case",
+    "Pune Cyber Attack : बँक ऑफ महाराष्ट्र सायबर हल्ल्यातील काही रक्कम क्रिप्टोकरन्सीमध्ये रूपांतरित; बाडमेरमधील दोघांना अटक; ९२.५४ कोटींच्या घोटाळ्याचे धागेदोरे आंतरराष्ट्रीय स्तरावर?",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Two more arrested in Bank of Maharashtra cyber fraud case",
+    "t": "Pune Cyber Attack : बँक ऑफ महाराष्ट्र सायबर हल्ल्यातील काही रक्कम क्रिप्टोकरन्सीमध्ये रूपांतरित; बाडमेरमधील दोघांना अटक; ९२.५४ कोटींच्या घोटाळ्याचे धागेदोरे आंतरराष्ट्रीय स्तरावर?",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1266,11 +1282,12 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
+    "source": "xpkn",
+    "days": 3,
     "examples": [
-     "2026-12-11",
-     "2026-12-15"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1322,15 +1339,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1367,14 +1375,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1401,33 +1401,33 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Gujarwadi Phata, Katraj",
-    "area": "Katraj",
-    "t": "46-Year-Old Pune Woman Killed, Husband Injured After Speeding Truck Hits Two-Wheeler Near ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing Case: Fourth Accused Arrested, Court Grants Four Days' Police Custod",
-    "d": "2026-12-28"
-   },
-   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
     "d": "2026-12-28"
    },
    {
-    "place": "Madanwadi-Virwadi number two",
-    "area": "Indapur",
-    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
+    "place": "Ballr Pub",
+    "area": "Yerawada",
+    "t": "Pune: Pune Police have arrested Mohit Jagtap in connection with the Ballr Pub firing case ",
     "d": "2026-12-28"
    },
    {
-    "place": "Kolhewadi, Sinhagad Road",
+    "place": "Kolhewadi",
     "area": "Sinhgad Road",
-    "t": "Pune Crime News : पुण्यात गुरु-शिष्याच्या नात्याला काळिमा! एक्स्ट्रा क्लासच्या नावाखाली घर",
+    "t": "Nanded City Police have arrested a 41-year-old Zilla Parishad teacher, Rajnikant Mendhe, i",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "near Gujarwadi Phata, Katraj",
+    "area": "Katraj",
+    "t": "46-Year-Old Pune Woman Killed, Husband Injured After Speeding Truck Hits Two-Wheeler Near ",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "Madanwadi-Virwadi number two",
+    "area": "Indapur",
+    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
     "d": "2026-12-28"
    },
    {
