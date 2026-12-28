@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:28:22.994Z",
+ "updated": "2026-12-28T15:28:08.920Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,11 +1034,11 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 27691,
-  "pairs_judged_same": 20388,
-  "judge_checked_by_expert": 26279,
-  "judge_overturned_by_expert": 7287,
+  "waiting_for_judge": 0,
+  "pairs_judged": 27765,
+  "pairs_judged_same": 20460,
+  "judge_checked_by_expert": 26354,
+  "judge_overturned_by_expert": 7294,
   "non_incident_wording": 10,
   "area_disagreement": 50,
   "silent_days": 0,
@@ -1047,10 +1047,10 @@
   "placed_neighbourhood": 449,
   "placed_area_only": 1572,
   "named_place_not_spotted": 1370,
-  "unverified": 1,
-  "ruled_out_by_ai": 1470,
+  "unverified": 0,
+  "ruled_out_by_ai": 1475,
   "future_times": 0,
-  "reports": 7488,
+  "reports": 7496,
   "cases": 2607
  },
  "examples": {
@@ -1245,11 +1245,51 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1291,15 +1331,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1329,37 +1360,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
     ]
    },
    {
@@ -1401,21 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Kolhewadi",
+    "area": "Sinhgad Road",
+    "t": "Pune ZP Teacher Arrested Over Alleged Sexual Exploitation of Minor Student on Extra-Class ",
+    "d": "2026-12-28"
+   },
+   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
     "d": "2026-12-28"
    },
    {
-    "place": "Ballr Pub",
+    "place": "Ballr Pub parking, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune: Pune Police have arrested Mohit Jagtap in connection with the Ballr Pub firing case ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Kolhewadi",
-    "area": "Sinhgad Road",
-    "t": "Nanded City Police have arrested a 41-year-old Zilla Parishad teacher, Rajnikant Mendhe, i",
+    "t": "पुणे येथे बॉलर पब पार्किंगमध्ये गोळीबार प्रकरण; समन्वयक मोहित जगताप बातमीची लिंक - Pune Ba",
     "d": "2026-12-28"
    },
    {
