@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:26:40.619Z",
+ "updated": "2026-12-28T07:25:50.070Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 78,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27294,
-  "pairs_judged_same": 20072,
+  "pairs_judged": 27384,
+  "pairs_judged_same": 20154,
   "judge_checked_by_expert": 25930,
   "judge_overturned_by_expert": 7204,
   "non_incident_wording": 10,
@@ -1046,17 +1046,17 @@
   "placed_spot": 422,
   "placed_neighbourhood": 448,
   "placed_area_only": 1571,
-  "named_place_not_spotted": 1368,
-  "unverified": 2,
-  "ruled_out_by_ai": 1461,
+  "named_place_not_spotted": 1369,
+  "unverified": 4,
+  "ruled_out_by_ai": 1462,
   "future_times": 0,
-  "reports": 7454,
+  "reports": 7462,
   "cases": 2602
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्र सायबर हल्ला; बाफना दाम्पत्याला अटक, १.३० कोटींचा व्यवहार उघड",
+    "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Attack: बँक ऑफ महाराष्ट्र सायबर हल्ला; बाफना दाम्पत्याला अटक, १.३० कोटींचा व्यवहार उघड",
+    "t": "Bank Of Maharashtra Cyber Attack: म्यूल अकाउंट चालवण्यासाठी 7 मोबाईलचा वापर?; बाफना दाम्पत्याकडून 12 बँक कार्ड, चेक बुकसह संशयास्पद साहित्य जप्त",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,11 +1245,24 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "xpkn",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
@@ -1272,23 +1285,19 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1301,6 +1310,18 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
+    ]
+   },
+   {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
     ]
    },
    {
@@ -1345,15 +1366,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 13,
     "examples": [
@@ -1400,6 +1400,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Kolhewadi, Sinhagad Road",
+    "area": "Sinhgad Road",
+    "t": "Pune Crime News : पुण्यात गुरु-शिष्याच्या नात्याला काळिमा! एक्स्ट्रा क्लासच्या नावाखाली घर",
+    "d": "2026-12-28"
+   },
    {
     "place": "Gangadham",
     "area": "Wagholi",
@@ -1482,12 +1488,6 @@
     "place": "Bhagat Vasti, Medankarwadi, Chakan",
     "area": "Chakan",
     "t": "A 23-year-old construction worker, Dilip Shivnath Kol, died after reportedly falling from ",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Wagholi and Ashtapur farmhouse",
-    "area": "Wagholi",
-    "t": "व्यावसायिकाचे अपहरण करून उकळली ५० लाखांची खंडणी",
     "d": "2026-12-26"
    }
   ],
