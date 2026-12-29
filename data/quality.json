@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:34:02.938Z",
+ "updated": "2026-12-29T12:30:05.744Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 81,
+  "judged_same_kept_apart": 82,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 28292,
-  "pairs_judged_same": 20927,
-  "judge_checked_by_expert": 26929,
-  "judge_overturned_by_expert": 7313,
+  "pairs_judged": 28294,
+  "pairs_judged_same": 20931,
+  "judge_checked_by_expert": 26979,
+  "judge_overturned_by_expert": 7321,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 104,
-  "placed_spot": 426,
-  "placed_neighbourhood": 449,
+  "placed_spot": 427,
+  "placed_neighbourhood": 450,
   "placed_area_only": 1585,
-  "named_place_not_spotted": 1381,
-  "unverified": 3,
-  "ruled_out_by_ai": 1490,
+  "named_place_not_spotted": 1382,
+  "unverified": 0,
+  "ruled_out_by_ai": 1493,
   "future_times": 0,
-  "reports": 7562,
-  "cases": 2623
+  "reports": 7565,
+  "cases": 2624
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,22 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1290,14 +1306,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1312,14 +1320,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1401,9 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Haveli Tehsil office",
+    "area": "Old city peths",
+    "t": "पुण्यात हवेली तहसील कार्यालयातील आंदोलन भोवले; मनसे शहराध्यक्ष साईनाथ बाबर यांच्यासह १० जण",
+    "d": "2026-12-29"
+   },
+   {
     "place": "Baller Pub",
     "area": "Yerawada",
     "t": "Pune Crime Ballr pub: इन्स्टाग्रामवरुन लोकेशन सांगितलं, बॉलर पबबाहेरच्या गोळीबारासाठी राजस",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Narhe Police Station",
+    "area": "Ambegaon / Narhe",
+    "t": "PSI, Three Constables Suspended After 17-Year-Old Boy’s Death; Family Alleges Police Assau",
     "d": "2026-12-29"
    },
    {
@@ -1443,12 +1455,6 @@
     "d": "2026-12-29"
    },
    {
-    "place": "Haveli Tehsil Office",
-    "area": "Old city peths",
-    "t": "Pune Crime MNS Sainath Babar: मनसेचे पुणे शहराध्यक्ष साईनाथ बाबर यांना अटक, पोलिसांनी घरात",
-    "d": "2026-12-29"
-   },
-   {
     "place": "Mutha village",
     "area": "Chandan Nagar",
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad M",
@@ -1482,12 +1488,6 @@
     "place": "Kolhewadi",
     "area": "Sinhgad Road",
     "t": "Pune ZP Teacher Arrested Over Alleged Sexual Exploitation of Minor Student on Extra-Class ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "near Gujarwadi Phata, Katraj",
-    "area": "Katraj",
-    "t": "46-Year-Old Pune Woman Killed, Husband Injured After Speeding Truck Hits Two-Wheeler Near ",
     "d": "2026-12-28"
    }
   ],
