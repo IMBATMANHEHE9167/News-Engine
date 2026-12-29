@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:26:14.068Z",
+ "updated": "2026-12-29T05:25:02.426Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 81,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27995,
-  "pairs_judged_same": 20672,
+  "pairs_judged": 28021,
+  "pairs_judged_same": 20696,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
@@ -1048,15 +1048,15 @@
   "placed_area_only": 1575,
   "named_place_not_spotted": 1372,
   "unverified": 0,
-  "ruled_out_by_ai": 1477,
+  "ruled_out_by_ai": 1478,
   "future_times": 0,
-  "reports": 7512,
+  "reports": 7514,
   "cases": 2611
  },
  "examples": {
   "split_cases": [
    [
-    "Bank Cyber Fraud Case |महाबँक सायबर दरोड्याशी संबंधित प्रकरणात आणखी ५ जण गजाआड",
+    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५४ कोटींच्या सायबर फसवणुकीचे धागेदोरे पिंपरी-चिंचवडपर्यंत!",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Cyber Fraud Case |महाबँक सायबर दरोड्याशी संबंधित प्रकरणात आणखी ५ जण गजाआड",
+    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५४ कोटींच्या सायबर फसवणुकीचे धागेदोरे पिंपरी-चिंचवडपर्यंत!",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1252,6 +1252,14 @@
     ]
    },
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1355,14 +1363,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Gangadham",
+    "area": "Wagholi",
+    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "d": "2026-12-29"
+   },
+   {
     "place": "open ground near Rajiv Gandhi Vasahat",
     "area": "Bibwewadi",
     "t": "Pune Country Made Pistol Seizure: पुण्यात १८ वर्षीय तरुण गावठी कट्ट्यासह जेरबंद; दोन जिवंत",
@@ -1417,12 +1423,6 @@
     "area": "Ravet / Dehu Road",
     "t": "Kiwale man dupes Vishalnagar trader of Rs30 lakh in land deal",
     "d": "2026-12-29"
-   },
-   {
-    "place": "Gangadham",
-    "area": "Wagholi",
-    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
-    "d": "2026-12-28"
    },
    {
     "place": "Kolhewadi",
