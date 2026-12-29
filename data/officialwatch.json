@@ -1,9 +1,29 @@
 {
- "checked": "2026-12-28T10:23:39.604Z",
+ "checked": "2026-12-29T10:01:44.914Z",
  "ncrb_latest": null,
- "searches_ok": 7,
- "failed": [],
+ "searches_ok": 6,
+ "failed": [
+  "Pune rural police crime statistics: HTTPError"
+ ],
  "items": [
+  {
+   "t": "Supriya Sule sounds alarm over rising crime in Pune, urges CM Fadnavis for police review",
+   "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZjQ0SWpBdlFnRmtVck5sakhQZjdiRG1naGNRMUtZX0FsU0tseTJJUUduUlNNa2J1SlJVcnFvcFItRW9YaFM5Y2pkdlJxVDRxREdfc1QxSzZ4bWpjVTlEMzE3WnE1TEotbDhGXzMzbGNVcWZsQlZvOTJBLXZaZUVsejk4TVhVUFhCZFoteE9rVGVwSW1TTVhna2YxenVMTFRrMjNJWkZQdG1yZThvQTdyUDd0T183NFNuRUlUREFaRXJTaDJUSi1fM2VMLXdfU25sYnZfZVR3VlRBUQ?oc=5",
+   "d": "2026-12-29T09:52:29.000Z",
+   "n": "www.thehawk.in"
+  },
+  {
+   "t": "Supriya Sule Seeks Joint Police Review Over Rising Crime In Pune; Writes To CM Devendra Fadnavis",
+   "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUmE4ZzhqNm1QLVd3cUZwdVljN2lSbzdFNDIxSG5TenVXYmdDZmJqT0lFdUh3SkFlWjdKNVNvbGVvQkNDbFZaWkdzV2tfSFhEMy1JdGQtT3d4OUxGZUpuVmU1Vy1lUDAzeHctM3E1NlFsdlBtZDVRTU8tTjA5TEtlTDZteExURG4tRnpVMkNyVERDbmRxdnBFNXNaVlZUTTJ0Nzd1emhvR0tJd2hJMy1CT3Yya3ZKZEU3cEVicWEwUmNJSjByVWFDLTlKS07SAdIBQVVfeXFMUExLZXc5LTg3SWx4UDU1VGw5a0lJX3N0cjhJUUNBQ29oeDNveFQ3eXo3NXAwamQ2RzB4NlgyaWxTcnk3T0wxTEJMalZ0eEVXLUNtbjRZY1R4eERvN1NOQkhoSlVJSnVYR2I4MEx2Zno2RXlINnV2Z3U1SXJYOVV6VGVJYTJhdnpOTTNURWhYUHlEMmdJVWlPNWNvN3NUMVcxdElZOVVBYXB5aTlUU0xRYXZtVDdyM0JqaXVRdXNOVGFoVkFOY0FJMlFQVEdKaTVCeTBR?oc=5",
+   "d": "2026-12-29T09:24:45.000Z",
+   "n": "Free Press Journal"
+  },
+  {
+   "t": "Classrooms to crime: Minors’ involvement in gang crimes rises tenfold in Pune in two years",
+   "u": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQQ0czeUV3bDg5Y3cwbWItOWFoVjlnTzhwekt0RnRmd1Q3M24wQjZEOU5xVGNQd25iMTV1NzBWQU1XU1lRRDBUQnRXZTBOWFlFMFl0TE5sbjNSbmdNeDk0RUlkdWhmZTN1a0RHZGlFSXpEQ1NpX1BJajVJaVlnYUZTT2k1RmZFWWUzN3B0eENXeGFhV1drVkN3WDNfVThXYXJnanJCZFByLWpmVVdPclNRLVNaNkZiSFlzcUloek14YTJKM21Pb1p2VGZkQUhVQXJTM28tNlFuQmtNLXJ6dlUwbkJzNmozZThUU012ejJHRDdmQdIB9wFBVV95cUxPRm1YMDdDV2ZYa0xmQVlTaUdxUGlIek95bW9UT0JCZmI5UmUzRVdXUC1oYTE3UWVrYm9zcDViU21aa1N4cWpZU1BYSnVCc2VKOG92TG9BUWdqVzBBT0E5UHlRLUotbUNlRmxkbm5LYk9sbG5rcnV1S0t0dS1zaVBkdklGYXlrSE82blRTTTFNMTNFZXBqU0xhVzFpV0JtUTRfc3FRMEhEY0s0eFo4aXBkUUc3ekNHd2xnazE2aXlZTThibko1RlU4VjNMajM3NzM3TTlQN2ZTaUVqbDJxZGZfa1hLa0FwTVFSVlA1OVBfcmhPRldEcFlz?oc=5",
+   "d": "2026-12-29T00:20:00.000Z",
+   "n": "The Times of India"
+  },
   {
    "t": "Pune Crime News: पुण्यात दर 16 तासांनी 1 महिला वासनेची बळी, 10 महिन्यात 463 अत्याचाराच्या घटना",
    "u": "https://news.google.com/rss/articles/CBMiowJBVV95cUxPMGpJWmlNYXR5TDd4amV4VWtCeVJtQWpKcmdxQ2tadHFmby1Zd3RRNUk4NUZaZHZhNVE1ekhZeWVVWDdndmpQRWJrbkh0cTdZTWhDcmF6WDhLWl81c0htTEIyOW04bVo1NDk1a05LWVBuTDNPcXk2d2xtaVJjUG9NR0RtRGtrcTRTanBQWVllY3Bhcm5lSWc5dS1WRWhzbUluYy1hNWpHbVh3ZkxIRGx0Q3o1ckx4b0hrMUpGNzFycXBxNldrQ3Y2RHgwaWxwM3NyZDlMbjNYdnZHWDJ6WHR3QTBFQVlZdEdJWDdmYmlGRmpzNl9FY3pPOTJkNGJ3RnVoUkIyS1ExemExZnNUS0gyOEVIblp1R0kxNXZRYXBWSWNLbjDSAagCQVVfeXFMTWVjNFFTN1JxMTZ2WDE5ZlNpNmpQTUQ0VGwwOWd1a3FmeURSYlpjX3lCVFJjeTV2cU1KYTNKOHI5Y2hGak80SktRTDJ0NEhFUjNUTkZFYjBSdmY5RWRyZ0dEcGZFN2xybWM0cUgyTWlFWm02cDM3WFdkZW00cmJjWHpndGJRZnFacUVzNzI4dVhobVNwX05qT2h4TWxsekYzUm9BazVIWHYxcjhwMHFiVmNKVzFBcmNvMnVJN25LUjZZYUJWRUFtdEx0b1NGV1hHSjZ5ZkhLS2MzcDRaU1hLcjlvRmsxMmI3X3c1R1dLMV8ySkRWLTAyZl9hZkNKSVRVZkkyc21ObzhZSXJvYy1XUDhhZUhudnZ0ckFwSnlKX0RCdzVXNHJFb2g?oc=5",
