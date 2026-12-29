@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:28:43.139Z",
+ "updated": "2026-12-29T11:34:02.938Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 28270,
-  "pairs_judged_same": 20911,
+  "waiting_for_judge": 0,
+  "pairs_judged": 28292,
+  "pairs_judged_same": 20927,
   "judge_checked_by_expert": 26929,
   "judge_overturned_by_expert": 7313,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 104,
   "placed_spot": 426,
   "placed_neighbourhood": 449,
-  "placed_area_only": 1583,
-  "named_place_not_spotted": 1379,
-  "unverified": 0,
+  "placed_area_only": 1585,
+  "named_place_not_spotted": 1381,
+  "unverified": 3,
   "ruled_out_by_ai": 1490,
   "future_times": 0,
-  "reports": 7556,
-  "cases": 2621
+  "reports": 7562,
+  "cases": 2623
  },
  "examples": {
   "split_cases": [
@@ -1245,14 +1245,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1274,11 +1266,43 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1296,18 +1320,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 14,
     "examples": [
@@ -1400,6 +1400,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Baller Pub",
+    "area": "Yerawada",
+    "t": "Pune Crime Ballr pub: इन्स्टाग्रामवरुन लोकेशन सांगितलं, बॉलर पबबाहेरच्या गोळीबारासाठी राजस",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Moraya Living Spaces, Green Land Residency, Hirai Sitai Road, Hinjawadi Phase 1",
+    "area": "Hinjewadi",
+    "t": "Pune: Hinjawadi PG Owner, Driver Booked Over Failure To Report Thai Woman’s Stay",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "near Tuljabhavani Kala Kendra, Pune-Nashik Highway, Kandali",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "पुणे-नाशिक महामार्गावर भीषण अपघात! खासगी बसच्या धडकेत २० वर्षीय नृत्यांगना तरुणीचा मृत्यू,",
+    "d": "2026-12-29"
+   },
    {
     "place": "Shelke Wadi, Mulshi and Kasarwadi, Pimpri-Chinchwad",
     "area": "Mulshi / Pirangut",
@@ -1422,12 +1440,6 @@
     "place": "Bahuli village",
     "area": "Uttamnagar / Shivane",
     "t": "मुलीने केला प्रेमविवाह अन् आई-वडिलांनी गाठले सासर..! पतीसह सासू-सासऱ्यांनाही बेदम मारहाण",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Ballr Pub Firing Case: Pune Police Alerted In June, Why No Preventive Action? Asks Ravindr",
     "d": "2026-12-29"
    },
    {
@@ -1476,18 +1488,6 @@
     "place": "near Gujarwadi Phata, Katraj",
     "area": "Katraj",
     "t": "46-Year-Old Pune Woman Killed, Husband Injured After Speeding Truck Hits Two-Wheeler Near ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "73 Avenue Complex, Mundhawa Manjari Road",
-    "area": "Mundhwa",
-    "t": "How Nepali watchman’s room became entry point for Rs 2.55-cr heist in Pune",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Madanwadi-Virwadi number two",
-    "area": "Indapur",
-    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
     "d": "2026-12-28"
    }
   ],
