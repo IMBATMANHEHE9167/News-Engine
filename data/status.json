@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T22:24:13.621Z",
+ "updated": "2026-12-29T23:23:08.151Z",
  "total": 7595,
- "added": 1,
+ "added": 0,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -64,7 +64,7 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -184,7 +184,7 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 15,
+   "found": 7,
    "added": 0,
    "note": ""
   },
@@ -199,26 +199,26 @@
   {
    "id": "xvb",
    "name": "Varad Bhatkhande (FPJ reporter) on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 5,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpcp",
    "name": "Pune City Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 19,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xcp",
    "name": "Pune Police Commissioner on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpcc",
@@ -255,10 +255,10 @@
   {
    "id": "xmt3",
    "name": "Puneri Metro Line 3 on X",
-   "ok": true,
+   "ok": false,
    "found": 0,
    "added": 0,
-   "note": ""
+   "note": "HTTP 500"
   },
   {
    "id": "xpmp",
@@ -282,7 +282,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xskl",
