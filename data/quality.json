@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:36:54.063Z",
+ "updated": "2026-12-29T15:32:10.479Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,25 +1032,25 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 82,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 20,
-  "pairs_judged": 28444,
-  "pairs_judged_same": 21068,
-  "judge_checked_by_expert": 27129,
-  "judge_overturned_by_expert": 7349,
+  "waiting_for_judge": 25,
+  "pairs_judged": 28449,
+  "pairs_judged_same": 21071,
+  "judge_checked_by_expert": 27179,
+  "judge_overturned_by_expert": 7362,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 427,
-  "placed_neighbourhood": 449,
-  "placed_area_only": 1587,
+  "placed_neighbourhood": 450,
+  "placed_area_only": 1586,
   "named_place_not_spotted": 1382,
   "unverified": 0,
-  "ruled_out_by_ai": 1496,
+  "ruled_out_by_ai": 1498,
   "future_times": 0,
-  "reports": 7576,
+  "reports": 7579,
   "cases": 2626
  },
  "examples": {
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1262,6 +1274,18 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1311,18 +1335,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1348,18 +1360,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
     ]
    },
    {
