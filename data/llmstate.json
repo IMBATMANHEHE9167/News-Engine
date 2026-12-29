@@ -1,9 +1,10 @@
 {
  "day": "2026-12-29",
  "used": {
-  "gemini-3.5-flash-lite": 14,
-  "gemini-3.1-flash-lite": 8,
-  "gemini-3-flash-preview": 3
+  "gemini-3.5-flash-lite": 18,
+  "gemini-3.1-flash-lite": 9,
+  "gemini-3-flash-preview": 5,
+  "gemini-3.1-flash-lite-preview": 1
  },
  "rested": {},
  "errors": [],
@@ -37,24 +38,24 @@
  },
  "rest_fix": 1,
  "caps_fix": 1,
- "triaged": 22206,
+ "triaged": 22225,
  "lx_reset": 1,
  "xx_day": "2026-12-29",
  "last_run": {
-  "busy": 1,
+  "busy": 2,
   "stop": "nothing left to read, or this run's share used"
  },
- "read": 7550,
+ "read": 7556,
  "older": 0,
  "unread": 0,
  "second": 0,
  "expert": 0,
- "not_incident": 1533,
- "updated": "2026-12-29T09:21:38.648Z",
- "judged": 1065,
- "waiting": 1,
- "audited": 26879,
- "overturned": 7307,
+ "not_incident": 1534,
+ "updated": "2026-12-29T10:24:09.049Z",
+ "judged": 1067,
+ "waiting": 2,
+ "audited": 26929,
+ "overturned": 7313,
  "caps_seed": 1,
  "clusters_done": [
   "1dvo13v,1o6a71o,6zmz7a,hp89ol,ndjxcq",

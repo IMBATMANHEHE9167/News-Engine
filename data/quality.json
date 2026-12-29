@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:26:00.097Z",
+ "updated": "2026-12-29T10:28:43.139Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 28233,
-  "pairs_judged_same": 20874,
-  "judge_checked_by_expert": 26879,
-  "judge_overturned_by_expert": 7307,
+  "waiting_for_judge": 2,
+  "pairs_judged": 28270,
+  "pairs_judged_same": 20911,
+  "judge_checked_by_expert": 26929,
+  "judge_overturned_by_expert": 7313,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 104,
-  "placed_spot": 425,
+  "placed_spot": 426,
   "placed_neighbourhood": 449,
-  "placed_area_only": 1581,
-  "named_place_not_spotted": 1378,
+  "placed_area_only": 1583,
+  "named_place_not_spotted": 1379,
   "unverified": 0,
-  "ruled_out_by_ai": 1489,
+  "ruled_out_by_ai": 1490,
   "future_times": 0,
-  "reports": 7550,
-  "cases": 2618
+  "reports": 7556,
+  "cases": 2621
  },
  "examples": {
   "split_cases": [
    [
-    "Two more held in ₹92.54 crore Bank of Maharashtra cyber heist case",
+    "Fake Identities, Mule Accounts Used In Bank Of Maharashtra Cyber Fraud: Here's All You Need To Know",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Two more held in ₹92.54 crore Bank of Maharashtra cyber heist case",
+    "t": "Fake Identities, Mule Accounts Used In Bank Of Maharashtra Cyber Fraud: Here's All You Need To Know",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,35 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1270,15 +1299,6 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1288,18 +1308,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1340,14 +1348,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Shelke Wadi, Mulshi and Kasarwadi, Pimpri-Chinchwad",
+    "area": "Mulshi / Pirangut",
+    "t": "The Food and Drug Administration (FDA) has cracked down on the sale and storage of banned ",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Chandrapur",
+    "area": "Wagholi",
+    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
+    "d": "2026-12-29"
+   },
+   {
     "place": "Hotel Visava, Jambut",
     "area": "Shirur",
     "t": "जांबूतमध्ये जमावाकडून हॉटेलमध्ये धुडगूस",
@@ -1422,12 +1434,6 @@
     "place": "Haveli Tehsil Office",
     "area": "Old city peths",
     "t": "Pune Crime MNS Sainath Babar: मनसेचे पुणे शहराध्यक्ष साईनाथ बाबर यांना अटक, पोलिसांनी घरात",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Chandrapur",
-    "area": "Wagholi",
-    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
     "d": "2026-12-29"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Madanwadi-Virwadi number two",
     "area": "Indapur",
     "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Chitale Bandhu outlet, Baner",
-    "area": "Baner",
-    "t": "Baner sweet shop targeted by thieves; cash and sweets stolen from Chitale Bandhu outlet",
     "d": "2026-12-28"
    }
   ],
