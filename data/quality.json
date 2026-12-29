@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:33:58.753Z",
+ "updated": "2026-12-29T14:36:54.063Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 82,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 28294,
-  "pairs_judged_same": 20932,
-  "judge_checked_by_expert": 27054,
-  "judge_overturned_by_expert": 7336,
+  "waiting_for_judge": 20,
+  "pairs_judged": 28444,
+  "pairs_judged_same": 21068,
+  "judge_checked_by_expert": 27129,
+  "judge_overturned_by_expert": 7349,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 427,
   "placed_neighbourhood": 449,
-  "placed_area_only": 1586,
+  "placed_area_only": 1587,
   "named_place_not_spotted": 1382,
   "unverified": 0,
-  "ruled_out_by_ai": 1493,
+  "ruled_out_by_ai": 1496,
   "future_times": 0,
-  "reports": 7566,
-  "cases": 2624
+  "reports": 7576,
+  "cases": 2626
  },
  "examples": {
   "split_cases": [
@@ -1245,28 +1245,11 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1279,6 +1262,40 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1303,14 +1320,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1339,15 +1348,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Narhe Police Station",
-    "area": "Ambegaon / Narhe",
-    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "place": "near Tuljabhavani Kala Kendra, Kandali",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "जुन्नरमध्ये भरधाव ट्रॅव्हल्सची २० वर्षीय नृत्यांगणेला धडक; तरुणीचा जागीच मृत्यू, मदत न करत",
     "d": "2026-12-29"
    },
    {
@@ -1413,21 +1413,21 @@
     "d": "2026-12-29"
    },
    {
-    "place": "Baller Pub",
+    "place": "Narhe Police Station",
+    "area": "Ambegaon / Narhe",
+    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "outside Ballr Pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "Pune Crime Ballr pub: इन्स्टाग्रामवरुन लोकेशन सांगितलं, बॉलर पबबाहेरच्या गोळीबारासाठी राजस",
+    "t": "After a man was shot in the leg outside Ballr Pub in Kalyani Nagar on December 26, with po",
     "d": "2026-12-29"
    },
    {
     "place": "Moraya Living Spaces, Green Land Residency, Hirai Sitai Road, Hinjawadi Phase 1",
     "area": "Hinjewadi",
     "t": "Pune: Hinjawadi PG Owner, Driver Booked Over Failure To Report Thai Woman’s Stay",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "near Tuljabhavani Kala Kendra, Pune-Nashik Highway, Kandali",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "पुणे-नाशिक महामार्गावर भीषण अपघात! खासगी बसच्या धडकेत २० वर्षीय नृत्यांगना तरुणीचा मृत्यू,",
     "d": "2026-12-29"
    },
    {
