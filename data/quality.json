@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:24:59.936Z",
+ "updated": "2026-12-29T02:26:07.156Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 27923,
-  "pairs_judged_same": 20602,
+  "waiting_for_judge": 0,
+  "pairs_judged": 27930,
+  "pairs_judged_same": 20608,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
@@ -1044,14 +1044,14 @@
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 424,
-  "placed_neighbourhood": 447,
-  "placed_area_only": 1575,
-  "named_place_not_spotted": 1370,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1574,
+  "named_place_not_spotted": 1371,
   "unverified": 0,
   "ruled_out_by_ai": 1476,
   "future_times": 0,
-  "reports": 7507,
-  "cases": 2609
+  "reports": 7508,
+  "cases": 2610
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1343,18 +1355,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1431,6 +1431,12 @@
     "d": "2026-12-28"
    },
    {
+    "place": "73 Avenue Complex, Mundhawa Manjari Road",
+    "area": "Mundhwa",
+    "t": "How Nepali watchman’s room became entry point for Rs 2.55-cr heist in Pune",
+    "d": "2026-12-28"
+   },
+   {
     "place": "Madanwadi-Virwadi number two",
     "area": "Indapur",
     "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
@@ -1482,12 +1488,6 @@
     "place": "office parking area, Shivajinagar",
     "area": "Shivajinagar",
     "t": "21-Year-Old Pune Woman Allegedly Pressured to Convert to Islam for Marriage, Threatened Wi",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "Chimbli village, Khed taluka",
-    "area": "Dighi / Alandi",
-    "t": "पुण्यामध्ये भिंत कोसळून मोठी दुर्घटना, दोन महिलांचा जागीच मृत्यू, अनेकजण गंभीर जखमी",
     "d": "2026-12-26"
    }
   ],
