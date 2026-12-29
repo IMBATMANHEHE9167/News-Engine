@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T08:23:54.084Z",
- "total": 7537,
- "added": 16,
+ "updated": "2026-12-29T09:21:41.667Z",
+ "total": 7550,
+ "added": 13,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -56,7 +56,7 @@
    "id": "ht",
    "name": "Hindustan Times",
    "ok": true,
-   "found": 7,
+   "found": 6,
    "added": 0,
    "note": ""
   },
@@ -64,8 +64,8 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 4,
-   "added": 0,
+   "found": 5,
+   "added": 1,
    "note": ""
   },
   {
@@ -73,7 +73,7 @@
    "name": "Pune Times Mirror",
    "ok": true,
    "found": 5,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
@@ -97,14 +97,14 @@
    "name": "Pune City Live",
    "ok": true,
    "found": 2,
-   "added": 0,
+   "added": 1,
    "note": ""
   },
   {
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 1,
    "note": ""
   },
@@ -120,8 +120,8 @@
    "id": "abp",
    "name": "ABP Majha",
    "ok": true,
-   "found": 6,
-   "added": 3,
+   "found": 5,
+   "added": 0,
    "note": ""
   },
   {
@@ -144,7 +144,7 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 14,
+   "found": 15,
    "added": 1,
    "note": ""
   },
@@ -152,8 +152,8 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 7,
-   "added": 0,
+   "found": 8,
+   "added": 1,
    "note": ""
   },
   {
@@ -168,8 +168,8 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 18,
-   "added": 2,
+   "found": 15,
+   "added": 0,
    "note": ""
   },
   {
@@ -184,8 +184,8 @@
    "id": "xpkn",
    "name": "Punekar News on X",
    "ok": true,
-   "found": 11,
-   "added": 1,
+   "found": 13,
+   "added": 0,
    "note": ""
   },
   {
@@ -209,7 +209,7 @@
    "name": "Pune City Police on X",
    "ok": true,
    "found": 36,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -223,26 +223,26 @@
   {
    "id": "xpcc",
    "name": "Pimpri Chinchwad Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 8,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 4,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xtrf",
    "name": "Pune Traffic Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 3,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xmet",
@@ -263,25 +263,25 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xpmc",
    "name": "Pune Municipal Corporation on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 3,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xlkm",
    "name": "Lokmat on X",
    "ok": true,
    "found": 2,
-   "added": 2,
+   "added": 0,
    "note": ""
   },
   {
@@ -295,26 +295,26 @@
   {
    "id": "xlks",
    "name": "Loksatta on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xabp",
    "name": "ABP Majha on X",
-   "ok": false,
-   "found": 0,
-   "added": 0,
-   "note": "HTTP 404"
+   "ok": true,
+   "found": 4,
+   "added": 2,
+   "note": ""
   },
   {
    "id": "xtv9",
    "name": "TV9 Marathi on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   }
  ]
 }
