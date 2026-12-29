@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:26:34.545Z",
+ "updated": "2026-12-29T08:29:08.646Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 28059,
-  "pairs_judged_same": 20730,
-  "judge_checked_by_expert": 26804,
-  "judge_overturned_by_expert": 7299,
+  "waiting_for_judge": 4,
+  "pairs_judged": 28157,
+  "pairs_judged_same": 20804,
+  "judge_checked_by_expert": 26829,
+  "judge_overturned_by_expert": 7303,
   "non_incident_wording": 10,
-  "area_disagreement": 51,
+  "area_disagreement": 52,
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 424,
-  "placed_neighbourhood": 448,
-  "placed_area_only": 1577,
-  "named_place_not_spotted": 1373,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1579,
+  "named_place_not_spotted": 1375,
   "unverified": 0,
-  "ruled_out_by_ai": 1481,
+  "ruled_out_by_ai": 1486,
   "future_times": 0,
-  "reports": 7521,
-  "cases": 2612
+  "reports": 7537,
+  "cases": 2615
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Attack: 'खाण्यासाठी बर्गर, तर हात पुसण्यासाठी टिश्यू पेपरची मागणी; बँक ऑफ महाराष्ट्र सायबर हल्ल्यातल्या श्रुती बाफनाची पोलीस कोठडीत सुद्धा 'मिजास'?",
+    "Bank of Maharashtra Pune Crime: श्रुती बाफनाने पोलिसांकडे खरोखरच पिझ्झा आणि बर्गर खायला मागितला का? तेजस्विनी सातपुते स्पष्टच म्हणाल्या...",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Attack: 'खाण्यासाठी बर्गर, तर हात पुसण्यासाठी टिश्यू पेपरची मागणी; बँक ऑफ महाराष्ट्र सायबर हल्ल्यातल्या श्रुती बाफनाची पोलीस कोठडीत सुद्धा 'मिजास'?",
+    "t": "Bank of Maharashtra Pune Crime: श्रुती बाफनाने पोलिसांकडे खरोखरच पिझ्झा आणि बर्गर खायला मागितला का? तेजस्विनी सातपुते स्पष्टच म्हणाल्या...",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
+    "case_area": "Wagholi",
+    "reading": "Bhor"
+   },
+   {
     "t": "Two more arrested in Bank of Maharashtra cyber fraud case",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1235,15 +1240,59 @@
     "t": "Chetan practised by pretending to push Siya Goyal: Inside the rehearsal before Ketan Agarwal's Lohagad Fort murder",
     "case_area": "Lonavala / Maval",
     "reading": "Wanowrie"
-   },
-   {
-    "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
-    "case_area": "Lonavala / Maval",
-    "reading": "Market Yard"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
    {
     "source": "prb",
     "days": 6,
@@ -1257,24 +1306,20 @@
     ]
    },
    {
-    "source": "fpj",
-    "days": 3,
+    "source": "xptm",
+    "days": 2,
     "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
+    "source": "xlkm",
+    "days": 3,
     "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1290,13 +1335,6 @@
     "days": 2,
     "examples": [
      "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
      "2026-11-22"
     ]
    },
@@ -1337,44 +1375,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1401,9 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Gangadham",
+    "place": "Chandrapur",
     "area": "Wagholi",
-    "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Ballr Pub parking area",
+    "area": "Yerawada",
+    "t": "Ballr Pub Firing Case: ‘बॉलर’ पब गोळीबार प्रकरणात गोदारा टोळीचा महाराष्ट्रातील म्होरक्या अ",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Haveli tehsil office",
+    "area": "Old city peths",
+    "t": "Pune MNS Chief Sainath Babar Among 10 Booked After Fake Notes Thrown at Tehsil Office",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "near Krishna Medical, Kamrajnagar, Yerwada",
+    "area": "Yerawada",
+    "t": "Pune: A daily-wage labourer sleeping near Krishna Medical in the Kamrajnagar area of Yerwa",
     "d": "2026-12-29"
    },
    {
@@ -1416,12 +1434,6 @@
     "place": "open ground near Rajiv Gandhi Vasahat",
     "area": "Bibwewadi",
     "t": "Pune Country Made Pistol Seizure: पुण्यात १८ वर्षीय तरुण गावठी कट्ट्यासह जेरबंद; दोन जिवंत",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "parking area outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Ballr Pub firing: Fourth suspect arrested, gets four-day police custody",
     "d": "2026-12-29"
    },
    {
@@ -1476,18 +1488,6 @@
     "place": "Kheshe Park in Lohegaon",
     "area": "Old city peths",
     "t": "Man booked for sexually assaulting woman, extorting ₹20 lakh",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Tupe Vasti, Sainagar, Uruli Kanchan",
-    "area": "Loni Kalbhor",
-    "t": "उरुळीत तीन तोळे सोन्यासाठी वडिलांना ठार मारण्याची धमकी",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Moraya Motors, Mandavgan Farata",
-    "area": "Shirur",
-    "t": "मांडवगण फराटा येथे गॅरेजला आग",
     "d": "2026-12-27"
    }
   ],
