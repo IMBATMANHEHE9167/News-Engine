@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:26:07.156Z",
+ "updated": "2026-12-29T03:24:07.277Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 81,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 27930,
-  "pairs_judged_same": 20608,
+  "pairs_judged": 27989,
+  "pairs_judged_same": 20666,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
@@ -1050,7 +1050,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1476,
   "future_times": 0,
-  "reports": 7508,
+  "reports": 7509,
   "cases": 2610
  },
  "examples": {
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Vishalnagar",
-    "area": "Ravet / Dehu Road",
-    "t": "Kiwale man dupes Vishalnagar trader of Rs30 lakh in land deal",
+    "place": "parking area outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Ballr Pub firing: Fourth suspect arrested, gets four-day police custody",
     "d": "2026-12-29"
    },
    {
-    "place": "Ballr Pub parking, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "पुणे येथे बॉलर पब पार्किंगमध्ये गोळीबार प्रकरण; समन्वयक मोहित जगताप बातमीची लिंक - Pune Ba",
+    "place": "Vishalnagar",
+    "area": "Ravet / Dehu Road",
+    "t": "Kiwale man dupes Vishalnagar trader of Rs30 lakh in land deal",
     "d": "2026-12-29"
    },
    {
