@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:27:21.786Z",
+ "updated": "2026-12-29T00:26:11.665Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 78,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 27772,
-  "pairs_judged_same": 20470,
+  "waiting_for_judge": 1,
+  "pairs_judged": 27814,
+  "pairs_judged_same": 20510,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
@@ -1050,13 +1050,13 @@
   "unverified": 0,
   "ruled_out_by_ai": 1475,
   "future_times": 0,
-  "reports": 7498,
+  "reports": 7499,
   "cases": 2607
  },
  "examples": {
   "split_cases": [
    [
-    "Pune Cyber Attack : बँक ऑफ महाराष्ट्र सायबर हल्ल्यातील काही रक्कम क्रिप्टोकरन्सीमध्ये रूपांतरित; बाडमेरमधील दोघांना अटक; ९२.५४ कोटींच्या घोटाळ्याचे धागेदोरे आंतरराष्ट्रीय स्तरावर?",
+    "Bank Cyber Fraud Case |महाबँक सायबर दरोड्याशी संबंधित प्रकरणात आणखी ५ जण गजाआड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune Cyber Attack : बँक ऑफ महाराष्ट्र सायबर हल्ल्यातील काही रक्कम क्रिप्टोकरन्सीमध्ये रूपांतरित; बाडमेरमधील दोघांना अटक; ९२.५४ कोटींच्या घोटाळ्याचे धागेदोरे आंतरराष्ट्रीय स्तरावर?",
+    "t": "Bank Cyber Fraud Case |महाबँक सायबर दरोड्याशी संबंधित प्रकरणात आणखी ५ जण गजाआड",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,19 +1245,19 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Kolhewadi",
-    "area": "Sinhgad Road",
-    "t": "Pune ZP Teacher Arrested Over Alleged Sexual Exploitation of Minor Student on Extra-Class ",
-    "d": "2026-12-28"
-   },
-   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "d": "2026-12-28"
+   },
+   {
+    "place": "Kolhewadi",
+    "area": "Sinhgad Road",
+    "t": "Pune ZP Teacher Arrested Over Alleged Sexual Exploitation of Minor Student on Extra-Class ",
     "d": "2026-12-28"
    },
    {
