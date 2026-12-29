@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T16:30:43.937Z",
+ "updated": "2026-12-29T17:30:34.145Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1037,8 +1037,8 @@
   "waiting_for_judge": 0,
   "pairs_judged": 28484,
   "pairs_judged_same": 21092,
-  "judge_checked_by_expert": 27179,
-  "judge_overturned_by_expert": 7362,
+  "judge_checked_by_expert": 27229,
+  "judge_overturned_by_expert": 7376,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
@@ -1047,8 +1047,8 @@
   "placed_neighbourhood": 450,
   "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
-  "unverified": 1,
-  "ruled_out_by_ai": 1499,
+  "unverified": 0,
+  "ruled_out_by_ai": 1500,
   "future_times": 0,
   "reports": 7584,
   "cases": 2628
@@ -1413,15 +1413,15 @@
     "d": "2026-12-29"
    },
    {
-    "place": "Narhe police chowky",
-    "area": "Ambegaon / Narhe",
-    "t": "17-year-old dies by suicide in Pune, 4 cops suspended as family alleges harassment",
-    "d": "2026-12-29"
-   },
-   {
     "place": "near Tuljabhavani Kala Kendra, Kandali",
     "area": "Junnar / Ambegaon taluka",
     "t": "जुन्नरमध्ये भरधाव ट्रॅव्हल्सची २० वर्षीय नृत्यांगणेला धडक; तरुणीचा जागीच मृत्यू, मदत न करत",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Narhe Police Station",
+    "area": "Ambegaon / Narhe",
+    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
     "d": "2026-12-29"
    },
    {
