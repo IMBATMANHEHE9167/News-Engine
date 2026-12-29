@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:26:11.665Z",
+ "updated": "2026-12-29T01:24:59.936Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 78,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 27814,
-  "pairs_judged_same": 20510,
+  "pairs_judged": 27923,
+  "pairs_judged_same": 20602,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
-  "area_disagreement": 50,
+  "area_disagreement": 51,
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 424,
-  "placed_neighbourhood": 449,
-  "placed_area_only": 1572,
+  "placed_neighbourhood": 447,
+  "placed_area_only": 1575,
   "named_place_not_spotted": 1370,
   "unverified": 0,
-  "ruled_out_by_ai": 1475,
+  "ruled_out_by_ai": 1476,
   "future_times": 0,
-  "reports": 7499,
-  "cases": 2607
+  "reports": 7507,
+  "cases": 2609
  },
  "examples": {
   "split_cases": [
@@ -1212,6 +1212,11 @@
     "reading": "Bhor"
    },
    {
+    "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
+    "case_area": "Wagholi",
+    "reading": "Bhor"
+   },
+   {
     "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "case_area": "Wagholi",
     "reading": "Saswad / Jejuri"
@@ -1235,15 +1240,22 @@
     "t": "‘I Didn’t Meet Siya’: Accused’s Father Speaks After Police Search at Pune Home",
     "case_area": "Lonavala / Maval",
     "reading": "Market Yard"
-   },
-   {
-    "t": "Lohagad Murder Probe: Police Take Siya Goyal to Pune Spot Where Murder Was Allegedly Rehearsed",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
    {
     "source": "pud",
     "days": 1,
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 14,
     "examples": [
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Vishalnagar",
+    "area": "Ravet / Dehu Road",
+    "t": "Kiwale man dupes Vishalnagar trader of Rs30 lakh in land deal",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Ballr Pub parking, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "पुणे येथे बॉलर पब पार्किंगमध्ये गोळीबार प्रकरण; समन्वयक मोहित जगताप बातमीची लिंक - Pune Ba",
+    "d": "2026-12-29"
+   },
+   {
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
@@ -1410,12 +1422,6 @@
     "place": "Kolhewadi",
     "area": "Sinhgad Road",
     "t": "Pune ZP Teacher Arrested Over Alleged Sexual Exploitation of Minor Student on Extra-Class ",
-    "d": "2026-12-28"
-   },
-   {
-    "place": "Ballr Pub parking, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "पुणे येथे बॉलर पब पार्किंगमध्ये गोळीबार प्रकरण; समन्वयक मोहित जगताप बातमीची लिंक - Pune Ba",
     "d": "2026-12-28"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Chimbli village, Khed taluka",
     "area": "Dighi / Alandi",
     "t": "पुण्यामध्ये भिंत कोसळून मोठी दुर्घटना, दोन महिलांचा जागीच मृत्यू, अनेकजण गंभीर जखमी",
-    "d": "2026-12-26"
-   },
-   {
-    "place": "housing project in Punawale",
-    "area": "Wakad",
-    "t": "Punawale Engineer Death: No Helmet, No Barricading — Contractor and 4 Safety Staff Booked ",
     "d": "2026-12-26"
    }
   ],
