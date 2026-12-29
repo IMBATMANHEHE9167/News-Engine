@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:30:05.744Z",
+ "updated": "2026-12-29T13:33:58.753Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1036,21 +1036,21 @@
   "date_spread": 22,
   "waiting_for_judge": 0,
   "pairs_judged": 28294,
-  "pairs_judged_same": 20931,
-  "judge_checked_by_expert": 26979,
-  "judge_overturned_by_expert": 7321,
+  "pairs_judged_same": 20932,
+  "judge_checked_by_expert": 27054,
+  "judge_overturned_by_expert": 7336,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 104,
   "placed_spot": 427,
-  "placed_neighbourhood": 450,
-  "placed_area_only": 1585,
+  "placed_neighbourhood": 449,
+  "placed_area_only": 1586,
   "named_place_not_spotted": 1382,
   "unverified": 0,
   "ruled_out_by_ai": 1493,
   "future_times": 0,
-  "reports": 7565,
+  "reports": 7566,
   "cases": 2624
  },
  "examples": {
@@ -1245,19 +1245,19 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Narhe Police Station",
+    "area": "Ambegaon / Narhe",
+    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "d": "2026-12-29"
+   },
+   {
     "place": "Haveli Tehsil office",
     "area": "Old city peths",
     "t": "पुण्यात हवेली तहसील कार्यालयातील आंदोलन भोवले; मनसे शहराध्यक्ष साईनाथ बाबर यांच्यासह १० जण",
@@ -1410,12 +1416,6 @@
     "place": "Baller Pub",
     "area": "Yerawada",
     "t": "Pune Crime Ballr pub: इन्स्टाग्रामवरुन लोकेशन सांगितलं, बॉलर पबबाहेरच्या गोळीबारासाठी राजस",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Narhe Police Station",
-    "area": "Ambegaon / Narhe",
-    "t": "PSI, Three Constables Suspended After 17-Year-Old Boy’s Death; Family Alleges Police Assau",
     "d": "2026-12-29"
    },
    {
