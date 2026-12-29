@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:27:28.928Z",
+ "updated": "2026-12-29T07:26:34.545Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 81,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 28028,
-  "pairs_judged_same": 20703,
+  "waiting_for_judge": 1,
+  "pairs_judged": 28059,
+  "pairs_judged_same": 20730,
   "judge_checked_by_expert": 26804,
   "judge_overturned_by_expert": 7299,
   "non_incident_wording": 10,
@@ -1045,18 +1045,18 @@
   "source_gap_days": 104,
   "placed_spot": 424,
   "placed_neighbourhood": 448,
-  "placed_area_only": 1576,
-  "named_place_not_spotted": 1372,
+  "placed_area_only": 1577,
+  "named_place_not_spotted": 1373,
   "unverified": 0,
-  "ruled_out_by_ai": 1479,
+  "ruled_out_by_ai": 1481,
   "future_times": 0,
-  "reports": 7516,
-  "cases": 2611
+  "reports": 7521,
+  "cases": 2612
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५४ कोटींच्या सायबर फसवणुकीचे धागेदोरे पिंपरी-चिंचवडपर्यंत!",
+    "Bank of Maharashtra Cyber Attack: 'खाण्यासाठी बर्गर, तर हात पुसण्यासाठी टिश्यू पेपरची मागणी; बँक ऑफ महाराष्ट्र सायबर हल्ल्यातल्या श्रुती बाफनाची पोलीस कोठडीत सुद्धा 'मिजास'?",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५४ कोटींच्या सायबर फसवणुकीचे धागेदोरे पिंपरी-चिंचवडपर्यंत!",
+    "t": "Bank of Maharashtra Cyber Attack: 'खाण्यासाठी बर्गर, तर हात पुसण्यासाठी टिश्यू पेपरची मागणी; बँक ऑफ महाराष्ट्र सायबर हल्ल्यातल्या श्रुती बाफनाची पोलीस कोठडीत सुद्धा 'मिजास'?",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,39 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1280,6 +1313,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1301,30 +1346,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1342,15 +1363,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 14,
     "examples": [
@@ -1404,6 +1404,12 @@
     "place": "Gangadham",
     "area": "Wagholi",
     "t": "Pune couple held in ₹92.5 crore Bank of Maharashtra cyber fraud",
+    "d": "2026-12-29"
+   },
+   {
+    "place": "Mandavgan Pharata police outpost",
+    "area": "Shirur",
+    "t": "Pune ACB: तपासात मदतीसाठी १५ हजारांची लाच मागितल्याचा आरोप; सापळ्याचा संशय येताच PSI फरार!",
     "d": "2026-12-29"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Moraya Motors, Mandavgan Farata",
     "area": "Shirur",
     "t": "मांडवगण फराटा येथे गॅरेजला आग",
-    "d": "2026-12-27"
-   },
-   {
-    "place": "Tunnel T2, Missing Link section, Pune-Mumbai Expressway",
-    "area": "Lonavala / Maval",
-    "t": "Woman killed, bus driver injured in accident at Missing Link tunnel",
     "d": "2026-12-27"
    }
   ],
