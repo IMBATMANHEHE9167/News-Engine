@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:25:06.802Z",
+ "updated": "2026-12-29T22:30:41.191Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,29 +1034,29 @@
   "split_cases": 17,
   "judged_same_kept_apart": 80,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 28519,
-  "pairs_judged_same": 21122,
-  "judge_checked_by_expert": 27404,
-  "judge_overturned_by_expert": 7386,
+  "waiting_for_judge": 1,
+  "pairs_judged": 28546,
+  "pairs_judged_same": 21149,
+  "judge_checked_by_expert": 27454,
+  "judge_overturned_by_expert": 7388,
   "non_incident_wording": 10,
   "area_disagreement": 53,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 427,
-  "placed_neighbourhood": 451,
-  "placed_area_only": 1586,
+  "placed_neighbourhood": 450,
+  "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
   "unverified": 0,
   "ruled_out_by_ai": 1503,
   "future_times": 0,
-  "reports": 7594,
+  "reports": 7595,
   "cases": 2628
  },
  "examples": {
   "split_cases": [
    [
-    "Fake Identities, Mule Accounts Used In Bank Of Maharashtra Cyber Fraud: Here's All You Need To Know",
+    "BoM cyber heist: Cops arrest five more, question one woman",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Fake Identities, Mule Accounts Used In Bank Of Maharashtra Cyber Fraud: Here's All You Need To Know",
+    "t": "BoM cyber heist: Cops arrest five more, question one woman",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1344,18 +1356,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Chandrapur",
+    "area": "Wagholi",
+    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
+    "d": "2026-12-29"
+   },
+   {
     "place": "Haveli Tehsildar Office, Shukrawar Peth",
     "area": "Old city peths",
     "t": "तहसीलदारांच्या अंगावर नकली नोटा उधळण्यासह विनयभंग; मनसे शहराध्यक्ष साईनाथ बाबर यांना अटक, ",
@@ -1440,12 +1446,6 @@
     "place": "Shelke Wadi, Mulshi and Kasarwadi, Pimpri-Chinchwad",
     "area": "Mulshi / Pirangut",
     "t": "The Food and Drug Administration (FDA) has cracked down on the sale and storage of banned ",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Chandrapur",
-    "area": "Wagholi",
-    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
     "d": "2026-12-29"
    },
    {
