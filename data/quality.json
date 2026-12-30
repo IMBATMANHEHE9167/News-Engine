@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:27:02.900Z",
+ "updated": "2026-12-30T06:26:45.226Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 80,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 28774,
-  "pairs_judged_same": 21355,
+  "waiting_for_judge": 1,
+  "pairs_judged": 28798,
+  "pairs_judged_same": 21376,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
@@ -1044,14 +1044,14 @@
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 429,
-  "placed_neighbourhood": 452,
+  "placed_neighbourhood": 453,
   "placed_area_only": 1587,
-  "named_place_not_spotted": 1383,
-  "unverified": 1,
+  "named_place_not_spotted": 1384,
+  "unverified": 3,
   "ruled_out_by_ai": 1506,
   "future_times": 0,
-  "reports": 7615,
-  "cases": 2633
+  "reports": 7621,
+  "cases": 2635
  },
  "examples": {
   "split_cases": [
@@ -1264,6 +1264,18 @@
     ]
    },
    {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1296,6 +1308,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1323,18 +1347,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 15,
     "examples": [
@@ -1400,6 +1400,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Vahali chowk, Indapur-Baramati road, Nimgaon Ketaki",
+    "area": "Indapur",
+    "t": "Indapur Tractor Accident: ऊसाने भरलेल्या ट्रॅक्टर-ट्रॉलीची दुचाकीला धडक; ७३ वर्षीय वृद्धाच",
+    "d": "2026-12-30"
+   },
    {
     "place": "Baller Pub, Kalyani Nagar",
     "area": "Yerawada",
@@ -1422,6 +1428,12 @@
     "place": "Gangadham Chowk, Bibvewadi",
     "area": "Wagholi",
     "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Morwadi grade separator, old Pune-Mumbai highway",
+    "area": "Pimpri",
+    "t": "Engineering student dies in road mishap: Thousands attend funeral, slam police & PCMC for ",
     "d": "2026-12-30"
    },
    {
@@ -1476,18 +1488,6 @@
     "place": "near Krishna Medical, Kamrajnagar, Yerwada",
     "area": "Yerawada",
     "t": "Pune: A daily-wage labourer sleeping near Krishna Medical in the Kamrajnagar area of Yerwa",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Mandavgan Pharata police outpost",
-    "area": "Shirur",
-    "t": "Pune ACB: तपासात मदतीसाठी १५ हजारांची लाच मागितल्याचा आरोप; सापळ्याचा संशय येताच PSI फरार!",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "open ground near Rajiv Gandhi Vasahat",
-    "area": "Bibwewadi",
-    "t": "Pune Country Made Pistol Seizure: पुण्यात १८ वर्षीय तरुण गावठी कट्ट्यासह जेरबंद; दोन जिवंत",
     "d": "2026-12-29"
    }
   ],
