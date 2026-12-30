@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:25:09.374Z",
+ "updated": "2026-12-30T08:28:03.285Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 82,
+  "judged_same_kept_apart": 88,
   "date_spread": 22,
-  "waiting_for_judge": 3,
-  "pairs_judged": 28807,
-  "pairs_judged_same": 21384,
-  "judge_checked_by_expert": 27504,
-  "judge_overturned_by_expert": 7389,
+  "waiting_for_judge": 5,
+  "pairs_judged": 28972,
+  "pairs_judged_same": 21513,
+  "judge_checked_by_expert": 27554,
+  "judge_overturned_by_expert": 7395,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 429,
-  "placed_neighbourhood": 453,
-  "placed_area_only": 1588,
-  "named_place_not_spotted": 1385,
-  "unverified": 3,
-  "ruled_out_by_ai": 1509,
+  "placed_neighbourhood": 454,
+  "placed_area_only": 1589,
+  "named_place_not_spotted": 1386,
+  "unverified": 0,
+  "ruled_out_by_ai": 1511,
   "future_times": 0,
-  "reports": 7627,
-  "cases": 2634
+  "reports": 7638,
+  "cases": 2637
  },
  "examples": {
   "split_cases": [
    [
-    "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cryptocurrency",
+    "बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणी पुणे पोलिसांची मोठी कारवाई; आणखी ५ जणांना केलं अटक, क्रिप्टोकरन्सीचा देखील अँगल BankOfMaharashtra CyberAttack Pune arrested",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cryptocurrency",
+    "t": "बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणी पुणे पोलिसांची मोठी कारवाई; आणखी ५ जणांना केलं अटक, क्रिप्टोकरन्सीचा देखील अँगल BankOfMaharashtra CyberAttack Pune arrested",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,64 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1261,13 +1319,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1277,30 +1328,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1348,33 +1375,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1401,6 +1401,30 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Ballr Pub Firing: Gangster Rohit Godara Named As Accused; Fathers Of Two Minors Booke",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Madhavnagar area, Rahu",
+    "area": "Daund",
+    "t": "Rahu Children Death Case: राहूत केक खाल्ल्यानंतर दोन चिमुकल्या भावंडांचा मृत्यू; परिसरात ख",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Haveli Tehsil office, Shukrawar Peth",
+    "area": "Old city peths",
+    "t": "MNS Pune Chief Sainath Babar Arrested For Misbehaviour With Woman Officer, Sent To Police ",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Gangadham Chowk, Bibvewadi",
+    "area": "Wagholi",
+    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Shivajinagar police headquarters",
     "area": "Shivajinagar",
     "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
@@ -1419,27 +1443,9 @@
     "d": "2026-12-30"
    },
    {
-    "place": "Baller Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "बॉलर पब गोळीबार प्रकरण:अल्पवयीन आरोपींच्या वडिलांवरही गुन्हा दाखल;इन्स्टाग्रामद्वारे पुरवल",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Haveli Tahsildar Office, Shukrawar Peth",
-    "area": "Old city peths",
-    "t": "Sainath Babar Arrested: तहसीलदारांच्या अंगावर नकली नोटा उधळल्याप्रकरणी मनसे शहराध्यक्ष साई",
-    "d": "2026-12-30"
-   },
-   {
     "place": "Narhe police chowky",
     "area": "Ambegaon / Narhe",
     "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Gangadham Chowk, Bibvewadi",
-    "area": "Wagholi",
-    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
     "d": "2026-12-30"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Hotel Visava, Jambut",
     "area": "Shirur",
     "t": "जांबूतमध्ये जमावाकडून हॉटेलमध्ये धुडगूस",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Bahuli village",
-    "area": "Uttamnagar / Shivane",
-    "t": "मुलीने केला प्रेमविवाह अन् आई-वडिलांनी गाठले सासर..! पतीसह सासू-सासऱ्यांनाही बेदम मारहाण",
     "d": "2026-12-29"
    }
   ],
