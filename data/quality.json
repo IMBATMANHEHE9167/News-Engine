@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T04:26:11.152Z",
+ "updated": "2026-12-30T05:27:02.900Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 80,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 28691,
-  "pairs_judged_same": 21276,
+  "pairs_judged": 28774,
+  "pairs_judged_same": 21355,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
@@ -1048,10 +1048,10 @@
   "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
   "unverified": 1,
-  "ruled_out_by_ai": 1505,
+  "ruled_out_by_ai": 1506,
   "future_times": 0,
-  "reports": 7612,
-  "cases": 2632
+  "reports": 7615,
+  "cases": 2633
  },
  "examples": {
   "split_cases": [
@@ -1252,6 +1252,26 @@
     ]
    },
    {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1291,26 +1311,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Baller Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "बॉलर पब गोळीबार प्रकरण:अल्पवयीन आरोपींच्या वडिलांवरही गुन्हा दाखल;इन्स्टाग्रामद्वारे पुरवल",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Haveli Tahsildar Office, Shukrawar Peth",
     "area": "Old city peths",
     "t": "Sainath Babar Arrested: तहसीलदारांच्या अंगावर नकली नोटा उधळल्याप्रकरणी मनसे शहराध्यक्ष साई",
@@ -1410,12 +1416,6 @@
     "place": "Narhe police chowky",
     "area": "Ambegaon / Narhe",
     "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "outside Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Kalyani Nagar pub firing: Gangster Rohit Godara named in FIR",
     "d": "2026-12-30"
    },
    {
