@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:27:34.201Z",
+ "updated": "2026-12-30T13:29:26.165Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 1,
-  "pairs_judged": 29109,
-  "pairs_judged_same": 21637,
-  "judge_checked_by_expert": 27854,
-  "judge_overturned_by_expert": 7455,
+  "pairs_judged": 29133,
+  "pairs_judged_same": 21655,
+  "judge_checked_by_expert": 27928,
+  "judge_overturned_by_expert": 7461,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 430,
   "placed_neighbourhood": 455,
-  "placed_area_only": 1594,
+  "placed_area_only": 1595,
   "named_place_not_spotted": 1388,
   "unverified": 0,
-  "ruled_out_by_ai": 1515,
+  "ruled_out_by_ai": 1517,
   "future_times": 0,
-  "reports": 7658,
-  "cases": 2645
+  "reports": 7663,
+  "cases": 2646
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५० कोटींच्या घोटाळ्याचे २५ थर; एक लाखांहून अधिक खात्यांत पैसा वळवला",
+    "Bank Of Maharashtra ₹92-Crore Cyber Fraud: 6 More Arrested In Pune, Toll Reaches 10",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५० कोटींच्या घोटाळ्याचे २५ थर; एक लाखांहून अधिक खात्यांत पैसा वळवला",
+    "t": "Bank Of Maharashtra ₹92-Crore Cyber Fraud: 6 More Arrested In Pune, Toll Reaches 10",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,11 +1202,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1232,6 +1227,11 @@
     "reading": "Saswad / Jejuri"
    },
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
     "case_area": "Chandan Nagar",
     "reading": "Mulshi / Pirangut"
@@ -1245,6 +1245,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1257,28 +1274,11 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Gangadham Chowk, Bibvewadi",
+    "area": "Wagholi",
+    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Madhavnagar, Rahu",
     "area": "Daund",
     "t": "बेकरीतील केक खाल्ल्यानंतर २ चिमुकल्या भावंडांचा मृत्यू; दौंड तालुक्यातील धक्कादायक घटनेमुळ",
@@ -1434,12 +1440,6 @@
     "place": "Shri Nageshwar Temple, Patas",
     "area": "Daund",
     "t": "Thieves broke into the Shri Nageshwar Temple in Patas (Daund taluka) and stole an 8-kg sil",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Gangadham Chowk, Bibvewadi",
-    "area": "Wagholi",
-    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
     "d": "2026-12-30"
    },
    {
