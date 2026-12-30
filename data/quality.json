@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:29:22.344Z",
+ "updated": "2026-12-30T10:29:13.418Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 89,
+  "judged_same_kept_apart": 84,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 29010,
-  "pairs_judged_same": 21549,
-  "judge_checked_by_expert": 27579,
-  "judge_overturned_by_expert": 7409,
+  "waiting_for_judge": 0,
+  "pairs_judged": 29019,
+  "pairs_judged_same": 21558,
+  "judge_checked_by_expert": 27679,
+  "judge_overturned_by_expert": 7435,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 429,
   "placed_neighbourhood": 454,
-  "placed_area_only": 1590,
-  "named_place_not_spotted": 1386,
+  "placed_area_only": 1593,
+  "named_place_not_spotted": 1387,
   "unverified": 0,
   "ruled_out_by_ai": 1512,
   "future_times": 0,
-  "reports": 7644,
-  "cases": 2638
+  "reports": 7647,
+  "cases": 2641
  },
  "examples": {
   "split_cases": [
@@ -1114,8 +1114,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1257,11 +1257,11 @@
     ]
    },
    {
-    "source": "xptm",
+    "source": "skl",
     "days": 2,
     "examples": [
-     "2026-12-11",
-     "2026-12-15"
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1269,6 +1269,14 @@
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1328,14 +1336,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bank of Maharashtra, Shivajinagar branch",
+    "area": "Shivajinagar",
+    "t": "Bank of Maharashtra Bomb Threat: आधी सायबर हल्ला, आता बॉम्बने उडवण्याची धमकी; पुण्याच्या ब",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Haveli tehsil office, Shukrawar Peth",
     "area": "Old city peths",
     "t": "MNS Pune Chief Sainath Babar In Police Custody Till January 3 Over Tehsil Office Protest",
@@ -1428,12 +1434,6 @@
     "place": "outside Ballr Pub, Kalyani Nagar",
     "area": "Yerawada",
     "t": "Pune Ballr Pub Firing: Gangster Rohit Godara Named As Accused; Fathers Of Two Minors Booke",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-30"
    },
    {
