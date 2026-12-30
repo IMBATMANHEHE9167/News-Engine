@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:31:00.783Z",
+ "updated": "2026-12-30T15:31:33.615Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29135,
-  "pairs_judged_same": 21657,
-  "judge_checked_by_expert": 27978,
-  "judge_overturned_by_expert": 7463,
+  "pairs_judged": 29228,
+  "pairs_judged_same": 21742,
+  "judge_checked_by_expert": 28053,
+  "judge_overturned_by_expert": 7471,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
-  "placed_spot": 430,
-  "placed_neighbourhood": 456,
-  "placed_area_only": 1596,
-  "named_place_not_spotted": 1390,
+  "placed_spot": 431,
+  "placed_neighbourhood": 455,
+  "placed_area_only": 1598,
+  "named_place_not_spotted": 1392,
   "unverified": 0,
-  "ruled_out_by_ai": 1519,
+  "ruled_out_by_ai": 1521,
   "future_times": 0,
-  "reports": 7668,
-  "cases": 2648
+  "reports": 7675,
+  "cases": 2650
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1227,11 +1232,6 @@
     "reading": "Saswad / Jejuri"
    },
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
     "case_area": "Chandan Nagar",
     "reading": "Mulshi / Pirangut"
@@ -1244,6 +1244,14 @@
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
    {
     "source": "fpj",
     "days": 3,
@@ -1263,6 +1271,15 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1286,11 +1303,11 @@
     ]
    },
    {
-    "source": "skl",
+    "source": "xptm",
     "days": 2,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1318,14 +1335,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1339,15 +1348,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Shivneri Misal Hotel, Tambademala, Peth-Avsari Ghat",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Two Wheeler Accident : गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात दुर्दैवी मृत्यू!",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Warje Malwadi",
     "area": "Warje",
     "t": "Pune Cyber Fraud: 72-Year-Old Farmer Duped Of ₹34 Lakh By Fake ED Officials Over Bogus Mon",
@@ -1413,6 +1419,18 @@
     "d": "2026-12-30"
    },
    {
+    "place": "Ballr pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "A Pune court on Wednesday extended the police custody of Sumit Parkale, the first adult ar",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Mulshi Sub-Registrar office",
+    "area": "Mulshi / Pirangut",
+    "t": "Landowner in Australia, Impersonator at Registration Office! Property Worth ₹1.08 Crore Al",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Gangadham Chowk, Bibvewadi",
     "area": "Wagholi",
     "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
@@ -1422,12 +1440,6 @@
     "place": "Madhavnagar, Rahu",
     "area": "Daund",
     "t": "बेकरीतील केक खाल्ल्यानंतर २ चिमुकल्या भावंडांचा मृत्यू; दौंड तालुक्यातील धक्कादायक घटनेमुळ",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Who Is Rohit Godara? Fugitive Gangster Named In Pune's Kalyani Nagar Pub Firing Case",
     "d": "2026-12-30"
    },
    {
@@ -1477,18 +1489,6 @@
     "area": "Indapur",
     "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
     "d": "2026-12-30"
-   },
-   {
-    "place": "near Prerna School, Ambegaon Pathar",
-    "area": "Ambegaon / Narhe",
-    "t": "Pune News : खुनाच्या प्रयत्नातील फरार गुंड अमोल वेणपुरेला आंबेगाव पठारमधून अटक; गुन्हे शाख",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "near Tuljabhavani Kala Kendra, Kandali",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "जुन्नरमध्ये भरधाव ट्रॅव्हल्सची २० वर्षीय नृत्यांगणेला धडक; तरुणीचा जागीच मृत्यू, मदत न करत",
-    "d": "2026-12-29"
    }
   ],
   "future_times": []
