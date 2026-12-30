@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:26:33.614Z",
+ "updated": "2026-12-30T02:25:27.321Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 80,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 28566,
-  "pairs_judged_same": 21161,
+  "waiting_for_judge": 0,
+  "pairs_judged": 28572,
+  "pairs_judged_same": 21165,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 427,
-  "placed_neighbourhood": 452,
-  "placed_area_only": 1587,
+  "placed_neighbourhood": 451,
+  "placed_area_only": 1588,
   "named_place_not_spotted": 1383,
   "unverified": 1,
-  "ruled_out_by_ai": 1503,
+  "ruled_out_by_ai": 1504,
   "future_times": 0,
-  "reports": 7601,
+  "reports": 7603,
   "cases": 2630
  },
  "examples": {
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1363,18 +1375,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Haveli Tehsildar Office, Shukrawar Peth",
-    "area": "Old city peths",
-    "t": "तहसीलदारांच्या अंगावर नकली नोटा उधळण्यासह विनयभंग; मनसे शहराध्यक्ष साईनाथ बाबर यांना अटक, ",
-    "d": "2026-12-30"
-   },
-   {
     "place": "Narhe Police Station",
     "area": "Ambegaon / Narhe",
     "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Haveli Tehsildar Office, Shukrawar Peth",
+    "area": "Old city peths",
+    "t": "तहसीलदारांच्या अंगावर नकली नोटा उधळण्यासह विनयभंग; मनसे शहराध्यक्ष साईनाथ बाबर यांना अटक, ",
     "d": "2026-12-30"
    },
    {
