@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:29:13.418Z",
+ "updated": "2026-12-30T11:26:54.046Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29019,
-  "pairs_judged_same": 21558,
-  "judge_checked_by_expert": 27679,
-  "judge_overturned_by_expert": 7435,
+  "pairs_judged": 29094,
+  "pairs_judged_same": 21635,
+  "judge_checked_by_expert": 27754,
+  "judge_overturned_by_expert": 7440,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 429,
-  "placed_neighbourhood": 454,
+  "placed_neighbourhood": 455,
   "placed_area_only": 1593,
-  "named_place_not_spotted": 1387,
+  "named_place_not_spotted": 1388,
   "unverified": 0,
-  "ruled_out_by_ai": 1512,
+  "ruled_out_by_ai": 1514,
   "future_times": 0,
-  "reports": 7647,
-  "cases": 2641
+  "reports": 7653,
+  "cases": 2642
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1227,11 +1232,6 @@
     "reading": "Saswad / Jejuri"
    },
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
     "case_area": "Chandan Nagar",
     "reading": "Mulshi / Pirangut"
@@ -1244,41 +1244,6 @@
   ],
   "silent_days": [],
   "source_gaps": [
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
    {
     "source": "lkm",
     "days": 2,
@@ -1294,6 +1259,53 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1324,18 +1336,6 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1401,6 +1401,24 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Madhavnagar, Rahu",
+    "area": "Daund",
+    "t": "बेकरीतील केक खाल्ल्यानंतर २ चिमुकल्या भावंडांचा मृत्यू; दौंड तालुक्यातील धक्कादायक घटनेमुळ",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Ballr pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Who Is Rohit Godara? Fugitive Gangster Named In Pune's Kalyani Nagar Pub Firing Case",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Royal Palms Recreation Park, NDA Road",
+    "area": "Warje",
+    "t": "A shocking case of alleged animal cruelty has come to light at Royal Palms Recreation Park",
+    "d": "2026-12-30"
+   },
+   {
     "place": "Bank of Maharashtra, Shivajinagar branch",
     "area": "Shivajinagar",
     "t": "Bank of Maharashtra Bomb Threat: आधी सायबर हल्ला, आता बॉम्बने उडवण्याची धमकी; पुण्याच्या ब",
@@ -1419,21 +1437,9 @@
     "d": "2026-12-30"
    },
    {
-    "place": "Madhavnagar, Rahu",
-    "area": "Daund",
-    "t": "An investigation is underway in Rahu (Daund taluka) after two young siblings, aged 2 and 5",
-    "d": "2026-12-30"
-   },
-   {
     "place": "Gangadham Chowk, Bibvewadi",
     "area": "Wagholi",
     "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing: Gangster Rohit Godara Named As Accused; Fathers Of Two Minors Booke",
     "d": "2026-12-30"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Shelke Wadi, Mulshi and Kasarwadi, Pimpri-Chinchwad",
     "area": "Mulshi / Pirangut",
     "t": "The Food and Drug Administration (FDA) has cracked down on the sale and storage of banned ",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Hotel Visava, Jambut",
-    "area": "Shirur",
-    "t": "जांबूतमध्ये जमावाकडून हॉटेलमध्ये धुडगूस",
     "d": "2026-12-29"
    }
   ],
