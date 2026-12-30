@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:31:34.626Z",
+ "updated": "2026-12-30T20:29:17.225Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 85,
+  "judged_same_kept_apart": 84,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29260,
-  "pairs_judged_same": 21764,
-  "judge_checked_by_expert": 28153,
-  "judge_overturned_by_expert": 7483,
+  "pairs_judged": 29262,
+  "pairs_judged_same": 21765,
+  "judge_checked_by_expert": 28156,
+  "judge_overturned_by_expert": 7485,
   "non_incident_wording": 10,
   "area_disagreement": 55,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 432,
-  "placed_neighbourhood": 456,
-  "placed_area_only": 1599,
+  "placed_neighbourhood": 457,
+  "placed_area_only": 1598,
   "named_place_not_spotted": 1393,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1521,
   "future_times": 0,
-  "reports": 7683,
-  "cases": 2653
+  "reports": 7684,
+  "cases": 2654
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1259,15 +1268,6 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Rahu village",
+    "area": "Daund",
+    "t": "Pune: Two Siblings Aged 5 And 2 Die After Allegedly Consuming Cake In Daund, Police Launch",
+    "d": "2026-12-30"
+   },
+   {
     "place": "golden lodge samor, Narayanpur-Kapurhol road, Narayanpur",
     "area": "Saswad / Jejuri",
     "t": "Narayanpur Crime : नारायणपूर येथे मुलीला वाहनासमोर ढकलून खून",
@@ -1440,12 +1446,6 @@
     "place": "Gangadham Chowk, Bibvewadi",
     "area": "Wagholi",
     "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Madhavnagar, Rahu",
-    "area": "Daund",
-    "t": "बेकरीतील केक खाल्ल्यानंतर २ चिमुकल्या भावंडांचा मृत्यू; दौंड तालुक्यातील धक्कादायक घटनेमुळ",
     "d": "2026-12-30"
    },
    {
