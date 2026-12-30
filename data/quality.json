@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:25:06.075Z",
+ "updated": "2026-12-30T01:26:33.614Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 80,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 28547,
-  "pairs_judged_same": 21150,
+  "waiting_for_judge": 1,
+  "pairs_judged": 28566,
+  "pairs_judged_same": 21161,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
-  "area_disagreement": 53,
+  "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 427,
-  "placed_neighbourhood": 450,
+  "placed_neighbourhood": 452,
   "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
-  "unverified": 0,
+  "unverified": 1,
   "ruled_out_by_ai": 1503,
   "future_times": 0,
-  "reports": 7595,
-  "cases": 2628
+  "reports": 7601,
+  "cases": 2630
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1235,11 +1240,6 @@
     "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
     "case_area": "Baramati",
     "reading": "Old city peths"
-   },
-   {
-    "t": "Ketan Agarwal Killed Case : लुल्लानगर कॅफेत नेऊन चौकशी; तपासात महत्त्वाचे धागेदोरे शोधण्याचा पोलिसांचा प्रयत्न",
-    "case_area": "Lonavala / Maval",
-    "reading": "Wanowrie"
    }
   ],
   "silent_days": [],
@@ -1401,15 +1401,33 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Chandrapur",
-    "area": "Wagholi",
-    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
-    "d": "2026-12-29"
-   },
-   {
     "place": "Haveli Tehsildar Office, Shukrawar Peth",
     "area": "Old city peths",
     "t": "तहसीलदारांच्या अंगावर नकली नोटा उधळण्यासह विनयभंग; मनसे शहराध्यक्ष साईनाथ बाबर यांना अटक, ",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Narhe Police Station",
+    "area": "Ambegaon / Narhe",
+    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "After a man was shot in the leg outside Ballr Pub in Kalyani Nagar on December 26, with po",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Madanwadi-Virwadi number two",
+    "area": "Indapur",
+    "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Chandrapur",
+    "area": "Wagholi",
+    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
     "d": "2026-12-29"
    },
    {
@@ -1422,18 +1440,6 @@
     "place": "near Tuljabhavani Kala Kendra, Kandali",
     "area": "Junnar / Ambegaon taluka",
     "t": "जुन्नरमध्ये भरधाव ट्रॅव्हल्सची २० वर्षीय नृत्यांगणेला धडक; तरुणीचा जागीच मृत्यू, मदत न करत",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Narhe Police Station",
-    "area": "Ambegaon / Narhe",
-    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "After a man was shot in the leg outside Ballr Pub in Kalyani Nagar on December 26, with po",
     "d": "2026-12-29"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "open ground near Rajiv Gandhi Vasahat",
     "area": "Bibwewadi",
     "t": "Pune Country Made Pistol Seizure: पुण्यात १८ वर्षीय तरुण गावठी कट्ट्यासह जेरबंद; दोन जिवंत",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Vishalnagar",
-    "area": "Ravet / Dehu Road",
-    "t": "Kiwale man dupes Vishalnagar trader of Rs30 lakh in land deal",
     "d": "2026-12-29"
    }
   ],
