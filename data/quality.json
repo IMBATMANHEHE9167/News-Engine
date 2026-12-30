@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:29:26.165Z",
+ "updated": "2026-12-30T14:31:00.783Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 84,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 29133,
-  "pairs_judged_same": 21655,
-  "judge_checked_by_expert": 27928,
-  "judge_overturned_by_expert": 7461,
+  "waiting_for_judge": 0,
+  "pairs_judged": 29135,
+  "pairs_judged_same": 21657,
+  "judge_checked_by_expert": 27978,
+  "judge_overturned_by_expert": 7463,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 430,
-  "placed_neighbourhood": 455,
-  "placed_area_only": 1595,
-  "named_place_not_spotted": 1388,
+  "placed_neighbourhood": 456,
+  "placed_area_only": 1596,
+  "named_place_not_spotted": 1390,
   "unverified": 0,
-  "ruled_out_by_ai": 1517,
+  "ruled_out_by_ai": 1519,
   "future_times": 0,
-  "reports": 7663,
-  "cases": 2646
+  "reports": 7668,
+  "cases": 2648
  },
  "examples": {
   "split_cases": [
@@ -1245,14 +1245,6 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1279,6 +1271,26 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1318,18 +1330,6 @@
     "days": 1,
     "examples": [
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1400,6 +1400,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Warje Malwadi",
+    "area": "Warje",
+    "t": "Pune Cyber Fraud: 72-Year-Old Farmer Duped Of ₹34 Lakh By Fake ED Officials Over Bogus Mon",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Baramati Town Planning Department office",
+    "area": "Baramati",
+    "t": "Baramati News : बारामतीत लाचखोरीप्रकरणी लोकसेवकासह दोघांना अटक; ६० हजारांची मागणी, ३० हजार",
+    "d": "2026-12-30"
+   },
    {
     "place": "Gangadham Chowk, Bibvewadi",
     "area": "Wagholi",
@@ -1476,18 +1488,6 @@
     "place": "near Tuljabhavani Kala Kendra, Kandali",
     "area": "Junnar / Ambegaon taluka",
     "t": "जुन्नरमध्ये भरधाव ट्रॅव्हल्सची २० वर्षीय नृत्यांगणेला धडक; तरुणीचा जागीच मृत्यू, मदत न करत",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Moraya Living Spaces, Green Land Residency, Hirai Sitai Road, Hinjawadi Phase 1",
-    "area": "Hinjewadi",
-    "t": "Pune: Hinjawadi PG Owner, Driver Booked Over Failure To Report Thai Woman’s Stay",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Shelke Wadi, Mulshi and Kasarwadi, Pimpri-Chinchwad",
-    "area": "Mulshi / Pirangut",
-    "t": "The Food and Drug Administration (FDA) has cracked down on the sale and storage of banned ",
     "d": "2026-12-29"
    }
   ],
