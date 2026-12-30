@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:25:27.321Z",
+ "updated": "2026-12-30T03:28:07.072Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 80,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 28572,
-  "pairs_judged_same": 21165,
+  "pairs_judged": 28682,
+  "pairs_judged_same": 21268,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
-  "placed_spot": 427,
-  "placed_neighbourhood": 451,
-  "placed_area_only": 1588,
+  "placed_spot": 428,
+  "placed_neighbourhood": 452,
+  "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
   "unverified": 1,
   "ruled_out_by_ai": 1504,
   "future_times": 0,
-  "reports": 7603,
-  "cases": 2630
+  "reports": 7609,
+  "cases": 2631
  },
  "examples": {
   "split_cases": [
    [
-    "BoM cyber heist: Cops arrest five more, question one woman",
+    "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cryptocurrency",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "BoM cyber heist: Cops arrest five more, question one woman",
+    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cryptocurrency",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1401,21 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Narhe Police Station",
+    "place": "Narhe police chowky",
     "area": "Ambegaon / Narhe",
-    "t": "Dhayari Crime : साहिल वाघमारे मृत्यू प्रकरणात चार पोलिस कर्मचारी निलंबित! अपर पोलिस आयुक्त",
+    "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
     "d": "2026-12-30"
    },
    {
-    "place": "Haveli Tehsildar Office, Shukrawar Peth",
+    "place": "Haveli tehsil office, Shukrawar Peth",
     "area": "Old city peths",
-    "t": "तहसीलदारांच्या अंगावर नकली नोटा उधळण्यासह विनयभंग; मनसे शहराध्यक्ष साईनाथ बाबर यांना अटक, ",
+    "t": "MNS Pune chief arrested for molesting female govt. officer, obstructing official work",
     "d": "2026-12-30"
    },
    {
-    "place": "outside Ballr Pub, Kalyani Nagar",
+    "place": "outside Ballr pub, Kalyani Nagar",
     "area": "Yerawada",
-    "t": "After a man was shot in the leg outside Ballr Pub in Kalyani Nagar on December 26, with po",
+    "t": "Kalyani Nagar pub firing: Gangster Rohit Godara named in FIR",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Gangadham Chowk, Bibvewadi",
+    "area": "Wagholi",
+    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
     "d": "2026-12-30"
    },
    {
@@ -1423,12 +1429,6 @@
     "area": "Indapur",
     "t": "Bhigwan Crime: मित्राच्या खुनाचा उलगडा; ५०० किलोमीटर पाठलाग करून आरोपीला अटक",
     "d": "2026-12-30"
-   },
-   {
-    "place": "Chandrapur",
-    "area": "Wagholi",
-    "t": "Bank Of Maharashtra Cyber Attack Update: ज्येष्ठ नागरिकाच्या फसवणुकीचा तपास करताना बँक ऑफ ",
-    "d": "2026-12-29"
    },
    {
     "place": "near Prerna School, Ambegaon Pathar",
