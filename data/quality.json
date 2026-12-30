@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:28:03.285Z",
+ "updated": "2026-12-30T09:29:22.344Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 88,
+  "judged_same_kept_apart": 89,
   "date_spread": 22,
-  "waiting_for_judge": 5,
-  "pairs_judged": 28972,
-  "pairs_judged_same": 21513,
-  "judge_checked_by_expert": 27554,
-  "judge_overturned_by_expert": 7395,
+  "waiting_for_judge": 1,
+  "pairs_judged": 29010,
+  "pairs_judged_same": 21549,
+  "judge_checked_by_expert": 27579,
+  "judge_overturned_by_expert": 7409,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 429,
   "placed_neighbourhood": 454,
-  "placed_area_only": 1589,
+  "placed_area_only": 1590,
   "named_place_not_spotted": 1386,
   "unverified": 0,
-  "ruled_out_by_ai": 1511,
+  "ruled_out_by_ai": 1512,
   "future_times": 0,
-  "reports": 7638,
-  "cases": 2637
+  "reports": 7644,
+  "cases": 2638
  },
  "examples": {
   "split_cases": [
    [
-    "बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणी पुणे पोलिसांची मोठी कारवाई; आणखी ५ जणांना केलं अटक, क्रिप्टोकरन्सीचा देखील अँगल BankOfMaharashtra CyberAttack Pune arrested",
+    "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५० कोटींच्या घोटाळ्याचे २५ थर; एक लाखांहून अधिक खात्यांत पैसा वळवला",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरणी पुणे पोलिसांची मोठी कारवाई; आणखी ५ जणांना केलं अटक, क्रिप्टोकरन्सीचा देखील अँगल BankOfMaharashtra CyberAttack Pune arrested",
+    "t": "Bank of Maharashtra Cyber Fraud: बँक ऑफ महाराष्ट्रच्या ९२.५० कोटींच्या घोटाळ्याचे २५ थर; एक लाखांहून अधिक खात्यांत पैसा वळवला",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,11 +1202,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
     "case_area": "Wagholi",
     "reading": "Bhor"
@@ -1232,6 +1227,11 @@
     "reading": "Saswad / Jejuri"
    },
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
     "case_area": "Chandan Nagar",
     "reading": "Mulshi / Pirangut"
@@ -1245,12 +1245,23 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "fpj",
-    "days": 3,
+    "source": "ptm",
+    "days": 15,
     "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
      "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
     ]
    },
    {
@@ -1258,6 +1269,23 @@
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1303,14 +1331,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1328,14 +1348,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 15,
     "examples": [
@@ -1401,21 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune Ballr Pub Firing: Gangster Rohit Godara Named As Accused; Fathers Of Two Minors Booke",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Madhavnagar area, Rahu",
-    "area": "Daund",
-    "t": "Rahu Children Death Case: राहूत केक खाल्ल्यानंतर दोन चिमुकल्या भावंडांचा मृत्यू; परिसरात ख",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Haveli Tehsil office, Shukrawar Peth",
+    "place": "Haveli tehsil office, Shukrawar Peth",
     "area": "Old city peths",
-    "t": "MNS Pune Chief Sainath Babar Arrested For Misbehaviour With Woman Officer, Sent To Police ",
+    "t": "MNS Pune Chief Sainath Babar In Police Custody Till January 3 Over Tehsil Office Protest",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Shri Nageshwar Temple, Patas",
+    "area": "Daund",
+    "t": "Thieves broke into the Shri Nageshwar Temple in Patas (Daund taluka) and stole an 8-kg sil",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Madhavnagar, Rahu",
+    "area": "Daund",
+    "t": "An investigation is underway in Rahu (Daund taluka) after two young siblings, aged 2 and 5",
     "d": "2026-12-30"
    },
    {
@@ -1425,15 +1425,15 @@
     "d": "2026-12-30"
    },
    {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune Ballr Pub Firing: Gangster Rohit Godara Named As Accused; Fathers Of Two Minors Booke",
     "d": "2026-12-30"
    },
    {
-    "place": "Shri Nageshwar Temple, Patas",
-    "area": "Daund",
-    "t": "Patas Nageshwar Temple Theft: पाटसच्या नागेश्वर मंदिरावर चोरट्यांचा डल्ला; ८ किलो चांदीचा ",
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-30"
    },
    {
