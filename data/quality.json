@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:26:54.046Z",
+ "updated": "2026-12-30T12:27:34.201Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 84,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 29094,
-  "pairs_judged_same": 21635,
-  "judge_checked_by_expert": 27754,
-  "judge_overturned_by_expert": 7440,
+  "waiting_for_judge": 1,
+  "pairs_judged": 29109,
+  "pairs_judged_same": 21637,
+  "judge_checked_by_expert": 27854,
+  "judge_overturned_by_expert": 7455,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
-  "placed_spot": 429,
+  "placed_spot": 430,
   "placed_neighbourhood": 455,
-  "placed_area_only": 1593,
+  "placed_area_only": 1594,
   "named_place_not_spotted": 1388,
   "unverified": 0,
-  "ruled_out_by_ai": 1514,
+  "ruled_out_by_ai": 1515,
   "future_times": 0,
-  "reports": 7653,
-  "cases": 2642
+  "reports": 7658,
+  "cases": 2645
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
@@ -1283,14 +1303,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1339,15 +1351,15 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
+    "source": "lks",
+    "days": 9,
     "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
     ]
    },
    {
@@ -1372,18 +1384,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
     ]
    },
    {
