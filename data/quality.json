@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:26:45.226Z",
+ "updated": "2026-12-30T07:25:09.374Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 80,
+  "judged_same_kept_apart": 82,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 28798,
-  "pairs_judged_same": 21376,
+  "waiting_for_judge": 3,
+  "pairs_judged": 28807,
+  "pairs_judged_same": 21384,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 105,
   "placed_spot": 429,
   "placed_neighbourhood": 453,
-  "placed_area_only": 1587,
-  "named_place_not_spotted": 1384,
+  "placed_area_only": 1588,
+  "named_place_not_spotted": 1385,
   "unverified": 3,
-  "ruled_out_by_ai": 1506,
+  "ruled_out_by_ai": 1509,
   "future_times": 0,
-  "reports": 7621,
-  "cases": 2635
+  "reports": 7627,
+  "cases": 2634
  },
  "examples": {
   "split_cases": [
@@ -1245,10 +1245,38 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
     ]
    },
    {
@@ -1338,34 +1366,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
@@ -1400,6 +1400,18 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Shri Nageshwar Temple, Patas",
+    "area": "Daund",
+    "t": "Patas Nageshwar Temple Theft: पाटसच्या नागेश्वर मंदिरावर चोरट्यांचा डल्ला; ८ किलो चांदीचा ",
+    "d": "2026-12-30"
+   },
    {
     "place": "Vahali chowk, Indapur-Baramati road, Nimgaon Ketaki",
     "area": "Indapur",
@@ -1476,18 +1488,6 @@
     "place": "Bahuli village",
     "area": "Uttamnagar / Shivane",
     "t": "मुलीने केला प्रेमविवाह अन् आई-वडिलांनी गाठले सासर..! पतीसह सासू-सासऱ्यांनाही बेदम मारहाण",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "Mutha village",
-    "area": "Chandan Nagar",
-    "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad M",
-    "d": "2026-12-29"
-   },
-   {
-    "place": "near Krishna Medical, Kamrajnagar, Yerwada",
-    "area": "Yerawada",
-    "t": "Pune: A daily-wage labourer sleeping near Krishna Medical in the Kamrajnagar area of Yerwa",
     "d": "2026-12-29"
    }
   ],
