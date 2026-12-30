@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:31:33.615Z",
+ "updated": "2026-12-30T16:36:09.364Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,15 +1032,15 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 84,
+  "judged_same_kept_apart": 85,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29228,
-  "pairs_judged_same": 21742,
-  "judge_checked_by_expert": 28053,
+  "pairs_judged": 29235,
+  "pairs_judged_same": 21743,
+  "judge_checked_by_expert": 28078,
   "judge_overturned_by_expert": 7471,
   "non_incident_wording": 10,
-  "area_disagreement": 54,
+  "area_disagreement": 55,
   "silent_days": 0,
   "source_gap_days": 105,
   "placed_spot": 431,
@@ -1050,7 +1050,7 @@
   "unverified": 0,
   "ruled_out_by_ai": 1521,
   "future_times": 0,
-  "reports": 7675,
+  "reports": 7677,
   "cases": 2650
  },
  "examples": {
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
+    "case_area": "Junnar / Ambegaon taluka",
+    "reading": "Ambegaon / Narhe"
+   },
+   {
     "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
     "case_area": "Yerawada",
     "reading": "Indapur"
@@ -1235,11 +1240,6 @@
     "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
     "case_area": "Chandan Nagar",
     "reading": "Mulshi / Pirangut"
-   },
-   {
-    "t": "Pune Crime: बारामतीत डिजिटल अटकेचा धाक दाखवून दाम्पत्याला २१ लाखांचा गंडा; बनावट पोलीस अधिकाऱ्याचा फोन",
-    "case_area": "Baramati",
-    "reading": "Old city peths"
    }
   ],
   "silent_days": [],
