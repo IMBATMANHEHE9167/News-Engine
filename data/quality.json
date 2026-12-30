@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:28:07.072Z",
+ "updated": "2026-12-30T04:26:11.152Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 80,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 28682,
-  "pairs_judged_same": 21268,
+  "pairs_judged": 28691,
+  "pairs_judged_same": 21276,
   "judge_checked_by_expert": 27504,
   "judge_overturned_by_expert": 7389,
   "non_incident_wording": 10,
   "area_disagreement": 54,
   "silent_days": 0,
   "source_gap_days": 105,
-  "placed_spot": 428,
+  "placed_spot": 429,
   "placed_neighbourhood": 452,
   "placed_area_only": 1587,
   "named_place_not_spotted": 1383,
   "unverified": 1,
-  "ruled_out_by_ai": 1504,
+  "ruled_out_by_ai": 1505,
   "future_times": 0,
-  "reports": 7609,
-  "cases": 2631
+  "reports": 7612,
+  "cases": 2632
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,13 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1368,13 +1375,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Narhe police chowky",
-    "area": "Ambegaon / Narhe",
-    "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
+    "place": "Haveli Tahsildar Office, Shukrawar Peth",
+    "area": "Old city peths",
+    "t": "Sainath Babar Arrested: तहसीलदारांच्या अंगावर नकली नोटा उधळल्याप्रकरणी मनसे शहराध्यक्ष साई",
     "d": "2026-12-30"
    },
    {
-    "place": "Haveli tehsil office, Shukrawar Peth",
-    "area": "Old city peths",
-    "t": "MNS Pune chief arrested for molesting female govt. officer, obstructing official work",
+    "place": "Narhe police chowky",
+    "area": "Ambegaon / Narhe",
+    "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
     "d": "2026-12-30"
    },
    {
