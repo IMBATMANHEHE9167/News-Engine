@@ -1,10 +1,8 @@
 {
- "checked": "2026-12-29T10:01:44.914Z",
+ "checked": "2026-12-30T09:54:17.326Z",
  "ncrb_latest": null,
- "searches_ok": 6,
- "failed": [
-  "Pune rural police crime statistics: HTTPError"
- ],
+ "searches_ok": 7,
+ "failed": [],
  "items": [
   {
    "t": "Supriya Sule sounds alarm over rising crime in Pune, urges CM Fadnavis for police review",
@@ -17,6 +15,12 @@
    "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUmE4ZzhqNm1QLVd3cUZwdVljN2lSbzdFNDIxSG5TenVXYmdDZmJqT0lFdUh3SkFlWjdKNVNvbGVvQkNDbFZaWkdzV2tfSFhEMy1JdGQtT3d4OUxGZUpuVmU1Vy1lUDAzeHctM3E1NlFsdlBtZDVRTU8tTjA5TEtlTDZteExURG4tRnpVMkNyVERDbmRxdnBFNXNaVlZUTTJ0Nzd1emhvR0tJd2hJMy1CT3Yya3ZKZEU3cEVicWEwUmNJSjByVWFDLTlKS07SAdIBQVVfeXFMUExLZXc5LTg3SWx4UDU1VGw5a0lJX3N0cjhJUUNBQ29oeDNveFQ3eXo3NXAwamQ2RzB4NlgyaWxTcnk3T0wxTEJMalZ0eEVXLUNtbjRZY1R4eERvN1NOQkhoSlVJSnVYR2I4MEx2Zno2RXlINnV2Z3U1SXJYOVV6VGVJYTJhdnpOTTNURWhYUHlEMmdJVWlPNWNvN3NUMVcxdElZOVVBYXB5aTlUU0xRYXZtVDdyM0JqaXVRdXNOVGFoVkFOY0FJMlFQVEdKaTVCeTBR?oc=5",
    "d": "2026-12-29T09:24:45.000Z",
    "n": "Free Press Journal"
+  },
+  {
+   "t": "Supriya Sule Urges Fadnavis To Hold Joint Police Review Over Rising Crime Concerns In Pune",
+   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOejBWQUF6ekFPWTE1d0ZHVGJtM1RmWERsaXNmbGpyY0MxVjFCQTFlYXI2Y2luQUc5X2JFTFRmcWxJY0J6djU3LUJjUjlCdnF5U1NULVVZTW1iX1dLbVhpS3FFNGZWR01CczRtZ0IzTUtUUGx4b3FjbDh0TVJtMEFva0dBSmV1OE5NWGNxVm4zM1NlVGFBaFhLQ2llcHlkYjZBWHRNOUdoNllkN3IwbGxpRm5FTDktNFdiVjNDS01YM1ZLVnZy0gHKAUFVX3lxTFB0YUhSRGJwaWN2N3g1ZmtIV0Etd3JOM2I1Wl84LVBuQ1pwSm5nNjFSa0h4LW44dWNxelg2bDBUYmpBb3djNjJoNVNJYjNYM3FOWTFQMWUyVUFMVWt1TTNGTVpkVUtPbDNjWFEtVkx2UEJtRTR2QS1PT3pBTmtDWDlaMzB6RjBRZVcwWTZxN3ViM1ZNUWNaQXBoM1pzZENmblE3cDBnS01IaW5hMlJ4dTd2TGR1WnhFNnVHcUE4MC1zb25pb3l0cW5pUEE?oc=5",
+   "d": "2026-12-29T09:08:44.000Z",
+   "n": "Afternoon Voice"
   },
   {
    "t": "Classrooms to crime: Minors’ involvement in gang crimes rises tenfold in Pune in two years",
