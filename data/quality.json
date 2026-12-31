@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:27:04.881Z",
+ "updated": "2026-12-31T08:26:07.047Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 91,
+  "judged_same_kept_apart": 100,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 29533,
-  "pairs_judged_same": 21963,
-  "judge_checked_by_expert": 28176,
-  "judge_overturned_by_expert": 7496,
+  "waiting_for_judge": 2,
+  "pairs_judged": 29573,
+  "pairs_judged_same": 21992,
+  "judge_checked_by_expert": 28226,
+  "judge_overturned_by_expert": 7513,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
-  "placed_spot": 433,
+  "placed_spot": 434,
   "placed_neighbourhood": 457,
-  "placed_area_only": 1601,
+  "placed_area_only": 1600,
   "named_place_not_spotted": 1394,
-  "unverified": 1,
-  "ruled_out_by_ai": 1525,
+  "unverified": 0,
+  "ruled_out_by_ai": 1529,
   "future_times": 0,
-  "reports": 7722,
+  "reports": 7735,
   "cases": 2661
  },
  "examples": {
   "split_cases": [
    [
-    "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "बँक खात्यांचा वापर करून रकमेची अफरातफर; क्रिप्टोकरन्सीच्या माध्यमातून रक्कम हस्तांतरित, ६ जणांना ४ जानेवारीपर्यंत पोलीस कोठडी pune bankofmaharashtra money police cyberfraud crime",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1090,41 +1090,41 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+   ],
+   [
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
-   ],
-   [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
-   ],
-   [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
-   ],
-   [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
-   ],
-   [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
-   ],
-   [
-    "Pune Police Recruitment Scam: कुराशच्या बनावट प्रमाणपत्रावर पोलिस भरती; पुण्यातील नऊ पोलिस अंमलदार बडतर्फ",
-    "Fake Kurash Sports Certificates: 19 Pune Police Recruits Face Dismissal"
-   ],
-   [
-    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
-    "Pune Police Recruitment Scam: कुराशच्या बनावट प्रमाणपत्रावर पोलिस भरती; पुण्यातील नऊ पोलिस अंमलदार बडतर्फ"
    ]
   ],
   "date_spread": [
    {
-    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "t": "बँक खात्यांचा वापर करून रकमेची अफरातफर; क्रिप्टोकरन्सीच्या माध्यमातून रक्कम हस्तांतरित, ६ जणांना ४ जानेवारीपर्यंत पोलीस कोठडी pune bankofmaharashtra money police cyberfraud crime",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,11 +1202,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1237,6 +1232,11 @@
     "reading": "Saswad / Jejuri"
    },
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
     "case_area": "Junnar / Ambegaon taluka",
     "reading": "Ambegaon / Narhe"
@@ -1244,34 +1244,6 @@
   ],
   "silent_days": [],
   "source_gaps": [
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
    {
     "source": "abp",
     "days": 8,
@@ -1285,22 +1257,9 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
+    "source": "pud",
+    "days": 1,
     "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
      "2026-11-22"
     ]
    },
@@ -1313,6 +1272,15 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1322,12 +1290,44 @@
     ]
    },
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Warkari Shikshan Sanstha, Chharholi Khurd",
+    "area": "Dighi / Alandi",
+    "t": "Pune Crime News: आधी शिक्षण संस्थेत दोघांनी बाथरूममध्ये नको ते केलं; धमकीही दिली, नंतर सुट",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Bank of Maharashtra",
+    "area": "Wagholi",
+    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Town Planning Office in Baramati",
     "area": "Baramati",
     "t": "Pune: Baramati Town Planner, Engineer Arrested In ₹60,000 Bribery Case",
@@ -1428,12 +1440,6 @@
     "place": "Pune-Ahmednagar road near Kesanand",
     "area": "Wagholi",
     "t": "Three killed as speeding dumper hits motorcycle near Kesanand; driver arrested",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Bank of Maharashtra",
-    "area": "Wagholi",
-    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "d": "2026-12-31"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Vahali chowk, Indapur-Baramati road, Nimgaon Ketaki",
     "area": "Indapur",
     "t": "Indapur Tractor Accident: ऊसाने भरलेल्या ट्रॅक्टर-ट्रॉलीची दुचाकीला धडक; ७३ वर्षीय वृद्धाच",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Narhe police chowky",
-    "area": "Ambegaon / Narhe",
-    "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
     "d": "2026-12-30"
    }
   ],
