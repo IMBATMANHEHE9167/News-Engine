@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:27:46.414Z",
+ "updated": "2026-12-31T06:23:13.619Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,11 +1032,11 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 85,
+  "judged_same_kept_apart": 88,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29405,
-  "pairs_judged_same": 21867,
+  "pairs_judged": 29505,
+  "pairs_judged_same": 21945,
   "judge_checked_by_expert": 28168,
   "judge_overturned_by_expert": 7488,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 106,
   "placed_spot": 433,
   "placed_neighbourhood": 458,
-  "placed_area_only": 1600,
+  "placed_area_only": 1599,
   "named_place_not_spotted": 1394,
   "unverified": 1,
-  "ruled_out_by_ai": 1522,
+  "ruled_out_by_ai": 1524,
   "future_times": 0,
-  "reports": 7703,
-  "cases": 2659
+  "reports": 7715,
+  "cases": 2658
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1235,15 +1240,37 @@
     "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
     "case_area": "Junnar / Ambegaon taluka",
     "reading": "Ambegaon / Narhe"
-   },
-   {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
    {
     "source": "ptm",
     "days": 15,
@@ -1257,11 +1284,29 @@
     ]
    },
    {
-    "source": "lkm",
+    "source": "xptm",
     "days": 2,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
     ]
    },
    {
@@ -1318,15 +1363,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1336,42 +1372,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "parking outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Kalyani Nagar Firing Case: कल्याणीनगर गोळीबाराचे राजस्थान कनेक्शन उघड; शस्त्रपुरवठादार आणि",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Rahu village",
+    "area": "Daund",
+    "t": "Two Siblings Aged 5 And 2 Die In Daund After Allegedly Eating Cake, Police Begin Probe",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Pune-Ahmednagar road near Kesanand",
     "area": "Wagholi",
     "t": "Three killed as speeding dumper hits motorcycle near Kesanand; driver arrested",
@@ -1417,12 +1429,6 @@
     "area": "Baramati",
     "t": "ACB arrests Baramati town planner, engineer over alleged ₹60,000 bribe demand",
     "d": "2026-12-31"
-   },
-   {
-    "place": "Rahu village",
-    "area": "Daund",
-    "t": "Pune: Two Siblings Aged 5 And 2 Die After Allegedly Consuming Cake In Daund, Police Launch",
-    "d": "2026-12-30"
    },
    {
     "place": "golden lodge samor, Narayanpur-Kapurhol road, Narayanpur",
@@ -1443,27 +1449,21 @@
     "d": "2026-12-30"
    },
    {
-    "place": "Ballr pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "A Pune court on Wednesday extended the police custody of Sumit Parkale, the first adult ar",
-    "d": "2026-12-30"
-   },
-   {
     "place": "Mulshi Sub-Registrar office",
     "area": "Mulshi / Pirangut",
     "t": "Landowner in Australia, Impersonator at Registration Office! Property Worth ₹1.08 Crore Al",
     "d": "2026-12-30"
    },
    {
-    "place": "Royal Palms Recreation Park, NDA Road",
-    "area": "Warje",
-    "t": "A shocking case of alleged animal cruelty has come to light at Royal Palms Recreation Park",
-    "d": "2026-12-30"
-   },
-   {
     "place": "Bank of Maharashtra, Shivajinagar branch",
     "area": "Shivajinagar",
     "t": "Bank of Maharashtra Bomb Threat: आधी सायबर हल्ला, आता बॉम्बने उडवण्याची धमकी; पुण्याच्या ब",
+    "d": "2026-12-30"
+   },
+   {
+    "place": "Royal Palms Recreation Park, NDA Road",
+    "area": "Warje",
+    "t": "A shocking case of alleged animal cruelty has come to light at Royal Palms Recreation Park",
     "d": "2026-12-30"
    },
    {
