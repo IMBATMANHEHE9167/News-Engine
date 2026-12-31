@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:28:35.526Z",
+ "updated": "2026-12-31T11:30:24.220Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,10 +1035,10 @@
   "judged_same_kept_apart": 83,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29643,
-  "pairs_judged_same": 22045,
-  "judge_checked_by_expert": 28421,
-  "judge_overturned_by_expert": 7580,
+  "pairs_judged": 29740,
+  "pairs_judged_same": 22143,
+  "judge_checked_by_expert": 28496,
+  "judge_overturned_by_expert": 7584,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
@@ -1048,9 +1048,9 @@
   "placed_area_only": 1601,
   "named_place_not_spotted": 1396,
   "unverified": 0,
-  "ruled_out_by_ai": 1533,
+  "ruled_out_by_ai": 1535,
   "future_times": 0,
-  "reports": 7743,
+  "reports": 7749,
   "cases": 2663
  },
  "examples": {
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1232,11 +1237,6 @@
     "reading": "Saswad / Jejuri"
    },
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
     "case_area": "Junnar / Ambegaon taluka",
     "reading": "Ambegaon / Narhe"
@@ -1257,6 +1257,34 @@
     ]
    },
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1269,19 +1297,23 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1331,38 +1363,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "prb",
     "days": 6,
     "examples": [
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Ballr Pub Firing Case: Pune Police Arrest Two More Accused From Rajasthan; Seven In Custod",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Town Planning Office, Baramati",
+    "area": "Baramati",
+    "t": "लाचप्रकरणी नगररचना कार्यालयातील नगररचनाकारासह खासगी इसम अटकेत; ३० हजारांची लाच घेताना कारव",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Warkari school, Alandi",
     "area": "Dighi / Alandi",
     "t": "12-Year-Old Girl Allegedly Sexually Assaulted Multiple Times In Pune And Washim; Three Boo",
@@ -1419,21 +1431,9 @@
     "d": "2026-12-31"
    },
    {
-    "place": "Town Planning Office in Baramati",
-    "area": "Baramati",
-    "t": "Pune: Baramati Town Planner, Engineer Arrested In ₹60,000 Bribery Case",
-    "d": "2026-12-31"
-   },
-   {
     "place": "near Golden Lodge, ahead of Narayanpur village, Narayanpur-Kapurhol Road",
     "area": "Saswad / Jejuri",
     "t": "Narayanpur Death Case: नारायणपूर-कापूरहोळ मार्गावरील अल्पवयीन मुलीचा मृत्यू; मित्राने वाहन",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "parking outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Kalyani Nagar Firing Case: कल्याणीनगर गोळीबाराचे राजस्थान कनेक्शन उघड; शस्त्रपुरवठादार आणि",
     "d": "2026-12-31"
    },
    {
