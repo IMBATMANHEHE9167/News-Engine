@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:30:55.286Z",
+ "updated": "2026-12-31T17:28:13.480Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29785,
-  "pairs_judged_same": 22159,
-  "judge_checked_by_expert": 28821,
-  "judge_overturned_by_expert": 7620,
+  "pairs_judged": 29854,
+  "pairs_judged_same": 22221,
+  "judge_checked_by_expert": 28921,
+  "judge_overturned_by_expert": 7630,
   "non_incident_wording": 10,
-  "area_disagreement": 56,
+  "area_disagreement": 57,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 434,
-  "placed_neighbourhood": 460,
-  "placed_area_only": 1602,
+  "placed_neighbourhood": 459,
+  "placed_area_only": 1604,
   "named_place_not_spotted": 1400,
   "unverified": 0,
-  "ruled_out_by_ai": 1542,
+  "ruled_out_by_ai": 1543,
   "future_times": 0,
-  "reports": 7768,
-  "cases": 2666
+  "reports": 7772,
+  "cases": 2667
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,16 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
+    "t": "महाबँक सायबर हल्लाप्रकरणी हिंजवडीतून महिलेला अटक ;आरोपी ‘फाॅरेक्स ट्रेडर’; पाच जणांना कोठडी",
+    "case_area": "Wagholi",
+    "reading": "Hinjewadi"
+   },
+   {
     "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1230,20 +1240,22 @@
     "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
     "case_area": "Wagholi",
     "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
-    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
-    "case_area": "Junnar / Ambegaon taluka",
-    "reading": "Ambegaon / Narhe"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
    {
     "source": "prb",
     "days": 6,
@@ -1263,18 +1275,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -1334,6 +1334,18 @@
     ]
    },
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1363,18 +1375,6 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1401,9 +1401,9 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Pune International Airport",
-    "area": "Lohegaon",
-    "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
+    "place": "outside Ballr Pub, Kalyani Nagar",
+    "area": "Yerawada",
+    "t": "Pune pub shootout: Couple linked to Rohit Godara gang arrested from Rajasthan",
     "d": "2026-12-31"
    },
    {
@@ -1425,6 +1425,12 @@
     "d": "2026-12-31"
    },
    {
+    "place": "Pune International Airport",
+    "area": "Lohegaon",
+    "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Appasaheb More Chowk, Manik Baug",
     "area": "Sinhgad Road",
     "t": "Sinhagad Road Accident : पुण्यात सिंहगड रस्त्यावर दुचाकीच्या धडकेत पादचाऱ्याचा मृत्यू; माण",
@@ -1440,12 +1446,6 @@
     "place": "Madhavnagar near Rahu",
     "area": "Daund",
     "t": "Cake Bought From Bicycle Vendor Suspected In Deaths Of 2 Children In Pune's Rahu",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Ballr Pub Firing Case: Pune Police Arrest Two More Accused From Rajasthan; Seven In Custod",
     "d": "2026-12-31"
    },
    {
