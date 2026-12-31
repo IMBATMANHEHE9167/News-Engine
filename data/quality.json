@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:23:13.619Z",
+ "updated": "2026-12-31T07:27:04.881Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 88,
+  "judged_same_kept_apart": 91,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29505,
-  "pairs_judged_same": 21945,
-  "judge_checked_by_expert": 28168,
-  "judge_overturned_by_expert": 7488,
+  "pairs_judged": 29533,
+  "pairs_judged_same": 21963,
+  "judge_checked_by_expert": 28176,
+  "judge_overturned_by_expert": 7496,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 433,
-  "placed_neighbourhood": 458,
-  "placed_area_only": 1599,
+  "placed_neighbourhood": 457,
+  "placed_area_only": 1601,
   "named_place_not_spotted": 1394,
   "unverified": 1,
-  "ruled_out_by_ai": 1524,
+  "ruled_out_by_ai": 1525,
   "future_times": 0,
-  "reports": 7715,
-  "cases": 2658
+  "reports": 7722,
+  "cases": 2661
  },
  "examples": {
   "split_cases": [
@@ -1114,12 +1114,12 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Pune Police Recruitment Scam: कुराशच्या बनावट प्रमाणपत्रावर पोलिस भरती; पुण्यातील नऊ पोलिस अंमलदार बडतर्फ",
     "Fake Kurash Sports Certificates: 19 Pune Police Recruits Face Dismissal"
    ],
    [
     "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
-    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota"
+    "Pune Police Recruitment Scam: कुराशच्या बनावट प्रमाणपत्रावर पोलिस भरती; पुण्यातील नऊ पोलिस अंमलदार बडतर्फ"
    ]
   ],
   "date_spread": [
@@ -1245,10 +1245,43 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
     ]
    },
    {
@@ -1269,18 +1302,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1307,18 +1328,6 @@
      "2026-11-29",
      "2026-12-06",
      "2026-12-09"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
     ]
    },
    {
@@ -1351,15 +1360,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Town Planning Office in Baramati",
+    "area": "Baramati",
+    "t": "Pune: Baramati Town Planner, Engineer Arrested In ₹60,000 Bribery Case",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "near Golden Lodge, ahead of Narayanpur village, Narayanpur-Kapurhol Road",
+    "area": "Saswad / Jejuri",
+    "t": "Narayanpur Death Case: नारायणपूर-कापूरहोळ मार्गावरील अल्पवयीन मुलीचा मृत्यू; मित्राने वाहन",
+    "d": "2026-12-31"
+   },
+   {
     "place": "parking outside Ballr Pub, Kalyani Nagar",
     "area": "Yerawada",
     "t": "Kalyani Nagar Firing Case: कल्याणीनगर गोळीबाराचे राजस्थान कनेक्शन उघड; शस्त्रपुरवठादार आणि",
@@ -1423,18 +1435,6 @@
     "area": "Wagholi",
     "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "d": "2026-12-31"
-   },
-   {
-    "place": "Baramati Town Planning Office",
-    "area": "Baramati",
-    "t": "ACB arrests Baramati town planner, engineer over alleged ₹60,000 bribe demand",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "golden lodge samor, Narayanpur-Kapurhol road, Narayanpur",
-    "area": "Saswad / Jejuri",
-    "t": "Narayanpur Crime : नारायणपूर येथे मुलीला वाहनासमोर ढकलून खून",
-    "d": "2026-12-30"
    },
    {
     "place": "near Shivneri Misal Hotel, Tambademala, Peth-Avsari Ghat",
