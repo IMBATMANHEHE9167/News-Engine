@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:26:23.796Z",
+ "updated": "2026-12-31T02:25:23.693Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,15 +1032,15 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 86,
+  "judged_same_kept_apart": 84,
   "date_spread": 22,
-  "waiting_for_judge": 21,
-  "pairs_judged": 29276,
-  "pairs_judged_same": 21775,
+  "waiting_for_judge": 0,
+  "pairs_judged": 29297,
+  "pairs_judged_same": 21796,
   "judge_checked_by_expert": 28156,
   "judge_overturned_by_expert": 7485,
   "non_incident_wording": 10,
-  "area_disagreement": 55,
+  "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 432,
@@ -1056,7 +1056,7 @@
  "examples": {
   "split_cases": [
    [
-    "Bank Of Maharashtra ₹92-Crore Cyber Fraud: 6 More Arrested In Pune, Toll Reaches 10",
+    "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Bank Of Maharashtra ₹92-Crore Cyber Fraud: 6 More Arrested In Pune, Toll Reaches 10",
+    "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,14 +1202,9 @@
   ],
   "area_disagreement": [
    {
-    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
-    "case_area": "Junnar / Ambegaon taluka",
-    "reading": "Ambegaon / Narhe"
-   },
-   {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
+    "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
+    "case_area": "Wagholi",
+    "reading": "Hinjewadi"
    },
    {
     "t": "Pune: Pune City Police have arrested two more individuals in connection with the ₹92.5-crore Bank of Maharashtra cyber heist, taking the total number of arrests in the case to four. Identified as Kailas Giridhariram and…",
@@ -1237,9 +1232,14 @@
     "reading": "Saswad / Jejuri"
    },
    {
-    "t": "Came for Village Yatra, Walked Into Police Trap: Amit Mohol Arrested in Pune Over Sharad Mohol Revenge Plot",
-    "case_area": "Chandan Nagar",
-    "reading": "Mulshi / Pirangut"
+    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
+    "case_area": "Junnar / Ambegaon taluka",
+    "reading": "Ambegaon / Narhe"
+   },
+   {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
    }
   ],
   "silent_days": [],
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Gangadham Chowk, Bibvewadi",
+    "area": "Wagholi",
+    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Rahu village",
     "area": "Daund",
     "t": "Pune: Two Siblings Aged 5 And 2 Die After Allegedly Consuming Cake In Daund, Police Launch",
@@ -1440,12 +1446,6 @@
     "place": "Mulshi Sub-Registrar office",
     "area": "Mulshi / Pirangut",
     "t": "Landowner in Australia, Impersonator at Registration Office! Property Worth ₹1.08 Crore Al",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Gangadham Chowk, Bibvewadi",
-    "area": "Wagholi",
-    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
     "d": "2026-12-30"
    },
    {
