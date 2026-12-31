@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:26:23.469Z",
+ "updated": "2026-12-31T04:27:00.260Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 86,
+  "judged_same_kept_apart": 85,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29392,
-  "pairs_judged_same": 21862,
-  "judge_checked_by_expert": 28156,
-  "judge_overturned_by_expert": 7485,
+  "pairs_judged": 29399,
+  "pairs_judged_same": 21866,
+  "judge_checked_by_expert": 28168,
+  "judge_overturned_by_expert": 7488,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 433,
-  "placed_neighbourhood": 457,
-  "placed_area_only": 1600,
+  "placed_neighbourhood": 458,
+  "placed_area_only": 1599,
   "named_place_not_spotted": 1394,
   "unverified": 1,
   "ruled_out_by_ai": 1522,
   "future_times": 0,
   "reports": 7700,
-  "cases": 2657
+  "cases": 2658
  },
  "examples": {
   "split_cases": [
@@ -1114,12 +1114,12 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
-    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota"
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota",
+    "Fake Kurash Sports Certificates: 19 Pune Police Recruits Face Dismissal"
    ],
    [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota"
    ]
   ],
   "date_spread": [
