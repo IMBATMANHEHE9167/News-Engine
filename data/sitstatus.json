@@ -1,12 +1,11 @@
 {
- "scanned": "2026-12-31T01:15:54.520Z",
+ "scanned": "2026-12-31T01:30:55.343Z",
  "every": 15,
- "sources_ok": 31,
+ "sources_ok": 32,
  "sources_failed": [
   "pkn",
   "ppl",
-  "xlks",
-  "xpmp",
+  "xpmc",
   "xppl"
  ],
  "reports": 1268,
