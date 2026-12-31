@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:31:14.244Z",
+ "updated": "2026-12-31T15:30:58.963Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 83,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 29773,
-  "pairs_judged_same": 22155,
-  "judge_checked_by_expert": 28671,
-  "judge_overturned_by_expert": 7608,
+  "waiting_for_judge": 3,
+  "pairs_judged": 29782,
+  "pairs_judged_same": 22159,
+  "judge_checked_by_expert": 28746,
+  "judge_overturned_by_expert": 7618,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 434,
   "placed_neighbourhood": 460,
-  "placed_area_only": 1601,
-  "named_place_not_spotted": 1398,
+  "placed_area_only": 1602,
+  "named_place_not_spotted": 1400,
   "unverified": 0,
-  "ruled_out_by_ai": 1537,
+  "ruled_out_by_ai": 1541,
   "future_times": 0,
-  "reports": 7760,
-  "cases": 2665
+  "reports": 7767,
+  "cases": 2666
  },
  "examples": {
   "split_cases": [
@@ -1090,14 +1090,6 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Fake Kurash Certificate Racket: Pune Police Dismiss 9 Constables Recruited Under Sports Quota",
-    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam"
-   ],
-   [
-    "Fake Kurash Certificate Racket: Pune Police Dismiss 9 Constables Recruited Under Sports Quota",
-    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam"
-   ],
-   [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
@@ -1120,6 +1112,14 @@
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+   ],
+   [
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+   ],
+   [
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ]
   ],
   "date_spread": [
@@ -1245,10 +1245,58 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
      "2026-11-22"
     ]
    },
@@ -1274,23 +1322,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
     "source": "ht",
     "days": 22,
     "examples": [
@@ -1300,18 +1331,6 @@
      "2026-10-26",
      "2026-11-08",
      "2026-11-11"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
     ]
    },
    {
@@ -1335,13 +1354,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1360,18 +1372,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
     ]
    },
    {
@@ -1401,15 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Bank of Maharashtra",
-    "area": "Wagholi",
-    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
-    "d": "2026-12-31"
-   },
-   {
     "place": "Pune International Airport",
     "area": "Lohegaon",
     "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Langhiwadi, Ahupe",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Ghodegaon Burglary Pune : आंबेगावच्या आहुपे येथे बंद घर फोडून ५ लाख ६५ हजारांचा मुद्देमाल ",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Dhekalwadi",
+    "area": "Baramati",
+    "t": "Pune Crime |पाच महिन्यांपासून बेपत्ता महिलेचा मृतदेह आढळला पत्र्याच्या शेडमध्ये पुरलेल्या ",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Bank of Maharashtra",
+    "area": "Wagholi",
+    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "d": "2026-12-31"
    },
    {
@@ -1449,6 +1461,12 @@
     "d": "2026-12-31"
    },
    {
+    "place": "Shivajinagar police headquarters",
+    "area": "Shivajinagar",
+    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Shindevasti Chowk, Marunji",
     "area": "Hinjewadi",
     "t": "आठ दिवस मनात धरला राग अन् थेट कुऱ्हाड चालवली..! २२ वर्षीय तरुणावर जीवघेणा हल्ला;गुन्हा दाख",
@@ -1470,24 +1488,6 @@
     "place": "near Shivneri Misal Hotel, Tambademala, Peth-Avsari Ghat",
     "area": "Junnar / Ambegaon taluka",
     "t": "Two Wheeler Accident : गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात दुर्दैवी मृत्यू!",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Warje Malwadi",
-    "area": "Warje",
-    "t": "Pune Cyber Fraud: 72-Year-Old Farmer Duped Of ₹34 Lakh By Fake ED Officials Over Bogus Mon",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Mulshi Sub-Registrar office",
-    "area": "Mulshi / Pirangut",
-    "t": "Landowner in Australia, Impersonator at Registration Office! Property Worth ₹1.08 Crore Al",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Bank of Maharashtra, Shivajinagar branch",
-    "area": "Shivajinagar",
-    "t": "Bank of Maharashtra Bomb Threat: आधी सायबर हल्ला, आता बॉम्बने उडवण्याची धमकी; पुण्याच्या ब",
     "d": "2026-12-30"
    }
   ],
