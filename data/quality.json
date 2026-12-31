@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:31:07.362Z",
+ "updated": "2026-12-31T13:30:37.916Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 83,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29746,
+  "pairs_judged": 29756,
   "pairs_judged_same": 22148,
-  "judge_checked_by_expert": 28546,
-  "judge_overturned_by_expert": 7584,
+  "judge_checked_by_expert": 28621,
+  "judge_overturned_by_expert": 7596,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 434,
-  "placed_neighbourhood": 457,
-  "placed_area_only": 1602,
-  "named_place_not_spotted": 1396,
+  "placed_neighbourhood": 458,
+  "placed_area_only": 1603,
+  "named_place_not_spotted": 1398,
   "unverified": 0,
-  "ruled_out_by_ai": 1535,
+  "ruled_out_by_ai": 1537,
   "future_times": 0,
-  "reports": 7751,
-  "cases": 2663
+  "reports": 7756,
+  "cases": 2665
  },
  "examples": {
   "split_cases": [
@@ -1245,32 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "xptm",
-    "days": 2,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1282,23 +1265,12 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "fpj",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
     ]
    },
    {
@@ -1314,15 +1286,43 @@
     ]
    },
    {
-    "source": "ppl",
+    "source": "toi",
     "days": 7,
     "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
      "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
+     "2026-11-22"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Pune International Airport",
+    "area": "Lohegaon",
+    "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Appasaheb More Chowk, Manik Baug",
+    "area": "Sinhgad Road",
+    "t": "Sinhagad Road Accident : पुण्यात सिंहगड रस्त्यावर दुचाकीच्या धडकेत पादचाऱ्याचा मृत्यू; माण",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Abhiruchi area",
     "area": "Ambegaon / Narhe",
     "t": "Pune Police Scandal: 4 Cops Suspended Over Alleged ₹5,000 Bribe in Sahil Waghmare Case . .",
@@ -1476,18 +1488,6 @@
     "place": "Bank of Maharashtra, Shivajinagar branch",
     "area": "Shivajinagar",
     "t": "Bank of Maharashtra Bomb Threat: आधी सायबर हल्ला, आता बॉम्बने उडवण्याची धमकी; पुण्याच्या ब",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Royal Palms Recreation Park, NDA Road",
-    "area": "Warje",
-    "t": "A shocking case of alleged animal cruelty has come to light at Royal Palms Recreation Park",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Haveli tehsil office, Shukrawar Peth",
-    "area": "Old city peths",
-    "t": "MNS Pune Chief Sainath Babar In Police Custody Till January 3 Over Tehsil Office Protest",
     "d": "2026-12-30"
    }
   ],
