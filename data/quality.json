@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:30:24.220Z",
+ "updated": "2026-12-31T12:31:07.362Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,22 +1035,22 @@
   "judged_same_kept_apart": 83,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29740,
-  "pairs_judged_same": 22143,
-  "judge_checked_by_expert": 28496,
+  "pairs_judged": 29746,
+  "pairs_judged_same": 22148,
+  "judge_checked_by_expert": 28546,
   "judge_overturned_by_expert": 7584,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 434,
-  "placed_neighbourhood": 458,
-  "placed_area_only": 1601,
+  "placed_neighbourhood": 457,
+  "placed_area_only": 1602,
   "named_place_not_spotted": 1396,
   "unverified": 0,
   "ruled_out_by_ai": 1535,
   "future_times": 0,
-  "reports": 7749,
+  "reports": 7751,
   "cases": 2663
  },
  "examples": {
@@ -1245,6 +1245,23 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1297,14 +1314,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1342,15 +1351,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1401,6 +1401,18 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Abhiruchi area",
+    "area": "Ambegaon / Narhe",
+    "t": "Pune Police Scandal: 4 Cops Suspended Over Alleged ₹5,000 Bribe in Sahil Waghmare Case . .",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Madhavnagar near Rahu",
+    "area": "Daund",
+    "t": "Cake Bought From Bicycle Vendor Suspected In Deaths Of 2 Children In Pune's Rahu",
+    "d": "2026-12-31"
+   },
+   {
     "place": "outside Ballr Pub, Kalyani Nagar",
     "area": "Yerawada",
     "t": "Ballr Pub Firing Case: Pune Police Arrest Two More Accused From Rajasthan; Seven In Custod",
@@ -1434,12 +1446,6 @@
     "place": "near Golden Lodge, ahead of Narayanpur village, Narayanpur-Kapurhol Road",
     "area": "Saswad / Jejuri",
     "t": "Narayanpur Death Case: नारायणपूर-कापूरहोळ मार्गावरील अल्पवयीन मुलीचा मृत्यू; मित्राने वाहन",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Rahu village",
-    "area": "Daund",
-    "t": "Two Siblings Aged 5 And 2 Die In Daund After Allegedly Eating Cake, Police Begin Probe",
     "d": "2026-12-31"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Haveli tehsil office, Shukrawar Peth",
     "area": "Old city peths",
     "t": "MNS Pune Chief Sainath Babar In Police Custody Till January 3 Over Tehsil Office Protest",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Shri Nageshwar Temple, Patas",
-    "area": "Daund",
-    "t": "Thieves broke into the Shri Nageshwar Temple in Patas (Daund taluka) and stole an 8-kg sil",
     "d": "2026-12-30"
    }
   ],
