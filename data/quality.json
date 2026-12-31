@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:25:23.693Z",
+ "updated": "2026-12-31T03:26:23.469Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 84,
+  "judged_same_kept_apart": 86,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29297,
-  "pairs_judged_same": 21796,
+  "pairs_judged": 29392,
+  "pairs_judged_same": 21862,
   "judge_checked_by_expert": 28156,
   "judge_overturned_by_expert": 7485,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
-  "placed_spot": 432,
-  "placed_neighbourhood": 458,
-  "placed_area_only": 1598,
-  "named_place_not_spotted": 1393,
+  "placed_spot": 433,
+  "placed_neighbourhood": 457,
+  "placed_area_only": 1600,
+  "named_place_not_spotted": 1394,
   "unverified": 1,
   "ruled_out_by_ai": 1522,
   "future_times": 0,
-  "reports": 7691,
-  "cases": 2656
+  "reports": 7700,
+  "cases": 2657
  },
  "examples": {
   "split_cases": [
    [
-    "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
+    "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1115,7 +1115,7 @@
    ],
    [
     "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
-    "Pune Police Dismiss Nine Constables Over Fake Kurash Sports Certificates Used in Recruitment"
+    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Forex trader from Pune’s Hinjewadi held in Rs 92.54cr Bank of Maharashtra cyber heist case; cryptocurrency trail emerges as arrests rise to 10",
+    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1245,6 +1245,26 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1263,14 +1283,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
     ]
    },
    {
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 16,
     "examples": [
@@ -1401,9 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Gangadham Chowk, Bibvewadi",
+    "place": "Pune-Ahmednagar road near Kesanand",
     "area": "Wagholi",
-    "t": "BoM fraud: Stolen funds routed through 25 layers of bank accounts, part converted into cry",
+    "t": "Three killed as speeding dumper hits motorcycle near Kesanand; driver arrested",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Bank of Maharashtra",
+    "area": "Wagholi",
+    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "d": "2026-12-31"
+   },
+   {
+    "place": "Baramati Town Planning Office",
+    "area": "Baramati",
+    "t": "ACB arrests Baramati town planner, engineer over alleged ₹60,000 bribe demand",
     "d": "2026-12-31"
    },
    {
@@ -1428,12 +1440,6 @@
     "place": "Warje Malwadi",
     "area": "Warje",
     "t": "Pune Cyber Fraud: 72-Year-Old Farmer Duped Of ₹34 Lakh By Fake ED Officials Over Bogus Mon",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Baramati Town Planning Department office",
-    "area": "Baramati",
-    "t": "Baramati News : बारामतीत लाचखोरीप्रकरणी लोकसेवकासह दोघांना अटक; ६० हजारांची मागणी, ३० हजार",
     "d": "2026-12-30"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Narhe police chowky",
     "area": "Ambegaon / Narhe",
     "t": "4 Narhe cops suspended after 17-year-old dies by suicide",
-    "d": "2026-12-30"
-   },
-   {
-    "place": "Morwadi grade separator, old Pune-Mumbai highway",
-    "area": "Pimpri",
-    "t": "Engineering student dies in road mishap: Thousands attend funeral, slam police & PCMC for ",
     "d": "2026-12-30"
    }
   ],
