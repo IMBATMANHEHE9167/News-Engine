@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:28:10.071Z",
+ "updated": "2026-12-31T10:28:35.526Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,25 +1032,25 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 81,
+  "judged_same_kept_apart": 83,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29625,
-  "pairs_judged_same": 22029,
-  "judge_checked_by_expert": 28321,
-  "judge_overturned_by_expert": 7542,
+  "pairs_judged": 29643,
+  "pairs_judged_same": 22045,
+  "judge_checked_by_expert": 28421,
+  "judge_overturned_by_expert": 7580,
   "non_incident_wording": 10,
   "area_disagreement": 56,
   "silent_days": 0,
   "source_gap_days": 106,
   "placed_spot": 434,
-  "placed_neighbourhood": 457,
-  "placed_area_only": 1602,
+  "placed_neighbourhood": 458,
+  "placed_area_only": 1601,
   "named_place_not_spotted": 1396,
   "unverified": 0,
-  "ruled_out_by_ai": 1530,
+  "ruled_out_by_ai": 1533,
   "future_times": 0,
-  "reports": 7738,
+  "reports": 7743,
   "cases": 2663
  },
  "examples": {
@@ -1090,16 +1090,20 @@
   ],
   "judged_same_kept_apart": [
    [
-    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
-    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
+    "Fake Kurash Certificate Racket: Pune Police Dismiss 9 Constables Recruited Under Sports Quota",
+    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam"
+   ],
+   [
+    "Fake Kurash Certificate Racket: Pune Police Dismiss 9 Constables Recruited Under Sports Quota",
+    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam"
    ],
    [
     "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
     "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
-    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
-    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
+    "Fatal Bopdev Ghat accident puts roadside bus stop safety under scanner",
+    "Did Brake Failure Cause Bopdev Ghat Tragedy? Pune Police Investigate After Three Students Die"
    ],
    [
     "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
@@ -1114,12 +1118,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "Pune police file 13,000-page chargesheet against 26 in Kurash sports quota scam",
-    "Fake Kurash certificates: Pune police dismiss nine constables recruited under sports quota"
-   ],
-   [
-    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
-    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
+    "PUNE CRIME : पुण्यात पुन्हा गोळीबाराची घटना, हल्लेखोर आले तीन राऊंड फायर करुन पसार झाले... firinginpune adarshnagarfiring shootinginpune sinhgad shivajinararpune courtfiringinpune",
+    "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ]
   ],
   "date_spread": [
@@ -1245,22 +1245,27 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "pud",
-    "days": 1,
+    "source": "ptm",
+    "days": 15,
     "examples": [
-     "2026-11-22"
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
+    "source": "ht",
+    "days": 22,
     "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
     ]
    },
    {
@@ -1277,6 +1282,34 @@
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
     ]
    },
    {
@@ -1298,27 +1331,6 @@
     ]
    },
    {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1328,18 +1340,6 @@
      "2026-12-01",
      "2026-12-06",
      "2026-12-13"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Warkari school, Alandi",
+    "area": "Dighi / Alandi",
+    "t": "12-Year-Old Girl Allegedly Sexually Assaulted Multiple Times In Pune And Washim; Three Boo",
+    "d": "2026-12-31"
+   },
+   {
     "place": "Bank of Maharashtra",
     "area": "Wagholi",
     "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
@@ -1410,12 +1416,6 @@
     "place": "Shindevasti Chowk, Marunji",
     "area": "Hinjewadi",
     "t": "आठ दिवस मनात धरला राग अन् थेट कुऱ्हाड चालवली..! २२ वर्षीय तरुणावर जीवघेणा हल्ला;गुन्हा दाख",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Warkari Shikshan Sanstha, Chharholi Khurd",
-    "area": "Dighi / Alandi",
-    "t": "Pune Crime News: आधी शिक्षण संस्थेत दोघांनी बाथरूममध्ये नको ते केलं; धमकीही दिली, नंतर सुट",
     "d": "2026-12-31"
    },
    {
