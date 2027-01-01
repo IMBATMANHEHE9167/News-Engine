@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:27:33.410Z",
+ "updated": "2027-01-01T04:26:35.719Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30102,
-  "pairs_judged_same": 22440,
+  "pairs_judged": 30107,
+  "pairs_judged_same": 22443,
   "judge_checked_by_expert": 29146,
   "judge_overturned_by_expert": 7633,
   "non_incident_wording": 10,
@@ -1045,13 +1045,13 @@
   "source_gap_days": 107,
   "placed_spot": 436,
   "placed_neighbourhood": 460,
-  "placed_area_only": 1604,
-  "named_place_not_spotted": 1401,
+  "placed_area_only": 1605,
+  "named_place_not_spotted": 1402,
   "unverified": 0,
   "ruled_out_by_ai": 1548,
   "future_times": 0,
-  "reports": 7791,
-  "cases": 2671
+  "reports": 7793,
+  "cases": 2672
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
     "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
     "case_area": "Yerawada",
     "reading": "Indapur"
@@ -1235,15 +1240,17 @@
     "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
-    "case_area": "Wagholi",
-    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
    {
     "source": "ht",
     "days": 22,
@@ -1278,13 +1285,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
+    "area": "Chikhali / Moshi",
+    "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
+    "d": "2027-01-01"
+   },
+   {
     "place": "parking area of Ballr pub, Kalyaninagar",
     "area": "Yerawada",
     "t": "Pune pub firing: Man, wife from Rajasthan among three held; couple provided logistical sup",
@@ -1482,12 +1488,6 @@
     "place": "Shindevasti Chowk, Marunji",
     "area": "Hinjewadi",
     "t": "आठ दिवस मनात धरला राग अन् थेट कुऱ्हाड चालवली..! २२ वर्षीय तरुणावर जीवघेणा हल्ला;गुन्हा दाख",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Pune-Ahmednagar road near Kesanand",
-    "area": "Wagholi",
-    "t": "Three killed as speeding dumper hits motorcycle near Kesanand; driver arrested",
     "d": "2026-12-31"
    }
   ],
