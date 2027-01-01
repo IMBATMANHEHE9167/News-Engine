@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T10:26:01.952Z",
+ "updated": "2027-01-01T11:29:45.005Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,26 +1032,26 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 82,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 30160,
-  "pairs_judged_same": 22465,
-  "judge_checked_by_expert": 29221,
-  "judge_overturned_by_expert": 7667,
+  "waiting_for_judge": 0,
+  "pairs_judged": 30176,
+  "pairs_judged_same": 22480,
+  "judge_checked_by_expert": 29322,
+  "judge_overturned_by_expert": 7693,
   "non_incident_wording": 10,
-  "area_disagreement": 58,
+  "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 459,
-  "placed_area_only": 1607,
-  "named_place_not_spotted": 1404,
+  "placed_neighbourhood": 461,
+  "placed_area_only": 1608,
+  "named_place_not_spotted": 1407,
   "unverified": 0,
-  "ruled_out_by_ai": 1553,
+  "ruled_out_by_ai": 1554,
   "future_times": 0,
-  "reports": 7809,
-  "cases": 2674
+  "reports": 7812,
+  "cases": 2677
  },
  "examples": {
   "split_cases": [
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
+   },
+   {
     "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
     "case_area": "Yerawada",
     "reading": "Indapur"
@@ -1235,21 +1240,40 @@
     "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
-    "case_area": "Wagholi",
-    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
    {
     "source": "lkm",
     "days": 2,
     "examples": [
      "2026-11-20",
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1327,18 +1351,6 @@
     ]
    },
    {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 17,
     "examples": [
@@ -1400,6 +1400,24 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Holkar Bridge",
+    "area": "Koregaon Park",
+    "t": "Pune News : खून व पुरावा नष्ट आरोपातून दोघे निर्दोष",
+    "d": "2027-01-01"
+   },
+   {
+    "place": "Valhekarwadi",
+    "area": "Chinchwad",
+    "t": "Crime News: पाण्याच्या गळतीवरून वाद विकोपाला! तरुणाने थेट कानालाच घेतला चावा; ४ टाके पडल्य",
+    "d": "2027-01-01"
+   },
+   {
+    "place": "Anandnagar, Tarwade Vasti, Mohammadwadi, Hadapsar",
+    "area": "Hadapsar",
+    "t": "मद्यपी मुलाकडून वडिलांचा खून; हडपसर भागातील धक्कादायक घटना, मुलगा अटकेत",
+    "d": "2027-01-01"
+   },
    {
     "place": "Nagar Road, in front of Agar Nagar, Viman Nagar",
     "area": "Viman Nagar",
@@ -1470,24 +1488,6 @@
     "place": "Abhiruchi area",
     "area": "Ambegaon / Narhe",
     "t": "Pune Police Scandal: 4 Cops Suspended Over Alleged ₹5,000 Bribe in Sahil Waghmare Case . .",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Madhavnagar near Rahu",
-    "area": "Daund",
-    "t": "Cake Bought From Bicycle Vendor Suspected In Deaths Of 2 Children In Pune's Rahu",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Town Planning Office, Baramati",
-    "area": "Baramati",
-    "t": "लाचप्रकरणी नगररचना कार्यालयातील नगररचनाकारासह खासगी इसम अटकेत; ३० हजारांची लाच घेताना कारव",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Warkari school, Alandi",
-    "area": "Dighi / Alandi",
-    "t": "12-Year-Old Girl Allegedly Sexually Assaulted Multiple Times In Pune And Washim; Three Boo",
     "d": "2026-12-31"
    }
   ],
