@@ -1,9 +1,8 @@
 {
- "scanned": "2027-01-01T23:30:27.268Z",
+ "scanned": "2027-01-01T23:45:30.361Z",
  "every": 15,
- "sources_ok": 31,
+ "sources_ok": 32,
  "sources_failed": [
-  "gn",
   "ie",
   "lks",
   "pkn",
