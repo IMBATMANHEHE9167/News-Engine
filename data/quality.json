@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:25:35.704Z",
+ "updated": "2027-01-01T07:24:10.179Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30107,
-  "pairs_judged_same": 22443,
+  "pairs_judged": 30114,
+  "pairs_judged_same": 22444,
   "judge_checked_by_expert": 29146,
   "judge_overturned_by_expert": 7633,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 460,
-  "placed_area_only": 1605,
-  "named_place_not_spotted": 1402,
+  "placed_neighbourhood": 459,
+  "placed_area_only": 1606,
+  "named_place_not_spotted": 1403,
   "unverified": 0,
-  "ruled_out_by_ai": 1549,
+  "ruled_out_by_ai": 1551,
   "future_times": 0,
-  "reports": 7795,
+  "reports": 7799,
   "cases": 2672
  },
  "examples": {
@@ -1245,6 +1245,35 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1296,15 +1325,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1323,26 +1343,6 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1401,9 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Shirur depot",
+    "area": "Shirur",
+    "t": "Pune: Six Booked For Attacking ST Bus Conductor After Row Over Parking Near Shirur Depot",
+    "d": "2027-01-01"
+   },
+   {
     "place": "Dhekalwadi",
     "area": "Baramati",
-    "t": "Pune Crime: बारामतीत मुलाकडून आईचा खून; घरासमोरील पत्र्याच्या शेडमध्ये पुरला मृतदेह, एका त",
+    "t": "Pune Crime: आईचा खून करून मृतदेह घरासमोरील शेडमध्ये पुरला; मुलांच्या माहितीवरून धक्कादायक ",
     "d": "2027-01-01"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Shivajinagar police headquarters",
     "area": "Shivajinagar",
     "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Shindevasti Chowk, Marunji",
-    "area": "Hinjewadi",
-    "t": "आठ दिवस मनात धरला राग अन् थेट कुऱ्हाड चालवली..! २२ वर्षीय तरुणावर जीवघेणा हल्ला;गुन्हा दाख",
     "d": "2026-12-31"
    }
   ],
