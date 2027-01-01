@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T04:24:07.152Z",
- "total": 7793,
+ "updated": "2027-01-01T05:24:20.315Z",
+ "total": 7794,
  "added": 2,
- "removed": 0,
+ "removed": 1,
  "rules": 11,
  "history": {
   "reachedBack": "2026-05-18",
@@ -64,15 +64,15 @@
    "id": "toi",
    "name": "Times of India",
    "ok": true,
-   "found": 2,
-   "added": 0,
+   "found": 3,
+   "added": 1,
    "note": ""
   },
   {
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 9,
+   "found": 7,
    "added": 0,
    "note": ""
   },
@@ -112,8 +112,8 @@
    "id": "tv9",
    "name": "TV9 Marathi",
    "ok": true,
-   "found": 12,
-   "added": 0,
+   "found": 13,
+   "added": 1,
    "note": ""
   },
   {
@@ -145,14 +145,14 @@
    "name": "Pudhari",
    "ok": true,
    "found": 13,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 5,
+   "found": 4,
    "added": 0,
    "note": ""
   },
@@ -168,7 +168,7 @@
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 12,
+   "found": 3,
    "added": 0,
    "note": ""
   },
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
@@ -226,15 +226,15 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 500"
+   "note": "HTTP 404"
   },
   {
    "id": "xprp",
    "name": "Pune Rural Police on X",
-   "ok": false,
-   "found": 0,
+   "ok": true,
+   "found": 1,
    "added": 0,
-   "note": "HTTP 500"
+   "note": ""
   },
   {
    "id": "xtrf",
