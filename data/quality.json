@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:27:09.643Z",
+ "updated": "2027-01-01T10:26:01.952Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,25 +1032,25 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 79,
+  "judged_same_kept_apart": 82,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 30156,
+  "waiting_for_judge": 1,
+  "pairs_judged": 30160,
   "pairs_judged_same": 22465,
-  "judge_checked_by_expert": 29171,
-  "judge_overturned_by_expert": 7638,
+  "judge_checked_by_expert": 29221,
+  "judge_overturned_by_expert": 7667,
   "non_incident_wording": 10,
-  "area_disagreement": 59,
+  "area_disagreement": 58,
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 460,
-  "placed_area_only": 1606,
+  "placed_neighbourhood": 459,
+  "placed_area_only": 1607,
   "named_place_not_spotted": 1404,
   "unverified": 0,
-  "ruled_out_by_ai": 1552,
+  "ruled_out_by_ai": 1553,
   "future_times": 0,
-  "reports": 7807,
+  "reports": 7809,
   "cases": 2674
  },
  "examples": {
@@ -1202,11 +1202,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
     "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
     "case_area": "Yerawada",
     "reading": "Indapur"
@@ -1240,10 +1235,23 @@
     "t": "Bank Of Maharashtra ₹92.54 Cr Cyber Fraud: Two More Arrested, Police Allege They Withdrew Stolen Money",
     "case_area": "Wagholi",
     "reading": "Bhor"
+   },
+   {
+    "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
+    "case_area": "Wagholi",
+    "reading": "Bhor"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
    {
     "source": "xpkn",
     "days": 3,
@@ -1271,6 +1279,18 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
     ]
    },
    {
@@ -1304,14 +1324,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
     ]
    },
    {
@@ -1372,18 +1384,6 @@
      "2026-12-03",
      "2026-12-06",
      "2026-12-24"
-    ]
-   },
-   {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
     ]
    },
    {
