@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:24:10.179Z",
+ "updated": "2027-01-01T08:33:07.206Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,9 +1034,9 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 30114,
-  "pairs_judged_same": 22444,
+  "waiting_for_judge": 2,
+  "pairs_judged": 30138,
+  "pairs_judged_same": 22447,
   "judge_checked_by_expert": 29146,
   "judge_overturned_by_expert": 7633,
   "non_incident_wording": 10,
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 459,
-  "placed_area_only": 1606,
+  "placed_neighbourhood": 460,
+  "placed_area_only": 1605,
   "named_place_not_spotted": 1403,
   "unverified": 0,
-  "ruled_out_by_ai": 1551,
+  "ruled_out_by_ai": 1552,
   "future_times": 0,
-  "reports": 7799,
+  "reports": 7803,
   "cases": 2672
  },
  "examples": {
@@ -1202,14 +1202,14 @@
   ],
   "area_disagreement": [
    {
-    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
-   },
-   {
     "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
     "case_area": "Yerawada",
     "reading": "Indapur"
+   },
+   {
+    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
+    "case_area": "Chakan",
+    "reading": "Sus / Mahalunge"
    },
    {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
@@ -1245,6 +1245,39 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "ptm",
+    "days": 15,
+    "examples": [
+     "2026-08-15",
+     "2026-08-16",
+     "2026-10-10",
+     "2026-11-29",
+     "2026-12-11",
+     "2026-12-16"
+    ]
+   },
+   {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "xpkn",
     "days": 3,
     "examples": [
@@ -1279,6 +1312,15 @@
     "examples": [
      "2026-09-25",
      "2026-10-11"
+    ]
+   },
+   {
+    "source": "xlkm",
+    "days": 3,
+    "examples": [
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1325,53 +1367,11 @@
     ]
    },
    {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
-    ]
-   },
-   {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
-    ]
-   },
-   {
-    "source": "ptm",
-    "days": 15,
-    "examples": [
-     "2026-08-15",
-     "2026-08-16",
-     "2026-10-10",
-     "2026-11-29",
-     "2026-12-11",
-     "2026-12-16"
     ]
    },
    {
@@ -1401,27 +1401,27 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Dhekhalwadi village",
+    "area": "Baramati",
+    "t": "Pune Crime: Man Held For Murdering Mother, Burying Body In Shed In Baramati",
+    "d": "2027-01-01"
+   },
+   {
     "place": "near Shirur depot",
     "area": "Shirur",
     "t": "Pune: Six Booked For Attacking ST Bus Conductor After Row Over Parking Near Shirur Depot",
     "d": "2027-01-01"
    },
    {
-    "place": "Dhekalwadi",
-    "area": "Baramati",
-    "t": "Pune Crime: आईचा खून करून मृतदेह घरासमोरील शेडमध्ये पुरला; मुलांच्या माहितीवरून धक्कादायक ",
+    "place": "Rajasthan",
+    "area": "Yerawada",
+    "t": "राजस्थानमधून बॉलर पब गोळीबार प्रकरणातील दोघांना अटक; शस्त्रपुरवठ्याचा संशय pune Maharashtr",
     "d": "2027-01-01"
    },
    {
     "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
     "area": "Chikhali / Moshi",
     "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "parking area of Ballr pub, Kalyaninagar",
-    "area": "Yerawada",
-    "t": "Pune pub firing: Man, wife from Rajasthan among three held; couple provided logistical sup",
     "d": "2027-01-01"
    },
    {
