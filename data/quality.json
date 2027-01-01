@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:32:54.081Z",
+ "updated": "2027-01-01T15:25:29.939Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,22 +1035,22 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30202,
+  "pairs_judged": 30205,
   "pairs_judged_same": 22501,
-  "judge_checked_by_expert": 29497,
-  "judge_overturned_by_expert": 7701,
+  "judge_checked_by_expert": 29597,
+  "judge_overturned_by_expert": 7704,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 461,
-  "placed_area_only": 1609,
+  "placed_neighbourhood": 462,
+  "placed_area_only": 1608,
   "named_place_not_spotted": 1409,
   "unverified": 1,
-  "ruled_out_by_ai": 1558,
+  "ruled_out_by_ai": 1559,
   "future_times": 0,
-  "reports": 7820,
+  "reports": 7822,
   "cases": 2678
  },
  "examples": {
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
+    "case_area": "Junnar / Ambegaon taluka",
+    "reading": "Ambegaon / Narhe"
+   },
+   {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1235,15 +1240,18 @@
     "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
-    "case_area": "Wagholi",
-    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
    {
     "source": "ppl",
     "days": 7,
@@ -1307,11 +1315,12 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
+    "source": "xlkm",
+    "days": 3,
     "examples": [
-     "2026-11-20",
-     "2026-11-22"
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-17"
     ]
    },
    {
@@ -1359,15 +1368,6 @@
     ]
    },
    {
-    "source": "xlkm",
-    "days": 3,
-    "examples": [
-     "2026-12-12",
-     "2026-12-13",
-     "2026-12-17"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1400,6 +1400,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "near Shivneri Misal Hotel and Indian Petrol Pump, Bhorwadi",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "पुण्यात गणपतीच्या दर्शनासाठी जाताना काळाचा घाला; दुचाकीला अज्ञात वाहनाची धडक, १५ वर्षीय मु",
+    "d": "2027-01-01"
+   },
    {
     "place": "Varkhade Nagar Chowk, Katraj",
     "area": "Katraj",
@@ -1483,12 +1489,6 @@
     "area": "Lohegaon",
     "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
     "d": "2027-01-01"
-   },
-   {
-    "place": "Langhiwadi, Ahupe",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Ghodegaon Burglary Pune : आंबेगावच्या आहुपे येथे बंद घर फोडून ५ लाख ६५ हजारांचा मुद्देमाल ",
-    "d": "2026-12-31"
    }
   ],
   "future_times": []
