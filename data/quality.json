@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:24:48.186Z",
+ "updated": "2027-01-01T03:27:33.410Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,28 +1035,28 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 29962,
-  "pairs_judged_same": 22322,
+  "pairs_judged": 30102,
+  "pairs_judged_same": 22440,
   "judge_checked_by_expert": 29146,
   "judge_overturned_by_expert": 7633,
   "non_incident_wording": 10,
-  "area_disagreement": 58,
+  "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 107,
-  "placed_spot": 434,
-  "placed_neighbourhood": 459,
+  "placed_spot": 436,
+  "placed_neighbourhood": 460,
   "placed_area_only": 1604,
-  "named_place_not_spotted": 1400,
+  "named_place_not_spotted": 1401,
   "unverified": 0,
-  "ruled_out_by_ai": 1545,
+  "ruled_out_by_ai": 1548,
   "future_times": 0,
-  "reports": 7781,
-  "cases": 2668
+  "reports": 7791,
+  "cases": 2671
  },
  "examples": {
   "split_cases": [
    [
-    "Pune couple held in Rs 92.54cr BoM cyber heist case shared bank details with Chinese contacts via Telegram, say police",
+    "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune couple held in Rs 92.54cr BoM cyber heist case shared bank details with Chinese contacts via Telegram, say police",
+    "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,16 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
+    "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
+    "case_area": "Wagholi",
+    "reading": "Hinjewadi"
+   },
+   {
     "t": "महाबँक सायबर हल्लाप्रकरणी हिंजवडीतून महिलेला अटक ;आरोपी ‘फाॅरेक्स ट्रेडर’; पाच जणांना कोठडी",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1230,20 +1240,22 @@
     "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
-    "case_area": "Wagholi",
-    "reading": "Saswad / Jejuri"
-   },
-   {
-    "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
-    "case_area": "Chakan",
-    "reading": "Sus / Mahalunge"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
    {
     "source": "toi",
     "days": 7,
@@ -1254,6 +1266,25 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
     ]
    },
    {
@@ -1275,18 +1306,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
     ]
    },
    {
@@ -1315,13 +1334,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1340,18 +1352,6 @@
      "2026-12-12",
      "2026-12-13",
      "2026-12-17"
-    ]
-   },
-   {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
     ]
    },
    {
@@ -1401,9 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "parking area of Ballr pub, Kalyaninagar",
+    "area": "Yerawada",
+    "t": "Pune pub firing: Man, wife from Rajasthan among three held; couple provided logistical sup",
+    "d": "2027-01-01"
+   },
+   {
     "place": "Bank of Maharashtra",
     "area": "Wagholi",
     "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "d": "2027-01-01"
+   },
+   {
+    "place": "various locations",
+    "area": "Swargate",
+    "t": "Pune police register 12 kidnapping cases in a day",
     "d": "2027-01-01"
    },
    {
@@ -1417,12 +1429,6 @@
     "area": "Lohegaon",
     "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
     "d": "2027-01-01"
-   },
-   {
-    "place": "outside Ballr Pub, Kalyani Nagar",
-    "area": "Yerawada",
-    "t": "Pune pub shootout: Couple linked to Rohit Godara gang arrested from Rajasthan",
-    "d": "2026-12-31"
    },
    {
     "place": "Langhiwadi, Ahupe",
@@ -1483,12 +1489,6 @@
     "area": "Wagholi",
     "t": "Three killed as speeding dumper hits motorcycle near Kesanand; driver arrested",
     "d": "2026-12-31"
-   },
-   {
-    "place": "near Shivneri Misal Hotel, Tambademala, Peth-Avsari Ghat",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Two Wheeler Accident : गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात दुर्दैवी मृत्यू!",
-    "d": "2026-12-30"
    }
   ],
   "future_times": []
