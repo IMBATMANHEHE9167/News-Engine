@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T05:26:17.155Z",
+ "updated": "2027-01-01T06:25:35.704Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1044,13 +1044,13 @@
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 459,
-  "placed_area_only": 1606,
+  "placed_neighbourhood": 460,
+  "placed_area_only": 1605,
   "named_place_not_spotted": 1402,
   "unverified": 0,
   "ruled_out_by_ai": 1549,
   "future_times": 0,
-  "reports": 7794,
+  "reports": 7795,
   "cases": 2672
  },
  "examples": {
@@ -1245,6 +1245,14 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1326,14 +1334,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "ppl",
     "days": 7,
     "examples": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Dhekalwadi",
+    "area": "Baramati",
+    "t": "Pune Crime: बारामतीत मुलाकडून आईचा खून; घरासमोरील पत्र्याच्या शेडमध्ये पुरला मृतदेह, एका त",
+    "d": "2027-01-01"
+   },
+   {
     "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
     "area": "Chikhali / Moshi",
     "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
@@ -1440,12 +1446,6 @@
     "place": "Langhiwadi, Ahupe",
     "area": "Junnar / Ambegaon taluka",
     "t": "Ghodegaon Burglary Pune : आंबेगावच्या आहुपे येथे बंद घर फोडून ५ लाख ६५ हजारांचा मुद्देमाल ",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Dhekalwadi",
-    "area": "Baramati",
-    "t": "Pune Crime |पाच महिन्यांपासून बेपत्ता महिलेचा मृतदेह आढळला पत्र्याच्या शेडमध्ये पुरलेल्या ",
     "d": "2026-12-31"
    },
    {
