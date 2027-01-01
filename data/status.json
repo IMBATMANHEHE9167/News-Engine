@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T17:24:02.808Z",
- "total": 7824,
- "added": 1,
+ "updated": "2027-01-01T18:24:02.790Z",
+ "total": 7826,
+ "added": 2,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -104,7 +104,7 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 1,
+   "found": 0,
    "added": 0,
    "note": ""
   },
@@ -160,15 +160,15 @@
    "id": "skl",
    "name": "Sakal",
    "ok": true,
-   "found": 21,
-   "added": 0,
+   "found": 24,
+   "added": 2,
    "note": ""
   },
   {
    "id": "xptm",
    "name": "Pune Times Mirror on X",
    "ok": true,
-   "found": 10,
+   "found": 1,
    "added": 0,
    "note": ""
   },
@@ -194,7 +194,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xvb",
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -210,7 +210,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xcp",
@@ -226,7 +226,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xprp",
@@ -234,7 +234,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xtrf",
@@ -250,7 +250,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xmt3",
@@ -258,7 +258,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpmp",

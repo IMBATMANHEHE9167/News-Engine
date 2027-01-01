@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T17:28:02.859Z",
+ "updated": "2027-01-01T18:30:39.584Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30222,
+  "pairs_judged": 30231,
   "pairs_judged_same": 22517,
-  "judge_checked_by_expert": 29772,
+  "judge_checked_by_expert": 29822,
   "judge_overturned_by_expert": 7705,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
-  "source_gap_days": 107,
+  "source_gap_days": 108,
   "placed_spot": 437,
   "placed_neighbourhood": 462,
-  "placed_area_only": 1608,
-  "named_place_not_spotted": 1409,
+  "placed_area_only": 1609,
+  "named_place_not_spotted": 1410,
   "unverified": 1,
   "ruled_out_by_ai": 1559,
   "future_times": 0,
-  "reports": 7824,
-  "cases": 2679
+  "reports": 7826,
+  "cases": 2680
  },
  "examples": {
   "split_cases": [
@@ -1388,18 +1388,24 @@
    },
    {
     "source": "pkn",
-    "days": 17,
+    "days": 18,
     "examples": [
-     "2026-12-25",
      "2026-12-26",
      "2026-12-27",
      "2026-12-28",
      "2026-12-29",
-     "2026-12-30"
+     "2026-12-30",
+     "2026-12-31"
     ]
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Dhekalwadi",
+    "area": "Baramati",
+    "t": "Baramati Crime : आईचा खून करून मृतदेह शेडमध्ये पुरला; बारामतीतील ढेकळवाडी येथे पैशांवरून झ",
+    "d": "2027-01-01"
+   },
    {
     "place": "Bank of Maharashtra",
     "area": "Wagholi",
@@ -1449,15 +1455,15 @@
     "d": "2027-01-01"
    },
    {
-    "place": "Dhekhalwadi village",
-    "area": "Baramati",
-    "t": "Pune Crime: Man Held For Murdering Mother, Burying Body In Shed In Baramati",
-    "d": "2027-01-01"
-   },
-   {
     "place": "near Shirur depot",
     "area": "Shirur",
     "t": "Pune: Six Booked For Attacking ST Bus Conductor After Row Over Parking Near Shirur Depot",
+    "d": "2027-01-01"
+   },
+   {
+    "place": "Dapode",
+    "area": "Velhe / Rajgad",
+    "t": "दापोडे येथे डंपरच्या धडकेत अभियांत्रिकी विद्यार्थ्याचा मृत्यू",
     "d": "2027-01-01"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Narayanpur",
     "area": "Saswad / Jejuri",
     "t": "Man, accomplice held for pushing 16-year-old girl in front of truck in Narayanpur near Pun",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Pune International Airport",
-    "area": "Lohegaon",
-    "t": "Pune: Customs Seizes 4.225 Kgs Of Ganja Worth At Rs 1.48 Crore From Bangkok Passenger Trav",
     "d": "2027-01-01"
    }
   ],
