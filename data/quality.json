@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:25:29.939Z",
+ "updated": "2027-01-01T16:30:08.500Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,10 +1034,10 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 30205,
-  "pairs_judged_same": 22501,
-  "judge_checked_by_expert": 29597,
+  "waiting_for_judge": 1,
+  "pairs_judged": 30221,
+  "pairs_judged_same": 22515,
+  "judge_checked_by_expert": 29672,
   "judge_overturned_by_expert": 7704,
   "non_incident_wording": 10,
   "area_disagreement": 59,
@@ -1050,13 +1050,13 @@
   "unverified": 1,
   "ruled_out_by_ai": 1559,
   "future_times": 0,
-  "reports": 7822,
+  "reports": 7823,
   "cases": 2678
  },
  "examples": {
   "split_cases": [
    [
-    "मोठी बातमी! बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण! अटक केलेले बाफना दाम्पत्य एका चिनी व्यक्तीच्या संपर्कात, धक्कादायक माहितीमुळं खळबळ",
+    "पुणे सायबर दरोडा प्रकरणात धक्कादायक माहिती समोर; पोलिसांच्या चौकशीत चिनी कनेक्शन उघड",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "मोठी बातमी! बँक ऑफ महाराष्ट्र सायबर हल्ला प्रकरण! अटक केलेले बाफना दाम्पत्य एका चिनी व्यक्तीच्या संपर्कात, धक्कादायक माहितीमुळं खळबळ",
+    "t": "पुणे सायबर दरोडा प्रकरणात धक्कादायक माहिती समोर; पोलिसांच्या चौकशीत चिनी कनेक्शन उघड",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,11 +1202,6 @@
   ],
   "area_disagreement": [
    {
-    "t": "गणपती दर्शनासाठी निघालेल्या विद्यार्थिनीचा अपघातात मृत्यू",
-    "case_area": "Junnar / Ambegaon taluka",
-    "reading": "Ambegaon / Narhe"
-   },
-   {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1240,6 +1235,11 @@
     "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
     "case_area": "Wagholi",
     "reading": "Bhor"
+   },
+   {
+    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
+    "case_area": "Wagholi",
+    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Bank of Maharashtra",
+    "area": "Wagholi",
+    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "d": "2027-01-01"
+   },
+   {
     "place": "near Shivneri Misal Hotel and Indian Petrol Pump, Bhorwadi",
     "area": "Junnar / Ambegaon taluka",
     "t": "पुण्यात गणपतीच्या दर्शनासाठी जाताना काळाचा घाला; दुचाकीला अज्ञात वाहनाची धडक, १५ वर्षीय मु",
@@ -1416,12 +1422,6 @@
     "place": "Rajbagh Palace, Kunjirwadi, Haveli",
     "area": "Loni Kalbhor",
     "t": "लग्नसमारंभात साडेचार लाखांची चैन चोरीला",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Bank of Maharashtra",
-    "area": "Wagholi",
-    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
     "d": "2027-01-01"
    },
    {
