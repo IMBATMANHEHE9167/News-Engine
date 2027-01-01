@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:31:45.349Z",
+ "updated": "2027-01-01T13:30:02.303Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,23 +1034,23 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 30193,
-  "pairs_judged_same": 22493,
-  "judge_checked_by_expert": 29372,
-  "judge_overturned_by_expert": 7699,
+  "waiting_for_judge": 0,
+  "pairs_judged": 30202,
+  "pairs_judged_same": 22501,
+  "judge_checked_by_expert": 29447,
+  "judge_overturned_by_expert": 7701,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
-  "placed_neighbourhood": 460,
-  "placed_area_only": 1610,
-  "named_place_not_spotted": 1408,
+  "placed_neighbourhood": 461,
+  "placed_area_only": 1609,
+  "named_place_not_spotted": 1409,
   "unverified": 1,
-  "ruled_out_by_ai": 1555,
+  "ruled_out_by_ai": 1558,
   "future_times": 0,
-  "reports": 7815,
+  "reports": 7820,
   "cases": 2678
  },
  "examples": {
@@ -1245,11 +1245,15 @@
   "silent_days": [],
   "source_gaps": [
    {
-    "source": "skl",
-    "days": 2,
+    "source": "ppl",
+    "days": 7,
     "examples": [
-     "2026-09-25",
-     "2026-10-11"
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1259,6 +1263,23 @@
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
     ]
    },
    {
@@ -1291,27 +1312,6 @@
     "examples": [
      "2026-11-20",
      "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Varkhade Nagar Chowk, Katraj",
+    "area": "Katraj",
+    "t": "Pune Crime: 10 Including 4 Minors Booked For Allegedly Attacking 22-Year-Old Complainant I",
+    "d": "2027-01-01"
+   },
+   {
     "place": "Rajbagh Palace, Kunjirwadi, Haveli",
     "area": "Loni Kalbhor",
     "t": "लग्नसमारंभात साडेचार लाखांची चैन चोरीला",
@@ -1482,12 +1488,6 @@
     "place": "Langhiwadi, Ahupe",
     "area": "Junnar / Ambegaon taluka",
     "t": "Ghodegaon Burglary Pune : आंबेगावच्या आहुपे येथे बंद घर फोडून ५ लाख ६५ हजारांचा मुद्देमाल ",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Appasaheb More Chowk, Manik Baug",
-    "area": "Sinhgad Road",
-    "t": "Sinhagad Road Accident : पुण्यात सिंहगड रस्त्यावर दुचाकीच्या धडकेत पादचाऱ्याचा मृत्यू; माण",
     "d": "2026-12-31"
    }
   ],
