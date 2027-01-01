@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T22:26:13.218Z",
+ "updated": "2027-01-01T23:26:58.009Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30234,
-  "pairs_judged_same": 22519,
+  "pairs_judged": 30257,
+  "pairs_judged_same": 22539,
   "judge_checked_by_expert": 30222,
   "judge_overturned_by_expert": 7715,
   "non_incident_wording": 10,
@@ -1044,19 +1044,19 @@
   "silent_days": 0,
   "source_gap_days": 108,
   "placed_spot": 437,
-  "placed_neighbourhood": 462,
-  "placed_area_only": 1610,
+  "placed_neighbourhood": 461,
+  "placed_area_only": 1611,
   "named_place_not_spotted": 1410,
   "unverified": 1,
   "ruled_out_by_ai": 1559,
   "future_times": 0,
-  "reports": 7828,
+  "reports": 7831,
   "cases": 2681
  },
  "examples": {
   "split_cases": [
    [
-    "पुणे सायबर दरोडा प्रकरणात धक्कादायक माहिती समोर; पोलिसांच्या चौकशीत चिनी कनेक्शन उघड",
+    "Bank of Maharashtra heist: Pune woman shared bank account details with Chinese operatives, say police",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "पुणे सायबर दरोडा प्रकरणात धक्कादायक माहिती समोर; पोलिसांच्या चौकशीत चिनी कनेक्शन उघड",
+    "t": "Bank of Maharashtra heist: Pune woman shared bank account details with Chinese operatives, say police",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1300,6 +1300,18 @@
     ]
    },
    {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
+    ]
+   },
+   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1341,18 +1353,6 @@
      "2026-10-21",
      "2026-11-11",
      "2026-11-12"
-    ]
-   },
-   {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
     ]
    },
    {
@@ -1431,6 +1431,12 @@
     "d": "2027-01-01"
    },
    {
+    "place": "Borghat, near Deku village, Mumbai Pune Expressway",
+    "area": "Wagholi",
+    "t": "मुंबई पुणे महामार्गावर बोरघाटात अपघात; तेरा प्रवासी जखमी",
+    "d": "2027-01-01"
+   },
+   {
     "place": "near Holkar Bridge",
     "area": "Koregaon Park",
     "t": "Pune News : खून व पुरावा नष्ट आरोपातून दोघे निर्दोष",
@@ -1482,12 +1488,6 @@
     "place": "various locations",
     "area": "Swargate",
     "t": "Pune police register 12 kidnapping cases in a day",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Narayanpur",
-    "area": "Saswad / Jejuri",
-    "t": "Man, accomplice held for pushing 16-year-old girl in front of truck in Narayanpur near Pun",
     "d": "2027-01-01"
    }
   ],
