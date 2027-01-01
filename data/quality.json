@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:33:07.206Z",
+ "updated": "2027-01-01T09:27:09.643Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 2,
-  "pairs_judged": 30138,
-  "pairs_judged_same": 22447,
-  "judge_checked_by_expert": 29146,
-  "judge_overturned_by_expert": 7633,
+  "waiting_for_judge": 0,
+  "pairs_judged": 30156,
+  "pairs_judged_same": 22465,
+  "judge_checked_by_expert": 29171,
+  "judge_overturned_by_expert": 7638,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 107,
   "placed_spot": 436,
   "placed_neighbourhood": 460,
-  "placed_area_only": 1605,
-  "named_place_not_spotted": 1403,
+  "placed_area_only": 1606,
+  "named_place_not_spotted": 1404,
   "unverified": 0,
   "ruled_out_by_ai": 1552,
   "future_times": 0,
-  "reports": 7803,
-  "cases": 2672
+  "reports": 7807,
+  "cases": 2674
  },
  "examples": {
   "split_cases": [
@@ -1202,14 +1202,14 @@
   ],
   "area_disagreement": [
    {
-    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
-    "case_area": "Yerawada",
-    "reading": "Indapur"
-   },
-   {
     "t": "Worker bludgeons roommate to death near Mahalunge in Pune, severs his body parts and tries to escape using victim’s identity, arrested",
     "case_area": "Chakan",
     "reading": "Sus / Mahalunge"
+   },
+   {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
    },
    {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
@@ -1245,6 +1245,35 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1275,15 +1304,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
     ]
    },
    {
@@ -1324,18 +1344,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
@@ -1367,14 +1375,6 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "lks",
     "days": 9,
     "examples": [
@@ -1400,6 +1400,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "Nagar Road, in front of Agar Nagar, Viman Nagar",
+    "area": "Viman Nagar",
+    "t": "Pune: New Year Accident Reported on Nagar Road in Viman Nagar; Details Awaited . . Visuals",
+    "d": "2027-01-01"
+   },
    {
     "place": "Dhekhalwadi village",
     "area": "Baramati",
@@ -1482,12 +1488,6 @@
     "place": "Warkari school, Alandi",
     "area": "Dighi / Alandi",
     "t": "12-Year-Old Girl Allegedly Sexually Assaulted Multiple Times In Pune And Washim; Three Boo",
-    "d": "2026-12-31"
-   },
-   {
-    "place": "Shivajinagar police headquarters",
-    "area": "Shivajinagar",
-    "t": "Fake Sports Certificate Racket: 19 Secure Pune Police Jobs Through Sports Quota, 500-600 M",
     "d": "2026-12-31"
    }
   ],
