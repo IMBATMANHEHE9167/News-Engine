@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T02:24:37.498Z",
+ "updated": "2027-01-02T03:23:25.732Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30267,
-  "pairs_judged_same": 22543,
+  "pairs_judged": 30272,
+  "pairs_judged_same": 22544,
   "judge_checked_by_expert": 30267,
   "judge_overturned_by_expert": 7724,
   "non_incident_wording": 10,
@@ -1048,10 +1048,10 @@
   "placed_area_only": 1611,
   "named_place_not_spotted": 1410,
   "unverified": 1,
-  "ruled_out_by_ai": 1561,
+  "ruled_out_by_ai": 1565,
   "future_times": 0,
-  "reports": 7834,
-  "cases": 2681
+  "reports": 7841,
+  "cases": 2682
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,30 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
+    "source": "ht",
+    "days": 22,
+    "examples": [
+     "2026-10-08",
+     "2026-10-10",
+     "2026-10-24",
+     "2026-10-26",
+     "2026-11-08",
+     "2026-11-11"
+    ]
+   },
+   {
     "source": "toi",
     "days": 7,
     "examples": [
@@ -1336,18 +1360,6 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
     "source": "xptm",
     "days": 2,
     "examples": [
@@ -1375,18 +1387,6 @@
     ]
    },
    {
-    "source": "ht",
-    "days": 22,
-    "examples": [
-     "2026-10-08",
-     "2026-10-10",
-     "2026-10-24",
-     "2026-10-26",
-     "2026-11-08",
-     "2026-11-11"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 18,
     "examples": [
@@ -1401,16 +1401,16 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Dhekalwadi village",
+    "area": "Baramati",
+    "t": "Baramati man arrested for murdering mother, burying body in shed",
+    "d": "2027-01-02"
+   },
+   {
     "place": "Varkhade Nagar Chowk, Katraj",
     "area": "Katraj",
     "t": "Pune Crime: 10 Including 4 Minors Booked For Allegedly Attacking 22-Year-Old Complainant I",
     "d": "2027-01-02"
-   },
-   {
-    "place": "Dhekalwadi",
-    "area": "Baramati",
-    "t": "Baramati Crime : आईचा खून करून मृतदेह शेडमध्ये पुरला; बारामतीतील ढेकळवाडी येथे पैशांवरून झ",
-    "d": "2027-01-01"
    },
    {
     "place": "Bank of Maharashtra",
