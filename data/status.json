@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-02T08:23:28.941Z",
- "total": 7851,
- "added": 3,
+ "updated": "2027-01-02T09:23:12.907Z",
+ "total": 7853,
+ "added": 2,
  "removed": 0,
  "rules": 11,
  "history": {
@@ -72,7 +72,7 @@
    "id": "ptm",
    "name": "Pune Times Mirror",
    "ok": true,
-   "found": 1,
+   "found": 2,
    "added": 1,
    "note": ""
   },
@@ -104,8 +104,8 @@
    "id": "fpj",
    "name": "Free Press Journal",
    "ok": true,
-   "found": 0,
-   "added": 0,
+   "found": 1,
+   "added": 1,
    "note": ""
   },
   {
@@ -144,7 +144,7 @@
    "id": "pud",
    "name": "Pudhari",
    "ok": true,
-   "found": 6,
+   "found": 5,
    "added": 0,
    "note": ""
   },
@@ -152,7 +152,7 @@
    "id": "lkm",
    "name": "Lokmat",
    "ok": true,
-   "found": 3,
+   "found": 2,
    "added": 0,
    "note": ""
   },
@@ -169,7 +169,7 @@
    "name": "Pune Times Mirror on X",
    "ok": true,
    "found": 8,
-   "added": 1,
+   "added": 0,
    "note": ""
   },
   {
@@ -202,7 +202,7 @@
    "ok": false,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": "HTTP 500"
   },
   {
    "id": "xpcp",
@@ -263,10 +263,10 @@
   {
    "id": "xpmp",
    "name": "PMPML on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xpmc",
@@ -287,10 +287,10 @@
   {
    "id": "xskl",
    "name": "Sakal on X",
-   "ok": false,
+   "ok": true,
    "found": 0,
    "added": 0,
-   "note": "HTTP 404"
+   "note": ""
   },
   {
    "id": "xlks",
