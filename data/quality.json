@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:26:01.130Z",
+ "updated": "2027-01-02T05:27:17.240Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,24 +1034,24 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 30289,
-  "pairs_judged_same": 22561,
-  "judge_checked_by_expert": 30289,
-  "judge_overturned_by_expert": 7728,
+  "waiting_for_judge": 0,
+  "pairs_judged": 30291,
+  "pairs_judged_same": 22562,
+  "judge_checked_by_expert": 30291,
+  "judge_overturned_by_expert": 7729,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 108,
   "placed_spot": 438,
-  "placed_neighbourhood": 460,
+  "placed_neighbourhood": 461,
   "placed_area_only": 1611,
-  "named_place_not_spotted": 1409,
+  "named_place_not_spotted": 1410,
   "unverified": 1,
   "ruled_out_by_ai": 1565,
   "future_times": 0,
-  "reports": 7843,
-  "cases": 2682
+  "reports": 7844,
+  "cases": 2683
  },
  "examples": {
   "split_cases": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "near Nandmahal Gate, Malkhed",
+    "area": "Velhe / Rajgad",
+    "t": "Pune Panshet Road Accident: पुणे-पानशेत रस्त्यावर भीषण अपघात; मद्यधुंद तीन पर्यटक जखमी",
+    "d": "2027-01-02"
+   },
+   {
     "place": "Varkhadenagar Chowk area, Katraj",
     "area": "Katraj",
     "t": "Katraj Crime: कात्रजमध्ये खून प्रकरणातील फिर्यादीवर कोयत्याने हल्ला; ११ जणांविरुद्ध गुन्हा",
@@ -1482,12 +1488,6 @@
     "place": "various locations",
     "area": "Swargate",
     "t": "Pune police register 12 kidnapping cases in a day",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Narayanpur",
-    "area": "Saswad / Jejuri",
-    "t": "Man, accomplice held for pushing 16-year-old girl in front of truck in Narayanpur near Pun",
     "d": "2027-01-01"
    }
   ],
