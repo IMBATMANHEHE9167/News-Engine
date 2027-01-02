@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:22:10.944Z",
+ "updated": "2027-01-02T01:26:55.061Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,8 +1035,8 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30257,
-  "pairs_judged_same": 22539,
+  "pairs_judged": 30267,
+  "pairs_judged_same": 22543,
   "judge_checked_by_expert": 30222,
   "judge_overturned_by_expert": 7715,
   "non_incident_wording": 10,
@@ -1048,9 +1048,9 @@
   "placed_area_only": 1611,
   "named_place_not_spotted": 1410,
   "unverified": 1,
-  "ruled_out_by_ai": 1559,
+  "ruled_out_by_ai": 1561,
   "future_times": 0,
-  "reports": 7831,
+  "reports": 7834,
   "cases": 2681
  },
  "examples": {
@@ -1245,6 +1245,18 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "toi",
+    "days": 7,
+    "examples": [
+     "2026-08-16",
+     "2026-08-17",
+     "2026-09-26",
+     "2026-10-21",
+     "2026-11-11",
+     "2026-11-12"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1344,18 +1356,6 @@
     ]
    },
    {
-    "source": "toi",
-    "days": 7,
-    "examples": [
-     "2026-08-16",
-     "2026-08-17",
-     "2026-09-26",
-     "2026-10-21",
-     "2026-11-11",
-     "2026-11-12"
-    ]
-   },
-   {
     "source": "ptm",
     "days": 15,
     "examples": [
@@ -1401,6 +1401,12 @@
   ],
   "named_place_not_spotted": [
    {
+    "place": "Varkhade Nagar Chowk, Katraj",
+    "area": "Katraj",
+    "t": "Pune Crime: 10 Including 4 Minors Booked For Allegedly Attacking 22-Year-Old Complainant I",
+    "d": "2027-01-02"
+   },
+   {
     "place": "Dhekalwadi",
     "area": "Baramati",
     "t": "Baramati Crime : आईचा खून करून मृतदेह शेडमध्ये पुरला; बारामतीतील ढेकळवाडी येथे पैशांवरून झ",
@@ -1416,12 +1422,6 @@
     "place": "near Shivneri Misal Hotel and Indian Petrol Pump, Bhorwadi",
     "area": "Junnar / Ambegaon taluka",
     "t": "पुण्यात गणपतीच्या दर्शनासाठी जाताना काळाचा घाला; दुचाकीला अज्ञात वाहनाची धडक, १५ वर्षीय मु",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Varkhade Nagar Chowk, Katraj",
-    "area": "Katraj",
-    "t": "Pune Crime: 10 Including 4 Minors Booked For Allegedly Attacking 22-Year-Old Complainant I",
     "d": "2027-01-01"
    },
    {
