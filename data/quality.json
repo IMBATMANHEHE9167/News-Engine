@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:23:25.732Z",
+ "updated": "2027-01-02T04:26:01.130Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,23 +1034,23 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 30272,
-  "pairs_judged_same": 22544,
-  "judge_checked_by_expert": 30267,
-  "judge_overturned_by_expert": 7724,
+  "waiting_for_judge": 1,
+  "pairs_judged": 30289,
+  "pairs_judged_same": 22561,
+  "judge_checked_by_expert": 30289,
+  "judge_overturned_by_expert": 7728,
   "non_incident_wording": 10,
   "area_disagreement": 59,
   "silent_days": 0,
   "source_gap_days": 108,
-  "placed_spot": 437,
-  "placed_neighbourhood": 461,
+  "placed_spot": 438,
+  "placed_neighbourhood": 460,
   "placed_area_only": 1611,
-  "named_place_not_spotted": 1410,
+  "named_place_not_spotted": 1409,
   "unverified": 1,
   "ruled_out_by_ai": 1565,
   "future_times": 0,
-  "reports": 7841,
+  "reports": 7843,
   "cases": 2682
  },
  "examples": {
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune pub shooting planned in Canada by Rohit Godara gang, say police; crucial link emerges from Bhigwan town",
+    "case_area": "Yerawada",
+    "reading": "Indapur"
+   },
+   {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1235,15 +1240,17 @@
     "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
-    "case_area": "Wagholi",
-    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "pud",
+    "days": 1,
+    "examples": [
+     "2026-11-22"
+    ]
+   },
    {
     "source": "prb",
     "days": 6,
@@ -1380,13 +1387,6 @@
     ]
    },
    {
-    "source": "pud",
-    "days": 1,
-    "examples": [
-     "2026-11-22"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 18,
     "examples": [
@@ -1401,15 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Dhekalwadi village",
-    "area": "Baramati",
-    "t": "Baramati man arrested for murdering mother, burying body in shed",
+    "place": "Varkhadenagar Chowk area, Katraj",
+    "area": "Katraj",
+    "t": "Katraj Crime: कात्रजमध्ये खून प्रकरणातील फिर्यादीवर कोयत्याने हल्ला; ११ जणांविरुद्ध गुन्हा",
     "d": "2027-01-02"
    },
    {
-    "place": "Varkhade Nagar Chowk, Katraj",
-    "area": "Katraj",
-    "t": "Pune Crime: 10 Including 4 Minors Booked For Allegedly Attacking 22-Year-Old Complainant I",
+    "place": "Dhekalwadi village",
+    "area": "Baramati",
+    "t": "Baramati man arrested for murdering mother, burying body in shed",
     "d": "2027-01-02"
    },
    {
@@ -1473,12 +1473,6 @@
     "d": "2027-01-01"
    },
    {
-    "place": "Rajasthan",
-    "area": "Yerawada",
-    "t": "राजस्थानमधून बॉलर पब गोळीबार प्रकरणातील दोघांना अटक; शस्त्रपुरवठ्याचा संशय pune Maharashtr",
-    "d": "2027-01-01"
-   },
-   {
     "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
     "area": "Chikhali / Moshi",
     "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
@@ -1488,6 +1482,12 @@
     "place": "various locations",
     "area": "Swargate",
     "t": "Pune police register 12 kidnapping cases in a day",
+    "d": "2027-01-01"
+   },
+   {
+    "place": "Narayanpur",
+    "area": "Saswad / Jejuri",
+    "t": "Man, accomplice held for pushing 16-year-old girl in front of truck in Narayanpur near Pun",
     "d": "2027-01-01"
    }
   ],
