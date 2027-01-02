@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T05:27:17.240Z",
+ "updated": "2027-01-02T06:25:13.374Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1048,9 +1048,9 @@
   "placed_area_only": 1611,
   "named_place_not_spotted": 1410,
   "unverified": 1,
-  "ruled_out_by_ai": 1565,
+  "ruled_out_by_ai": 1566,
   "future_times": 0,
-  "reports": 7844,
+  "reports": 7845,
   "cases": 2683
  },
  "examples": {
