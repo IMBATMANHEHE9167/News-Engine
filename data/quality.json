@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:28:36.628Z",
+ "updated": "2027-01-02T15:26:17.715Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1035,23 +1035,23 @@
   "judged_same_kept_apart": 79,
   "date_spread": 22,
   "waiting_for_judge": 0,
-  "pairs_judged": 30453,
-  "pairs_judged_same": 22686,
-  "judge_checked_by_expert": 30453,
-  "judge_overturned_by_expert": 7767,
+  "pairs_judged": 30463,
+  "pairs_judged_same": 22692,
+  "judge_checked_by_expert": 30463,
+  "judge_overturned_by_expert": 7771,
   "non_incident_wording": 10,
   "area_disagreement": 60,
   "silent_days": 0,
   "source_gap_days": 108,
   "placed_spot": 440,
   "placed_neighbourhood": 463,
-  "placed_area_only": 1613,
-  "named_place_not_spotted": 1413,
-  "unverified": 1,
+  "placed_area_only": 1614,
+  "named_place_not_spotted": 1414,
+  "unverified": 4,
   "ruled_out_by_ai": 1577,
   "future_times": 0,
-  "reports": 7881,
-  "cases": 2690
+  "reports": 7885,
+  "cases": 2691
  },
  "examples": {
   "split_cases": [
@@ -1245,6 +1245,46 @@
   "silent_days": [],
   "source_gaps": [
    {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
+   {
+    "source": "prb",
+    "days": 6,
+    "examples": [
+     "2026-11-15",
+     "2026-11-17",
+     "2026-11-21",
+     "2026-12-03",
+     "2026-12-06",
+     "2026-12-24"
+    ]
+   },
+   {
     "source": "skl",
     "days": 2,
     "examples": [
@@ -1265,40 +1305,12 @@
     ]
    },
    {
-    "source": "prb",
-    "days": 6,
-    "examples": [
-     "2026-11-15",
-     "2026-11-17",
-     "2026-11-21",
-     "2026-12-03",
-     "2026-12-06",
-     "2026-12-24"
-    ]
-   },
-   {
     "source": "fpj",
     "days": 3,
     "examples": [
      "2026-11-29",
      "2026-12-16",
      "2026-12-19"
-    ]
-   },
-   {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
     ]
    },
    {
@@ -1311,18 +1323,6 @@
      "2026-12-02",
      "2026-12-03",
      "2026-12-10"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
     ]
    },
    {
@@ -1400,6 +1400,12 @@
    }
   ],
   "named_place_not_spotted": [
+   {
+    "place": "old Keshavnagar-Mundhwa jackwell bandhara",
+    "area": "Mundhwa",
+    "t": "कार बंधाऱ्यात कोसळून भीषण दुर्घटना; पुण्यात दोघांचा बुडून मृत्यू, अपघाताचे कारण अस्पष्ट",
+    "d": "2027-01-02"
+   },
    {
     "place": "Wadgaon",
     "area": "Wagholi",
@@ -1482,12 +1488,6 @@
     "place": "Nagar Road, in front of Agar Nagar, Viman Nagar",
     "area": "Viman Nagar",
     "t": "Pune: New Year Accident Reported on Nagar Road in Viman Nagar; Details Awaited . . Visuals",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "near Shirur depot",
-    "area": "Shirur",
-    "t": "Pune: Six Booked For Attacking ST Bus Conductor After Row Over Parking Near Shirur Depot",
     "d": "2027-01-01"
    }
   ],
