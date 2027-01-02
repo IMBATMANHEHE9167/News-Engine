@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:25:21.596Z",
+ "updated": "2027-01-02T12:27:26.141Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1034,10 +1034,10 @@
   "split_cases": 17,
   "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 1,
-  "pairs_judged": 30370,
-  "pairs_judged_same": 22619,
-  "judge_checked_by_expert": 30370,
+  "waiting_for_judge": 0,
+  "pairs_judged": 30420,
+  "pairs_judged_same": 22660,
+  "judge_checked_by_expert": 30395,
   "judge_overturned_by_expert": 7751,
   "non_incident_wording": 10,
   "area_disagreement": 60,
@@ -1045,18 +1045,18 @@
   "source_gap_days": 108,
   "placed_spot": 439,
   "placed_neighbourhood": 463,
-  "placed_area_only": 1611,
-  "named_place_not_spotted": 1411,
+  "placed_area_only": 1612,
+  "named_place_not_spotted": 1412,
   "unverified": 0,
-  "ruled_out_by_ai": 1572,
+  "ruled_out_by_ai": 1574,
   "future_times": 0,
-  "reports": 7865,
-  "cases": 2687
+  "reports": 7871,
+  "cases": 2688
  },
  "examples": {
   "split_cases": [
    [
-    "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtra cyber attack case, taking the total number of arrests to 13 so far. The accused, identified as Vishnu Banjara, originally from…",
+    "Pune Cyber Police Uncover Telegram Chats, Chinese Links In ₹92.54-Crore Bank Of Maharashtra Fraud",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtra cyber attack case, taking the total number of arrests to 13 so far. The accused, identified as Vishnu Banjara, originally from…",
+    "t": "Pune Cyber Police Uncover Telegram Chats, Chinese Links In ₹92.54-Crore Bank Of Maharashtra Fraud",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1253,11 +1253,52 @@
     ]
    },
    {
+    "source": "fpj",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-16",
+     "2026-12-19"
+    ]
+   },
+   {
+    "source": "lkm",
+    "days": 2,
+    "examples": [
+     "2026-11-20",
+     "2026-11-22"
+    ]
+   },
+   {
+    "source": "abp",
+    "days": 8,
+    "examples": [
+     "2026-11-18",
+     "2026-11-29",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-10"
+    ]
+   },
+   {
     "source": "xptm",
     "days": 2,
     "examples": [
      "2026-12-11",
      "2026-12-15"
+    ]
+   },
+   {
+    "source": "ppl",
+    "days": 7,
+    "examples": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-12-01",
+     "2026-12-06",
+     "2026-12-13"
     ]
    },
    {
@@ -1270,15 +1311,6 @@
      "2026-11-29",
      "2026-12-11",
      "2026-12-16"
-    ]
-   },
-   {
-    "source": "fpj",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-16",
-     "2026-12-19"
     ]
    },
    {
@@ -1355,38 +1387,6 @@
     ]
    },
    {
-    "source": "lkm",
-    "days": 2,
-    "examples": [
-     "2026-11-20",
-     "2026-11-22"
-    ]
-   },
-   {
-    "source": "ppl",
-    "days": 7,
-    "examples": [
-     "2026-11-20",
-     "2026-11-21",
-     "2026-11-22",
-     "2026-12-01",
-     "2026-12-06",
-     "2026-12-13"
-    ]
-   },
-   {
-    "source": "abp",
-    "days": 8,
-    "examples": [
-     "2026-11-18",
-     "2026-11-29",
-     "2026-12-01",
-     "2026-12-02",
-     "2026-12-03",
-     "2026-12-10"
-    ]
-   },
-   {
     "source": "pkn",
     "days": 18,
     "examples": [
@@ -1401,15 +1401,21 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "near Muktai Dhaba, Pune-Nashik Highway, Narayangaon",
-    "area": "Junnar / Ambegaon taluka",
-    "t": "Narayangaon Accident : ॲड. शमीम शेख (इनामदार) यांचे अपघाती निधन; संघर्षमय जीवनाचा दुर्दैवी",
+    "place": "Charguntha Parisar, Kadamwakwasti",
+    "area": "Loni Kalbhor",
+    "t": "Loni Kalbhor Koyta Attack : कोयते घेऊन तरुणावर हल्ल्याचा प्रयत्न; एक अल्पवयीन ताब्यात, दुस",
     "d": "2027-01-02"
    },
    {
     "place": "Wadgaon",
     "area": "Wagholi",
     "t": "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtr",
+    "d": "2027-01-02"
+   },
+   {
+    "place": "near Muktai Dhaba, Pune-Nashik Highway, Narayangaon",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Narayangaon Accident : ॲड. शमीम शेख (इनामदार) यांचे अपघाती निधन; संघर्षमय जीवनाचा दुर्दैवी",
     "d": "2027-01-02"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Dapode",
     "area": "Velhe / Rajgad",
     "t": "दापोडे येथे डंपरच्या धडकेत अभियांत्रिकी विद्यार्थ्याचा मृत्यू",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
-    "area": "Chikhali / Moshi",
-    "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
     "d": "2027-01-01"
    }
   ],
