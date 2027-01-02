@@ -1,8 +1,10 @@
 {
- "checked": "2027-01-01T10:14:42.380Z",
+ "checked": "2027-01-02T09:36:38.170Z",
  "ncrb_latest": null,
  "searches_ok": 7,
- "failed": [],
+ "failed": [
+  "NCRB: HTTPError"
+ ],
  "items": [
   {
    "t": "Pune lost ₹346 crore to cyber fraud in 2026; only 6.3% recovered | Tap to know more | Inshorts",
