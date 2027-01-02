@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T10:26:28.204Z",
+ "updated": "2027-01-02T11:25:21.596Z",
  "tests": [
   {
    "name": "Bribery: a stored extortion case moves to Bribery",
@@ -1032,31 +1032,31 @@
  ],
  "detectors": {
   "split_cases": 17,
-  "judged_same_kept_apart": 81,
+  "judged_same_kept_apart": 79,
   "date_spread": 22,
-  "waiting_for_judge": 0,
-  "pairs_judged": 30315,
-  "pairs_judged_same": 22578,
-  "judge_checked_by_expert": 30311,
-  "judge_overturned_by_expert": 7735,
+  "waiting_for_judge": 1,
+  "pairs_judged": 30370,
+  "pairs_judged_same": 22619,
+  "judge_checked_by_expert": 30370,
+  "judge_overturned_by_expert": 7751,
   "non_incident_wording": 10,
-  "area_disagreement": 59,
+  "area_disagreement": 60,
   "silent_days": 0,
   "source_gap_days": 108,
   "placed_spot": 439,
-  "placed_neighbourhood": 462,
+  "placed_neighbourhood": 463,
   "placed_area_only": 1611,
-  "named_place_not_spotted": 1410,
+  "named_place_not_spotted": 1411,
   "unverified": 0,
-  "ruled_out_by_ai": 1568,
+  "ruled_out_by_ai": 1572,
   "future_times": 0,
-  "reports": 7853,
-  "cases": 2685
+  "reports": 7865,
+  "cases": 2687
  },
  "examples": {
   "split_cases": [
    [
-    "In a major update in the ₹92.54 crore Bank of Maharashtra cyber attack case, Pune Police told the court that the accused couple Mayur and Shruti Bafna were allegedly in contact with Chinese handler(s) via a Telegram…",
+    "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtra cyber attack case, taking the total number of arrests to 13 so far. The accused, identified as Vishnu Banjara, originally from…",
     "Rs 14.11-Crore Bank of Maharashtra Fraud Case: Bombay HC Protects Pune-Based Purebite Pet Foods Directors From Arrest by CBI"
    ],
    [
@@ -1114,8 +1114,8 @@
     "Pune Sinhagad Road Firing Follow-Up: “Were You Acting Too Big? Now I Finish Your Topic,” Teen Allegedly Told Victim Before Firing A day after the firing incident reported on December 4, fresh details have emerged in the…"
    ],
    [
-    "In a major update in the ₹92.54 crore Bank of Maharashtra cyber attack case, Pune Police told the court that the accused couple Mayur and Shruti Bafna were allegedly in contact with Chinese handler(s) via a Telegram…",
-    "Pune Cyber Police Probe Chinese Connection In ₹92.54-Crore Bank Fraud"
+    "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
+    "SC grants interim arrest protection to sister-in-law in matrimonial death case"
    ],
    [
     "Pune techie dies by suicide months after marriage; husband, in-laws held over 'dowry demand'",
@@ -1124,7 +1124,7 @@
   ],
   "date_spread": [
    {
-    "t": "In a major update in the ₹92.54 crore Bank of Maharashtra cyber attack case, Pune Police told the court that the accused couple Mayur and Shruti Bafna were allegedly in contact with Chinese handler(s) via a Telegram…",
+    "t": "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtra cyber attack case, taking the total number of arrests to 13 so far. The accused, identified as Vishnu Banjara, originally from…",
     "days": [
      "2026-12-14",
      "2026-12-16",
@@ -1202,6 +1202,11 @@
   ],
   "area_disagreement": [
    {
+    "t": "Pune: Woman Forex Trader Arrested From Hinjawadi In Rs 92.54 Crore Bank Of Maharashtra Cyber Fraud Case",
+    "case_area": "Wagholi",
+    "reading": "Hinjewadi"
+   },
+   {
     "t": "Bank of Maharashtra : बँक ऑफ महाराष्ट्र सायबर हल्ला ; हिंजवडीतून ३५ वर्षीय फॉरेक्स ट्रेडरला अटक",
     "case_area": "Wagholi",
     "reading": "Hinjewadi"
@@ -1235,15 +1240,26 @@
     "t": "Pune police arrest 2 more in Rs 92.5-crore Bank of Maharashtra cyber heist",
     "case_area": "Wagholi",
     "reading": "Bhor"
-   },
-   {
-    "t": "Initially flagged after ₹2.5 lakh moved through his account during the ₹92.54-crore Bank of Maharashtra cyber heist (December 14–17), a Pune autorickshaw driver turned key informant, sharing phone numbers, meeting…",
-    "case_area": "Wagholi",
-    "reading": "Saswad / Jejuri"
    }
   ],
   "silent_days": [],
   "source_gaps": [
+   {
+    "source": "skl",
+    "days": 2,
+    "examples": [
+     "2026-09-25",
+     "2026-10-11"
+    ]
+   },
+   {
+    "source": "xptm",
+    "days": 2,
+    "examples": [
+     "2026-12-11",
+     "2026-12-15"
+    ]
+   },
    {
     "source": "ptm",
     "days": 15,
@@ -1266,18 +1282,31 @@
     ]
    },
    {
-    "source": "xptm",
-    "days": 2,
-    "examples": [
-     "2026-12-11",
-     "2026-12-15"
-    ]
-   },
-   {
     "source": "pud",
     "days": 1,
     "examples": [
      "2026-11-22"
+    ]
+   },
+   {
+    "source": "xpkn",
+    "days": 3,
+    "examples": [
+     "2026-11-29",
+     "2026-12-06",
+     "2026-12-09"
+    ]
+   },
+   {
+    "source": "lks",
+    "days": 9,
+    "examples": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-12-10",
+     "2026-12-13",
+     "2026-12-15",
+     "2026-12-23"
     ]
    },
    {
@@ -1317,14 +1346,6 @@
     ]
    },
    {
-    "source": "skl",
-    "days": 2,
-    "examples": [
-     "2026-09-25",
-     "2026-10-11"
-    ]
-   },
-   {
     "source": "xlkm",
     "days": 3,
     "examples": [
@@ -1354,27 +1375,6 @@
     ]
    },
    {
-    "source": "xpkn",
-    "days": 3,
-    "examples": [
-     "2026-11-29",
-     "2026-12-06",
-     "2026-12-09"
-    ]
-   },
-   {
-    "source": "lks",
-    "days": 9,
-    "examples": [
-     "2026-11-28",
-     "2026-11-29",
-     "2026-12-10",
-     "2026-12-13",
-     "2026-12-15",
-     "2026-12-23"
-    ]
-   },
-   {
     "source": "abp",
     "days": 8,
     "examples": [
@@ -1401,9 +1401,15 @@
   ],
   "named_place_not_spotted": [
    {
-    "place": "Bank of Maharashtra",
+    "place": "near Muktai Dhaba, Pune-Nashik Highway, Narayangaon",
+    "area": "Junnar / Ambegaon taluka",
+    "t": "Narayangaon Accident : ॲड. शमीम शेख (इनामदार) यांचे अपघाती निधन; संघर्षमय जीवनाचा दुर्दैवी",
+    "d": "2027-01-02"
+   },
+   {
+    "place": "Wadgaon",
     "area": "Wagholi",
-    "t": "Bank of Maharashtra cyber fraud: 6 more arrested, total reaches 10",
+    "t": "Pune: Pune Police have arrested one more accused in connection with the Bank of Maharashtr",
     "d": "2027-01-02"
    },
    {
@@ -1482,12 +1488,6 @@
     "place": "Moshi waste depot waste to energy project, Pimpri Chinchwad",
     "area": "Chikhali / Moshi",
     "t": "Moshi Waste Depot Accident: मोशी कचरा डेपो दुर्घटनेप्रकरणी महापालिकेला १५ कोटींचा दंड? एनज",
-    "d": "2027-01-01"
-   },
-   {
-    "place": "various locations",
-    "area": "Swargate",
-    "t": "Pune police register 12 kidnapping cases in a day",
     "d": "2027-01-01"
    }
   ],
